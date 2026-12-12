@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 root=Path(__file__).resolve().parent.parent
 dist=root/'dist'
-archive=root/'The Grand Heist - Stage 1 Web.zip'
+archive=root/'The Grand Heist - Stage 2 Web.zip'
 if not (dist/'index.html').is_file():
     raise SystemExit('Run Build Game.bat first.')
 with ZipFile(archive,'w',ZIP_DEFLATED,compresslevel=9) as z:

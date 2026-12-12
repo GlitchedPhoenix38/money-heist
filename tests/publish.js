@@ -6,7 +6,7 @@ const server=createServer(async(req,res)=>{
  try{
   if(req.url==='/'){
     res.setHeader('Content-Type','text/html')
-    res.end('<link rel="icon" href="data:,"><style>*{margin:0;border:0}</style><iframe width="1280" height="720" allowfullscreen src="./games/meridian/"></iframe>');return
+    res.end('<link rel="icon" href="data:,"><style>*{margin:0;border:0}</style><iframe width="1280" height="720" allowfullscreen src="./games/meridian/?benchmark"></iframe>');return
   }
   const file=req.url.split('?')[0].replace(/^\/games\/meridian\//,'')||'index.html'
   if(!/^[a-zA-Z0-9._/-]+$/.test(file)||file.includes('..'))throw Error()
@@ -22,6 +22,28 @@ const errors=[]
 page.on('pageerror',e=>errors.push(e.message))
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
 page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:')&&!r.url().startsWith('data:'))errors.push(r.url().slice(0,80))})
+async function moving(frame,page,duration){
+ await page.keyboard.down('w')
+ try{
+  return await frame.evaluate(ms=>new Promise(resolve=>{
+    const stamps=[],visible=[],canvas=document.querySelector('canvas')
+    const startZ=Number(canvas.dataset.z)
+    function step(){
+     const now=performance.now()
+     stamps.push(now);visible.push(+canvas.dataset.visible)
+     if(now-stamps[0]<ms)return requestAnimationFrame(step)
+     const delta=stamps.slice(1).map((t,i)=>t-stamps[i]).sort((a,b)=>a-b)
+     const quantile=q=>+delta[Math.floor(delta.length*q)].toFixed(2)
+     resolve({width:canvas.width,height:canvas.height,startZ,endZ:Number(canvas.dataset.z),
+       npcCount:Number(canvas.dataset.cast),visible:[Math.min(...visible),Math.max(...visible)],
+       samples:delta.length,elapsedMs:Math.round(now-stamps[0]),callbacksPerSecond:+(1000*delta.length/(now-stamps[0])).toFixed(1),
+       medianMs:quantile(.5),p95Ms:quantile(.95),p99Ms:quantile(.99),maxMs:quantile(.999999),
+       heapMiB:performance.memory?+(performance.memory.usedJSHeapSize/1048576).toFixed(1):null})
+    }
+    requestAnimationFrame(step)
+  }),duration)
+ }finally{await page.keyboard.up('w')}
+}
 const report={chrome:browser.version(),errors}
 try{
  const t=Date.now()
@@ -45,6 +67,11 @@ try{
   }))
  }
  report.square=await sample()
+ await page.keyboard.down('Alt')
+ report.walkSquare=await moving(frame,page,3500)
+ await page.keyboard.up('Alt')
+ assert(report.walkSquare.startZ-report.walkSquare.endZ>4)
+ assert(report.walkSquare.visible[1]>0)
  await page.keyboard.down('a');await page.waitForTimeout(560);await page.keyboard.up('a')
  await page.keyboard.down('d');await page.waitForTimeout(560);await page.keyboard.up('d')
  await page.keyboard.down('w')
@@ -53,7 +80,12 @@ try{
  await page.keyboard.press('e');await page.waitForTimeout(950)
  await page.keyboard.down('w')
  await frame.getByText('Grand Atrium',{exact:true}).waitFor({timeout:5000})
- await page.waitForTimeout(1570);await page.keyboard.up('w')
+ await page.keyboard.up('w')
+ await page.keyboard.down('Alt')
+ report.walkAtrium=await moving(frame,page,5300)
+ await page.keyboard.up('Alt')
+ assert(report.walkAtrium.startZ-report.walkAtrium.endZ>6)
+ assert(report.walkAtrium.visible[1]>0)
  report.atrium=await sample()
  await page.screenshot({path:'docs/production.jpg',quality:93})
  await page.keyboard.press('Escape')

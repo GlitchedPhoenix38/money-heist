@@ -1,5 +1,6 @@
 @echo off
 setlocal
+title THE GRAND HEIST - Stage 2 - Stop preview
 cd /d "%~dp0" || goto fail
 where node >nul 2>&1 || goto fail
 where npm >nul 2>&1 || goto fail

@@ -1,9 +1,10 @@
 @echo off
 setlocal
+title THE GRAND HEIST - Stage 2 - Local preview
 cd /d "%~dp0" || goto fail
 where node >nul 2>&1 || goto fail
 where npm >nul 2>&1 || goto fail
-call npm.cmd ls --depth=0 --logs-max=0 >nul 2>&1
+call npm.cmd ls --all --logs-max=0 >nul 2>&1
 if errorlevel 1 (
  echo Installing project dependencies...
  call npm.cmd install --no-fund --no-audit || goto fail

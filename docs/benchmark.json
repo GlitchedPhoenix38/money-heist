@@ -1,13 +1,51 @@
 {
   "chrome": "159.0.8154.58",
   "errors": [],
-  "readyMs": 4285,
+  "readyMs": 3884,
   "square": {
     "width": 1280,
     "height": 720,
-    "frames": 720,
-    "fps": 144,
+    "frames": 708,
+    "fps": 141.6,
     "p95_ms": 7
+  },
+  "walkSquare": {
+    "width": 1280,
+    "height": 720,
+    "startZ": 10,
+    "endZ": 3.992,
+    "npcCount": 27,
+    "visible": [
+      13,
+      15
+    ],
+    "samples": 505,
+    "elapsedMs": 3507,
+    "callbacksPerSecond": 144,
+    "medianMs": 7,
+    "p95Ms": 8,
+    "p99Ms": 8.6,
+    "maxMs": 9.4,
+    "heapMiB": 58.3
+  },
+  "walkAtrium": {
+    "width": 1280,
+    "height": 720,
+    "startZ": -0.736,
+    "endZ": -10.15,
+    "npcCount": 27,
+    "visible": [
+      8,
+      12
+    ],
+    "samples": 696,
+    "elapsedMs": 5300,
+    "callbacksPerSecond": 131.3,
+    "medianMs": 7.3,
+    "p95Ms": 11.1,
+    "p99Ms": 14.9,
+    "maxMs": 17.4,
+    "heapMiB": 72.1
   },
   "atrium": {
     "width": 1280,

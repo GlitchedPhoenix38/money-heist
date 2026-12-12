@@ -15,7 +15,7 @@ export function menu(cfg,change,audio,apply){
    nav.append(el)
  }
  function options(){
-  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Fullscreen','full']]){
+  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full']]){
    let label=document.createElement('label')
    label.textContent=text
    let select=typeof items?.[0]==='string'
@@ -54,8 +54,8 @@ export function menu(cfg,change,audio,apply){
     return
    }
    if(page==='Settings')options()
-   if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Interact','E'],['Pause','ESC']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
-   if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Stage 01</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
+   if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Talk / interact','E'],['Choose / leave','ARROWS ? ENTER ? ESC'],['Pause','ESC']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
+   if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Stage 02</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
    button('Back',()=>show(back))
  }
  return {show,back:()=>show(back)}

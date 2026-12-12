@@ -5,10 +5,13 @@
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
 | Wren, costume, geometric mask and skinned rig | tools/blender/crew.py → public/assets/models/wren.glb | Scripted mesh and materials created for THE GRAND HEIST |
+| Civilian, employee and steward mesh, appearance and rig | tools/blender/rig.py and citizen.py ? public/assets/models/citizen.glb | Original scripted human mesh, wardrobe parts and accessories |
+| Vale, Lumen, Rook, Sable and cast portraits | src/cast using the original Wren and citizen GLBs | Runtime wardrobe variations and Three.js portrait renders |
+| The Lantern, Prism, subtitles and dialogue | src/environment/lantern.js, src/cast/roster.js and src/interactions | Original geometry, writing, game logic and text symbols rendered with the local font stack |
 | Character motion | src/player/crew.js | Procedural poses and blends |
 | Bank, city, vehicles, furniture, signage and exhibits | src/environment | Original geometry, instancing and canvas lettering |
 | Tile, stone, wood, upholstery, windows, leaves and environment radiance | src/rendering/materials.js and src/environment/city.js | Generated in browser |
-| Score, footsteps, air, door and interface sounds | src/audio/sound.js | Original oscillators, filtered noise and note sequence |
+| Score, footsteps, crowd and office tones, air, door and interface sounds | src/audio/sound.js | Original oscillators, filtered noise and note sequence |
 | Title and controls | index.html and src/ui | Original typesetting and inline vector paths. Uses system fonts without redistributing font files |
 | Documentation screenshots | docs/*.jpg | Chrome captures of this game |
 

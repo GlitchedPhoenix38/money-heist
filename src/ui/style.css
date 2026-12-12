@@ -47,3 +47,11 @@ meter::-webkit-meter-optimum-value{background:var(--red)}
 progress{accent-color:var(--red);width:40vw;height:.7vh;border:0}
 progress::-webkit-progress-value{background:var(--red)}
 progress::-webkit-progress-bar{background:#333}
+.loadTitle{font:9vh Impact,'Arial Black';letter-spacing:.04em}
+.loadTitle b{color:var(--red);font-weight:400}
+#load{background:repeating-linear-gradient(112deg,#0001 0 1px,transparent 2px 4px),radial-gradient(ellipse at 83% 92%,#751831,#19151e 44%,#060911)}
+#status{font-size:2vh;font-weight:400;letter-spacing:.12em;color:#e3d6d2}
+#logo{letter-spacing:.025em}
+#logo b{letter-spacing:.015em}
+#logo:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(178deg,#0107150b 0 1px,transparent 2px 4px)}
+#shade{background:linear-gradient(90deg,#05070afc,#060a12e0 26%,#09111b63 56%,#08111b10),radial-gradient(ellipse at 68% 43%,transparent 24%,#04061094 89%)}

@@ -39,9 +39,24 @@ export function city(b){
  }
  for(let a of [-1,1]){
   for(let z of [-28,-15,-2,10])tree(a*21,z)
+  for(let x of [6,18]){
+   put(cyl,m.black,a*x,.464,8.26,.474,.928,.474)
+   for(let h of [.12,.75,.915])put(cyl,m.steel,a*x,h,8.26,.481,.032,.481)
+   physics.box(a*x,.464,8.26,.47,.92,.47)
+   shadow(a*x,0,8.26,1.4,1.4)
+  }
+  for(let x of [6.9,12.88]){
+   box(m.onyx,a*x,2.37,.235,1.69,3.4,.112)
+   box(m.bronze,a*x,2.37,.306,1.603,3.303,.044)
+   box(m.black,a*x,2.37,.343,1.55,3.25,.047)
+   emblem(a*x,2.96,.401,.865)
+   sign('G O L D',a*x,2.1,.394,1.19,.325)
+   sign('THE COLLECTION',a*x,1.777,.394,1.25,.156)
+   sign('GALLERY    /    B1',a*x,1.15,.394,1.25,.128)
+  }
   for(let x of [8,16]){
    tree(a*x,10)
-   const l=a*(x-3)
+   const l=a===1&&x===16?18.25:a*(x-3)
    put(cyl,m.black,l,2.64,13,.118,5.28,.118);put(cyl,m.black,l,.35,13,.29,.7,.29)
    box(m.black,l,5.27,13.68,.18,.15,1.6);box(m.white,l,5.18,14,.17,.045,.92)
    physics.box(l,2.5,13,.22,5,.22)
@@ -64,13 +79,25 @@ export function city(b){
   for(let i=0;i<8;i++)put(cyl,m.bark,x+.56*Math.cos(i),3.43,z+.56*Math.sin(i),.101,2,.101,-i,0,-.65)
   for(let i=0;i<160;i++){
    let a=i*2.4,r=rand()**.5*2
-   put(b.plane,leaves[i%3],x+Math.sin(a)*r,4.45+rand()*2-r*.59,z+Math.cos(a)*r,1.19+rand()*.64,1.21+rand()*.61,1,a,i*.28,i*.67)
+   put(b.plane,leaves[i%3],x+Math.sin(a)*r,(x>6&&z===10?5.68:4.45)+rand()*2-r*.59,z+Math.cos(a)*r,1.19+rand()*.64,1.21+rand()*.61,1,a,i*.28,i*.67)
   }
  }
  function car(x,z,side,color){
    const paint=m.p(color,.21,.55)
    physics.box(x,.71,z,4.62,1.42,1.96);shadow(x,0,z,7.5,3.4)
    put(round,paint,x,.596,z,4.64,.68,1.94)
+   put(round,m.black,x,.265,z,4.37,.11,1.91)
+   for(let d of [-1,1]){
+    box(m.black,x-.18*side,1.169,z+d*.879,.036,.49,.022)
+    box(m.black,x-.18*side,.608,z+d*.975,.015,.53,.01)
+    box(m.steel,x,.374,z+d*.966,2.21,.026,.022)
+    box(m.ivory,x+d*2.344,.491,z,.017,.118,.421)
+    for(let j=0;j<5;j++)box(m.steel,x+d*2.339,.462+j*.043,z,.012,.008,1.01)
+    for(let s of [-1,1]){
+     box(paint,x+s*1.119-.18*side,1.155,z+d*.852,.083,.557,.048,0,0,s*.291)
+     put(cyl,m.black,x+s*1.51,.367,z+d*1.126,.168,.018,.168,0,Math.PI/2)
+    }
+   }
    put(round,m.facade,x-.18*side,1.018,z,2.94,.83,1.747)
    put(round,paint,x-.18*side,1.415,z,2.34,.114,1.57)
    for(let a of [-1,1]){

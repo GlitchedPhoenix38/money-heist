@@ -1,0 +1,86 @@
+import {tiles,prismGame} from './prism.js'
+import {prism} from '../cast/roster.js'
+
+export function social(crowd,audio,onMode){
+ const panel=document.createElement('section')
+ panel.id='social';panel.hidden=true;panel.setAttribute('role','dialog');document.body.append(panel)
+ const puzzle=prismGame()
+ let target=null,opened=false
+ function scan(p,hud,yaw){
+  const person=crowd.nearest(p,yaw)
+  const r=Math.hypot(p.x-prism.x,p.z-prism.z,p.y)
+  target=r<1.85&&(!person||person.p.distanceTo(p)>r)?'prism':person
+  if(!target)return
+  const mood={curious:'Curious',alert:'Startled',returning:'Settling down'}
+  hud.prompt.hidden=false
+  hud.prompt.textContent='[ E ]    '+(target==='prism'?'Play Prism':target.d.name+'    /    '+(mood[target.state]||target.d.role))
+ }
+ function close(paused=false){
+   opened=false;panel.hidden=true;panel.replaceChildren()
+   document.body.classList.remove('conversation');target=null;onMode(false,paused)
+ }
+ function control(parent,text,action,cls=''){
+   const b=document.createElement('button');b.textContent=text;b.className=cls
+   b.onclick=()=>{audio.click();action()}
+   parent.append(b);return b
+ }
+ function talk(d,response){
+   panel.innerHTML='<div class="speech"><img alt=""><article><small></small><h2></h2><p></p><div class="answers"></div></article></div>'
+   panel.querySelector('img').src=crowd.photo(d)
+   panel.querySelector('small').textContent=(d.crew?'CREW     /     ':'MERIDIAN     /     ')+d.role
+   panel.querySelector('h2').textContent=d.name
+   panel.querySelector('p').textContent=response||d.line
+   const list=panel.querySelector('.answers')
+   const choices=d.choices||[['What’s nearby?',d.y<0?'The big medallion at the end of the gallery is worth a closer look.':'Look for the Lantern on the east side of the square. They’ve got a new tile game.']]
+   if(response)control(list,'Continue',()=>talk(d))
+   else choices.forEach(([q,a],i)=>control(list,(i+1)+'   '+q,()=>talk(d,a)))
+   control(list,'Leave',()=>close(),'leave')
+   list.firstChild.focus()
+ }
+ function draw(focus=0){
+   panel.innerHTML='<div class="prism"><small>THE LANTERN   /   TABLE GAME</small><h2>PRISM</h2><div class="levels"></div><p aria-live="polite"></p><div class="sequence"></div><div class="tiles"></div><div class="commands"></div></div>'
+   const get=s=>panel.querySelector('.'+s)
+   for(const [i,name] of ['Trio','Quintet','Octave'].entries()){
+     control(get('levels'),name,()=>{puzzle.reset(i);draw()},i===puzzle.level?'selected':'')
+   }
+   const label=panel.querySelector('p')
+   label.textContent={playing:'Repeat the pattern from left to right.',miss:'That tile broke the pattern. Reset to try another.',solved:'Perfect match. The pattern is complete.'}[puzzle.status]
+   label.className=puzzle.status
+   puzzle.target.forEach((v,i)=>{
+     const el=document.createElement('span');el.textContent=tiles[v][0]
+     el.style.color=tiles[v][2];el.title=tiles[v][1]
+     el.className=i<puzzle.input.length?(puzzle.input[i]===v?'hit':'wrong'):i===puzzle.input.length?'current':''
+     get('sequence').append(el)
+   })
+   tiles.forEach(([symbol,name,color],i)=>{
+     const key=control(get('tiles'),symbol,()=>{
+       puzzle.pick(i);audio.chime(i,puzzle.status);draw(i)
+     })
+     key.style.color=color;key.setAttribute('aria-label',name);key.disabled=puzzle.status!=='playing'
+     key.dataset.key=i+1
+   })
+   const reset=control(get('commands'),'R   Reset',()=>{puzzle.reset();draw()})
+   control(get('commands'),'Exit',()=>close(),'leave')
+   ;(puzzle.status==='playing'?get('tiles').children[focus]:reset).focus()
+ }
+ function open(){
+  if(!target)return false
+  opened=true;onMode(true);audio.chime(1,'talk')
+  document.body.classList.add('conversation');panel.hidden=false
+  if(target==='prism')draw();else talk(target.d)
+  return true
+ }
+ function key(e){
+   e.preventDefault()
+   if(e.repeat)return
+   const buttons=[...panel.querySelectorAll('button:not(:disabled)')]
+   const i=buttons.indexOf(document.activeElement),k=e.code
+   if(k==='Escape'){close();return}
+   if(['KeyE','Enter','Space'].includes(k)){buttons[Math.max(i,0)]?.click();return}
+   if(k==='KeyR'&&target==='prism'){puzzle.reset();draw();return}
+   if(k.startsWith('Digit')){panel.querySelectorAll(target==='prism'?'.tiles button':'.answers button')[Number(k.slice(-1))-1]?.click();return}
+   const dir=['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k)||k==='Tab'&&e.shiftKey?-1:1
+   if(k.startsWith('Arrow')||['Tab','KeyW','KeyS','KeyA','KeyD'].includes(k))buttons[(i+dir+buttons.length)%buttons.length].focus()
+ }
+ return {scan,open,key,puzzle,get opened(){return opened},get speaker(){return opened&&target!=='prism'?target:null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
+}

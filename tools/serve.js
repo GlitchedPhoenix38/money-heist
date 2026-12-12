@@ -80,6 +80,6 @@ else{
  const url=app.resolvedUrls.local[0].replace('localhost','127.0.0.1')
  writeFileSync(file,JSON.stringify({url,token}))
  process.on('exit',()=>{try{if(JSON.parse(readFileSync(file)).token===token)unlinkSync(file)}catch{}})
- console.log('The Grand Heist ready at '+url+'  |  Use Stop Game.bat to close.')
+ console.log('The Grand Heist Stage 2 ready at '+url+'  |  Use Stop Game.bat to close.')
  open(url)
 }

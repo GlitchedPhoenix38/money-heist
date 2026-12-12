@@ -18,18 +18,18 @@ export function view(){
  const sun=new T.DirectionalLight(0xffd4a1,3.17)
  sun.position.set(28,35,19);sun.target.position.set(0,0,-6);scene.add(sun,sun.target)
  Object.assign(sun.shadow.camera,{left:-32,right:32,top:31,bottom:-31,near:.5,far:94})
- sun.shadow.normalBias=.035;sun.shadow.bias=-.00018
+ sun.shadow.normalBias=.018;sun.shadow.bias=-.00018
  renderer.shadowMap.type=T.PCFSoftShadowMap
  renderer.toneMapping=T.ACESFilmicToneMapping
  const lights=[]
- for(let [x,y,z,c,i,r] of [[0,5,-8,0xffc583,62,13],[0,3,-18,0xffce8e,31,12],[0,-1,-35,0xffb756,102,15],[-1,2.4,11,0xffdec1,3.3,3],[.83,2,9.52,0xff2438,6,2.5]]){
+ for(let [x,y,z,c,i,r] of [[0,5,-8,0xffc583,62,13],[0,3,-18,0xffce8e,31,12],[0,-1,-35,0xffb756,102,15],[-.8,2.3,11,0xffdbad,4.8,3],[.46,1.91,9.74,0xff1330,7,2.5]]){
   const l=new T.PointLight(c,i,r);l.position.set(x,y,z);scene.add(l);lights.push(l)
  }
  const composer=new EffectComposer(renderer)
  composer.addPass(new RenderPass(scene,camera))
  const bloom=new UnrealBloomPass(new T.Vector2(512,256),.185,.48,1.12)
  composer.addPass(bloom);composer.addPass(new OutputPass());composer.addPass(new FXAAPass())
- let cfg,groups
+ let cfg,groups,blend=0,depth=0
  function resize(){
   const w=innerWidth||1,h=innerHeight||1
   camera.aspect=w/h;camera.updateProjectionMatrix()
@@ -45,24 +45,26 @@ export function view(){
    bloom.strength=cfg.quality===3?.235:.155
    resize()
  }
- function render(menu,t,player){
+ function render(menu,t,player,dt=1/60){
    const p=player.p
-   let under=p.y<-.45,inside=p.z<0&&Math.abs(p.x)<16
+   const under=p.y<-.45
+   blend=T.MathUtils.damp(blend,menu?0:T.MathUtils.smoothstep(-p.z,-2,2)*(1-T.MathUtils.smoothstep(Math.abs(p.x),15,17))*(1-T.MathUtils.smoothstep(-p.z,29,31)),6,dt)
+   depth=T.MathUtils.damp(depth,T.MathUtils.smoothstep(-p.y,.2,2.9),6,dt)
    if(menu){
      camera.fov=36
-     camera.position.set(-.34+.102*Math.sin(t*.26),1.567+.035*Math.cos(t*.28),11.61)
-     camera.lookAt(-Math.min(.496,.295*camera.aspect),1.552,10)
+     camera.position.set(-.34+.19*Math.sin(t*.24),1.6+.052*Math.cos(t*.27),11.47+.087*Math.cos(t*.2))
+     camera.lookAt(-Math.min(.496,.295*camera.aspect),1.565,10)
    }else camera.fov=57
    camera.updateProjectionMatrix()
    groups.city.visible=groups.tower.visible=!under
    groups.lobby.visible=p.y>-4.3||p.z>-30
    groups.gallery.visible=p.z<-6
    lights.forEach((l,i)=>{l.visible=i>=3?menu:i===2?under:!menu&&p.z<6&&p.z>-27})
-   hemi.intensity=menu?.44:under?.52:.66
-   scene.environmentIntensity=menu?.69:under?.45:inside?.48:.58
-   sun.intensity=under?.13:inside?.88:3.17
-   scene.fog.density=menu?.021:under?.006:.009
-   renderer.toneMappingExposure=menu?.92:.87
+   hemi.intensity=menu?.39:.64+.12*blend-.13*depth
+   scene.environmentIntensity=menu?.74:.61-.095*blend-.15*depth
+   sun.intensity=(3.17-2.23*blend)*(1-depth)+.15*depth
+   scene.fog.density=menu?.029:.009-.003*depth
+   renderer.toneMappingExposure=menu?.91:.87+.052*blend
    if(cfg.quality>=2)composer.render()
    else renderer.render(scene,camera)
  }

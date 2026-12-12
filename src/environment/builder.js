@@ -29,13 +29,21 @@ export function builder(scene,physics){
    for(const a of [-1,1])for(let i=0;i<3;i++)
     box(m.bronze,x+a*s*(.22+i*.17),y-i*s*.12,z,s*.092,s*.89,.085,0,0,a*.53)
  }
+ const leaf=new T.PlaneGeometry(1,1,4,9)
+ const pos=leaf.attributes.position
+ for(let i=0;i<pos.count;i++){
+   const u=pos.getX(i),h=pos.getY(i)+.5
+   pos.setXYZ(i,u*Math.sin(Math.PI*h)**.8,h-.51*h**3,.76*h**2+.059*Math.abs(u))
+ }
+ leaf.computeVertexNormals()
+ const greens=[0x356535,0x728239,0x294d34].map(color=>new T.MeshStandardMaterial({color,roughness:.59,side:T.DoubleSide}))
  function plant(x,y,z,s=1){
    put(cyl,m.onyx,x,y+.32*s,z,.7*s,.64*s,.7*s)
    put(cyl,m.bronze,x,y+.61*s,z,.72*s,.045,.72*s)
    shadow(x,y,z,1.7*s,1.7*s);physics.box(x,y+.38*s,z,.65*s,.76*s,.65*s)
    for(let i=0;i<22;i++){
     let a=i*2.4,r=(.07+rand()*.29)*s
-    put(ball,m.leaf,x+Math.sin(a)*r,y+s*1.06,z+Math.cos(a)*r,.14*s,(.7+rand()*.85)*s,.08*s,a,r*2)
+    put(leaf,greens[i%3],x+Math.sin(a)*r*.38,y+s*.64,z+Math.cos(a)*r*.38,.23*s,(1+rand()*1.64)*s,.19*s+r*2,a,-.11)
    }
  }
  function finish(){

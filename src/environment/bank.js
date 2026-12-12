@@ -48,6 +48,17 @@ export function bank(b){
    for(let i=-16;i<=16;i++)box(m.bronze,x+i*.112,.56,-10.196,.032,.89,.063)
    box(m.warm,x,.135,-10.149,3.75,.042,.053)
    monitor(x,-11,1.18)
+   box(m.onyx,x,.623,-10.115,2.02,.38,.038)
+   sign('R E C E P T I O N',x,.62,-10.084,1.74,.162)
+   for(let k=0;k<3;k++){
+    box(m.ivory,x+1.19,1.208+k*.052,-10.94,.43,.048,.29,k*.12)
+    box(m.black,x+1.19,1.229+k*.052,-10.94,.44,.009,.309,k*.12)
+   }
+   put(cyl,m.bronze,x-1.23,1.27,-10.97,.118,.19,.118)
+   for(let k=0;k<4;k++)put(cyl,m.black,x-1.26+k*.02,1.396,-10.966,.012,.133,.012,0,k*.088)
+   for(let z of [-4,-9]){
+    for(let k of [-1,1])put(round,m.wood,s*11+k*1.15,.836,z,.438,.439,.162,0,z===-4?.19:-.19,k*.29)
+   }
    shadow(x,0,-11,6.7,3.55)
    // Glass partitions and corridors
    solid(m.glass,s*11.9,2.3,-14,8.2,4.6,.1)
@@ -119,6 +130,9 @@ export function bank(b){
    box(m.steel,x,y+.2,z,.088,.4,.11)
    box(m.black,x,y+.44,z,.835,.483,.075)
    box(m.facade,x,y+.44,z-.044,.78,.43,.012)
+   for(let i=0;i<6;i++)box(i===0?m.warm:m.steel,x-.13+i*.013,y+.58-i*.041,z-.053,.339+i*.031,.012,.005)
+   for(let i=0;i<3;i++)box(m.steel,x,y+.044,z-.31-i*.053,.56,.009,.013)
+   put(round,m.black,x+.47,y+.035,z-.369,.089,.048,.142)
    box(m.black,x,y+.02,z-.367,.62,.04,.232)
  }
  function table(x,z,y,w,d){

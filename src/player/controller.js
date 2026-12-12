@@ -13,7 +13,7 @@ export function player(scene,actor,physics,m){
  function update(dt,keys,yaw,audio){
    const key=k=>Number(keys.has(k))
    dir.set(key('KeyD')-key('KeyA'),0,key('KeyS')-key('KeyW')).normalize().applyAxisAngle(T.Object3D.DEFAULT_UP,yaw)
-   crouch=!!(key('KeyC')||key('ControlLeft')||key('ControlRight'))
+   crouch=physics.posture(p,!!(key('KeyC')||key('ControlLeft')||key('ControlRight')))
    const sprint=!crouch&&dir.lengthSq()&&!tired&&(key('ShiftLeft')||key('ShiftRight'))
    stamina=T.MathUtils.clamp(stamina+dt*(sprint?-.142:.19),0,1)
    tired=stamina<=0||tired&&stamina<.32
@@ -34,7 +34,7 @@ export function player(scene,actor,physics,m){
    actor.animate(dt,travel/dt,crouch,landed,vy,turn,false)
    if(landed){
      step+=travel
-     if(step>(sprint?1.61:.985)||!ground&&vy<-2){audio.step(p.z<0);step=0}
+     if(step>(sprint?1.61:.985)||!ground&&vy<-2){audio.step(p.z<0,p.y<-.32);step=0}
      vy=0
    }
    grace=landed?.085:grace-dt;ground=grace>0

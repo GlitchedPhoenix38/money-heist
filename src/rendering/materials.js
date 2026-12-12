@@ -37,10 +37,11 @@ function surface(kind,size){
  const n=512,field=[],rgb=[],normal=[],rough=[]
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
    let u=x/n,v=y/n,f=fbm(u,v),grain=rand()-.5
-   let a=179+f*65+grain*44
+   let a=163+f*86+grain*48-23*Math.max(0,noise(u*192,v*192,192)-.67)
    if(kind==='marble'){
      let b=Math.abs(Math.sin(Math.PI*(u*3+v*2+f*3+grain*.035)))
-     a=224+f*30-83*Math.exp(-b*25)-39*Math.exp(-b*5)+grain*8
+     const hair=Math.abs(Math.sin(Math.PI*(u*5+v*4+f*5.4+grain*.019)))
+     a=222+f*29-97*Math.exp(-b*23)-33*Math.exp(-b*5)-39*Math.exp(-hair*63)+grain*9
    }
    if(kind==='wood')a=142+60*f+24*Math.sin(420*u+fbm(u,v*.1)*24)+grain*25
    if(kind==='cloth')a=180+grain*60+((x+y)%2)*33
@@ -88,15 +89,15 @@ export function materials(){
    }
  })
  windows.repeat.setScalar(1/22)
- const glass=p(0x89b7c8,.13,.58);glass.transparent=true;glass.opacity=.24;glass.depthWrite=false
+ const glass=p(0x6296ae,.085,.67);glass.transparent=true;glass.opacity=.215;glass.envMapIntensity=1.27;glass.depthWrite=false
  const blob=new T.MeshBasicMaterial({map:canvas(128,128,c=>{
  const g=c.createRadialGradient(64,64,2,64,64,64)
  g.addColorStop(0,'#000c');g.addColorStop(.6,'#0005');g.addColorStop(1,'#0000')
  c.fillStyle=g;c.fillRect(0,0,128,128)
  }),transparent:true,depthWrite:false})
- return {p,light,blob,glass,marble:p(0xe6ded2,.24,.11,marble),onyx:p(0x25313b,.22,.24,marble),
+ return {p,light,blob,glass,marble:p(0xe6ded2,.21,.16,marble),onyx:p(0x25313b,.22,.24,marble),
  stone:p(0x989791,.76,.02,stone),ivory:p(0xeee4cc,.65,0,stone),asphalt:p(0x363e49,.48,.12,stone),
- bronze:p(0xc59351,.29,.77),steel:p(0x88969d,.31,.77),gold:p(0xffb331,.23,.72),
+ bronze:p(0xc39859,.24,.79),steel:p(0x88969d,.31,.77),gold:p(0xffb331,.23,.72),
  black:p(0x18232d,.35,.44),wood:p(0x975539,.48,.02,wood),sofa:p(0x542827,.57,.03,leather),
  facade:p(0x284455,.17,.7),city:p(0xc8d2e0,.4,.32,{map:windows,emissiveMap:windows,emissive:0xb39b85}),
  warm:light(0xffc071,3.6),white:light(0xfff2cb,2.2),red:light(0xf32a29,2),paint:p(0xe3d9bb),leaf:p(0x55632a),bark:p(0x483634)}
