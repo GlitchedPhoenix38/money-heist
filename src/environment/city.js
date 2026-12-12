@@ -83,7 +83,8 @@ export function city(b){
   }
  }
  function car(x,z,side,color){
-   const paint=m.p(color,.21,.55)
+   const paint=m.p(color,.18,.64)
+   paint.envMapIntensity=1.36
    physics.box(x,.71,z,4.62,1.42,1.96);shadow(x,0,z,7.5,3.4)
    put(round,paint,x,.596,z,4.64,.68,1.94)
    put(round,m.black,x,.265,z,4.37,.11,1.91)
@@ -102,6 +103,11 @@ export function city(b){
    put(round,paint,x-.18*side,1.415,z,2.34,.114,1.57)
    for(let a of [-1,1]){
     box(m.black,x+a*2.315,.543,z,.029,.25,1.14)
+    put(round,paint,x+1.71*side,.891,z+a*.42,1.02,.115,.711)
+    put(round,m.black,x+side*2.314,.31,z+a*.756,.089,.12,.395)
+    box(m.steel,x+.84*side,1.103,z+a*1.12,.179,.075,.028)
+    box(m.black,x,.781,z+a*.971,4.35,.016,.018)
+    for(let j=-2;j<=2;j++)box(m.steel,x+side*2.334,.707+j*.029,z+a*.65,.023,.014,.35)
     box(m.steel,x,.89,z+a*.966,4.16,.034,.03)
     box(paint,x-.21*side,1.14,z+a*.87,.113,.525,.03)
     put(round,paint,x+.96*side,1.091,z+a, .27,.14,.24)
@@ -109,7 +115,9 @@ export function city(b){
      let X=x+1.51*d,Z=z+a*.959
      put(cyl,m.black,X,.367,Z,.741,.237,.741,0,Math.PI/2)
      put(cyl,m.steel,X,.367,Z+a*.127,.494,.03,.494,0,Math.PI/2)
-     for(let i=0;i<6;i++)box(m.black,X,.367,Z+a*.15,.04,.448,.02,0,0,i*.52)
+     put(cyl,m.black,X,.367,Z+a*.15,.426,.028,.426,0,Math.PI/2)
+     put(cyl,m.steel,X,.367,Z+a*.17,.123,.018,.123,0,Math.PI/2)
+     for(let i=0;i<5;i++)box(m.steel,X,.367,Z+a*.166,.032,.462,.016,0,0,i*.628)
      put(round,d===side?m.white:m.red,x+d*2.296,.732,z+a*.619,.058,.144,.503)
      box(m.steel,x+d*.64,.824,z+a*.98,.208,.028,.024)
     }

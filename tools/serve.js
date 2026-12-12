@@ -26,10 +26,21 @@ function open(url){
       const {chromium}=await import('playwright-core')
       const browser=await chromium.launch({channel:'chrome',headless:false})
       const page=await browser.newPage({viewport:null})
+      // The server may belong to another Play Game window.
+      // Close only this temporary preview when that instance is stopped.
+      const instance=JSON.parse(readFileSync(file)).token
+      const watch=setInterval(async()=>{
+        try{
+          if(JSON.parse(readFileSync(file)).token===instance)return
+        }catch{}
+        await browser.close().catch(()=>{})
+      },1500)
+      browser.on('disconnected',()=>clearInterval(watch))
       page.on('close',()=>browser.close().catch(()=>{}))
       await page.goto(target)
-      await page.getByRole('button',{name:'Play'}).waitFor({timeout:35000})
-      console.log('Chrome verified the Play menu.')
+      await page.getByRole('button',{name:'Play',exact:true}).waitFor({timeout:35000})
+      await page.getByRole('button',{name:'Training',exact:true}).waitFor({timeout:10000})
+      console.log('Chrome verified Play and Training.')
     }catch(e){console.error('Could not verify Chrome preview: '+e.message)}
     setTimeout(async()=>{if(!await check())console.error('Browser did not connect. Open '+url)},7000)
   }else console.warn('If your browser did not open, visit '+url)
@@ -44,7 +55,13 @@ async function existing(){
  }catch{}
 }
 const found=await existing()
-if(mode==='stop'){console.log(found?'Stopping this project.':'No active project server.')}
+if(mode==='stop'){
+ if(found){
+   for(let i=0;i<60&&existsSync(file);i++)await new Promise(r=>setTimeout(r,100))
+   if(existsSync(file))throw new Error('The project server did not confirm shutdown in time.')
+   console.log('Project server stopped.')
+ }else console.log('No active project server.')
+}
 else if(found){console.log('Already running at '+found);open(found)}
 else{
  const token=randomUUID()
@@ -63,6 +80,7 @@ else{
   server.middlewares.use((req,res,next)=>{
    if(req.url==='/__ready'){console.log('Main menu rendered in browser.');res.writeHead(204);res.end();return}
    if(req.url.startsWith('/?launch=')){
+    if(visits.size>=64)visits.delete(visits.values().next().value)
     visits.add(req.url.slice(9));console.log('Browser connected to the game.')
    }
    if(req.url.startsWith('/__opened/')){
@@ -80,6 +98,6 @@ else{
  const url=app.resolvedUrls.local[0].replace('localhost','127.0.0.1')
  writeFileSync(file,JSON.stringify({url,token}))
  process.on('exit',()=>{try{if(JSON.parse(readFileSync(file)).token===token)unlinkSync(file)}catch{}})
- console.log('The Grand Heist Stage 2 ready at '+url+'  |  Use Stop Game.bat to close.')
+ console.log('The Grand Heist Stage 3 ready at '+url+'  |  Use Stop Game.bat to close.')
  open(url)
 }

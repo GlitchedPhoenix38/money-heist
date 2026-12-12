@@ -1,0 +1,54 @@
+{
+  "chrome": "159.0.8154.58",
+  "errors": [],
+  "readyMs": 5702,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028E1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "trainingReadyMs": 2026,
+  "combat": {
+    "width": 1280,
+    "height": 720,
+    "units": [
+      5,
+      7
+    ],
+    "liveOrbs": [
+      0,
+      4
+    ],
+    "hitches": [
+      {
+        "atMs": 98,
+        "durationMs": 93,
+        "units": 7,
+        "orbs": 0
+      },
+      {
+        "atMs": 283,
+        "durationMs": 173,
+        "units": 6,
+        "orbs": 0
+      },
+      {
+        "atMs": 4933,
+        "durationMs": 164,
+        "units": 5,
+        "orbs": 2
+      }
+    ],
+    "samples": 742,
+    "elapsedMs": 5598,
+    "medianMs": 6.9,
+    "p95Ms": 8.4,
+    "p99Ms": 9.2,
+    "maxMs": 173.2,
+    "drawCalls": {
+      "min": 200,
+      "median": 217,
+      "max": 240
+    },
+    "geometries": 87,
+    "textures": 268,
+    "usedJSHeapMiB": 49.8
+  },
+  "publicClear": true
+}

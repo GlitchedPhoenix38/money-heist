@@ -35,6 +35,14 @@ export async function physics(){
    world.step()
    return duck
  },
+ addDrone(p,r){
+   const c=world.createCollider(R.ColliderDesc.ball(r).setTranslation(p.x,p.y,p.z))
+   people.add(c.handle)
+   return c
+ },
+ range(origin,direction,max){
+   return world.castRay(new R.Ray(origin,direction),max,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))?.toi??max
+ },
  addNPC(p,seated){
    const c=world.createCollider(R.ColliderDesc.capsule(seated?.34:.51,.29).setTranslation(p.x,p.y+.85,p.z))
    people.add(c.handle)

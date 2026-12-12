@@ -25,6 +25,7 @@ export function social(crowd,audio,onMode){
    parent.append(b);return b
  }
  function talk(d,response){
+   audio.line()
    panel.innerHTML='<div class="speech"><img alt=""><article><small></small><h2></h2><p></p><div class="answers"></div></article></div>'
    panel.querySelector('img').src=crowd.photo(d)
    panel.querySelector('small').textContent=(d.crew?'CREW     /     ':'MERIDIAN     /     ')+d.role

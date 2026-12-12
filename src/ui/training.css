@@ -1,0 +1,33 @@
+#combat,#vignette{position:absolute;inset:0}
+#vignette{background:radial-gradient(ellipse,transparent 39%,#f0102622 63%,#ed0026be);opacity:0}
+#sight{position:absolute;left:50%;top:50%;filter:drop-shadow(0 1px 2px #07111f);color:white}
+#sight:before,#sight span,#sight b{content:'';position:absolute;transform:translate(-50%,-50%);background:currentColor;width:3px;height:3px}
+#sight span{width:6px;height:2px;background:none;box-shadow:var(--gap) 0,calc(-1 * var(--gap)) 0}
+#sight b{height:6px;width:2px;background:none;box-shadow:0 var(--gap),0 calc(-1 * var(--gap))}
+#sight.hit{color:#ffdf98;transform:rotate(45deg) scale(1.5)}
+.tag{position:absolute;transform:translate(-50%,-100%);font:600 1.32vh Bahnschrift,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:.46vh .68vh;text-align:center;min-width:7.4vh;background:#050b16ba}
+.tag div,#readout div{height:.34vh;background:var(--tone);transform-origin:left;margin-top:.38vh}
+#hint{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);font-size:1.66vh;letter-spacing:.14em;white-space:pre;font-weight:600}
+#combat .alert{background:#bc1028;color:white}
+#readout{position:absolute;bottom:5vh;right:3vw;text-align:right;background:linear-gradient(105deg,#0a101ca1,#050913e8);min-width:21vh;padding:1.34vh 2.1vh;border-right:.31vh solid var(--tone)}
+#readout small{justify-content:flex-end;color:var(--tone);margin:0;font-size:1.5vh}
+#readout strong{font:4.8vh Impact,sans-serif;letter-spacing:.042em}
+#readout span{font-size:2vh;color:#ccd1dc}
+#place{white-space:pre;font-variant-numeric:tabular-nums}
+.loadout{display:flex;justify-content:space-between;padding:2vh 0 3vh;font-size:1.75vh}
+nav.settings,nav.bindings{grid-template-columns:1fr 1fr;column-gap:5vw;width:min(84vw,131vh)}
+nav.settings button,nav.bindings button{grid-column:1}
+nav.settings label{height:6.1vh}
+nav.settings select,nav.settings input[type=range]{width:42%}
+nav.wide button{min-width:29vh}
+#logo{margin-bottom:4vh;font-size:calc(var(--u)*14.9)}
+nav:not(.wide) button:nth-child(2){color:#ffdbcf}
+footer:after{content:'03   /   FOUNDRY';color:#ff697a;margin-left:1.1em;border-left:1px solid #ffffff55;padding-left:1.8em}
+h1{font-size:min(8.3vh,8.2vw)}
+@media (max-aspect-ratio:1/1){
+ nav.settings,nav.bindings{grid-template-columns:1fr;gap:0}
+ nav.settings label,nav.bindings .row{height:4.25vh}
+ #hint{bottom:19vh;font-size:2.2vw}
+ #objective{font-size:3.1vw}
+ #place{font-size:1.8vw}
+}

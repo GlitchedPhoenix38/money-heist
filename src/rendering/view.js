@@ -25,7 +25,11 @@ export function view(){
  for(let [x,y,z,c,i,r] of [[0,5,-8,0xffc583,62,13],[0,3,-18,0xffce8e,31,12],[0,-1,-35,0xffb756,102,15],[-.8,2.3,11,0xffdbad,4.8,3],[.46,1.91,9.74,0xff1330,7,2.5]]){
   const l=new T.PointLight(c,i,r);l.position.set(x,y,z);scene.add(l);lights.push(l)
  }
+ const district=new T.Group()
+ scene.add(district)
+ const skyMap=scene.background,night=new T.Color(0x152032)
  const composer=new EffectComposer(renderer)
+ renderer.info.autoReset=false
  composer.addPass(new RenderPass(scene,camera))
  const bloom=new UnrealBloomPass(new T.Vector2(512,256),.185,.48,1.12)
  composer.addPass(bloom);composer.addPass(new OutputPass());composer.addPass(new FXAAPass())
@@ -45,7 +49,42 @@ export function view(){
    bloom.strength=cfg.quality===3?.235:.155
    resize()
  }
- function render(menu,t,player,dt=1/60){
+ // Submit the hall and effect shaders while the player reads the briefing.
+ let warmKey=''
+ function prepareHall(hall){
+   const key=cfg.quality+'/'+cfg.shadow
+   if(warmKey===key)return
+   const target=renderer.getRenderTarget(),enabled=lights.map(l=>l.visible)
+   try{
+     lights.forEach(l=>l.visible=false);district.visible=false
+     hall.removeFromParent();hall.visible=true
+     if(cfg.quality>=2)renderer.setRenderTarget(composer.readBuffer)
+     renderer.compileAsync(hall,camera,scene).catch(e=>console.warn('Hall shader warmup',e))
+     warmKey=key
+   }finally{
+     renderer.setRenderTarget(target)
+     hall.visible=false;scene.add(hall);district.visible=true
+     lights.forEach((l,i)=>l.visible=enabled[i])
+   }
+ }
+ function render(menu,t,player,dt=1/60,hall=false){
+   renderer.info.reset()
+   district.visible=!hall
+   scene.background=hall?night:skyMap
+   sun.position.set(hall?127:28,35,hall?11:19)
+   sun.target.position.set(hall?120:0,0,hall?0:-6)
+   scene.fog.color.setHex(hall?0x4b6980:0xb6bec6)
+   hemi.color.setHex(hall?0xb2daff:0xfff7eb)
+   if(hall){
+     lights.forEach(l=>l.visible=false)
+     camera.updateProjectionMatrix()
+     hemi.intensity=1.01;scene.environmentIntensity=.35
+     sun.intensity=1.37;scene.fog.density=.021
+     renderer.toneMappingExposure=1.025
+     if(cfg.quality>=2)composer.render()
+     else renderer.render(scene,camera)
+     return
+   }
    const p=player.p
    const under=p.y<-.45
    blend=T.MathUtils.damp(blend,menu?0:T.MathUtils.smoothstep(-p.z,-2,2)*(1-T.MathUtils.smoothstep(Math.abs(p.x),15,17))*(1-T.MathUtils.smoothstep(-p.z,29,31)),6,dt)
@@ -54,7 +93,7 @@ export function view(){
      camera.fov=36
      camera.position.set(-.34+.19*Math.sin(t*.24),1.6+.052*Math.cos(t*.27),11.47+.087*Math.cos(t*.2))
      camera.lookAt(-Math.min(.496,.295*camera.aspect),1.565,10)
-   }else camera.fov=57
+   }else if(!player.rig.visible)camera.fov=cfg.fov
    camera.updateProjectionMatrix()
    groups.city.visible=groups.tower.visible=!under
    groups.lobby.visible=p.y>-4.3||p.z>-30
@@ -68,6 +107,6 @@ export function view(){
    if(cfg.quality>=2)composer.render()
    else renderer.render(scene,camera)
  }
- return {scene,camera,renderer,quality,gpu,configure,resize,render,setGroups(g){groups=g},
+ return {scene,district,camera,renderer,quality,gpu,prepareHall,configure,resize,render,setGroups(g){groups=g},
  dispose(){bloom.dispose();composer.dispose();renderer.dispose()}}
 }

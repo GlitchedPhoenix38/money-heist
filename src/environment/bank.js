@@ -34,6 +34,10 @@ export function bank(b){
     put(round,m.sofa,x,.37,z,3.58,.47,1.08)
     for(let j of [-1,0,1]){
      put(round,m.sofa,x+j*1.04,.78,z+(z===-4?.43:-.43),1.03,.76,.28)
+     for(let u of [-1,1]){
+       put(cyl,m.bronze,x+j*1.04+.21*u,.844,z+(z===-4?.286:-.286),.029,.018,.029,0,Math.PI/2)
+       box(m.wood,x+j*1.04,.574,z+u*.43,.967,.013,.018)
+     }
      put(round,m.sofa,x+j*1.04,.587,z,1.02,.23,.87)
     }
     for(let a of [-1,1]){
@@ -146,6 +150,11 @@ export function bank(b){
   put(round,m.sofa,x+a*.322,.84,z,.171,.74,.69)
   put(cyl,m.steel,x,.26,z,.117,.52,.117)
   put(cyl,m.black,x,.053,z,.61,.072,.61)
+  put(cyl,m.bronze,x,.098,z,.49,.026,.49)
+  for(let s of [-1,1]){
+    box(m.bronze,x+.09*a,.649,z+s*.326,.041,.31,.038)
+    put(round,m.sofa,x,.795,z+s*.326,.527,.068,.071)
+  }
   physics.box(x,.54,z,.674,1.08,.64)
  }
  solid(m.glass,0,5.14,0,4,3.72,.146)

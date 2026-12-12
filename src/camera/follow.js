@@ -1,10 +1,11 @@
 import * as T from 'three'
 export function follow(cam,physics){
- let yaw=0,pitch=.104,dist=1,height=1.52
+ let yaw=0,pitch=.104,dist=1,height=1.52,aim=0,side=1,shoulder=1
  const from=new T.Vector3(),offset=new T.Vector3()
  return {
- get yaw(){return yaw},
- reset(){yaw=0;pitch=.104;dist=1;height=1.52},
+ get yaw(){return yaw},get pitch(){return pitch},get side(){return side},get aim(){return aim},
+ swap(){side=-side},
+ reset(training=false){yaw=aim=0;pitch=training?.012:.104;dist=side=shoulder=1;height=1.52},
  look(x,y,s){yaw-=x*s*.002;pitch=T.MathUtils.clamp(pitch+y*s*.002,-.61,1.09)},
  talk(a,player,dt){
    const seated=['work','sit'].includes(a.d.action)
@@ -17,15 +18,20 @@ export function follow(cam,physics){
    cam.position.copy(from).addScaledVector(offset,Math.max(.31,physics.clearance(from,offset)-.018))
    cam.lookAt(from)
  },
- update(dt,player){
+ update(dt,player,action,cfg){
    height=T.MathUtils.damp(height,player.crouch?1.22:1.52,12,dt)
    from.copy(player.p);from.y+=height
-   offset.set(.56,3.56*Math.sin(pitch),3.56*Math.cos(pitch)).applyAxisAngle(T.Object3D.DEFAULT_UP,yaw)
+   aim=T.MathUtils.damp(aim,action?.aim?1:0,15,dt)
+   shoulder=T.MathUtils.damp(shoulder,side,18,dt)
+   const reach=3.56-aim*1.81
+   const shake=action?cfg.shake*(action.hurt*.026+action.kick*.008):0
+   offset.set(shoulder*(.56+aim*.12),reach*Math.sin(pitch),reach*Math.cos(pitch)).applyAxisAngle(T.Object3D.DEFAULT_UP,yaw)
    const limit=Math.max(.015,physics.clearance(from,offset)-.014)
    dist=Math.min(limit,T.MathUtils.damp(dist,limit,7,dt))
    cam.position.copy(from).addScaledVector(offset,dist)
-   cam.rotation.set(-pitch,yaw,0,'YXZ')
-   player.rig.visible=dist>.176
+   cam.rotation.set(-pitch+shake*Math.sin(79*(action?.time||0)),yaw,shake*.64,'YXZ')
+   cam.fov=cfg.fov-aim*15
+   player.rig.visible=reach*dist>.61
  }
  }
 }

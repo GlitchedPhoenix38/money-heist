@@ -5,10 +5,15 @@
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
 | Wren, costume, geometric mask and skinned rig | tools/blender/crew.py → public/assets/models/wren.glb | Scripted mesh and materials created for THE GRAND HEIST |
-| Civilian, employee and steward mesh, appearance and rig | tools/blender/rig.py and citizen.py ? public/assets/models/citizen.glb | Original scripted human mesh, wardrobe parts and accessories |
+| Civilian, employee and steward mesh, appearance and rig | tools/blender/rig.py and citizen.py → public/assets/models/citizen.glb | Original scripted human mesh, wardrobe parts and accessories |
 | Vale, Lumen, Rook, Sable and cast portraits | src/cast using the original Wren and citizen GLBs | Runtime wardrobe variations and Three.js portrait renders |
 | The Lantern, Prism, subtitles and dialogue | src/environment/lantern.js, src/cast/roster.js and src/interactions | Original geometry, writing, game logic and text symbols rendered with the local font stack |
-| Character motion | src/player/crew.js | Procedural poses and blends |
+| Wren’s suit, glove and mask revisions | tools/blender/crew.py and rig.py | Original topology and scripted fabric folds |
+| Halo, Ripple and Eclipse | tools/blender/equipment.py → public/assets/models/halo.glb, ripple.glb and eclipse.glb | Original Blender geometry and material nodes |
+| Foundry hall, training drones, energy, dust, sparks and smoke | src/training/facility.js, models.js and effects.js | Original Three.js geometry, instancing and canvas textures |
+| Character motion | src/player/crew.js, src/training/models.js | Procedural poses, equipment mounts and blends |
+| Simulation score, drone, equipment, dialogue cues and ambience | src/audio/sound.js | Original synthesis and sequencing using Web Audio |
+| Training UI and Stage 3 documentation | src/ui/training.js, training.css, docs/stage3/*.jpg | Original HUD and rendered Chrome captures |
 | Bank, city, vehicles, furniture, signage and exhibits | src/environment | Original geometry, instancing and canvas lettering |
 | Tile, stone, wood, upholstery, windows, leaves and environment radiance | src/rendering/materials.js and src/environment/city.js | Generated in browser |
 | Score, footsteps, crowd and office tones, air, door and interface sounds | src/audio/sound.js | Original oscillators, filtered noise and note sequence |
