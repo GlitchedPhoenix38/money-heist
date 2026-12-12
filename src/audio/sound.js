@@ -67,7 +67,14 @@ export function sound(cfg){
      noise(1630,.25,.29);voice(type==='down'?660:124,.47,.161,'sine',43)
    }
  },
- update(dt,inside,people,training){
+ reward(kind){
+   if(!ctx||suspended)return
+   if(kind==='fail'){voice(228,2,.2,'triangle',36);noise(219,.4,2);return}
+   const notes=kind==='win'?[220,330,440,554.37,659.25]:kind==='loot'?[587,880,1174]:[440,659]
+   notes.forEach((hz,i)=>voice(hz,kind==='win'?3.8:1+i*.28,.09/(1+i*.36),'sine',hz*1.001))
+   if(kind==='loot')voice(290,.31,.08,'triangle',1174)
+ },
+ update(dt,inside,people,training,score){
   if(!ctx||suspended)return
   // Soft overlapping vowel-like tones and room transients.
   if(!training&&(linger-=dt)<0&&people>0){
@@ -90,7 +97,26 @@ export function sound(cfg){
   wind.setTargetAtTime(inside?.013:.19,ctx.currentTime,.45)
   room.setTargetAtTime(inside?.129:.01,ctx.currentTime,.45)
   if((clock-=dt)<0){
-    clock=training?.232:.58
+    if(score==='failed')return
+    const action=training||score==='complication'
+    const finish=score==='finale'||score==='Finale'
+    const pace=score==='High tension'?.31:score==='Suspense'?.42:score==='briefing'?.73:.58
+    clock=action?.232:pace
+    if(score){
+      const bar=Math.floor(tick/8)%4
+      const bass=(finish?[110,146.83,164.81,220]:[110,87.31,82.41,73.42])[bar]
+      if(tick%4===0){
+        voice(bass,3.2,.094,'triangle',bass*.998,music)
+        voice(bass*1.5,3.8,.058,'sine',bass*1.505,music)
+      }
+      if(action||pace<.5){
+        voice(127,.21,.16,'sine',41,music)
+        if(tick%4===2)noise(1450,.077,.16,music)
+      }
+      const melody=bass*(finish?[2,3,4,5,6,4,5,3]:action?[1,3,1,2,4,2,3,2]:[3,2,4,3,2,1,3,1.5])[tick++%8]
+      voice(melody,clock*3,.061,'sine',melody*.997,music)
+      return
+    }
     const f=[73.42,73.42,58.27,65.41][Math.floor(tick/8)%4]
     if(training){
       if(tick%2===0)voice(132,.23,.235,'sine',36,music)

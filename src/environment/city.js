@@ -150,6 +150,19 @@ export function city(b){
  for(let x=-5;x<6;x++)box(m.warm,x,4.81,1.43,.038,.042,2.66)
  sign('M E R I D I A N     •     B A N K',0,5.84,3.063,10.21,.91)
  emblem(0,9,.52,2.16)
+ // Two distant bands fill the sunrise shot. Separate batches stay culled on the street.
+ zone('horizon')
+ for(let layer=0;layer<2;layer++){
+   for(let i=-15;i<=15;i++){
+     const a=i*.066+.67+layer*.027,r=105+layer*24
+     const x=Math.sin(a)*r-19,z=Math.cos(a)*r-12
+     const h=41+13*Math.sin(71*a)**2+10*Math.cos(13*a)**2+layer*6
+     box(m.city,x,h/2,z,9.8,h,10)
+     box(m.facade,x,h,z,7,2.6,6)
+     if(i%3===1)box(m.black,x,h+3,z,.22,8,.22)
+   }
+ }
+
 }
 const leaves=[]
 export function vegetation(){

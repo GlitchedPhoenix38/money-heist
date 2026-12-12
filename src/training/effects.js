@@ -102,8 +102,8 @@ export function effects(group,cfg){
      const f=beams[a.i]
      f.life=.17
      f.o.material.color.set(a.spec.color).multiplyScalar(2)
-     f.o.position.copy(a.p);f.o.position.y*=.5
-     f.o.rotation.set(0,0,0);f.o.scale.set(.015,a.p.y,.015)
+     f.o.position.copy(a.p);f.o.position.y=(a.p.y+a.floor)*.5
+     f.o.rotation.set(0,0,0);f.o.scale.set(.015,a.p.y-a.floor,.015)
      f.ring.position.copy(a.p);f.ring.rotation.set(0,0,0)
      f.light.position.copy(a.p);f.light.material.color.set(a.spec.color)
      burst(a.p,a.spec.color,10)

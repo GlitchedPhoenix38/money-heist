@@ -38,9 +38,9 @@ function open(url){
       browser.on('disconnected',()=>clearInterval(watch))
       page.on('close',()=>browser.close().catch(()=>{}))
       await page.goto(target)
-      await page.getByRole('button',{name:'Play',exact:true}).waitFor({timeout:35000})
-      await page.getByRole('button',{name:'Training',exact:true}).waitFor({timeout:10000})
-      console.log('Chrome verified Play and Training.')
+      await page.getByRole('button',{name:'Play mission',exact:true}).waitFor({timeout:35000})
+      await page.getByRole('button',{name:'Training facility',exact:true}).waitFor({timeout:10000})
+      console.log('Chrome verified Play mission and Training facility.')
     }catch(e){console.error('Could not verify Chrome preview: '+e.message)}
     setTimeout(async()=>{if(!await check())console.error('Browser did not connect. Open '+url)},7000)
   }else console.warn('If your browser did not open, visit '+url)
@@ -98,6 +98,6 @@ else{
  const url=app.resolvedUrls.local[0].replace('localhost','127.0.0.1')
  writeFileSync(file,JSON.stringify({url,token}))
  process.on('exit',()=>{try{if(JSON.parse(readFileSync(file)).token===token)unlinkSync(file)}catch{}})
- console.log('The Grand Heist Stage 3 ready at '+url+'  |  Use Stop Game.bat to close.')
+ console.log('The Grand Heist Stage 4 ready at '+url+'  |  Use Stop Game.bat to close.')
  open(url)
 }

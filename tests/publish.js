@@ -35,9 +35,9 @@ try{
  const t=Date.now()
  await page.goto('http://127.0.0.1:'+server.address().port+'/')
  const frame=page.frames()[1]
- await frame.getByRole('button',{name:'Play'}).waitFor()
+ await frame.getByRole('button',{name:'Free exploration'}).waitFor()
  report.readyMs=Date.now()-t
- await frame.getByRole('button',{name:'Play'}).click()
+ await frame.getByRole('button',{name:'Free exploration'}).click()
  await frame.locator('#hud').waitFor()
  await page.waitForTimeout(800)
  async function sample(){

@@ -63,7 +63,7 @@ export function portrait(renderer,wardrobe,d){
  try{
   renderer.setRenderTarget(target);renderer.render(scene,camera)
   renderer.readRenderTargetPixels(target,0,0,256,256,raw)
- }finally{renderer.setRenderTarget(old);target.dispose()}
+ }finally{renderer.setRenderTarget(old);target.dispose();actor.root.traverse(o=>o.skeleton?.dispose())}
  const c=document.createElement('canvas');c.width=c.height=256
  const ctx=c.getContext('2d'),data=ctx.createImageData(256,256)
  for(let i=0;i<256;i++)data.data.set(raw.subarray(i*1024,(i+1)*1024),(255-i)*1024)

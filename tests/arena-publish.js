@@ -16,7 +16,7 @@ try{
  const click=name=>f.getByRole('button',{name,exact:true}).click({timeout:20000})
  const wait=ms=>page.waitForTimeout(ms)
  const key=k=>page.keyboard.press(k)
- await f.getByRole('button',{name:'Play',exact:true}).waitFor()
+ await f.getByRole('button',{name:'Free exploration',exact:true}).waitFor()
  report.readyMs=Date.now()-t
  assert(await f.evaluate(()=>!window.qa))
  report.gpu=await f.evaluate(()=>{
@@ -24,7 +24,7 @@ try{
     const ext=gl.getExtension('WEBGL_debug_renderer_info')
     return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'Unavailable'
  })
- await click('Training')
+ await click('Training facility')
  await f.locator('select').last().selectOption('7')
  const start=Date.now()
  await click('Start training')
@@ -67,7 +67,7 @@ try{
  await key('Escape');await click('Restart')
  await wait(680);await key('Escape');await click('Main menu')
  // Full public completion, standard controls only, no test hook or camera positioning.
- await click('Training')
+ await click('Training facility')
  await f.locator('select').first().selectOption('0')
  await f.locator('select').last().selectOption('1')
  await click('Start training')

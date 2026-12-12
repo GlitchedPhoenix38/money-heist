@@ -15,7 +15,7 @@ async function go(k,fn){
 }
 try{
  await p.goto('http://127.0.0.1:5197/?test')
- await p.getByRole('button',{name:'Play'}).click()
+ await p.getByRole('button',{name:'Free exploration'}).click()
  await go('d',()=>qa.hero.p.x>6.52)
  await go('w',()=>qa.hero.p.z<8.71)
  await go('d',()=>qa.hero.p.x>8.14)

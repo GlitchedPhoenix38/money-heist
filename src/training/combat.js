@@ -22,11 +22,11 @@ export function combat(physics,blocks,notify){
  }
  function start(cfg){
    stop()
-   const level=levels[cfg.difficulty],count=cfg.count||level.count
+   const level=cfg.preset||levels[cfg.difficulty],count=cfg.count||level.count
    Object.assign(s,{active:true,level,remaining:count,time:0,score:0,hp:level.tolerance,
     max:level.tolerance,slot:0,ammo:kits.map(k=>k.capacity),charge:0,swap:0,cool:0,
     hit:0,hurt:0,kick:0,empty:0,ready:0,ending:'',fade:0,aim:false,trigger:false,tap:false})
-   bots.start(level,count)
+   bots.start(level,count,cfg.stage)
  }
  function select(i){
    if(i===s.slot||s.ending||!kits[i])return

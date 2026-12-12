@@ -22,7 +22,7 @@ nav.settings select,nav.settings input[type=range]{width:42%}
 nav.wide button{min-width:29vh}
 #logo{margin-bottom:4vh;font-size:calc(var(--u)*14.9)}
 nav:not(.wide) button:nth-child(2){color:#ffdbcf}
-footer:after{content:'03   /   FOUNDRY';color:#ff697a;margin-left:1.1em;border-left:1px solid #ffffff55;padding-left:1.8em}
+footer:after{content:'04   /   CRIMSON DAWN';color:#ff697a;margin-left:1.1em;border-left:1px solid #ffffff55;padding-left:1.8em}
 h1{font-size:min(8.3vh,8.2vw)}
 @media (max-aspect-ratio:1/1){
  nav.settings,nav.bindings{grid-template-columns:1fr;gap:0}

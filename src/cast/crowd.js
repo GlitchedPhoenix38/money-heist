@@ -23,7 +23,41 @@ export async function crowd(v,wren,phys,shadow,cfg){
   a.actor.root.traverse(o=>o.skeleton?.dispose())
   active.delete(id)
  }
+ let scripted=false,speaker='',follow=false
+ function place(a,x,y,z,yaw){
+   a.p.set(x,y,z);a.group.rotation.y=yaw;a.c.setTranslation({x,y:y+.85,z})
+ }
+ function direct(on,positions){
+   scripted=on;follow=false;speaker=''
+   if(!on)return
+   for(const [id,a] of active)if(!a.d.crew)despawn(id)
+   for(const a of active.values()){
+     const [x,z]=a.d.path[0]
+     place(a,x,0,z,Math.PI);a.speed=0
+   }
+   for(const [id,...point] of positions||[])if(active.has(id))place(active.get(id),...point)
+ }
+ function companion(a,dt,hero){
+   a.speed=0
+   const dx=hero.p.x-a.p.x,dz=hero.p.z-a.p.z
+   let angle=Math.atan2(dx,dz)
+   if(follow&&a.d.id==='vale'&&a.p.z>0.9){
+     const x=Math.max(-1.4,Math.min(1.4,hero.p.x+1.17)),z=Math.max(.86,Math.min(a.p.z,hero.p.z+1.7))
+     const dist=Math.hypot(x-a.p.x,z-a.p.z)
+     if(dist>.15&&Math.hypot(dx,dz)>1.12){
+       const stride=Math.min(dist,dt*2.3)
+       angle=Math.atan2(x-a.p.x,z-a.p.z)
+       place(a,a.p.x+Math.sin(angle)*stride,0,a.p.z+Math.cos(angle)*stride,angle)
+       a.speed=stride/dt
+     }
+   }
+   if(Math.hypot(dx,dz)<4&&!a.speed){
+     const r=angle-a.group.rotation.y
+     a.group.rotation.y+=Math.atan2(Math.sin(r),Math.cos(r))*(1-Math.exp(-6*dt))
+   }
+ }
  function configure(){
+   if(scripted)return
    for(const d of people){
     if(d.tier<=cfg.density)spawn(d);else despawn(d.id)
    }
@@ -87,7 +121,7 @@ export async function crowd(v,wren,phys,shadow,cfg){
     const sameFloor=a.p.y<0?hero.p.z<-13:hero.p.y>-4.1||hero.p.z>-30
     a.elapsed+=dt
     if(sameFloor&&dist<41&&a.elapsed>=(dist>22?.11:1/40)){
-      simulate(a,Math.min(.13,a.elapsed),hero);a.elapsed=0
+      ;(scripted?companion:simulate)(a,Math.min(.13,a.elapsed),hero);a.elapsed=0
     }
     sphere.center.copy(a.p);sphere.center.y+=.96
     const show=!!(sameFloor&&dist<[18,25,34,40][cfg.quality]&&frustum.intersectsSphere(sphere)&&cam.position.distanceTo(sphere.center)>.59)
@@ -96,7 +130,7 @@ export async function crowd(v,wren,phys,shadow,cfg){
     visible++
     a.animTime+=dt
     if(a.animTime>(dist<8?0:dist<16?.05:.12)){
-     const gesture=['curious','alert'].includes(a.state)?'talk':a.d.action
+     const gesture=speaker===a.d.id||['curious','alert'].includes(a.state)?'talk':a.d.action
      a.actor.animate(Math.min(.16,a.animTime),a.speed,false,true,0,0,false,gesture)
      a.animTime=0
     }
@@ -116,6 +150,6 @@ export async function crowd(v,wren,phys,shadow,cfg){
    return best
  }
  configure()
- return {active,configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
+ return {active,direct,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
   dispose(){for(const id of active.keys())despawn(id);ground.dispose();factory.dispose()}}
 }

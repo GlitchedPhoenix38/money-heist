@@ -25,7 +25,7 @@ try{
   await density.selectOption(String(i))
   console.log('density',i,await p.evaluate(()=>qa.cast.active.size))
  }
- await click('Back');await click('Play');await wait(640)
+ await click('Back');await click('Free exploration');await wait(640)
  const states=()=>p.evaluate(()=>Array.from(qa.cast.active.values(),a=>[a.d.id,a.travel,a.state,a.actor.root.getObjectByName('head').quaternion.x]))
  const initial=await states();await wait(1200)
  const after=await states()

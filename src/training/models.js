@@ -96,7 +96,7 @@ export function drones(group,sim,m){
      base.position.y-=dead?a.since*a.since*3:0
      base.scale.setScalar(r)
      base.rotation.y=Math.atan2(hero.p.x-a.p.x,hero.p.z-a.p.z)
-     blob.position.set(a.p.x,.024,a.p.z);blob.scale.setScalar(r*1.38)
+     blob.position.set(a.p.x,a.floor+.024,a.p.z);blob.scale.setScalar(r*1.38)
      shell.rotation.z=T.MathUtils.damp(shell.rotation.z,dead?3.4:a.bank+a.flash*1.9,12,dt)
      shell.rotation.x=a.flash*1.51+Math.sin(a.age*3)*.069
      spin.rotation.z+=dt*(charging?5:.63)

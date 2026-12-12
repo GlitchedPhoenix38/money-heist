@@ -23,7 +23,7 @@ for(let name of ['Controls','Credits','Settings']){
  }
  await click('Back')
 }
-await click('Play');await wait(430);await snap('outside')
+await click('Free exploration');await wait(430);await snap('outside')
 await page.keyboard.down('c');await wait(450);assert((await check())[5]);await snap('crouch');await page.keyboard.up('c')
 await wait(210);await key('Space');await wait(250);assert((await check())[2]>.23);await snap('jump')
 await wait(950);assert((await check())[4])

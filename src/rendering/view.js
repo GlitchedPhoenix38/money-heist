@@ -67,8 +67,11 @@ export function view(){
      lights.forEach((l,i)=>l.visible=enabled[i])
    }
  }
- function render(menu,t,player,dt=1/60,hall=false){
+ function render(menu,t,player,dt=1/60,hall=false,phase=-1,selection=false,action=false){
    renderer.info.reset()
+   const skyline=!!player.skyline
+   groups.horizon.visible=skyline
+   scene.backgroundIntensity=skyline?.18:1
    district.visible=!hall
    scene.background=hall?night:skyMap
    sun.position.set(hall?127:28,35,hall?11:19)
@@ -89,7 +92,11 @@ export function view(){
    const under=p.y<-.45
    blend=T.MathUtils.damp(blend,menu?0:T.MathUtils.smoothstep(-p.z,-2,2)*(1-T.MathUtils.smoothstep(Math.abs(p.x),15,17))*(1-T.MathUtils.smoothstep(-p.z,29,31)),6,dt)
    depth=T.MathUtils.damp(depth,T.MathUtils.smoothstep(-p.y,.2,2.9),6,dt)
-   if(menu){
+   if(selection){
+     camera.fov=38
+     camera.position.set(10.55+.095*Math.sin(t*.25),1.65,9.85)
+     camera.lookAt(10.66,1.55,11.52)
+   }else if(menu){
      camera.fov=36
      camera.position.set(-.34+.19*Math.sin(t*.24),1.6+.052*Math.cos(t*.27),11.47+.087*Math.cos(t*.2))
      camera.lookAt(-Math.min(.496,.295*camera.aspect),1.565,10)
@@ -104,6 +111,24 @@ export function view(){
    sun.intensity=(3.17-2.23*blend)*(1-depth)+.15*depth
    scene.fog.density=menu?.029:.009-.003*depth
    renderer.toneMappingExposure=menu?.91:.87+.052*blend
+   if(phase>=0){
+     // Hold the same four point-light slots as the menu. The Lantern supplies
+     // one or two, mission props supply one and the action pool supplies one.
+     lights[0].visible=!under
+     lights[1].visible=p.z<6&&!action
+     lights[2].visible=under
+     const dawn=phase===5
+     scene.fog.color.setHex(dawn?0xffaa6b:0x7f849e)
+     hemi.color.setHex(dawn?0xffbc76:0x9dbbff)
+     sun.color.setHex(dawn?0xff9f4d:0xffc494)
+     if(!under){scene.fog.density=.018;sun.intensity*=dawn?1.7:.81}
+     else lights[2].color.setHex(phase===4?0x709cff:dawn?0xff942d:0xffc283)
+     if(skyline){
+       scene.fog.color.setHex(0xe78058);scene.fog.density=.0105
+       sun.intensity=.51;scene.environmentIntensity=.33
+       renderer.toneMappingExposure=.81
+     }
+   }else{sun.color.setHex(0xffd4a1);lights[2].color.setHex(0xffb756)}
    if(cfg.quality>=2)composer.render()
    else renderer.render(scene,camera)
  }

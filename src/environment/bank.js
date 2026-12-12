@@ -174,6 +174,16 @@ export function bank(b){
   g.position.x=s
  }
  zone('gallery')
+ // Inlaid ribs and suspended gallery luminaires
+ for(const z of [-27.6,-32.5,-37.5,-42.3]){
+   for(const s of [-1,1]){
+     box(m.bronze,s*9.67,-2.33,z,.24,4.33,.16)
+     box(m.warm,s*9.53,-2.33,z,.03,3.96,.066)
+     box(m.bronze,s*5,-.42,z,9.87,.084,.09)
+     box(m.warm,s*4.8,-.497,z,3.7,.041,.042)
+     for(let i=0;i<5;i++)box(m.bronze,s*(2.25-i*.1),-4.484,z,.037,.009,.49,Math.PI/4*s)
+   }
+ }
  // Steps share a smooth ramp collider
  const bottom=-4.5
  physics.box(0,-2.395,-20.92,4.04,.33,11.04,-Math.atan(.45))
@@ -195,6 +205,7 @@ export function bank(b){
    for(let a of [-1,1])for(let q of [-1,1])box(m.bronze,x+a*1.84,-2.86,z+q*1.09,.024,1,.024)
    box(m.bronze,x,-2.355,z,3.74,.015,2.22)
    box(m.onyx,x,-2.34,z,3.69,.022,2.16)
+   for(const a of [-1,1])box(m.bronze,x+a*1.78,-3.92,z+1.095,.043,1.02,.018)
    sign(s>0?'AU   /   MERIDIAN RESERVE':'ARCHIVES   /   FIRST SERIES',x,-3.83,z+1.105,2.51,.193)
    solid(m.glass,x,-2.86,z,3.7,.98,2.2)
    for(let i=-4;i<=4;i++)for(let j=-2;j<=2;j++)for(let k=0;k<3-Math.abs(i)*.48;k++){

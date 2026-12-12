@@ -1,0 +1,303 @@
+{
+  "chrome": "159.0.8154.58",
+  "errors": [],
+  "route": [
+    "[ E ] Speak with Vale",
+    "[ E ] Play Prism",
+    "[ E ] Tune the rings",
+    "[ E ] Collect the sky notes +750 PTS",
+    "[ E ] Find the lost letter +900 PTS",
+    "[ E ] Collect the solar ingots +1250 PTS",
+    "[ E ] Collect the evening star +1500 PTS",
+    "[ E ] Collect the astrolabe +2000 PTS",
+    "[ E ] Lift the dawn core"
+  ],
+  "loadMs": 5081,
+  "measurements": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028E1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "hitches": [
+      {
+        "atMs": 330,
+        "part": "briefing",
+        "gapMs": 303,
+        "goal": ""
+      },
+      {
+        "atMs": 27583,
+        "part": "travel",
+        "gapMs": 193,
+        "goal": "Match the Prism symbols"
+      },
+      {
+        "atMs": 29601,
+        "part": "puzzles",
+        "gapMs": 141,
+        "goal": "Match the Prism symbols"
+      },
+      {
+        "atMs": 53365,
+        "part": "action",
+        "gapMs": 125,
+        "goal": "Clear the echo drones   /   3 left"
+      }
+    ],
+    "durationMs": 67353,
+    "width": 1280,
+    "height": 720,
+    "heapMiB": 66.34,
+    "travel": {
+      "samples": 3601,
+      "medianMs": 6.9,
+      "p95Ms": 7.8,
+      "p99Ms": 8.4,
+      "maxMs": 193.3,
+      "drawCalls": [
+        62,
+        124,
+        241
+      ],
+      "drones": [
+        0,
+        0
+      ],
+      "cast": [
+        4,
+        4
+      ],
+      "visible": [
+        0,
+        2
+      ],
+      "geometries": [
+        65,
+        107
+      ],
+      "textures": [
+        72,
+        106
+      ],
+      "orbs": [
+        0,
+        0
+      ]
+    },
+    "briefing": {
+      "samples": 2375,
+      "medianMs": 6.9,
+      "p95Ms": 7.8,
+      "p99Ms": 8.3,
+      "maxMs": 303.1,
+      "drawCalls": [
+        191,
+        217,
+        245
+      ],
+      "drones": [
+        0,
+        0
+      ],
+      "cast": [
+        4,
+        4
+      ],
+      "visible": [
+        2,
+        4
+      ],
+      "geometries": [
+        66,
+        66
+      ],
+      "textures": [
+        90,
+        90
+      ],
+      "orbs": [
+        0,
+        0
+      ]
+    },
+    "arrival": {
+      "samples": 645,
+      "medianMs": 6.9,
+      "p95Ms": 7.8,
+      "p99Ms": 8.3,
+      "maxMs": 33.5,
+      "drawCalls": [
+        228,
+        228,
+        241
+      ],
+      "drones": [
+        0,
+        0
+      ],
+      "cast": [
+        4,
+        4
+      ],
+      "visible": [
+        1,
+        1
+      ],
+      "geometries": [
+        66,
+        66
+      ],
+      "textures": [
+        99,
+        99
+      ],
+      "orbs": [
+        0,
+        0
+      ]
+    },
+    "puzzles": {
+      "samples": 247,
+      "medianMs": 6.9,
+      "p95Ms": 7.9,
+      "p99Ms": 8.7,
+      "maxMs": 141.1,
+      "drawCalls": [
+        203,
+        203,
+        224
+      ],
+      "drones": [
+        0,
+        0
+      ],
+      "cast": [
+        4,
+        4
+      ],
+      "visible": [
+        0,
+        0
+      ],
+      "geometries": [
+        72,
+        74
+      ],
+      "textures": [
+        105,
+        105
+      ],
+      "orbs": [
+        0,
+        0
+      ]
+    },
+    "complication": {
+      "samples": 561,
+      "medianMs": 6.9,
+      "p95Ms": 7.6,
+      "p99Ms": 8.1,
+      "maxMs": 12.8,
+      "drawCalls": [
+        54,
+        55,
+        68
+      ],
+      "drones": [
+        0,
+        0
+      ],
+      "cast": [
+        4,
+        4
+      ],
+      "visible": [
+        0,
+        0
+      ],
+      "geometries": [
+        90,
+        90
+      ],
+      "textures": [
+        105,
+        105
+      ],
+      "orbs": [
+        0,
+        0
+      ]
+    },
+    "action": {
+      "samples": 818,
+      "medianMs": 6.9,
+      "p95Ms": 8,
+      "p99Ms": 8.5,
+      "maxMs": 125.2,
+      "drawCalls": [
+        55,
+        147,
+        360
+      ],
+      "drones": [
+        1,
+        3
+      ],
+      "cast": [
+        4,
+        4
+      ],
+      "visible": [
+        0,
+        0
+      ],
+      "geometries": [
+        103,
+        107
+      ],
+      "textures": [
+        106,
+        106
+      ],
+      "orbs": [
+        0,
+        2
+      ]
+    },
+    "finale": {
+      "samples": 1296,
+      "medianMs": 6.9,
+      "p95Ms": 7.7,
+      "p99Ms": 8,
+      "maxMs": 9.4,
+      "drawCalls": [
+        60,
+        114,
+        120
+      ],
+      "drones": [
+        0,
+        0
+      ],
+      "cast": [
+        4,
+        4
+      ],
+      "visible": [
+        0,
+        0
+      ],
+      "geometries": [
+        107,
+        107
+      ],
+      "textures": [
+        106,
+        106
+      ],
+      "orbs": [
+        0,
+        0
+      ]
+    }
+  },
+  "results": "OPERATION: CRIMSON DAWN / NORMAL\nLoot score\n6400\nObjectives\n12 / 12\nOptional goals\n2 / 2\nCompletion time\n00:32\nArcade score\n3110\nBonus points\n1200\nTotal points\n10710\nPersonal best\n10710\nS / EXCEPTIONAL\nREPLAY MISSION\nMAIN MENU",
+  "persisted": "Meridian   /   Completed   /   Best 10710 PTS"
+}

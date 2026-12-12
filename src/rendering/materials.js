@@ -89,13 +89,13 @@ export function materials(){
    }
  })
  windows.repeat.setScalar(1/22)
- const glass=p(0x6296ae,.065,.71);glass.transparent=true;glass.opacity=.234;glass.envMapIntensity=1.42;glass.depthWrite=false
+ const glass=p(0x73aec5,.103,.54);glass.transparent=true;glass.opacity=.2;glass.envMapIntensity=1.42;glass.depthWrite=false
  const blob=new T.MeshBasicMaterial({map:canvas(128,128,c=>{
  const g=c.createRadialGradient(64,64,2,64,64,64)
  g.addColorStop(0,'#000c');g.addColorStop(.6,'#0005');g.addColorStop(1,'#0000')
  c.fillStyle=g;c.fillRect(0,0,128,128)
  }),transparent:true,depthWrite:false})
- return {p,light,blob,glass,marble:p(0xe6ded2,.21,.16,marble),onyx:p(0x25313b,.22,.24,marble),
+ return {p,light,blob,glass,marble:p(0xe6ded2,.21,.16,marble),onyx:p(0x212a39,.17,.35,marble),
  stone:p(0x989791,.76,.02,stone),ivory:p(0xeee4cc,.65,0,stone),asphalt:p(0x363e49,.48,.12,stone),
  bronze:p(0xc39859,.24,.79),steel:p(0x93a3ad,.245,.81),gold:p(0xffb331,.23,.72),
  black:p(0x18232d,.35,.44),wood:p(0x975539,.48,.02,wood),sofa:p(0x542827,.57,.03,leather),

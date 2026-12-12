@@ -110,4 +110,15 @@ for s in [-1,1]:
         box('head',6,s*.087*cos(a),.119+.026*sin(a),1.731+.067*sin(a),.004,.007,.005)
     for j in range(5):
         box('spine',8,s*(.036+.009*j),.182,1.347+.008*j,.012,.004,.005)
+# Temple inlays, brow engraving, harness stitching and inset collar.
+for s in [-1,1]:
+    for i in range(5):
+        box('head',5,s*(.032+i*.012),-.201+.0073*i,1.757+.006*i,.007,.005,.004,-s*.35)
+    for i in range(9):
+        box('head',5,.138*s,.002+i*.006,1.703+.029*sin(i*pi/8),.009,.004,.008)
+    for j in range(21):
+        box('spine',6,s*(.092+j*.0032),-.143,1.135+j*.015,.003,.004,.008,s*.18)
+    box('spine',5,.129*s,-.161,1.34,.033,.004,.006)
+    box('spine',3,.095*s,-.137,1.456,.026,.018,.032)
+band('spine',6,0,.035,1.554,.164,.148,.009)
 export('wren')

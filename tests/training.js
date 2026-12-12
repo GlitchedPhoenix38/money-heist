@@ -19,7 +19,7 @@ const read=()=>p.evaluate(()=>{
  ...v.renderer.info.memory,programs:v.renderer.info.programs.length}
 })
 async function start(level,count=0){
- await click('Training')
+ await click('Training facility')
  await p.locator('select').first().selectOption(String(level))
  await p.locator('select').last().selectOption(String(count))
  await click('Start training')
@@ -52,7 +52,7 @@ try{
  }
  await p.locator('label').filter({hasText:'Camera shake'}).locator('input').press('Home')
  assert(await p.evaluate(()=>qa.cfg.shake===0&&qa.cfg.effects<.85&&qa.cfg.dialogue<.83&&qa.cfg.ambient<.78&&qa.cfg.aimSpeed<.63))
- await snap('settings');await click('Back');await click('Play');await wait(630)
+ await snap('settings');await click('Back');await click('Free exploration');await wait(630)
  await snap('exploration')
  await key('3');await key('q');await p.mouse.click(500,400)
  assert(await p.evaluate(()=>!qa.sim.active&&!qa.kit.mount.visible&&qa.camera.side===1))
@@ -128,7 +128,7 @@ try{
  await p.evaluate(()=>window.dispatchEvent(new Event('blur')))
  await click('Resume');await wait(370)
  assert(await p.evaluate(()=>!qa.sim.trigger&&!qa.sim.aim))
- await key('Escape');await click('Main menu');await click('Play');await wait(570)
+ await key('Escape');await click('Main menu');await click('Free exploration');await wait(570)
  assert(await p.evaluate(()=>qa.hero.p.x<1&&!qa.sim.active&&!qa.hall.visible&&!qa.kit.mount.visible))
  assert.deepEqual(report.errors,[])
  await writeFile('docs/stage3/sessions.json',JSON.stringify(report,null,2))

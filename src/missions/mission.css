@@ -1,0 +1,53 @@
+body.home #logo{font-size:calc(var(--u)*12.4);margin-bottom:3vh}
+body.home nav,nav:not(.wide){width:min(46vh,74vw);gap:.2vh}
+body.home button{height:5.2vh;font-size:calc(var(--u)*1.94)}
+body.home button.primary{height:6.3vh}
+button:disabled,button:disabled:hover{color:#999aa1;background:none;cursor:default;transform:none}
+body.home #logo{margin-bottom:2.6vh}
+body.panel.dossier #shade{backdrop-filter:none;background:linear-gradient(90deg,#080911 4%,#090b12ec 30%,#0d101724 67%),linear-gradient(0deg,#05080ed9,transparent 32%,transparent 75%,#03070bab)}
+.dossier h1{font-size:min(11vh,10vw);margin-bottom:3vh}
+.dossier h1 small{font:600 2vh Bahnschrift;letter-spacing:.41em;margin-bottom:1.6vh}
+.dossier nav.wide{width:min(63vh,80vw)}
+.dossier p{font-size:2.45vh;margin:1vh 0}
+.plan{border-left:.4vh solid var(--red);padding-left:1.6vh;margin:1.1vh 0 2.2vh;color:#ecd9bf;font-size:2vh;line-height:1.7}
+#brief{color:#cacbd7;white-space:pre-wrap;font-size:1.85vh;padding-top:.6vh}
+.results .row{height:4.45vh}
+.results strong{font:4vh Impact;letter-spacing:.06em;color:#ffce8c;text-transform:uppercase}
+.results button,.dossier nav button{margin-top:.5vh;width:72%;white-space:nowrap}
+#film,#film>div{position:absolute;inset:0;pointer-events:none}
+#film{border-block:9vh solid #050609;background:linear-gradient(0deg,#02030a99,transparent 32%,transparent 64%,#09091088)}
+#film>div{background:#030407}
+#film strong,#film span{position:absolute;left:5vw;top:5vh;font:600 1.85vh Bahnschrift;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 3px #000}
+#film strong{border-left:4px solid var(--red);padding:.4vh 1.1vw}
+#film span{left:auto;right:4vw;top:auto;bottom:-5.4vh;font-size:1.5vh;color:#bfc5d3}
+body:not(.play) :is(#radio,#film,#challenge),.rolling #hud,.solving :is(#hud,#radio){display:none}
+#radio{pointer-events:none;position:absolute;right:3vw;top:13vh;display:flex;background:#080d16eb;border-right:3px solid var(--red);max-width:min(51vh,40vw);align-items:center}
+#radio div{padding:1.3vh 1.6vh;font-size:1.93vh;line-height:1.35}
+#radio img{width:10vh;height:10vh;object-fit:cover}
+.rolling #radio{right:50%;top:auto;transform:translateX(50%);bottom:12vh;width:max-content;max-width:min(104vh,85vw);background:#070912d6}
+.rolling #radio div{font-size:2.3vh;padding:1vh 2.4vh}
+#markers div,#notice,#bonus,#reserve{position:absolute;white-space:pre;background:#080e18df;padding:1vh 1.5vh;font-size:1.9vh}
+#markers div{transform:translate(-50%,-50%);font-weight:600;color:#ffdf97;border-bottom:2px solid;box-shadow:0 4px 16px #0004;padding:.65vh 1.35vh}
+#markers div+div{color:#91fbe2}
+#notice{left:50%;top:16vh;transform:translateX(-50%);border-top:2px solid #ffcd75;color:#ffdea1}
+#bonus{left:3vw;top:13.6vh;color:#9bf9e7}
+#reserve{right:3vw;bottom:5vh;font-size:1.6vh;text-transform:uppercase;letter-spacing:.16em}
+#challenge .tiles .dial{border-radius:50%;border:2px solid}
+#challenge strong{display:block;font-size:2.1vh;color:#ffcd87;margin-top:2vh}
+#challenge .prism{padding:4vh}
+@media(max-aspect-ratio:1/1){
+ nav.settings label,nav.bindings .row{height:3.8vh}
+ #radio{top:26vh;max-width:70vw}
+ #radio div,#notice,#bonus,#markers div,#reserve{font-size:2.4vw}
+ #notice{top:21vh}
+ .dossier p,.plan,#brief{font-size:calc(var(--u)*2.35)}
+ .dossier nav button,.results button{min-width:70vw}
+ .rolling #radio div{font-size:3.5vw}
+ #objective{max-width:55vw}
+ #location{max-width:36vw;letter-spacing:.05em}
+ #place{white-space:normal}
+ #bars div{width:30vw}meter{width:23vw}
+ #challenge .tiles button{width:16vw;height:16vw;font-size:7vw}
+ #challenge .sequence{gap:1vw}
+ #challenge .sequence span{font-size:5vw}
+}

@@ -24,7 +24,7 @@ try{
  const cfg=await p.evaluate(()=>[qa.cfg,document.querySelector('canvas').width])
  console.log('settings',cfg)
  assert.equal(cfg[0].shadow,1);assert.equal(cfg[1],Math.floor(1070*cfg[0].scale))
- await click('Back');await click('Play')
+ await click('Back');await click('Free exploration')
  await p.waitForFunction(()=>testAudio.state==='running')
  console.log('pointer lock',await p.evaluate(()=>!!document.pointerLockElement))
  await p.keyboard.press('Escape')

@@ -61,7 +61,8 @@ export function lantern(b){
  for(let i=0;i<96;i++)drops.push((Math.random()-.5)*6,Math.random()*3.3,(Math.random()-.5)*4.6)
  const dust=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(drops,3)),new T.PointsMaterial({color:0xffcf89,size:.014,transparent:true,opacity:.59,depthWrite:false}))
  dust.position.set(12,0,11);scene.add(dust)
- return (t,p)=>{
+ return (t,p,mission)=>{
+   ember.visible=!mission||p.z>=6
    const k=Math.max(0,1-Math.max(0,p.distanceTo(glow.position)-9)/12)
    glow.intensity=k*(15+Math.sin(t*.8)*.38);ember.intensity=k*(10+.45*Math.sin(t*2.3))
    dust.position.y=.13*Math.sin(t*.5);dust.rotation.y=.09*Math.sin(t*.22);dust.visible=k>0

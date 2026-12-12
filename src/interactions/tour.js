@@ -34,5 +34,5 @@ export function tour(panels,audio){
     if(near===spots[2])index=4
   }
  }
- return {update,reset,interact}
+ return {update,reset,interact,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
 }

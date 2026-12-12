@@ -12,7 +12,7 @@ export function opponents(physics,blocks,emit){
  const clear=(x,z,r)=>Math.abs(x-center)<11.5-r&&Math.abs(z)<13.5-r&&
    !blocks.some(b=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)
  const open=field.map((_,i)=>Number(clear(center+i%25-12,Math.floor(i/25)-14,.8)))
- let level,delay
+ let level,delay,stage
  function rebuild(p){
    field.fill(999)
    let n=0
@@ -31,10 +31,13 @@ export function opponents(physics,blocks,emit){
    a.body=null
  }
  function stop(){for(const a of pool){remove(a);a.active=false}}
- function start(l,count){
+ function start(l,count,layout){
+   stage=layout
    stop();level=l;delay=0
    for(const a of pool.slice(0,count)){
-     a.active=true;a.state='Idle';a.p.set(a.x,1.51,a.z)
+     a.active=true;a.state='Idle';a.floor=stage?.floor||0
+     const [x,z]=stage?.points[a.i]||[a.x,a.z]
+     a.p.set(x,1.51+a.floor,z)
      a.age=a.flash=a.bank=a.since=0
      a.hp=a.max=Math.round(a.spec.hp*l.hp)
      a.cool=(2.3+a.i*.64)/l.tempo
@@ -53,7 +56,7 @@ export function opponents(physics,blocks,emit){
  function steer(a,dt,p,range,seen){
    const r=a.spec.size
    let angle=Math.atan2(p.x-a.p.x,p.z-a.p.z)
-   if(!seen){
+   if(!seen&&!stage){
      const i=index(a.p.x,a.p.z)
      let best=i
      for(const d of offsets)if(field[i+d]<field[best])best=i+d
@@ -64,7 +67,7 @@ export function opponents(physics,blocks,emit){
    const step=dt*a.spec.speed*level.speed
    for(const turn of turns){
      const x=a.p.x+step*Math.sin(angle+turn),z=a.p.z+step*Math.cos(angle+turn)
-     if(!clear(x,z,r)||Math.hypot(x-p.x,z-p.z)<r+.87)continue
+     if((stage?!stage.clear(x,z,r):!clear(x,z,r))||Math.hypot(x-p.x,z-p.z)<r+.87)continue
      if(pool.some(b=>b!==a&&b.active&&b.hp&&Math.hypot(x-b.p.x,z-b.p.z)<r+b.spec.size+.18))continue
      a.p.x=x;a.p.z=z;a.bank=Math.sin(turn+angle)*.18;return
    }
@@ -74,7 +77,7 @@ export function opponents(physics,blocks,emit){
    if(delay<1/30)return
    dt=delay;delay=0
    eye.copy(hero.p);eye.y+=hero.crouch?.78:1.08
-   rebuild(hero.p)
+   if(!stage)rebuild(hero.p)
    for(const a of pool){
      if(!a.active)continue
      a.age+=dt;a.since+=dt;a.cool-=dt;a.flash=Math.max(0,a.flash-dt)
@@ -96,7 +99,7 @@ export function opponents(physics,blocks,emit){
          break
        case 'Recovering':if(a.since>.58)set(a,'Moving');break
      }
-     a.p.y=1.51+Math.sin(a.age*(1.3+a.spec.speed)+a.i)*.16+(a.state==='Engaging'?.12:0)
+     a.p.y=a.floor+1.51+Math.sin(a.age*(1.3+a.spec.speed)+a.i)*.16+(a.state==='Engaging'?.12:0)
      a.body.setTranslation(a.p)
    }
  }

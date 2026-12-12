@@ -1,0 +1,65 @@
+import {Vector3} from 'three'
+import {clock} from '../ui/training.js'
+const $=q=>document.querySelector(q)
+function label(el,value){if(el.textContent!==value)el.textContent=value}
+export function missionHUD(cfg,cast,audio,campaign){
+ const def=campaign.def
+ $('#hud').insertAdjacentHTML('beforeend','<aside id="operation" hidden><div id="bonus"></div><div id="markers"><div></div><div></div></div><div id="notice"></div><div id="reserve"></div></aside>')
+ document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span></span></div></div>')
+ const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')
+ const title=$('#objective small'),goal=$('#goal'),health=$('#bars meter'),place=$('#place'),reserve=$('#reserve'),prompt=$('#prompt')
+ let line=0,toast=0
+ function say(id,text){
+   const d=cast.active.get(id).d
+   cast.cue(id,campaign.data?.done.includes('vale'))
+   audio.line();line=4.7
+   radio.hidden=!cfg.subtitles
+   if(!radio.hidden){
+     radio.firstChild.src=cast.photo(d)
+     label(radio.querySelector('small'),d.name+'    /    '+d.role)
+     label(radio.querySelector('span'),text)
+   }
+ }
+ function notify(text){
+   toast=2.1;label(notice,text);notice.hidden=false
+ }
+ function mark(el,obj,cam,p){
+   el.hidden=!obj||!cfg.guides
+   if(el.hidden)return
+   point.fromArray(obj.at)
+   const d=Math.ceil(point.distanceTo(p))
+   point.y+=obj.model?1.93:2.1;point.project(cam)
+   const behind=point.z>1
+   const side=behind?-Math.sign(point.x||1):point.x
+   el.style.left=Math.max(6,Math.min(94,50+50*side))+'%'
+   el.style.top=Math.max(25,Math.min(70,behind?50:50-50*point.y))+'%'
+   const icon=behind||Math.abs(side)>.9?side<0?'◀':'▶':obj.optional?'☆':'◆'
+   label(el,icon+'  '+d+' m')
+ }
+ function update(dt,cam,p,sim,near){
+   const data=campaign.data,obj=campaign.current(),stats=campaign.stats()
+   const opt=def.objectives.find(o=>o.optional&&campaign.available(o))
+   label(title,'0'+(data.phase+1)+'  /  '+def.phases[data.phase]+'    •    '+stats.count+' / '+stats.required)
+   label(goal,obj.text+(sim.active?'   /   '+sim.remaining+' left':''))
+   label(place,def.tension[data.phase]+'    /    '+stats.loot.toLocaleString('en-US')+' PTS')
+   health.value=sim.active?sim.hp/sim.max:data.hp/def.levels[data.level].tolerance
+   reserve.hidden=sim.active
+   label(reserve,'WREN    /    '+['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot])
+   optional.hidden=!opt
+   if(opt)label(optional,opt.id==='tempo'&&data.remaining===0?'Bonus expired   /   No time limit':'☆  '+opt.text+(opt.id==='tempo'?'    '+clock(Math.ceil(data.remaining)):''))
+   prompt.hidden=!near
+   if(near)label(prompt,'[ E ]    '+(near.prompt||near.text)+(near.value?'   +'+near.value+' PTS':''))
+   cam.updateMatrixWorld()
+   mark(markers.children[0],obj.at?obj:null,cam,p)
+   mark(markers.children[1],opt?.at?opt:null,cam,p)
+   if((toast-=dt)<=0)notice.hidden=true
+ }
+ function tick(dt){
+   if((line-=dt)<=0){radio.hidden=true;cast.cue('',campaign.data?.done.includes('vale'))}
+ }
+ function toggle(on){
+   $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true
+   $('#crewHint').hidden=true;line=toast=0
+ }
+ return {say,notify,update,tick,toggle}
+}

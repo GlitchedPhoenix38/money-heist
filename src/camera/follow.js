@@ -5,6 +5,13 @@ export function follow(cam,physics){
  return {
  get yaw(){return yaw},get pitch(){return pitch},get side(){return side},get aim(){return aim},
  swap(){side=-side},
+ face(angle){yaw=angle;pitch=.012},
+ focus(dt,p,target){
+   const dx=target.x-p.x,dz=target.z-p.z,d=Math.hypot(dx,dz)
+   const theta=Math.atan2(-dx,-dz)+Math.asin(shoulder*(.56+aim*.12)/Math.max(.8,d))-yaw
+   yaw+=Math.atan2(Math.sin(theta),Math.cos(theta))*(1-Math.exp(-22*dt))
+   pitch=T.MathUtils.damp(pitch,Math.atan2(p.y+height-target.y,d),20,dt)
+ },
  reset(training=false){yaw=aim=0;pitch=training?.012:.104;dist=side=shoulder=1;height=1.52},
  look(x,y,s){yaw-=x*s*.002;pitch=T.MathUtils.clamp(pitch+y*s*.002,-.61,1.09)},
  talk(a,player,dt){

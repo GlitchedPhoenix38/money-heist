@@ -7,7 +7,7 @@ const icons={
  Controls:'M2 5H22V19H2ZM5 9H7M9 9H11M13 9H15M17 9H19M5 12H7M9 12H11M13 12H15M17 12H19M7 15H17',
  Credits:'M5 3H19V21H5ZM8 8H16M8 12H16M8 16H13'}
 export const $=q=>document.querySelector(q)
-export function menu(cfg,change,audio,apply,sim){
+export function menu(cfg,change,audio,apply,sim,mission){
  let back='Home'
  const nav=$('nav')
  function button(title,fn,primary=false){
@@ -15,10 +15,10 @@ export function menu(cfg,change,audio,apply,sim){
    el.className=primary?'primary':''
    el.innerHTML='<svg viewBox="0 0 24 24" fill="'+(title==='Play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7"><path d="'+(icons[title]||'M5 12H19M12 5L19 12L12 19')+'"/></svg>'+title
    el.onclick=()=>{audio.start();audio.click();fn()}
-   nav.append(el)
+   nav.append(el);return el
  }
  function options(){
-  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
+  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
    let label=document.createElement('label')
    label.textContent=text
    let select=typeof items?.[0]==='string'
@@ -39,18 +39,30 @@ export function menu(cfg,change,audio,apply,sim){
  function show(page){
    const home=page==='Home',paused=page==='Paused',play=page==='Game'
    if(home||paused)back=page
-   if(page===sim.ending)back='Home'
+   if(page===sim.ending||page.startsWith('Mission '))back='Home'
    change(page,back)
-   document.body.className=play?'play':home?'':'panel'
+   document.body.className=play?'play':home?'home':page==='Mission selection'?'panel dossier':'panel'
    $('main').hidden=play;$('#hud').hidden=!play
    $('#logo').hidden=!home;$('footer').hidden=!home
    $('h1').hidden=home;$('h1').textContent=page.toUpperCase()
    nav.className=home||paused?'':'wide';nav.replaceChildren()
    if(play)return
    if(home||paused){
-    button(home?'Play':'Resume',()=>show('Game'),true)
-    if(home)button('Training',()=>show('Training'))
-    if(paused)button('Restart',()=>{change('Reset');show('Game')})
+    if(home){
+     const saved=mission.run.saved
+     button('Continue',()=>mission.begin(null,true),saved).disabled=!saved
+     button('Play mission',()=>show('Mission selection'),!saved)
+     button('Mission selection',()=>show('Mission selection'))
+     button('Free exploration',()=>show('Game'))
+     button('Training facility',()=>show('Training'))
+    }else{
+     button('Resume',()=>show('Game'),true)
+     if(mission.active){
+       button('Retry checkpoint',()=>mission.begin(null,true))
+       button('Restart mission',()=>mission.begin(mission.run.data.level))
+       button('Cancel mission',()=>{mission.run.clear();show('Home')})
+     }else button('Restart',()=>{change('Reset');show('Game')})
+    }
     button('Settings',()=>show('Settings'))
     if(home){
      button('Controls',()=>show('Controls'))
@@ -58,11 +70,46 @@ export function menu(cfg,change,audio,apply,sim){
     }else button('Main menu',()=>show('Home'))
     return
    }
+   if(page==='Mission selection'){
+     const {def,best}=mission.run
+     $('h1').innerHTML='<small>01 &nbsp; / &nbsp; OPERATION</small>CRIMSON DAWN'
+     nav.innerHTML='<small>Meridian &nbsp; / &nbsp; '+(best?'Completed':'Unfinished')+' &nbsp; / &nbsp; Best '+best+' PTS</small><p>'+def.description+'</p><div class="plan">01 &nbsp; Meet Vale and tune the light engine<br>02 &nbsp; Recover four fragments and the dawn core<br>03 &nbsp; Clear the echo swarm and reach the seal</div><label>Difficulty<select></select></label><div id="brief"></div>'
+     const el=nav.querySelector('select')
+     def.levels.forEach((l,i)=>el.add(new Option(l.name,i)))
+     el.value=cfg.missionLevel
+     el.onchange=()=>{
+       cfg.missionLevel=+el.value;apply()
+       const level=def.levels[cfg.missionLevel]
+       $('#brief').textContent=level.count+' drones    /    '+level.seconds+'s tuning bonus    /    '+level.tolerance+' health'
+     }
+     el.onchange()
+     button('Start mission',()=>mission.begin(cfg.missionLevel),true)
+     button('Cancel',()=>show('Home'))
+     return
+   }
+   if(page==='Mission completed'||page==='Mission failed'){
+     const {run,score:s}=mission
+     const win=page==='Mission completed'
+     nav.classList.add('results')
+     nav.innerHTML='<small>'+run.def.title+'    /    '+run.def.levels[run.data.level].name+'</small>'
+     if(win){
+       for(const [name,value] of [['Loot score',s.loot],['Objectives',s.count+' / '+s.required],['Optional goals',s.opts+' / '+s.optional],['Completion time',clock(run.data.elapsed)],['Arcade score',run.data.arcade],['Bonus points',s.opts*run.def.bonus],['Total points',s.total],['Personal best',run.best]]){
+         nav.innerHTML+='<div class="row">'+name+'<b>'+value+'</b></div>'
+       }
+       nav.innerHTML+='<strong>'+s.rating+'</strong>'
+     }else{
+       nav.innerHTML+='<p>The swarm exhausted Wren’s energy. Your fragments are safe at the checkpoint.</p>'
+       button('Retry checkpoint',()=>mission.begin(null,true),true)
+     }
+     button(win?'Replay mission':'Restart mission',()=>mission.begin(run.data.level),win)
+     button('Main menu',()=>show('Home'))
+     return
+   }
    if(page==='Training'){
      briefing(nav,cfg,apply)
      button('Start training',()=>{change('Train');show('Game')},true)
    }
-   if(page===sim.ending){
+   if(page===sim.ending&&!mission.active){
      nav.innerHTML='<small>FOUNDRY &nbsp; / &nbsp; '+sim.level.name+'</small><p>'+sim.score+' PTS &nbsp; / &nbsp; '+clock(sim.time)+' &nbsp; / &nbsp; '+sim.remaining+' drones left</p>'
      button('Restart',()=>{change('Train');show('Game')},true)
      button('Main menu',()=>show('Home'))
@@ -70,8 +117,8 @@ export function menu(cfg,change,audio,apply,sim){
    }
    if(page==='Settings'){nav.classList.add('settings');options()}
    if(page==='Controls')nav.classList.add('bindings')
-   if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Talk / interact','E'],['Choose / leave','ARROWS · ENTER · ESC'],['Prism reset','R'],['Aim','RIGHT MOUSE'],['Arcade attack','LEFT MOUSE'],['Recharge','R'],['Shoulder','Q'],['Equipment','1 · 2 · 3'],['Pause','ESC']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
-   if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Stage 03</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
+   if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Talk / interact','E'],['Choose / leave','ARROWS · ENTER · ESC'],['Prism reset','R'],['Aim','RIGHT MOUSE'],['Arcade attack','LEFT MOUSE'],['Recharge','R'],['Shoulder','Q'],['Equipment','1 · 2 · 3'],['Pause','ESC'],['Skip scene','SPACE'],['Focus on echo','HOLD F']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
+   if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Stage 04</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
    button('Back',()=>show(back))
  }
  return {show,back:()=>show(back)}

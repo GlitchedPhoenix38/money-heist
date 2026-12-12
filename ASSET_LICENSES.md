@@ -4,6 +4,10 @@
 
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
+| Crimson Dawn miniatures (sky notes, ingots, evening star, letter, Prism, astrolabe, dawn core) | tools/blender/dawn.py → public/assets/models/dawn.glb | Original Blender meshes and materials exported together. The runtime shares models for the ring puzzle and finale. |
+| Operation: Crimson Dawn | src/missions, src/ui/menu.js, src/cast and src/audio/sound.js | Original story, HUD, shot paths, music motifs, synthesized cues, effects and challenge designs. Crew artwork uses the game renderer. |
+| Stage 4 Wren detailing and Gold Gallery lighting | tools/blender/crew.py, src/environment/bank.js and src/rendering | Original geometry, materials and lighting |
+| Stage 4 screenshots | docs/stage4/*.jpg | Actual Chrome captures of this project |
 | Wren, costume, geometric mask and skinned rig | tools/blender/crew.py → public/assets/models/wren.glb | Scripted mesh and materials created for THE GRAND HEIST |
 | Civilian, employee and steward mesh, appearance and rig | tools/blender/rig.py and citizen.py → public/assets/models/citizen.glb | Original scripted human mesh, wardrobe parts and accessories |
 | Vale, Lumen, Rook, Sable and cast portraits | src/cast using the original Wren and citizen GLBs | Runtime wardrobe variations and Three.js portrait renders |
