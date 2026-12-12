@@ -1,0 +1,50 @@
+import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {materials,canvas,rand} from '../rendering/materials.js'
+export function builder(scene,physics){
+ const m=materials(), batches=new Map(),dummy=new T.Object3D()
+ const cube=new T.BoxGeometry(),round=new RoundedBoxGeometry(1,1,1,2,.12),cyl=new T.CylinderGeometry(.5,.5,1,32),ball=new T.IcosahedronGeometry(.5,1),plane=new T.PlaneGeometry()
+ const groups={}
+ let group
+ function zone(name){
+   if(!groups[name]){groups[name]=new T.Group();scene.add(groups[name])}
+   group=groups[name]
+ }
+ function put(geo,mat,x,y,z,w,h,d,ry=0,rx=0,rz=0){
+   const key=[geo.id,mat.id,group.id].join('/')
+   if(!batches.has(key))batches.set(key,{geo,mat,group,ms:[]})
+   dummy.position.set(x,y,z);dummy.rotation.set(rx,ry,rz,'YXZ');dummy.scale.set(w,h,d);dummy.updateMatrix()
+   batches.get(key).ms.push(dummy.matrix.clone())
+ }
+ function box(mat,...a){put(cube,mat,...a)}
+ function solid(mat,x,y,z,w,h,d){box(mat,x,y,z,w,h,d);return physics.box(x,y,z,w,h,d)}
+ function shadow(x,y,z,w,d){put(plane,m.blob,x,y+.013,z,w,d,1,0,-Math.PI/2)}
+ function sign(txt,x,y,z,w,h,ry=0,color='#ffdda2'){
+   const map=canvas(1024,Math.round(1024*h/w),(c,W,H)=>{
+    c.fillStyle=color;c.font='bold '+Math.round(H*.83)+'px Bahnschrift, Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,W/2,H*.55,W)
+   })
+   put(plane,new T.MeshBasicMaterial({map,transparent:true,side:T.DoubleSide,depthWrite:false}),x,y,z,w,h,1,ry)
+ }
+ function emblem(x,y,z,s){
+   for(const a of [-1,1])for(let i=0;i<3;i++)
+    box(m.bronze,x+a*s*(.22+i*.17),y-i*s*.12,z,s*.092,s*.89,.085,0,0,a*.53)
+ }
+ function plant(x,y,z,s=1){
+   put(cyl,m.onyx,x,y+.32*s,z,.7*s,.64*s,.7*s)
+   put(cyl,m.bronze,x,y+.61*s,z,.72*s,.045,.72*s)
+   shadow(x,y,z,1.7*s,1.7*s);physics.box(x,y+.38*s,z,.65*s,.76*s,.65*s)
+   for(let i=0;i<22;i++){
+    let a=i*2.4,r=(.07+rand()*.29)*s
+    put(ball,m.leaf,x+Math.sin(a)*r,y+s*1.06,z+Math.cos(a)*r,.14*s,(.7+rand()*.85)*s,.08*s,a,r*2)
+   }
+ }
+ function finish(){
+   for(let {geo,mat,group,ms} of batches.values()){
+    const o=new T.InstancedMesh(geo,mat,ms.length)
+    ms.forEach((v,i)=>o.setMatrixAt(i,v))
+    o.castShadow=!mat.transparent&&!mat.isMeshBasicMaterial;o.receiveShadow=true;group.add(o)
+   }
+   return groups
+ }
+ return {m,box,solid,put,round,cyl,ball,plane,shadow,sign,plant,emblem,zone,finish,physics,scene}
+}

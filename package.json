@@ -1,0 +1,1 @@
+{"name":"the-grand-heist","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"node tools/serve.js","build":"node node_modules/vite/bin/vite.js build","test":"node tests/play.js"},"dependencies":{"three":"0.180.0","@dimforge/rapier3d-compat":"0.12.0"},"devDependencies":{"vite":"5.4.21","playwright-core":"1.62.1"}}

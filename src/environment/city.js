@@ -1,0 +1,129 @@
+import * as T from 'three'
+import {canvas,rand} from '../rendering/materials.js'
+export function city(b){
+ const {zone,m,put,box,solid,round,cyl,ball,shadow,emblem,sign,physics}=b
+ zone('city')
+ solid(m.asphalt,0,-.27,14,110,.52,50)
+ physics.box(0,-.26,-32,34,.5,4)
+ for(let s of [-1,1])physics.box(s*16.5,-.26,-20.5,1,.5,19)
+ solid(m.asphalt,-37,-.27,-22,40,.52,50);solid(m.asphalt,37,-.27,-22,40,.52,50)
+ for(const a of [-1,1]){
+  physics.box(a*38,2,0,.2,5,100)
+  physics.box(0,2,a===1?34:-33,84,5,.25)
+  for(let i=-7;i<=7;i++){
+   let w=7+rand()*11,h=14+rand()*52,z=a*(40+rand()*14)
+   box(m.city,i*11,h/2,z,w,h,13)
+   box(m.black,i*11,h,z,w+.45,.68,13.3)
+   box(m.city,a*(49+rand()*8),h*.45,i*12,16,h*.9,12)
+   box(m.city,16*i,h*.82,a*73,14,h*1.64,17)
+   box(m.black,16*i,h*1.64+2,a*73,9,4,10)
+  }
+ }
+ for(let i=-3;i<=3;i++){
+  box(m.city,i*13,11,40,12.9,22,10)
+  box(m.onyx,i*13,2,34.95,13,4,.3)
+  box(m.warm,i*13,3.6,34.7,12,.055,.18)
+  for(let j=-2;j<=2;j++)box(m.facade,i*13+j*2.43,1.7,34.7,2.24,3,.1)
+ }
+ // Plinth and surrounding pavement
+ for(let i=-12;i<12;i++)for(let j=-16;j<7;j++){
+   if(Math.abs(i+.5)<8&&j<0&&j>=-15)continue
+   box(m.stone,i*2+1,-.058,j*2+1,1.985,.116,1.985)
+ }
+ for(let i=-22;i<=22;i++){
+  box(m.ivory,i*2,0,14,.0+1.98,.075,.28)
+  box(m.paint,i*2,.004,15,2,.014,.11)
+  if(i%3===0)box(m.paint,i*2,.004,22,3,.014,.14)
+  if(Math.abs(i)<=4)box(m.paint,i,.004,21,.5,.016,10)
+  for(let a of [-1,1])if(i%3===0)box(m.paint,a*30,.003,i*2,.13,.015,3)
+ }
+ for(let a of [-1,1]){
+  for(let z of [-28,-15,-2,10])tree(a*21,z)
+  for(let x of [8,16]){
+   tree(a*x,10)
+   const l=a*(x-3)
+   put(cyl,m.black,l,2.64,13,.118,5.28,.118);put(cyl,m.black,l,.35,13,.29,.7,.29)
+   box(m.black,l,5.27,13.68,.18,.15,1.6);box(m.white,l,5.18,14,.17,.045,.92)
+   physics.box(l,2.5,13,.22,5,.22)
+   for(let i=0;i<7;i++)box(m.wood,a*x,.47,7+i*.085,2.65,.078,.076)
+   for(let i=0;i<4;i++)box(m.wood,a*x,.62+i*.125,6.96,2.65,.106,.08)
+   for(let j of [-1,1])box(m.black,a*x+j,.45,7.25,.09,.9,.61)
+   physics.box(a*x,.5,7.25,2.65,1,.65);shadow(a*x,0,7.25,4,1.7)
+  }
+  for(let x=3;x<21;x+=2.4){
+   put(cyl,m.black,a*x,.43,4.4,.225,.86,.225)
+   put(cyl,m.bronze,a*x,.79,4.4,.23,.042,.23)
+   physics.box(a*x,.43,4.4,.225,.86,.225);shadow(a*x,0,4.4,.98,.7)
+  }
+ }
+ function tree(x,z){
+  physics.box(x,1.5,z,.52,3,.52)
+  shadow(x,0,z,6,5)
+  box(m.black,x,.01,z,1.67,.035,1.67)
+  put(cyl,m.bark,x,1.87,z,.28,3.74,.28)
+  for(let i=0;i<8;i++)put(cyl,m.bark,x+.56*Math.cos(i),3.43,z+.56*Math.sin(i),.101,2,.101,-i,0,-.65)
+  for(let i=0;i<160;i++){
+   let a=i*2.4,r=rand()**.5*2
+   put(b.plane,leaves[i%3],x+Math.sin(a)*r,4.45+rand()*2-r*.59,z+Math.cos(a)*r,1.19+rand()*.64,1.21+rand()*.61,1,a,i*.28,i*.67)
+  }
+ }
+ function car(x,z,side,color){
+   const paint=m.p(color,.21,.55)
+   physics.box(x,.71,z,4.62,1.42,1.96);shadow(x,0,z,7.5,3.4)
+   put(round,paint,x,.596,z,4.64,.68,1.94)
+   put(round,m.facade,x-.18*side,1.018,z,2.94,.83,1.747)
+   put(round,paint,x-.18*side,1.415,z,2.34,.114,1.57)
+   for(let a of [-1,1]){
+    box(m.black,x+a*2.315,.543,z,.029,.25,1.14)
+    box(m.steel,x,.89,z+a*.966,4.16,.034,.03)
+    box(paint,x-.21*side,1.14,z+a*.87,.113,.525,.03)
+    put(round,paint,x+.96*side,1.091,z+a, .27,.14,.24)
+    for(let d of [-1,1]){
+     let X=x+1.51*d,Z=z+a*.959
+     put(cyl,m.black,X,.367,Z,.741,.237,.741,0,Math.PI/2)
+     put(cyl,m.steel,X,.367,Z+a*.127,.494,.03,.494,0,Math.PI/2)
+     for(let i=0;i<6;i++)box(m.black,X,.367,Z+a*.15,.04,.448,.02,0,0,i*.52)
+     put(round,d===side?m.white:m.red,x+d*2.296,.732,z+a*.619,.058,.144,.503)
+     box(m.steel,x+d*.64,.824,z+a*.98,.208,.028,.024)
+    }
+   }
+ }
+ for(let [x,z,c] of [[-10,16.9,0x9aa5a8],[9,16.9,0x183040],[18,16.9,0x6e1519],[-17,27,0x25303c],[10,27,0xd9d4ba],[23,27,0x313945]])car(x,z,z>20?-1:1,c)
+ zone('tower')
+ box(m.facade,0,16.1,-15,32,18,30)
+ for(let i=0;i<6;i++){
+  for(let j=0;j<4;j++){
+   let y=7.2+i*3+j*.17
+   box(j===0?m.bronze:m.black,0,y,-15,32.7,.119,30.7)
+  }
+ }
+ for(let a of [-1,1]){
+  for(let i=0;i<16;i++){
+   box(m.steel,a*(i+.5),16,.044,.078,18,.16)
+   box(m.black,a*16.09,16,-i*2,.19,18,.15)
+   if(i%3===0)box(m.bronze,a*(i+.5),16,.26,.124,18,.47)
+  }
+  for(let x of [4.4,10,15.65]){
+   solid(m.onyx,a*x,3.55,.32,1.12,7.1,1.58)
+   for(let j=-3;j<=3;j++)box(m.bronze,a*x+j*.127,3.55,1.14,.052,7.1,.082)
+   box(m.warm,a*x,3.48,1.19,.043,5.84,.032)
+  }
+ }
+ solid(m.black,0,5.83,1.1,12,1.812,3.9)
+ box(m.bronze,0,4.9,1.1,12.2,.125,4.12)
+ box(m.warm,0,4.82,2.93,11.9,.047,.066)
+ for(let x=-5;x<6;x++)box(m.warm,x,4.81,1.43,.038,.042,2.66)
+ sign('M E R I D I A N     •     B A N K',0,5.84,3.063,10.21,.91)
+ emblem(0,9,.52,2.16)
+}
+const leaves=[]
+export function vegetation(){
+ const map=canvas(256,256,c=>{
+  for(let i=0;i<480;i++){
+   let a=rand()*Math.PI*2,r=rand()**.67*117,x=128+r*Math.sin(a),y=128+r*Math.cos(a)
+   c.fillStyle='hsl('+(51+rand()*41)+',38%,'+(23+rand()*42)+'%)'
+   c.beginPath();c.ellipse(x,y,3+rand()*4,7+rand()*8,a+rand(),0,Math.PI*2);c.fill()
+  }
+ })
+ for(let color of [0xb4c477,0xe8b862,0x6c9f7e])leaves.push(new T.MeshStandardMaterial({map,color,alphaTest:.47,side:T.DoubleSide,roughness:.84}))
+}

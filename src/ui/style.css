@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+:root{color:#f6f5ed;font-family:Bahnschrift,'Segoe UI',sans-serif;--red:#db1833;--u:min(1vh,1.45vw)}
+body{background:#0a0c11;margin:0;overflow:hidden;user-select:none}
+canvas,#shade,#hud,main,#load{position:absolute;inset:0;width:100%;height:100%}
+canvas{filter:contrast(1.075) saturate(.93)}
+#shade{pointer-events:none;background:linear-gradient(90deg,#07090efc,#090c12dc 26%,#07101945 61%,#02091415),radial-gradient(ellipse at 65% 45%,transparent 28%,#05091388 94%)}
+body.play #shade{background:radial-gradient(ellipse,transparent 54%,#060a104f)}
+body.panel #shade{background:linear-gradient(95deg,#090b11fb,#0a0d14c9 60%,#060a1288);backdrop-filter:blur(6px)}
+main{padding:0 8.1vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+[hidden]{display:none!important}
+#logo,h1{font-family:Impact,'Arial Black',sans-serif;font-weight:400;line-height:.91;letter-spacing:.012em;transform-origin:left;transform:scaleX(.9);font-size:calc(var(--u)*15.8);margin:0 0 5.6vh;filter:drop-shadow(0 6px 18px #0004)}
+#logo b{color:var(--red);display:block;font-size:1.19em;line-height:.95;font-weight:inherit;letter-spacing:.002em}
+#logo span{display:flex;font:800 .191em Bahnschrift,Arial;letter-spacing:.34em;align-items:center;gap:.64em;margin:0 0 .19em .14em}
+#logo span:after{content:'';height:.107em;background:var(--red);flex:1;margin-right:.22em}
+h1{font-size:calc(var(--u)*8.3);letter-spacing:.015em}
+nav{width:calc(var(--u)*34);display:grid;gap:.71vh}
+button,label,.row,p{font:600 calc(var(--u)*2.12) Bahnschrift,'Segoe UI',sans-serif}
+button{cursor:pointer;color:inherit;border:0;display:flex;align-items:center;text-align:left;gap:1.24em;padding:0 1.38em;height:5.8vh;letter-spacing:.145em;text-transform:uppercase;background:transparent;transition:background .18s,transform .18s}
+button svg{height:1.13em;width:1.13em}
+button.primary,button:hover,button:focus-visible{background:var(--red);clip-path:polygon(0 0,100% 0,100% 70%,94% 100%,0 100%);outline:none;transform:translateX(.38vw)}
+button.primary{height:6.9vh;margin-bottom:.65vh;transform:none;box-shadow:inset .32vw 0 #ff6273}
+button.primary:hover{background:#ff1f40}
+footer,.micro,small,#location{font-size:calc(var(--u)*1.5);font-weight:600;letter-spacing:.2em;color:#d6d7db;display:flex;align-items:center;gap:1em;text-transform:uppercase}
+footer{position:absolute;bottom:4.4vh;font-size:calc(var(--u)*1.36);color:#a5a9af}
+i{display:inline-block;width:.71em;height:.71em;background:var(--red);transform:rotate(45deg)}
+nav.wide{width:min(80vw,65vh)}
+label,.row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff27;height:5.55vh;font-weight:400}
+.row b{font-size:.85em;color:#ffc7bd;letter-spacing:.12em}
+p{font-weight:400;line-height:1.6}
+input,select{width:46%;accent-color:var(--red);color:inherit;font:inherit;background:#21252b;border:0;padding:.23em}
+input[type=checkbox]{height:2.75vh;width:2.75vh}
+.wide button{margin-top:2vh;width:50%}
+#hud{pointer-events:none;text-shadow:0 1px 4px #000}
+#objective,#location,#bars,#prompt{position:absolute;background:linear-gradient(100deg,#080c13e8,#0c121ba8);padding:1.45vh 1.45vw}
+#objective{left:3vw;top:5vh;border-left:.27vw solid var(--red);font-size:2.27vh}
+small{font-size:1.34vh;color:#ff6375;margin-bottom:.6vh}
+#location{right:3vw;top:5vh}
+#bars{bottom:5vh;left:3vw;font-size:2.4vh;line-height:1.3}
+#bars div{display:flex;justify-content:space-between;align-items:center;width:22vh}
+meter{width:18vh;height:1.67vh}
+meter::-webkit-meter-bar{background:#444c54;border:0;border-radius:0}
+meter::-webkit-meter-optimum-value{background:var(--red)}
+#stamina::-webkit-meter-optimum-value{background:#efefed}
+#prompt{left:50%;transform:translateX(-50%);bottom:14vh;font-size:2.28vh;border-bottom:2px solid var(--red)}
+#load{background:radial-gradient(ellipse at 75% 135%,#681526,#14131c 49%,#090b0f);display:flex;flex-direction:column;justify-content:center;padding:9vw;gap:3vh}
+#status{font-size:4vh}
+progress{accent-color:var(--red);width:40vw;height:.7vh;border:0}
+progress::-webkit-progress-value{background:var(--red)}
+progress::-webkit-progress-bar{background:#333}
