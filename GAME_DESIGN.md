@@ -13,6 +13,12 @@ Original stylized, third-person, single-player sci-fi/fantasy heist adventure se
 ### Art and technical baseline
 Original procedural city/interiors, original script-generated Blender models and Three.js presentation. See [ASSET_LICENSES.md](ASSET_LICENSES.md), [Stage 4 screenshots](docs/stage4/) and [README](README.md). Skippable in-engine cinematics with subtitles, portraits and synthesized audio. Current supported target is desktop WebGL 2, with static hosting and iframe testing recorded; this is not evidence of mobile or publisher readiness.
 
+## Stage 6 environment direction
+
+Use the original [square](docs/outside.jpg), [atrium](docs/atrium.jpg), [gallery](docs/vault.jpg), [Foundry](docs/stage3/facility.jpg) and [sunrise](docs/stage4/sunrise.jpg) as the pre-change references. The bank's chevrons and the lost sunrise connect the entrance, atrium and vault. Frame Wren against an open central aisle, with a radial stone and brass motif at the threshold and below the chandelier. Reserve bright highlights for architectural fixtures and keep the mission pickups legible. At dawn, separate the tower crowns against warm haze. The Foundry retains cold light, painted metal and directional wear.
+
+Keep existing signs, HUD hierarchy, controls, camera movement and shot timing. No new motion, external imagery or web fonts. Low graphics skips the new additive light pools. High and Ultra add training-lane scuffs. Desktop WebGL 2 remains the target. Retain scalable details for smaller screens without implying mobile support.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

@@ -18,7 +18,7 @@ export function view(){
  const sun=new T.DirectionalLight(0xffd4a1,3.17)
  sun.position.set(28,35,19);sun.target.position.set(0,0,-6);scene.add(sun,sun.target)
  Object.assign(sun.shadow.camera,{left:-32,right:32,top:31,bottom:-31,near:.5,far:94})
- sun.shadow.normalBias=.018;sun.shadow.bias=-.00018
+ sun.shadow.normalBias=.016;sun.shadow.bias=-.00014
  renderer.shadowMap.type=T.PCFSoftShadowMap
  renderer.toneMapping=T.ACESFilmicToneMapping
  const lights=[]
@@ -31,9 +31,23 @@ export function view(){
  const composer=new EffectComposer(renderer)
  renderer.info.autoReset=false
  composer.addPass(new RenderPass(scene,camera))
- const bloom=new UnrealBloomPass(new T.Vector2(512,256),.185,.48,1.12)
+ const bloom=new UnrealBloomPass(new T.Vector2(512,256),.14,.34,1.28)
  composer.addPass(bloom);composer.addPass(new OutputPass());composer.addPass(new FXAAPass())
  let cfg,groups,blend=0,depth=0
+ // Only decorative batches opt in. Quality changes leave interactive meshes alone.
+ const accents=[]
+ function setGroups(value){
+   groups=value
+   for(const group of Object.values(groups)){
+     for(const mesh of group.children){
+       if(mesh.material?.userData?.minQuality)accents.push(mesh)
+     }
+   }
+   applyQuality()
+ }
+ function applyQuality(){
+   for(const mesh of accents)mesh.visible=cfg.quality>=mesh.material.userData.minQuality
+ }
  function resize(){
   const w=innerWidth||1,h=innerHeight||1
   camera.aspect=w/h;camera.updateProjectionMatrix()
@@ -43,10 +57,11 @@ export function view(){
  function configure(settings){
    cfg=settings
    renderer.shadowMap.enabled=sun.castShadow=cfg.shadow>0
-   sun.shadow.mapSize.setScalar(512*2**cfg.shadow)
+   sun.shadow.mapSize.setScalar(Math.min(renderer.capabilities.maxTextureSize,512*2**cfg.shadow))
    sun.shadow.map?.dispose();sun.shadow.map=null
    renderer.shadowMap.autoUpdate=cfg.quality>=2;renderer.shadowMap.needsUpdate=true
-   bloom.strength=cfg.quality===3?.235:.155
+   bloom.strength=cfg.quality===3?.175:.12
+   applyQuality()
    resize()
  }
  // Submit the hall and effect shaders while the player reads the briefing.
@@ -76,12 +91,15 @@ export function view(){
    scene.background=hall?night:skyMap
    sun.position.set(hall?127:28,35,hall?11:19)
    sun.target.position.set(hall?120:0,0,hall?0:-6)
-   scene.fog.color.setHex(hall?0x4b6980:0xb6bec6)
+   scene.fog.color.setHex(hall?0x344f69:0xa5bac8)
+   // Reset both hemispheres and the key before selecting the scene palette.
+   sun.color.setHex(hall?0xd1edff:0xffd4a1)
+   hemi.groundColor.setHex(hall?0x555a80:0x817992)
    hemi.color.setHex(hall?0xb2daff:0xfff7eb)
    if(hall){
      lights.forEach(l=>l.visible=false)
      camera.updateProjectionMatrix()
-     hemi.intensity=1.01;scene.environmentIntensity=.35
+     hemi.intensity=1.08;scene.environmentIntensity=.38
      sun.intensity=1.37;scene.fog.density=.021
      renderer.toneMappingExposure=1.025
      if(cfg.quality>=2)composer.render()
@@ -106,11 +124,13 @@ export function view(){
    groups.lobby.visible=p.y>-4.3||p.z>-30
    groups.gallery.visible=p.z<-6
    lights.forEach((l,i)=>{l.visible=i>=3?menu:i===2?under:!menu&&p.z<6&&p.z>-27})
-   hemi.intensity=menu?.39:.64+.12*blend-.13*depth
+   hemi.intensity=menu?.39:.67+.10*blend-.11*depth
+   if(under)hemi.groundColor.setHex(0x605676)
    scene.environmentIntensity=menu?.74:.61-.095*blend-.15*depth
    sun.intensity=(3.17-2.23*blend)*(1-depth)+.15*depth
    scene.fog.density=menu?.029:.009-.003*depth
-   renderer.toneMappingExposure=menu?.91:.87+.052*blend
+   renderer.toneMappingExposure=menu?.91:.87+.045*blend+.022*depth
+   lights[2].color.setHex(0xffb756)
    if(phase>=0){
      // Hold the same four point-light slots as the menu. The Lantern supplies
      // one or two, mission props supply one and the action pool supplies one.
@@ -118,20 +138,20 @@ export function view(){
      lights[1].visible=p.z<6&&!action
      lights[2].visible=under
      const dawn=phase===5
-     scene.fog.color.setHex(dawn?0xffaa6b:0x7f849e)
+     scene.fog.color.setHex(dawn?0xffb77e:under?0x54526e:0x7887a5)
      hemi.color.setHex(dawn?0xffbc76:0x9dbbff)
      sun.color.setHex(dawn?0xff9f4d:0xffc494)
      if(!under){scene.fog.density=.018;sun.intensity*=dawn?1.7:.81}
      else lights[2].color.setHex(phase===4?0x709cff:dawn?0xff942d:0xffc283)
      if(skyline){
-       scene.fog.color.setHex(0xe78058);scene.fog.density=.0105
+       scene.fog.color.setHex(0xe88d68);scene.fog.density=.0092
        sun.intensity=.51;scene.environmentIntensity=.33
        renderer.toneMappingExposure=.81
      }
-   }else{sun.color.setHex(0xffd4a1);lights[2].color.setHex(0xffb756)}
+   }
    if(cfg.quality>=2)composer.render()
    else renderer.render(scene,camera)
  }
- return {scene,district,camera,renderer,quality,gpu,prepareHall,configure,resize,render,setGroups(g){groups=g},
+ return {scene,district,camera,renderer,quality,gpu,prepareHall,configure,resize,render,setGroups,
  dispose(){bloom.dispose();composer.dispose();renderer.dispose()}}
 }

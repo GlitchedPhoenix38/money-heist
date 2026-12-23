@@ -10,9 +10,9 @@
 
 Stage 4 is the latest recorded milestone. See [DEVELOPMENT_REPORT.md](DEVELOPMENT_REPORT.md) for historical results and limitations. The preceding stage reports are in docs/. Recorded completion means the previous developer delivered that stage, not that all functionality has been independently retested.
 
-## Upcoming stages (proposed, not implemented)
+## Current and proposed stages
 
-The sequence below captures the proposed development plan. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
+Stage 5 hardware verification is deferred by the owner. Stage 6 environment work has started. See [project status](PROJECT_STATUS.md) for the current pass. Subsequent stages remain proposed. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
 
 | Stage | Milestone | Outcome / acceptance direction |
 | --- | --- | --- |

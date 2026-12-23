@@ -146,6 +146,39 @@ export function facility(b){
      }
    }
  }
+ // Reinforced cable trays and service hatches along the edges of the floor.
+ // Reuse the bay materials and the existing instanced boxes for both walls.
+ for(const side of [-1,1]){
+   for(const x of [9.88,10.43])box(m.black,side*x,.004,0,.047,.007,26.8)
+   for(let z=-12;z<=12;z+=4){
+     box(rim,side*10.15,.007,z,.48,.01,2.98)
+     for(let j=-7;j<=7;j++)box(m.black,side*10.15,.015,z+j*.18,.39,.009,.091)
+     box(ochre,side*10.15,.01,z+1.65,.52,.013,.086)
+   }
+   for(const x of [4.55,8.5]){
+     box(m.black,side*x,8.49,0,.47,.34,27.4)
+     box(rim,side*x,8.29,0,.35,.08,27.4)
+     for(let z=-10;z<=10;z+=4){
+       box(scarlet,side*x,8.28,z,.44,.14,.18)
+       box(cyan,side*x,8.23,z-1,.055,.025,1.34)
+     }
+   }
+ }
+ // Directional wear along both training lanes. Repeated scuffs share one map.
+ const wear=canvas(256,512,c=>{
+   let seed=2381
+   const next=()=>{seed=seed*16807%2147483647;return seed/2147483647}
+   for(let i=0;i<190;i++){
+     const x=next()*256,y=next()*512
+     c.strokeStyle=i%4?'rgba(2,10,23,.24)':'rgba(196,222,227,.18)'
+     c.lineWidth=.55+next()*1.8
+     c.beginPath();c.moveTo(x,y);c.lineTo(x+next()*5-2.5,y+8+next()*89);c.stroke()
+   }
+ })
+ const tracks=new T.MeshBasicMaterial({map:wear,transparent:true,depthWrite:false})
+ tracks.userData.minQuality=2
+ for(const side of [-1,1])for(const z of [-8,0,8])
+   put(plane,tracks,X+side*1.74,.007,z,1.27,7.9,1,0,-Math.PI/2)
  const motes=[]
  for(let i=0;i<540;i++)motes.push(Math.random()*22-11,Math.random()*7,Math.random()*25-12.5)
  const dust=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(motes,3)),new T.PointsMaterial({color:0xaee4ff,size:.024,transparent:true,opacity:.39,depthWrite:false}))

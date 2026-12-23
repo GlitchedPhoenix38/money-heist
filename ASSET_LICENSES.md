@@ -4,6 +4,7 @@
 
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
+| Stage 6 architecture, solar inlays, tower profiles, window emission mask and Foundry wear | src/environment/meridian.js, src/environment/skyline.js, src/rendering/materials.js and src/training/facility.js | Original instanced geometry and procedural textures generated locally |
 | Crimson Dawn miniatures (sky notes, ingots, evening star, letter, Prism, astrolabe, dawn core) | tools/blender/dawn.py → public/assets/models/dawn.glb | Original Blender meshes and materials exported together. The runtime shares models for the ring puzzle and finale. |
 | Operation: Crimson Dawn | src/missions, src/ui/menu.js, src/cast and src/audio/sound.js | Original story, HUD, shot paths, music motifs, synthesized cues, effects and challenge designs. Crew artwork uses the game renderer. |
 | Stage 4 Wren detailing and Gold Gallery lighting | tools/blender/crew.py, src/environment/bank.js and src/rendering | Original geometry, materials and lighting |

@@ -1,7 +1,9 @@
 import * as T from 'three'
+import {skyline} from './skyline.js'
 import {canvas,rand} from '../rendering/materials.js'
 export function city(b){
  const {zone,m,put,box,solid,round,cyl,ball,shadow,emblem,sign,physics}=b
+ const tower=skyline(b)
  zone('city')
  solid(m.asphalt,0,-.27,14,110,.52,50)
  physics.box(0,-.26,-32,34,.5,4)
@@ -12,11 +14,9 @@ export function city(b){
   physics.box(0,2,a===1?34:-33,84,5,.25)
   for(let i=-7;i<=7;i++){
    let w=7+rand()*11,h=14+rand()*52,z=a*(40+rand()*14)
-   box(m.city,i*11,h/2,z,w,h,13)
-   box(m.black,i*11,h,z,w+.45,.68,13.3)
-   box(m.city,a*(49+rand()*8),h*.45,i*12,16,h*.9,12)
-   box(m.city,16*i,h*.82,a*73,14,h*1.64,17)
-   box(m.black,16*i,h*1.64+2,a*73,9,4,10)
+   tower(i*11,z,w,h,13,i+11*a)
+   tower(a*(49+rand()*8),i*12,16,h*.9,12,i+9*a)
+   tower(16*i,a*73,14,h*1.64,17,i+7*a,false)
   }
  }
  for(let i=-3;i<=3;i++){
@@ -157,9 +157,7 @@ export function city(b){
      const a=i*.066+.67+layer*.027,r=105+layer*24
      const x=Math.sin(a)*r-19,z=Math.cos(a)*r-12
      const h=41+13*Math.sin(71*a)**2+10*Math.cos(13*a)**2+layer*6
-     box(m.city,x,h/2,z,9.8,h,10)
-     box(m.facade,x,h,z,7,2.6,6)
-     if(i%3===1)box(m.black,x,h+3,z,.22,8,.22)
+     tower(x,z,9.8,h,10,i+layer*13,false)
    }
  }
 

@@ -1,3 +1,4 @@
+import {meridian} from './environment/meridian.js'
 import './ui/social.css'
 import {Group} from 'three'
 import {mission} from './missions/mission.js'
@@ -41,7 +42,9 @@ async function init(){
  const b=builder(v.district,phys);vegetation(b.m);city(b)
  await progress(74,'Opening the gallery')
  const panels=bank(b),atmosphere=lantern(b)
- const foundry=facility(b),groups=b.finish(),hall=groups.hall
+ const foundry=facility(b)
+ meridian(b)
+ const groups=b.finish(),hall=groups.hall
  v.setGroups(groups);v.scene.add(hall);hall.visible=false
  hall.traverse(o=>{if(o.isInstancedMesh)o.castShadow=o.material.name==='Barrier'})
  foundry.attach(hall)

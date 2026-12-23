@@ -1,8 +1,14 @@
 # Project status — The Grand Heist
 
-- **Last reviewed:** 2026-12-23. Stage 5 (foundation upgrade) **in progress**; Stage 4 remains the latest completed recorded gameplay milestone. The owner confirmed the regression/profiling task and authorized one verified checkpoint on master (no branch/deployment).
-- **Git:** master; Stage 4 gameplay `87cd926732c7fe3c930191ab76235e6fafebb887`; Stage 5 checkpoint 1 `512c0a31c0d55ff94e598533791e476463592e6a`. This status travels in checkpoint 2; use Git to find its exact SHA. The shared AI playbook was read and not changed.
-- **Working baseline:** Meridian exploration, Lantern crew and Prism, Foundry drone training with three fictional energy devices, Crimson Dawn with three difficulties, 12 required and two optional objectives, cinematics, local checkpoints, results and replay. Preserve original assets, controls, saves and relative-path hosting.
+- **2026-12-23 · Stage 6 graphics overhaul in progress.** The owner chose to proceed without tests and authorized one untested graphics checkpoint on existing master. Stage 5 hardware verification is deferred. Stage 4 remains the latest completed gameplay milestone.
+- **Git:** parent `9db4a249069c0a59b9cd0aface330bab8bb22ab1` (Stage 5 checkpoint 2). This file accompanies the Stage 6 environment checkpoint. Find its SHA with `git log -1 -- PROJECT_STATUS.md`. No deployment, PR, branch, tag or shared playbook changes.
+
+## Stage 6 — environment pass
+
+- Added [Meridian architectural details](src/environment/meridian.js), solar inlays, entry trim, atrium pendants, gallery lighting and vault markings, plus [three skyline profiles](src/environment/skyline.js). Foundry adds service channels, overhead trays and lane wear. See [design direction](GAME_DESIGN.md).
+- Revised generated surface normals and roughness, aligned window emission to the facade grid, separated lit windows from reflections, and adjusted sky, fog, bloom, key light, fill and shadow bias. New light pools are hidden on Low and Foundry wear is limited to High/Ultra.
+- Changes target rendering only. No intentional changes to gameplay, controls, mission state, saves, collisions, dependencies, assets downloaded from third parties or packaging.
+- **Untested by owner request.** Source and historical reference captures reviewed only. No Stage 6 build, browser run, rendered preview, functional tests or performance measurements. Visual quality, shader compatibility, clipping, load time and frame pacing are unverified.
 
 ## Stage 5 — verified work
 
@@ -21,8 +27,6 @@
 
 ## Resume here
 
-- **Next task (not started; owner must confirm model/effort):** hardware-accelerated browser verification and targeted frame-hitch fix if reproduced. Recommended GPT-6.2 Sol, Medium for running/reporting the existing suites; escalate to High only for confirmed cross-system shader/driver debugging. On current master follow [Stage 5 instructions](docs/stage5/README.md), inspect `tests/frame-profile.js` output and run existing full exploration/training/mission and production suites unchanged. Use Chrome performance tracing and compare cold vs warm entries using identical quality/viewport/GPU before changing shader warmup or rendering.
-- **Completion gate:** complete full hardware exploration/training/Crimson Dawn regressions and resolve or transparently document outstanding foundation issues before marking Stage 5 complete. Stage 6 graphics overhaul and later milestones are proposals in [ROADMAP.md](ROADMAP.md), not approved implementations. Audio policy, mobile and release platform decisions remain open; see [GAME_DESIGN.md](GAME_DESIGN.md).
-- **Authorization:** checkpoint 2 remote write is authorized. Future remote writes/branches/deployments need applicable owner approval. Playbook remains read-only.
-
-Update this file after every meaningful task and before usage/context limits. Record next action, model/effort confirmation, tests, blockers, branch and checkpoint details. Verify Git state.
+- Stage 6 environment pass is implemented in source. Next recommended task, if the owner wants to continue without testing, is a focused Stage 6 pass on the Lantern terrace and surrounding streets. Use GPT-6.3 Astra with Medium effort for the bounded geometry and materials work. Confirm the next task and model per AGENTS.md. Do not silently start Stage 7.
+- When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
+- Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
