@@ -1,3 +1,4 @@
+import {crewReport} from './coordination.js'
 import {Vector3} from 'three'
 import {campaign} from './campaign.js'
 import {dawn,films} from './dawn.js'
@@ -110,6 +111,13 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return e.code!=='Escape'
    }
    if(puzzle.open){puzzle.key(e);return true}
+   if(e.code==='KeyC'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+     if(!e.repeat&&!hud.speaking){
+       const report=crewReport(run,sim,hero.p)
+       if(report&&cast.active.has(report[0]))hud.say(...report)
+     }
+     return true
+   }
    if(e.code==='KeyE'&&near){
      if(near.type==='puzzle'){
        keys.clear();puzzle.show(near.id,run.data.level)

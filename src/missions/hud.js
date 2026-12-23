@@ -44,7 +44,7 @@ export function missionHUD(cfg,cast,audio,campaign){
    label(place,def.tension[data.phase]+'    /    '+stats.loot.toLocaleString('en-US')+' PTS')
    health.value=sim.active?sim.hp/sim.max:data.hp/def.levels[data.level].tolerance
    reserve.hidden=sim.active
-   label(reserve,'WREN    /    '+['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot])
+   label(reserve,'WREN    /    '+['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]+(cfg.guides?'    [C] Crew':''))
    optional.hidden=!opt
    if(opt)label(optional,opt.id==='tempo'&&data.remaining===0?'Bonus expired   /   No time limit':'☆  '+opt.text+(opt.id==='tempo'?'    '+clock(Math.ceil(data.remaining)):''))
    prompt.hidden=!near
@@ -61,5 +61,5 @@ export function missionHUD(cfg,cast,audio,campaign){
    $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true
    $('#crewHint').hidden=true;line=toast=0
  }
- return {say,notify,update,tick,toggle}
+ return {say,notify,update,tick,toggle,get speaking(){return line>0}}
 }

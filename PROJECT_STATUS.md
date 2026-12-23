@@ -1,7 +1,10 @@
 # Project status — The Grand Heist
 
-- **2026-12-24 · Stage 9 stealth/exploration, checkpoint 3 (Sunrise Study).** Owner approved implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware and Stage 6–9 in-game verification remain deferred.
-- **Git:** verified master baseline `c1a9ee0420ebf2f852c4d6e256023a6cdda96ca1` (Stage 9 checkpoint 2). This document accompanies the authorized Stage 9 checkpoint 3 commit. Verify the current head before starting the next task.
+## Stage 10 checkpoint 1 — Contextual crew radio
+
+C requests help in Crimson Dawn. Crew roles derive from live mission state, with no saved fields. Check radio overlap, subtitles, cooldown, pause and retry in play.
+
+Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
 
 ## Stage 9 — optional fictional Sunrise Study (checkpoint 3)
 
@@ -98,7 +101,4 @@
 
 ## Resume here
 
-- **Next proposed task:** Stage 10 checkpoint 1, a bounded fictional crew coordination foundation. Review the existing crew roster, scripted companion, movement and mission state systems before agreeing scope; recommend an appropriate coding/reasoning model and effort and wait for owner confirmation. Preserve current scripted crew and mission/save behavior.
-- Keep tests deferred as requested. Future review should include the Stage 7 character gate and verify equipment, energy trace clarity and all drone cue states in both modes.
-- When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
-- Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
+Stage 10 checkpoint 2 — companion commands and movement. Keep testing deferred and playbook read-only.

@@ -20,6 +20,8 @@ Existing Meridian stewards can become curious, startled or settle back to calm. 
 
 ## Operation: Crimson Dawn
 
+Press **C** between radio lines for optional crew guidance during play. Enable subtitles to read replies. No requests during films or puzzles.
+
 Choose a difficulty and **Start mission**. Wren joins Vale, Lumen, Rook and Sable to recover the city’s lost sunrise. Meet Vale by Meridian’s glass doors, follow the diamond markers into the atrium and match the Prism row with number keys 1–4. In the light engine, press each dial’s number to turn its arrow clockwise. All arrows must point up. The timer starts when Prism is solved. Running out of time only costs the optional bonus.
 
 Descend the central stairs. Collect the four fragments, look for the optional letter marked with a star, then lift the core. Hold **F** to track an echo drone, hold the left mouse button to pulse, and press **R** to recharge. Clear the swarm and walk into the glowing circle in front of the gallery seal.
