@@ -1,11 +1,13 @@
 import {tiles,prismGame} from './prism.js'
 import {prism} from '../cast/roster.js'
+import {studyPanel} from '../ui/study.js'
 
-export function social(crowd,audio,onMode){
+export function social(crowd,audio,onMode,study){
  const panel=document.createElement('section')
  panel.id='social';panel.hidden=true;panel.setAttribute('role','dialog');document.body.append(panel)
  const puzzle=prismGame()
  let target=null,opened=false
+ const studyUI=study?studyPanel(panel,study,audio,close):null
  function scan(p,hud,yaw){
   const person=crowd.nearest(p,yaw)
   const r=Math.hypot(p.x-prism.x,p.z-prism.z,p.y)
@@ -16,7 +18,7 @@ export function social(crowd,audio,onMode){
   hud.prompt.textContent='[ E ]    '+(target==='prism'?'Play Prism':target.d.name+'    /    '+(mood[target.state]||target.d.role))
  }
  function close(paused=false){
-   opened=false;panel.hidden=true;panel.replaceChildren()
+   opened=false;panel.hidden=true;panel.replaceChildren();panel.removeAttribute('aria-label');panel.removeAttribute('aria-modal')
    document.body.classList.remove('conversation');target=null;onMode(false,paused)
  }
  function control(parent,text,action,cls=''){
@@ -71,7 +73,14 @@ export function social(crowd,audio,onMode){
   if(target==='prism')draw();else talk(target.d)
   return true
  }
+ function openStudy(){
+   if(!studyUI||!study.available||opened)return false
+   target='study';opened=true;onMode(true);audio.click()
+   document.body.classList.add('conversation');panel.hidden=false;studyUI.show()
+   return true
+ }
  function key(e){
+   if(target==='study'){studyUI.key(e);return}
    e.preventDefault()
    if(e.repeat)return
    const buttons=[...panel.querySelectorAll('button:not(:disabled)')]
@@ -83,5 +92,5 @@ export function social(crowd,audio,onMode){
    const dir=['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k)||k==='Tab'&&e.shiftKey?-1:1
    if(k.startsWith('Arrow')||['Tab','KeyW','KeyS','KeyA','KeyD'].includes(k))buttons[(i+dir+buttons.length)%buttons.length].focus()
  }
- return {scan,open,key,puzzle,get opened(){return opened},get speaker(){return opened&&target!=='prism'?target:null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
+ return {scan,open,openStudy,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
 }

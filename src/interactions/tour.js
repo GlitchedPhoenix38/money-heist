@@ -1,4 +1,5 @@
 import {discoveries} from './discoveries.js'
+import {sunriseStudy,studyNear,studyRequirement} from './sunriseStudy.js'
 
 export function tour(panels,audio){
  let open=false,fraction=0,index=0,near=null,message='',timer=0
@@ -10,16 +11,20 @@ export function tour(panels,audio){
    {point:[-5,-4.5,-35],action:'Inspect notes',message:'ARCHIVE     /     First issue banknotes',note:'first-series'},
    {point:[0,-4.5,-42],action:'Inspect seal',message:'The Meridian Seal     /     Founders’ collection',note:'meridian-seal'}
  ]
- const notes=discoveries()
+ const notes=discoveries(),study=sunriseStudy(()=>notes.view.count)
  // Existing door and exhibit/directory interactions always keep priority.
  function resolve(p){
    if(Math.abs(p.z)<2.75&&Math.abs(p.x)<2.6)return 'door'
    const spot=spots.find(({point:[x,y,z]})=>Math.hypot(x-p.x,y-p.y,z-p.z)<3.61)
    if(spot)return spot
    const extra=notes.nearest(p)
-   return extra?{action:extra.action,note:extra.id}:null
+   if(extra)return {action:extra.action,note:extra.id}
+   if(studyNear(p))return {study:true,action:study.available?
+     (study.state.completed?'Revisit Sunrise Study':'Open Sunrise Study'):
+     'Sunrise Study · '+studyRequirement+' field notes needed'}
+   return null
  }
- function reset(){open=false;fraction=index=timer=0;near=null;message='';notes.reset();move(0)}
+ function reset(){open=false;fraction=index=timer=0;near=null;message='';notes.reset();study.reset();move(0)}
  function move(dt){
   fraction=Math.max(0,Math.min(1,fraction+dt*(open?1.58:-1.58)))
   for(let {s,g,c} of panels){
@@ -48,6 +53,9 @@ export function tour(panels,audio){
   if(near==='door'){
     if(open&&Math.abs(p.z)<.71){message='Step clear of the doors';timer=1;return}
     open=!open;audio.door()
+  }else if(near?.study){
+    if(study.available){message='';timer=0;return 'study'}
+    message='Record '+studyRequirement+' field notes to begin the optional study.';timer=3;audio.click()
   }else if(near){
     if(near.message){message=near.message;timer=3}
     else{message='';timer=0}
@@ -56,5 +64,5 @@ export function tour(panels,audio){
     if(near===spots[2])index=4
   }
  }
- return {update,reset,interact,notes:notes.view,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
+ return {update,reset,interact,notes:notes.view,study,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
 }

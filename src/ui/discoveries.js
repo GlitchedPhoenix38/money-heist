@@ -1,10 +1,12 @@
+import {studyRequirement} from '../interactions/sunriseStudy.js'
+
 // The notebook is a compact extension of the existing objective block.
 // Only update live text on actual changes, not on every simulation tick.
 export function discoveryHUD(root){
  const count=root.querySelector('#fieldNotesCount'),detail=root.querySelector('#fieldNoteDetail')
- const title=root.querySelector('#fieldNoteTitle'),body=root.querySelector('#fieldNoteText')
- let lastCount='',lastEntry=null
- return {update(view){
+ const title=root.querySelector('#fieldNoteTitle'),body=root.querySelector('#fieldNoteText'),studyStatus=root.querySelector('#studyStatus')
+ let lastCount='',lastEntry=null,lastStudy=''
+ return {update(view,study){
    if(!view){
      if(!root.hidden)root.hidden=true
      if(!detail.hidden)detail.hidden=true
@@ -17,6 +19,10 @@ export function discoveryHUD(root){
      count.textContent=label;lastCount=label
      root.dataset.complete=String(view.count===view.total)
    }
+   const studyLabel=study?.state.completed?'Sunrise Study · Complete':
+     study?.available?'Sunrise Study · Gold Gallery':'Sunrise Study · '+studyRequirement+' notes required'
+   if(lastStudy!==studyLabel){studyStatus.textContent=studyLabel;lastStudy=studyLabel}
+   studyStatus.hidden=!study
    if(view.entry!==lastEntry){
      lastEntry=view.entry
      detail.hidden=!lastEntry

@@ -16,6 +16,8 @@ Existing Meridian stewards can become curious, startled or settle back to calm. 
 
 **Field notes:** in free exploration, inspect six original landmarks and gallery exhibits with **E** when prompted. The objective panel shows the unique notes recorded in this exploration session. Reinspect a landmark to reread its note. These observations are optional and do not affect mission progress or saved scores; restarting exploration clears them.
 
+**Sunrise Study:** record any three field notes, then find the optional amber study ring in the Gold Gallery. Press **E** to open the nine-tile mosaic. Select neighboring pieces to swap them and match the reference. Use mouse or number keys 1–9, arrows/Tab to focus, Enter/E/Space to select, R to reset and Escape to exit. No penalty or mission reward; study progress resets with free exploration.
+
 ## Operation: Crimson Dawn
 
 Choose a difficulty and **Start mission**. Wren joins Vale, Lumen, Rook and Sable to recover the city’s lost sunrise. Meet Vale by Meridian’s glass doors, follow the diamond markers into the atrium and match the Prism row with number keys 1–4. In the light engine, press each dial’s number to turn its arrow clockwise. All arrows must point up. The timer starts when Prism is solved. Running out of time only costs the optional bonus.

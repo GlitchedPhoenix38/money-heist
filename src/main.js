@@ -22,6 +22,7 @@ import {sound} from './audio/sound.js'
 import {menu,$} from './ui/menu.js'
 import {awarenessHUD} from './ui/awareness.js'
 import {discoveryHUD} from './ui/discoveries.js'
+import {studyMarker} from './rendering/studyMarker.js'
 import {tour} from './interactions/tour.js'
 import {platform} from './platform/index.js'
 function fail(e){
@@ -69,12 +70,12 @@ async function init(){
    v.renderer.shadowMap.needsUpdate=true;acc=0
  }
  const explore=tour(panels,audio),keys=new Set(),hud={place:$('#place'),goal:$('#goal'),prompt:$('#prompt')}
- const attentionHUD=awarenessHUD($('#awareness')),notebookHUD=discoveryHUD($('#fieldNotes'))
+ const attentionHUD=awarenessHUD($('#awareness')),notebookHUD=discoveryHUD($('#fieldNotes')),studyCue=studyMarker(v.scene)
  let elapsed=0,visible=0
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
  function lock(){if(operation.modal)return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function change(page,back){
-  keys.clear();attentionHUD.update(null);notebookHUD.update(null)
+  keys.clear();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection')cast.direct(true)
   if(page==='Training')v.prepareHall(hall)
@@ -101,7 +102,7 @@ async function init(){
    state='Dialogue';document.exitPointerLock?.()
   }else if(paused)ui.show('Paused')
   else{state='Game';lock()}
- })
+ },explore.study)
  await progress(90,'Opening the dream archive')
  const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,lock,show:page=>ui.show(page)})
  const ui=menu(cfg,change,audio,k=>{
@@ -126,7 +127,9 @@ async function init(){
       if(e.code==='KeyQ'){camera.swap();sim.swap=Math.max(.29,sim.swap)}
       if(e.code==='KeyR')sim.recharge()
       if(/^Digit[123]$/.test(e.code))sim.select(+e.code[5]-1)
-    }else if(!operation.active&&e.code==='KeyE'&&!chat.open())explore.interact(hero.p)
+    }else if(!operation.active&&e.code==='KeyE'&&!chat.open()){
+      if(explore.interact(hero.p)==='study')chat.openStudy()
+    }
    }
  })
  addEventListener('keyup',e=>{if(e.code!=='Space')keys.delete(e.code)})
@@ -151,7 +154,7 @@ async function init(){
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();fail(new Error('Graphics context lost'))})
  addEventListener('pagehide',e=>{
   if(e.persisted)return
-  cast.dispose();phys.dispose();audio.dispose();v.dispose()
+  studyCue.dispose();cast.dispose();phys.dispose();audio.dispose();v.dispose()
  },{once:true})
  await progress(91,'Preparing shaders')
  ui.show('Home')
@@ -204,7 +207,8 @@ async function init(){
   if(sim.active)visible=0
   const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
   attentionHUD.update(freeExplore?cast.attention():null)
-  notebookHUD.update(freeExplore?explore.notes:null)
+  notebookHUD.update(freeExplore?explore.notes:null,explore.study)
+  studyCue.update(freeExplore&&explore.study.available&&hero.p.y<-3.8&&hero.p.z<-26&&hero.p.z>-44,explore.study.state.completed)
   audio.update(dt,sim.active||hero.p.z<0,visible,sim.active,missionOn?state==='Mission completed'?'finale':state==='Mission failed'?'failed':operation.music:'')
   v.render(front,t,missionOn?operation.subject:hero,dt,sim.active&&!missionOn,missionOn?operation.phase:-1,state==='Mission selection',sim.active)
   if(location.search.includes('benchmark')){

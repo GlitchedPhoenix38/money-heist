@@ -55,6 +55,10 @@ The first checkpoint is a non-punitive fictional social-awareness foundation. Ex
 
 Reward close inspection of Meridian's original art with six short observations: the square sun mosaic, exterior exhibition poster, atrium rings, gold ingots, first-issue banknotes and founders’ seal. Connect the sun/chevron motif across existing objects, without adding clues that alter Crimson Dawn or changing its story. The player inspects with the existing E action in free exploration. Notes are optional, unique within a tour session and readable again at the landmark. Display a quiet gold count and a brief note preview within the objective block, with text indicating completion. Keep existing doors, tour prompts, conversation and Prism priority, and all mission/save/scoring behavior. No new art assets or real-world security detail; reachability and visual layout remain unverified.
 
+### Sunrise Study
+
+The fictional gallery hosts an optional nine-tile sunrise artwork restoration after any three field notes are recorded. Pair neighboring tiles to reconstruct the reference, rather than repeat the existing Prism or rotate the mission's light engine. Original dark enamel, brass rays, distant skyline and river imagery echo Meridian’s architectural motifs; use a restrained gallery floor ring and the existing field-note HUD for access. The study uses the existing dialogue freeze and input conventions, no timer or penalties, and no effect on mission completion, access, health, points or persistent saves. Progress and completion last only for the exploration session. The art and layout are not yet inspected in-game.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

@@ -1,7 +1,14 @@
 # Project status — The Grand Heist
 
-- **2026-12-24 · Stage 9 stealth/exploration, checkpoint 2 (optional field notes).** Owner approved implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware and Stage 6–9 in-game verification remain deferred.
-- **Git:** verified master baseline `92aace0f063f9a5dea4c54ec92e5f26988534fb1` (Stage 9 checkpoint 1). This document accompanies the authorized Stage 9 checkpoint 2 commit. Verify the current head before starting the next task.
+- **2026-12-24 · Stage 9 stealth/exploration, checkpoint 3 (Sunrise Study).** Owner approved implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware and Stage 6–9 in-game verification remain deferred.
+- **Git:** verified master baseline `c1a9ee0420ebf2f852c4d6e256023a6cdda96ca1` (Stage 9 checkpoint 2). This document accompanies the authorized Stage 9 checkpoint 3 commit. Verify the current head before starting the next task.
+
+## Stage 9 — optional fictional Sunrise Study (checkpoint 3)
+
+- Added [Sunrise Study](src/interactions/sunriseStudy.js), a nine-piece art mosaic restoration challenge. A deterministic scramble is constructed from adjacent swaps, so reversing those moves can restore the original. Select two neighboring tiles to swap, compare with the reference, count swaps, reset without penalty, and record one session-only completion. No time limit, score, mission prerequisite, health or save changes. Completing any three of the six field notes makes the independent study available.
+- [Study panel](src/ui/study.js) generates an original Art Deco sunrise/skyline/river canvas locally and uses nine visual crops, a full reference, accessible position labels, selection/focus feedback, mouse and modal keyboard controls (including numbers 1–9 and R). Reuses the existing social dialogue lifecycle: E opens when eligible, Tab/arrows move focus, Enter/E/Space select, Escape exits, blur pauses, exploration and awareness freeze during the modal. The original dialogue and Prism stay distinct; leaving mid-study retains board state until tour reset. No new music or external assets. A [quiet floor ring](src/rendering/studyMarker.js) and field-note status cue identify the optional study in the existing fictional gallery; ring has no collider and is hidden outside free exploration/gallery and while the modal is active.
+- Existing environmental note, tour, door, NPC and Prism priority preserved. Study eligibility, completion and puzzle state are reset by the existing tour reset, absent from the mission save and not serialized. No changes to Crimson Dawn's own puzzle logic, training, character assets, dependency list or controls outside the optional modal. No Blender generation needed for this procedural art/UI checkpoint.
+- **Verification:** reviewed current social/tour/main/mission/HUD source and focused changes; inspected the deterministic scramble definition and lifecycle by source review only. No tests, game build, rendered preview, performance measurement or deployment, at owner request. Verify reachability, note eligibility, marker appearance at all quality tiers, mouse and keyboard play, actual mosaic crop alignment, solve/reset/reopen, focus/blur/pointer lock and pause behavior, awareness freeze, HUD legibility, and no regression in original Prism, free tour, Training or Crimson Dawn. This completes bounded Stage 9 source implementation, not verified stealth/exploration acceptance.
 
 ## Stage 9 — optional environmental discoveries and feedback (checkpoint 2)
 
@@ -91,7 +98,7 @@
 
 ## Resume here
 
-- **Next proposed task:** Stage 9 checkpoint 3, a bounded fictional dream-archive exploration challenge using original abstract puzzles and the existing awareness/field-note foundations. Keep it optional and independent of existing mission progression; confirm scope and model/effort before implementation. Hardware verification remains deferred.
+- **Next proposed task:** Stage 10 checkpoint 1, a bounded fictional crew coordination foundation. Review the existing crew roster, scripted companion, movement and mission state systems before agreeing scope; recommend an appropriate coding/reasoning model and effort and wait for owner confirmation. Preserve current scripted crew and mission/save behavior.
 - Keep tests deferred as requested. Future review should include the Stage 7 character gate and verify equipment, energy trace clarity and all drone cue states in both modes.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
