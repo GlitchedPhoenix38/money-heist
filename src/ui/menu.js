@@ -84,6 +84,9 @@ export function menu(cfg,change,audio,apply,sim,mission){
      }
      el.onchange()
      button('Start mission',()=>mission.begin(cfg.missionLevel),true)
+     const hint=document.createElement('small')
+     hint.textContent='Field assignments · Choose Free exploration from Home and press J.'
+     nav.append(hint)
      button('Cancel',()=>show('Home'))
      return
    }
@@ -117,8 +120,8 @@ export function menu(cfg,change,audio,apply,sim,mission){
    }
    if(page==='Settings'){nav.classList.add('settings');options()}
    if(page==='Controls')nav.classList.add('bindings')
-   if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Talk / interact','E'],['Choose / leave','ARROWS · ENTER · ESC'],['Prism reset','R'],['Aim','RIGHT MOUSE'],['Arcade attack','LEFT MOUSE'],['Recharge','R'],['Shoulder','Q'],['Equipment','1 · 2 · 3'],['Pause','ESC'],['Skip scene','SPACE'],['Focus on echo','HOLD F']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
-   if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Stage 04</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
+   if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Talk / interact','E'],['Field journal','J'],['Crew radio','H'],['Vale hold / follow','V'],['Choose / leave','ARROWS · ENTER · ESC'],['Prism reset','R'],['Aim','RIGHT MOUSE'],['Arcade attack','LEFT MOUSE'],['Recharge','R'],['Shoulder','Q'],['Equipment','1 · 2 · 3'],['Pause','ESC'],['Skip scene','SPACE'],['Focus on echo','HOLD F']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
+   if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Meridian Archive</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
    button('Back',()=>show(back))
  }
  return {show,back:()=>show(back)}

@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 16 — Control reference, journal navigation and readable guidance
+
+Add field assignments to the dossier and bindings. Journal keyboard selection skips locked entries and scrolls on short screens. Preserve original menu button labels. Verify keyboard focus, long subtitles and settings at narrow widths.
+
+Parent on master: e4b511aa06dcd7a5c1113dfb5064d9f50c1dec89. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 15 — Framing, shot transitions and reduced motion
 
 Give the opening a slow push, hold the crew portraits, pull back for the skyline. Respect reduced motion with fixed compositions and immediate camera return. Preserve authored duration, captions and skip. Restore C crouch by moving radio to H. Check first-frame skips, FOV, clipping and final skyline in play.
@@ -137,4 +143,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 16 — mission controls and journal navigation. Keep testing deferred and playbook read-only.
+Stage 17 — audio lifecycle only pending audio policy. Keep testing deferred and playbook read-only.

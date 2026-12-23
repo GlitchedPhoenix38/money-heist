@@ -3,3 +3,11 @@
 #social .fieldBook .answers{display:grid;gap:.5rem}
 #social .fieldBook button{height:auto;white-space:normal;text-align:left;padding:.75rem}
 #social .fieldBook button:focus-visible{outline:2px solid #ffe0aa;outline-offset:-3px}
+#social .fieldBook button:disabled{color:#acadb0;cursor:default}
+#social .fieldBook p{font-size:clamp(14px,1.9vh,18px);line-height:1.45;white-space:normal}
+#social .fieldBook button{font-size:clamp(14px,1.85vh,18px);line-height:1.3}
+@media(max-height:540px){
+ #social .fieldBook{padding:1rem;max-height:82vh}
+ #social .fieldBook h2{font-size:20px}
+ #social .fieldBook button{padding:.46rem}
+}

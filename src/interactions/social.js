@@ -38,7 +38,7 @@ export function social(crowd,audio,onMode,study){
    if(response)control(list,'Continue',()=>talk(d))
    else choices.forEach(([q,a],i)=>control(list,(i+1)+'   '+q,()=>talk(d,a)))
    control(list,'Leave',()=>close(),'leave')
-   list.firstChild.focus()
+   list.querySelector('button:not(:disabled)').focus()
  }
  function draw(focus=0){
    panel.innerHTML='<div class="prism"><small>THE LANTERN   /   TABLE GAME</small><h2>PRISM</h2><div class="levels"></div><p aria-live="polite"></p><div class="sequence"></div><div class="tiles"></div><div class="commands"></div></div>'
@@ -126,6 +126,7 @@ export function social(crowd,audio,onMode,study){
    if(k==='Escape'){close();return}
    if(['KeyE','Enter','Space'].includes(k)){buttons[Math.max(i,0)]?.click();return}
    if(k==='KeyR'&&target==='prism'){puzzle.reset();draw();return}
+   if(target==='journal'&&/^Digit[1-9]$/.test(k)){buttons[Number(k.at(-1))-1]?.click();return}
    if(k.startsWith('Digit')){panel.querySelectorAll(target==='prism'?'.tiles button':'.answers button')[Number(k.slice(-1))-1]?.click();return}
    const dir=['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k)||k==='Tab'&&e.shiftKey?-1:1
    if(k.startsWith('Arrow')||['Tab','KeyW','KeyS','KeyA','KeyD'].includes(k))buttons[(i+dir+buttons.length)%buttons.length].focus()
