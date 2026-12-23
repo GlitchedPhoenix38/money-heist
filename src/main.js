@@ -20,6 +20,7 @@ import {bank} from './environment/bank.js'
 import {follow} from './camera/follow.js'
 import {sound} from './audio/sound.js'
 import {menu,$} from './ui/menu.js'
+import {awarenessHUD} from './ui/awareness.js'
 import {tour} from './interactions/tour.js'
 import {platform} from './platform/index.js'
 function fail(e){
@@ -67,11 +68,12 @@ async function init(){
    v.renderer.shadowMap.needsUpdate=true;acc=0
  }
  const explore=tour(panels,audio),keys=new Set(),hud={place:$('#place'),goal:$('#goal'),prompt:$('#prompt')}
+ const attentionHUD=awarenessHUD($('#awareness'))
  let elapsed=0,visible=0
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
  function lock(){if(operation.modal)return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function change(page,back){
-  keys.clear()
+  keys.clear();attentionHUD.update(null)
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection')cast.direct(true)
   if(page==='Training')v.prepareHall(hall)
@@ -196,9 +198,10 @@ async function init(){
   }
   if(!sim.active&&(front||state==='Game')){
     elapsed+=dt;atmosphere(elapsed,missionOn?operation.subject.p:hero.p,missionOn)
-    visible=cast.update(dt,hero,front,v.camera)
+    visible=cast.update(dt,hero,front,v.camera,state==='Game'&&!missionOn&&!operation.modal)
   }
   if(sim.active)visible=0
+  attentionHUD.update(state==='Game'&&!missionOn&&!sim.active&&!operation.modal?cast.attention():null)
   audio.update(dt,sim.active||hero.p.z<0,visible,sim.active,missionOn?state==='Mission completed'?'finale':state==='Mission failed'?'failed':operation.music:'')
   v.render(front,t,missionOn?operation.subject:hero,dt,sim.active&&!missionOn,missionOn?operation.phase:-1,state==='Mission selection',sim.active)
   if(location.search.includes('benchmark')){

@@ -47,6 +47,10 @@ Refine Halo with three compact ceramic pods and a cyan jewel, Ripple with six co
 
 Scout turns more responsively, Standard uses a measured orbit and Heavy changes course more deliberately. Preserve the existing simulation sizes, speed presets, charge and recovery timings, and red charging cues. Drones ease toward a neutral bank while preparing or recovering; the direction of lean follows actual lateral movement. Prefer coherent movement around the Foundry's original barriers and use the authored gallery boundary; preserve the existing separation buffers and permit an already-overlapping drone to move clear. No additional moves, attacks, weapons, difficulty levels or mission content in this pass. Effective difficulty, route behavior and visual transitions require in-game review.
 
+## Stage 9 stealth and exploration direction
+
+The first checkpoint is a non-punitive fictional social-awareness foundation. Existing Meridian stewards react to the previously authored theatrical cues; use calm, curious, startled and settling as readable states, with a restrained amber, rose and muted teal indicator attached to the exploration objective. Text carries state meaning independently of color, and the HUD is absent when no reaction is active. Preserve the original prompt and character gestures, avoid camera shake or extra sound, and keep awareness separate from mission completion, combat, route access, health, scoring and persistent saves. Future optional exploration interactions should relate to the dream-archive fiction, without modeling real-world security procedures. In-game validation is deferred.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

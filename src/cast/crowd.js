@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {roster} from './roster.js'
 import {wardrobe,portrait} from './wardrobe.js'
+import {createAwareness} from './awareness.js'
 
 export async function crowd(v,wren,phys,shadow,cfg){
  const factory=await wardrobe(wren),people=roster(),active=new Map()
@@ -15,7 +16,8 @@ export async function crowd(v,wren,phys,shadow,cfg){
    group.add(actor.root,blob);v.scene.add(group)
    const c=phys.addNPC(p,d.action==='sit'||d.action==='work')
    active.set(d.id,{d,p,group,c,actor,next:1,direction:1,wait:d.crew?3+d.seed:Math.random()*1.2,
-    state:'idle',speed:0,elapsed:0,alert:0,blocked:0,animTime:0,travel:0,poseTravel:0})
+    state:'idle',speed:0,elapsed:0,alert:0,blocked:0,animTime:0,travel:0,poseTravel:0,
+    awareness:d.kind==='guard'?createAwareness():null})
  }
  function despawn(id){
   const a=active.get(id);if(!a)return
@@ -75,15 +77,12 @@ export async function crowd(v,wren,phys,shadow,cfg){
    let yaw=d.yaw
    a.state=d.action;a.speed=0
    a.wait-=dt
-   if(d.kind==='guard'){
-     // A theatrical reaction to a nearby jump, unrelated to any real procedure.
-     a.alert=Math.max(0,a.alert-dt)
-     if(range<3&&!hero.ground)a.alert=3
-     if(a.alert>0||range<2.5){
-      a.state=a.alert>1.7?'alert':a.alert>0?'returning':'curious'
-      yaw=Math.atan2(hero.p.x-p.x,hero.p.z-p.z)
-      a.wait=.4
-     }
+   if(a.awareness&&a.awareness.state!=='calm'){
+     // Preserve the original in-world look/settle gesture. Awareness itself
+     // advances independently of the crowd's distance/animation cadence.
+     a.state=a.awareness.state
+     yaw=Math.atan2(hero.p.x-p.x,hero.p.z-p.z)
+     a.wait=.4
    }
    if(a.wait<=0&&d.path.length>1){
     const [tx,tz]=d.path[a.next],dist=Math.hypot(tx-p.x,tz-p.z)
@@ -112,13 +111,21 @@ export async function crowd(v,wren,phys,shadow,cfg){
    const delta=yaw-group.rotation.y
    group.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-6*dt))
  }
- function update(dt,hero,menu,cam){
+ function update(dt,hero,menu,cam,awarenessEnabled=!menu&&!scripted){
    cam.updateMatrixWorld()
    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
    let visible=0
    for(const a of active.values()){
     const dist=a.p.distanceTo(hero.p)
     const sameFloor=a.p.y<0?hero.p.z<-13:hero.p.y>-4.1||hero.p.z>-30
+    if(a.awareness){
+      // Only the existing fictional proximity and theatrical jump reactions.
+      // No new detection ranges, patrol logic, locked routes or penalties.
+      if(!awarenessEnabled||scripted||menu)a.awareness.reset()
+      else a.awareness.update(dt,sameFloor&&dist<3&&!hero.ground?'startled':
+        sameFloor&&dist<2.5?'curious':'none')
+      a.alert=a.awareness.hold
+    }
     a.elapsed+=dt
     if(sameFloor&&dist<41&&a.elapsed>=(dist>22?.11:1/40)){
       ;(scripted?companion:simulate)(a,Math.min(.13,a.elapsed),hero);a.elapsed=0
@@ -145,6 +152,18 @@ export async function crowd(v,wren,phys,shadow,cfg){
    }
    return visible
  }
+ // Select one existing steward reaction for the compact free-explore HUD;
+ // ignore visibility/frustum so UI and simulation share the same state.
+ function attention(){
+   let best=null
+   for(const a of active.values()){
+     const r=a.awareness
+     if(r&&r.state!=='calm'&&(!best||r.value>best.value)){
+       best={name:a.d.name,state:r.state,value:r.value}
+     }
+   }
+   return best
+ }
  function nearest(p,yaw){
    let range=Infinity,best=null
    for(const a of active.values()){
@@ -167,6 +186,6 @@ export async function crowd(v,wren,phys,shadow,cfg){
    a.actor.face.update(dt,a.speechTime>0?'speaking':'listening')
  }
  configure()
- return {active,direct,speak,express,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
+ return {active,direct,speak,express,attention,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
   dispose(){for(const id of active.keys())despawn(id);ground.dispose();factory.dispose()}}
 }

@@ -1,7 +1,14 @@
 # Project status — The Grand Heist
 
-- **2026-12-24 · Stage 8 combat overhaul, checkpoint 3 (drone navigation and movement behavior).** Owner approved implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware and Stage 6–8 in-game verification remain deferred.
-- **Git:** verified master baseline `744f871116aaed4c2b5a3d8daed73fc6dfea140a` (Stage 8 checkpoint 2). This document accompanies the authorized Stage 8 checkpoint 3 commit. Verify the current head before starting the next task.
+- **2026-12-24 · Stage 9 stealth/exploration, checkpoint 1 (fictional awareness foundation).** Owner approved implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6–9 in-game verification remain deferred.
+- **Git:** verified master baseline `52ece34522fda28a4e79956dff4126ad45d9f3a0` (Stage 8 checkpoint 3). This document accompanies the authorized Stage 9 checkpoint 1 commit. Verify the current head before starting the next task.
+
+## Stage 9 — fictional awareness foundation (checkpoint 1)
+
+- Added [awareness state controller](src/cast/awareness.js), with calm, curious, startled (existing `alert`), and settling (existing `returning`) states plus a bounded normalized reaction value. It uses only the original free-exploration steward proximity and theatrical jump cues, holds the existing startle/settling interval, and builds/clears curiosity gradually. It does not model real security procedures, introduce new patrol patterns, surveillance, or punish the player.
+- [Crowd integration](src/cast/crowd.js) advances the two existing steward reactions separately from the character render/pose cadence. Existing route, look, social prompt and facial-expression interfaces remain; the gradual settling can briefly extend a steward's idle/look gesture. Awareness is ephemeral, resets with crowd restart/respawn or non-exploration mode, and does not advance during pause or dialogue. Scripted crew in Crimson Dawn and Foundry drones are untouched.
+- [Exploration HUD](src/ui/awareness.js) displays only the strongest active reaction inside the existing objective panel, with the steward name, textual state and a compact accessible meter. Hidden when calm, paused, in dialogue, training, a mission or menu. Retains original health/stamina native meter order, existing prompts and objective text. No new input, penalties, blocked doors, saves, audio, dependencies, models or Blender changes.
+- **Verification:** source-reviewed existing player/crowd/tour, mission and menu lifecycle, the historical living-test expectations (not executed), HUD structure/style and focused diff. No tests, game build, runtime render, deployment or profiling by owner request. Verify legibility at normal/narrow/low-quality settings, startle/curiosity/settling transitions, pause/dialogue freezing, crowd-density and restart/reset behavior, and no HUD bleed or regression in Training or Crimson Dawn. This is a non-punitive game-state foundation, not a complete stealth challenge.
 
 ## Stage 8 — drone navigation and movement behavior (checkpoint 3)
 
@@ -77,7 +84,7 @@
 
 ## Resume here
 
-- **Next proposed task:** Stage 9 checkpoint 1, bounded stealth/exploration foundation. Inspect the existing exploration, visibility, mission and crowd systems before agreeing scope. Recommend a capable coding/reasoning model at High effort for cross-system state design; wait for owner confirmation. Preserve existing exploration and missions; no balance or hardware verification bypass.
+- **Next proposed task:** Stage 9 checkpoint 2, optional fictional exploration discoveries and clearer environmental interaction feedback without changing mission prerequisites or adding real-world security/evasion mechanics. Confirm exact scope, recommend the lowest suitable model/effort and wait for owner approval.
 - Keep tests deferred as requested. Future review should include the Stage 7 character gate and verify equipment, energy trace clarity and all drone cue states in both modes.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
