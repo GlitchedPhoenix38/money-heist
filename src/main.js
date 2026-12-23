@@ -63,7 +63,9 @@ async function init(){
  const kit=await gear(actor.root,cfg),fx=effects(battle,cfg)
  const sim=combat(phys,foundry.blocks,(type,a,b,visual)=>{fx.event(type,a,b,sim,visual);audio.event(type,sim)})
  const drawBots=drones(battle,sim,b.m,cfg),board=dashboard(sim,phys)
+ let survival=false,wave=1
  function train(on){
+   sim.survivalWave=survival&&on?wave:0
    fx.reset();battle.visible=on
    if(on){sim.start(cfg);fx.spawn(sim.bots)}
    else sim.stop()
@@ -81,9 +83,12 @@ async function init(){
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection')cast.direct(true)
   if(page==='Training')v.prepareHall(hall)
-  if(page==='Train'){train(true);return}
+  if(page==='Train'||page==='Survival'){
+    survival=page==='Survival';wave=1;train(true);return
+  }
   if(page==='Home'||page==='Reset'){
-    if(page==='Home')operation.reset()
+    wave=1
+    if(page==='Home'){survival=false;operation.reset()}
     train(page==='Reset'&&sim.active)
     if(!sim.active){explore.reset();cast.reset();chat.reset()}
   }
@@ -194,7 +199,14 @@ async function init(){
    if(action){
      if(!missionOn)foundry.update(sim.time)
      fx.update(dt,sim);drawBots(dt,hero);board.update(v.camera)
-     if(!missionOn&&sim.ending&&sim.fade>1.1)ui.show(sim.ending)
+     if(!missionOn&&sim.ending&&sim.fade>1.1){
+       if(survival&&sim.hp>0&&wave<3){
+         const {hp,score,time}=sim
+         wave++;keys.clear();train(true)
+         Object.assign(sim,{hp,score,time})
+       }else ui.show(sim.ending)
+     }
+     if(!missionOn&&survival)sim.survivalWave=wave
    }else{
      camera.update(dt,hero,null,cfg)
      if(!missionOn){

@@ -114,3 +114,5 @@ Cinematics follow the system reduced-motion preference when a scene starts. Spac
 **Meridian relay** — In J select the relay and inspect the square mosaic to start. Visit the print room, tram shelter, atrium rings and gallery seal in sequence. The simulation clock pauses outside active exploration. Best time lasts until reload. Choose Free tour to leave the relay.
 
 Experimental touch controls appear in landscape on coarse-pointer devices. Drag the scene to look. Use Book to access field assignments. Device compatibility is unverified.
+
+**Foundry survival** — Select Survival in Training to play three waves on one health pool. Equipment refills at the start of each wave. A restart begins at wave one.

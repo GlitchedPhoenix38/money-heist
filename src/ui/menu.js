@@ -111,10 +111,11 @@ export function menu(cfg,change,audio,apply,sim,mission){
    if(page==='Training'){
      briefing(nav,cfg,apply)
      button('Start training',()=>{change('Train');show('Game')},true)
+     button('Survival · 3 waves',()=>{change('Survival');show('Game')})
    }
    if(page===sim.ending&&!mission.active){
-     nav.innerHTML='<small>FOUNDRY &nbsp; / &nbsp; '+sim.level.name+'</small><p>'+sim.score+' PTS &nbsp; / &nbsp; '+clock(sim.time)+' &nbsp; / &nbsp; '+sim.remaining+' drones left</p>'
-     button('Restart',()=>{change('Train');show('Game')},true)
+     nav.innerHTML='<small>FOUNDRY &nbsp; / &nbsp; '+sim.level.name+(sim.survivalWave?' · Wave '+sim.survivalWave+'/3':'')+'</small><p>'+sim.score+' PTS &nbsp; / &nbsp; '+clock(sim.time)+' &nbsp; / &nbsp; '+sim.remaining+' drones left</p>'
+     button('Restart',()=>{change(sim.survivalWave?'Survival':'Train');show('Game')},true)
      button('Main menu',()=>show('Home'))
      return
    }
