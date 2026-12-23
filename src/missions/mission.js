@@ -186,7 +186,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    document.body.classList.toggle('solving',puzzle.open)
  }
  return {run,reset,begin,update,key,aim,renderMode,
-   get active(){return active},get modal(){return film.active||puzzle.open},
+   get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},
    get phase(){return cinema==='briefing'?0:run.data?.phase??0},
    get subject(){return viewpoint||hero},
    get score(){return run.stats()},

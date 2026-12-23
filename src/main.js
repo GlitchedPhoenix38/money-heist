@@ -1,3 +1,4 @@
+import {touchControls} from './ui/touch.js'
 import './ui/fieldBook.css'
 import {meridian} from './environment/meridian.js'
 import './ui/social.css'
@@ -74,7 +75,7 @@ async function init(){
  const attentionHUD=awarenessHUD($('#awareness')),notebookHUD=discoveryHUD($('#fieldNotes')),studyCue=studyMarker(v.scene)
  let elapsed=0,visible=0
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
- function lock(){if(operation.modal)return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
+ function lock(){if(operation.modal||matchMedia('(pointer: coarse)').matches)return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function change(page,back){
   keys.clear();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
@@ -138,6 +139,10 @@ async function init(){
    }
  })
  addEventListener('keyup',e=>{if(e.code!=='Space')keys.delete(e.code)})
+ const touch=touchControls(canvas,
+   (dx,dy)=>{if(state==='Game'&&!operation.modal)camera.look(dx,dy,cfg.mouse*(sim.aim?cfg.aimSpeed:1))},
+   down=>{sim.trigger=down;if(down)sim.tap=!sim.charge&&!sim.swap},
+   down=>{sim.aim=down})
  canvas.oncontextmenu=e=>e.preventDefault()
  canvas.onmousedown=e=>{
    if(state!=='Game'||!sim.active||sim.ending)return
@@ -210,6 +215,7 @@ async function init(){
     visible=cast.update(dt,hero,front,v.camera,state==='Game'&&!missionOn&&!operation.modal)
   }
   if(sim.active)visible=0
+  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?'combat':missionOn?'mission':'tour')
   const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
   attentionHUD.update(freeExplore?cast.attention():null)
   notebookHUD.update(freeExplore?explore.notes:null,explore.study)

@@ -112,3 +112,5 @@ The missing print leads into The last tram and First issue. Follow the bank’s 
 Cinematics follow the system reduced-motion preference when a scene starts. Space or Enter skips the current sequence.
 
 **Meridian relay** — In J select the relay and inspect the square mosaic to start. Visit the print room, tram shelter, atrium rings and gallery seal in sequence. The simulation clock pauses outside active exploration. Best time lasts until reload. Choose Free tour to leave the relay.
+
+Experimental touch controls appear in landscape on coarse-pointer devices. Drag the scene to look. Use Book to access field assignments. Device compatibility is unverified.

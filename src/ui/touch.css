@@ -1,0 +1,8 @@
+#touchPad{position:fixed;inset:auto max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#touchPad>div{display:grid;grid-template-columns:repeat(3,clamp(46px,8vw,68px));gap:4px;pointer-events:auto}
+#touchPad button{height:clamp(44px,11vh,62px);font:600 13px system-ui;color:#fff4da;background:#101622cf;border:1px solid #debc7e88;touch-action:none;padding:0}
+#touchPad button:active{background:#80401e}
+@media(any-pointer:coarse) and (orientation:landscape){
+ body.play>canvas{touch-action:none}
+ #social .fieldBook{overscroll-behavior:contain}
+}
