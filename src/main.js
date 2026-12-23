@@ -94,7 +94,7 @@ async function init(){
   }
   if(page==='Reset')return
   state=page;front=back==='Home'&&page!=='Game'&&!sim.active&&!operation.active
-  platform.playing(page==='Game')
+  if(page!=='Game')platform.playing(false)
   if(page==='Game'){
    if(back==='Home'&&!operation.active)hero.rig.rotation.y=Math.PI
    audio.start();lock()
@@ -106,7 +106,7 @@ async function init(){
  const chat=social(cast,audio,(open,paused)=>{
   keys.clear()
   if(open){
-   state='Dialogue';document.exitPointerLock?.()
+   platform.playing(false);state='Dialogue';document.exitPointerLock?.()
   }else if(paused)ui.show('Paused')
   else{state='Game';lock()}
  },explore.study)
@@ -169,6 +169,7 @@ async function init(){
  addEventListener('resize',v.resize)
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();fail(new Error('Graphics context lost'))})
  addEventListener('pagehide',e=>{
+  platform.playing(false)
   if(e.persisted)return
   studyCue.dispose();cast.dispose();phys.dispose();audio.dispose();v.dispose()
  },{once:true})
@@ -228,6 +229,7 @@ async function init(){
     visible=cast.update(dt,hero,front,v.camera,state==='Game'&&!missionOn&&!operation.modal)
   }
   if(sim.active)visible=0
+  platform.playing(state==='Game'&&!operation.modal&&(!sim.active||!sim.ending))
   touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?'combat':missionOn?'mission':'tour')
   const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
   attentionHUD.update(freeExplore?cast.attention():null)

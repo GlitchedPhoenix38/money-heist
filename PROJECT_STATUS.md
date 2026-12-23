@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 23 preparation — Standalone lifecycle events
+
+Expose deduplicated ready, gameplay and pause events within the document. Suppress play during dialogue, scenes, puzzles, hidden pages and menus. No portal, network traffic, publisher SDK, ad integration or deployment. Verify host event order when authorized.
+
+Parent on master: 7a89f558981db0346347b72911ab3f7518551758. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 22 preparation — Small screens and pointer recovery
 
 Make short menus scrollable, wrap field objectives, handle pointer cancellation and suppress duplicate look from touch-generated mouse events. No device validation, user feedback or beta acceptance yet.
@@ -185,4 +191,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 23 — standalone host lifecycle only. Portal selection and SDK approval remain open. Keep testing deferred and playbook read-only.
+Stage 24 — candidate archive safeguards only. Keep testing deferred and playbook read-only.

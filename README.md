@@ -116,3 +116,5 @@ Cinematics follow the system reduced-motion preference when a scene starts. Spac
 Experimental touch controls appear in landscape on coarse-pointer devices. Drag the scene to look. Use Book to access field assignments. Device compatibility is unverified.
 
 **Foundry survival** — Select Survival in Training to play three waves on one health pool. Equipment refills at the start of each wave. A restart begins at wave one.
+
+The standalone document emits `meridian:ready` after initialization and `meridian:play` / `meridian:pause` on gameplay transitions. No parent frame messages or publisher SDK are included.
