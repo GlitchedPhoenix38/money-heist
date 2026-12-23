@@ -12,7 +12,9 @@ Stage 4 is the latest recorded milestone. See [DEVELOPMENT_REPORT.md](DEVELOPMEN
 
 ## Current and proposed stages
 
-Stage 5 hardware verification is deferred by the owner. Stage 6 environment, Stage 7 character, Stage 8 fictional combat and Stage 9 exploration checkpoints are implemented in source and recorded in [project status](PROJECT_STATUS.md); in-game verification remains outstanding. Stage 10 and later remain proposed. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
+Stage 5 hardware verification is deferred by the owner. Stage 6 environment, Stage 7 character, Stage 8 fictional combat and Stage 9 exploration checkpoints are implemented in source and recorded in [project status](PROJECT_STATUS.md); in-game verification remains outstanding. Stages 10–20 have source checkpoints with partial scope. The field campaign uses exploration rather than the Crimson Dawn dossier. Crew support covers radio guidance and Vale escort control. The two street rooms extend Meridian. Archive stamps unlock story material. Audio changes cover mixing only. No claims of complete world expansion, full crew abilities, audio compliance, mobile compatibility or measured speedup.
+
+Stages 21–24 have preparation work only. The field regression script has not been run. Alpha, beta, hardware profiling, SDK integration, build verification and release remain open. No portal selected or deployed. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
 
 | Stage | Milestone | Outcome / acceptance direction |
 | --- | --- | --- |

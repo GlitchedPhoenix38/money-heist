@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 24 preparation — Validate candidate archive before replacement
+
+Packaging source checks both license notices, all six GLBs against public originals, ZIP integrity and development references before replacing a candidate. Historical Stage 4 archive stays separate. No archive generated, signed off or published.
+
+Parent on master: a4a0aff1d5526f21c9ddd46bef13484ce807beb4. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 23 preparation — Standalone lifecycle events
 
 Expose deduplicated ready, gameplay and pause events within the document. Suppress play during dialogue, scenes, puzzles, hidden pages and menus. No portal, network traffic, publisher SDK, ad integration or deployment. Verify host event order when authorized.
@@ -191,4 +197,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 24 — candidate archive safeguards only. Keep testing deferred and playbook read-only.
+Open work: hardware and gameplay verification from Stage 5 onward, visual and device review, crew ability depth, district expansion, progression balance, audio policy, profiling, alpha and beta evidence, selected portal and authorized SDK, production build and approved release. See ROADMAP.md. No further tests, builds or deployment under current restrictions. Keep testing deferred and playbook read-only.

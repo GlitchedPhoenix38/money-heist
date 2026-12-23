@@ -1,6 +1,6 @@
 # THE GRAND HEIST
 
-Stage 4 is a single-player Three.js and Rapier game for desktop WebGL 2 browsers. **Play mission** and **Mission selection** open the same dossier while Crimson Dawn is the only operation. **Free exploration** opens Meridian City. **Training facility** opens the Foundry.
+The Grand Heist is a single-player Three.js and Rapier game for desktop WebGL 2 browsers. **Play mission** and **Mission selection** open the same dossier while Crimson Dawn is the only operation. **Free exploration** opens Meridian City. **Training facility** opens the Foundry.
 
 ## AI development handoff
 
@@ -83,7 +83,7 @@ For the original tour, walk up to the glass doors, press E, and continue past re
 
 ## Build and host
 
-Double-click **Build Game.bat** to regenerate dist and, when Python is available, refresh **The Grand Heist - Stage 4 Web.zip**. The Stage 3 ZIP is beside the Stage 4 ZIP. Stage 1 and 2 backups are in the parent directory. Upload the archive contents with index.html at the hosting root or any subdirectory. Use an HTTP or HTTPS static server with JavaScript module MIME types. In an iframe permit scripts, pointer lock and fullscreen as appropriate. No tools or local server are needed by players accessing hosted files.
+Double-click **Build Game.bat** to regenerate dist and, when Python is available, refresh **The Grand Heist - Web Candidate.zip**. The packager checks the license notices and model files before replacing the previous candidate. A candidate still needs runtime review and release approval. Upload the archive contents with index.html at the hosting root or any subdirectory. Use an HTTP or HTTPS static server with JavaScript module MIME types. In an iframe permit scripts, pointer lock and fullscreen as appropriate. No tools or local server are needed by players accessing hosted files.
 
 ## Sources
 
