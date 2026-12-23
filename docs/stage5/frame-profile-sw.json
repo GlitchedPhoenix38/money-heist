@@ -1,0 +1,372 @@
+{
+  "chrome": "158.0.8127.0",
+  "viewport": {
+    "width": 640,
+    "height": 440
+  },
+  "durationMs": 4000,
+  "errors": [],
+  "scenes": {
+    "menu": {
+      "samples": 28,
+      "elapsedMs": 4086,
+      "resolution": [
+        416,
+        286
+      ],
+      "quality": 0,
+      "gapMs": {
+        "median": 15.7,
+        "p95": 668.8,
+        "max": 1319.1
+      },
+      "renderCpuMs": {
+        "median": 7,
+        "p95": 16.7,
+        "max": 17.5
+      },
+      "playerCpuMs": {
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "physicsCpuMs": {
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "crowdCpuMs": {
+        "median": 1.2,
+        "p95": 4.5,
+        "max": 5.8
+      },
+      "drawCalls": {
+        "median": 211,
+        "p95": 211,
+        "max": 223
+      },
+      "shaderPrograms": [
+        19,
+        19
+      ],
+      "hitches": 4,
+      "worstHitches": [
+        {
+          "render": 3.4,
+          "player": 0,
+          "physics": 0,
+          "crowd": 2.4,
+          "gap": 1319.1,
+          "draws": 211,
+          "programs": 0,
+          "frame": 25
+        },
+        {
+          "render": 4.7,
+          "player": 0,
+          "physics": 0,
+          "crowd": 2.9,
+          "gap": 1278.6,
+          "draws": 211,
+          "programs": 0,
+          "frame": 24
+        },
+        {
+          "render": 16.7,
+          "player": 0,
+          "physics": 0,
+          "crowd": 2.6,
+          "gap": 668.8,
+          "draws": 223,
+          "programs": 0,
+          "frame": 27
+        },
+        {
+          "render": 17.5,
+          "player": 0,
+          "physics": 0,
+          "crowd": 4.5,
+          "gap": 428.4,
+          "draws": 211,
+          "programs": 0,
+          "frame": 1
+        }
+      ]
+    },
+    "explorationEntry": {
+      "samples": 1,
+      "elapsedMs": 6177,
+      "resolution": [
+        416,
+        286
+      ],
+      "quality": 0,
+      "gapMs": {
+        "median": 6176.7,
+        "p95": 6176.7,
+        "max": 6176.7
+      },
+      "renderCpuMs": {
+        "median": 5186.4,
+        "p95": 5186.4,
+        "max": 5186.4
+      },
+      "playerCpuMs": {
+        "median": 7.6,
+        "p95": 7.6,
+        "max": 7.6
+      },
+      "physicsCpuMs": {
+        "median": 6.7,
+        "p95": 6.7,
+        "max": 6.7
+      },
+      "crowdCpuMs": {
+        "median": 3,
+        "p95": 3,
+        "max": 3
+      },
+      "drawCalls": {
+        "median": 172,
+        "p95": 172,
+        "max": 172
+      },
+      "shaderPrograms": [
+        19,
+        35
+      ],
+      "hitches": 1,
+      "worstHitches": [
+        {
+          "render": 5186.4,
+          "player": 7.6,
+          "physics": 6.7,
+          "crowd": 3,
+          "gap": 6176.7,
+          "draws": 172,
+          "programs": 16,
+          "frame": 0
+        }
+      ]
+    },
+    "explorationSteady": {
+      "samples": 2,
+      "elapsedMs": 4429,
+      "resolution": [
+        416,
+        286
+      ],
+      "quality": 0,
+      "gapMs": {
+        "median": 2160,
+        "p95": 2160,
+        "max": 2268.6
+      },
+      "renderCpuMs": {
+        "median": 8.3,
+        "p95": 8.3,
+        "max": 12.2
+      },
+      "playerCpuMs": {
+        "median": 3.8,
+        "p95": 3.8,
+        "max": 7.1
+      },
+      "physicsCpuMs": {
+        "median": 3.4,
+        "p95": 3.4,
+        "max": 6.5
+      },
+      "crowdCpuMs": {
+        "median": 3.2,
+        "p95": 3.2,
+        "max": 3.3
+      },
+      "drawCalls": {
+        "median": 244,
+        "p95": 244,
+        "max": 244
+      },
+      "shaderPrograms": [
+        35,
+        35
+      ],
+      "hitches": 2,
+      "worstHitches": [
+        {
+          "render": 12.2,
+          "player": 7.1,
+          "physics": 6.5,
+          "crowd": 3.3,
+          "gap": 2268.6,
+          "draws": 244,
+          "programs": 0,
+          "frame": 0
+        },
+        {
+          "render": 8.3,
+          "player": 3.8,
+          "physics": 3.4,
+          "crowd": 3.2,
+          "gap": 2160,
+          "draws": 244,
+          "programs": 0,
+          "frame": 1
+        }
+      ]
+    },
+    "trainingEntry": {
+      "samples": 2,
+      "elapsedMs": 5773,
+      "resolution": [
+        416,
+        286
+      ],
+      "quality": 0,
+      "gapMs": {
+        "median": 2481.8,
+        "p95": 2481.8,
+        "max": 3291.4
+      },
+      "renderCpuMs": {
+        "median": 4.1,
+        "p95": 4.1,
+        "max": 5.7
+      },
+      "playerCpuMs": {
+        "median": 3.8,
+        "p95": 3.8,
+        "max": 3.9
+      },
+      "physicsCpuMs": {
+        "median": 3.3,
+        "p95": 3.3,
+        "max": 3.4
+      },
+      "crowdCpuMs": {
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "drawCalls": {
+        "median": 167,
+        "p95": 167,
+        "max": 168
+      },
+      "shaderPrograms": [
+        57,
+        57
+      ],
+      "hitches": 2,
+      "worstHitches": [
+        {
+          "render": 5.7,
+          "player": 3.8,
+          "physics": 3.3,
+          "crowd": 0,
+          "gap": 3291.4,
+          "draws": 168,
+          "programs": 0,
+          "frame": 0
+        },
+        {
+          "render": 4.1,
+          "player": 3.9,
+          "physics": 3.4,
+          "crowd": 0,
+          "gap": 2481.8,
+          "draws": 167,
+          "programs": 0,
+          "frame": 1
+        }
+      ]
+    },
+    "trainingSteady": {
+      "samples": 4,
+      "elapsedMs": 4471,
+      "resolution": [
+        416,
+        286
+      ],
+      "quality": 0,
+      "gapMs": {
+        "median": 943.2,
+        "p95": 1250.1,
+        "max": 1671.8
+      },
+      "renderCpuMs": {
+        "median": 6.3,
+        "p95": 8.3,
+        "max": 15.3
+      },
+      "playerCpuMs": {
+        "median": 4.3,
+        "p95": 4.9,
+        "max": 19.8
+      },
+      "physicsCpuMs": {
+        "median": 4.1,
+        "p95": 4.1,
+        "max": 17
+      },
+      "crowdCpuMs": {
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "drawCalls": {
+        "median": 167,
+        "p95": 167,
+        "max": 167
+      },
+      "shaderPrograms": [
+        57,
+        57
+      ],
+      "hitches": 4,
+      "worstHitches": [
+        {
+          "render": 15.3,
+          "player": 19.8,
+          "physics": 17,
+          "crowd": 0,
+          "gap": 1671.8,
+          "draws": 167,
+          "programs": 0,
+          "frame": 2
+        },
+        {
+          "render": 5,
+          "player": 4.3,
+          "physics": 4.1,
+          "crowd": 0,
+          "gap": 1250.1,
+          "draws": 167,
+          "programs": 0,
+          "frame": 0
+        },
+        {
+          "render": 8.3,
+          "player": 2.2,
+          "physics": 2,
+          "crowd": 0,
+          "gap": 943.2,
+          "draws": 167,
+          "programs": 0,
+          "frame": 1
+        },
+        {
+          "render": 6.3,
+          "player": 4.9,
+          "physics": 4.1,
+          "crowd": 0,
+          "gap": 605.4,
+          "draws": 167,
+          "programs": 0,
+          "frame": 3
+        }
+      ]
+    }
+  },
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}
