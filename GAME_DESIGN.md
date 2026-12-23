@@ -23,6 +23,10 @@ Keep existing signs, HUD hierarchy, controls, camera movement and shot timing. N
 
 Use the [original Lantern composition](docs/lantern.jpg) and the [crew briefing](docs/stage4/briefing.jpg) as references. Keep crew faces, the café sign and the colored Prism tiles as the focal points. Use garnet ceramic, walnut, brass and coffee service details around the edges. Across the crossing, vary the shop interiors with books, foliage and framed skyline art. Keep the pavement clear and preserve the existing cameras, dialogue, controls and street boundaries.
 
+### Bank interiors
+
+Use the [atrium](docs/atrium.jpg), [boardroom](docs/office.jpg) and [display case](docs/gold.jpg) captures for sightlines. Keep reception signage and the centre aisle clear. Pair a warm tram viaduct print with its cool river counterpart in the opposite office. Restrict small items to existing wall, cabinet and desk surfaces. Distinguish maintenance from storage through materials and equipment. Reserve the finest mint stamp for High and Ultra, with the existing mission rings and prompts carrying the interaction cues.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

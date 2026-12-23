@@ -4,6 +4,7 @@
 
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
+| Bank interior fixtures, river panoramas and mint stamp | src/environment/interiors.js | Original instanced geometry and procedural canvas artwork |
 | Lantern ceramics, coffee service, printed paper, shop windows and street fittings | src/environment/terrace.js and src/environment/streets.js | Original procedural canvas illustrations and instanced geometry. Uses the local serif font stack. |
 | Stage 6 architecture, solar inlays, tower profiles, window emission mask and Foundry wear | src/environment/meridian.js, src/environment/skyline.js, src/rendering/materials.js and src/training/facility.js | Original instanced geometry and procedural textures generated locally |
 | Crimson Dawn miniatures (sky notes, ingots, evening star, letter, Prism, astrolabe, dawn core) | tools/blender/dawn.py → public/assets/models/dawn.glb | Original Blender meshes and materials exported together. The runtime shares models for the ring puzzle and finale. |

@@ -1,12 +1,15 @@
 # Project status — The Grand Heist
 
-- **2026-12-23 · Stage 6 graphics overhaul in progress, checkpoint 2.** The owner chose to proceed without tests and authorized this untested café and street checkpoint on existing master. Stage 5 hardware verification is deferred. Stage 4 remains the latest completed gameplay milestone.
-- **Git:** parent `257df693c0b08147f0f08a10303de0738d32c3d2` (Stage 6 checkpoint 1). This file accompanies the Stage 6 café and street checkpoint. Find its SHA with `git log -1 -- PROJECT_STATUS.md`. No deployment, PR, branch, tag or shared playbook changes.
+- **2026-12-23 · Stage 6 graphics overhaul in progress, checkpoint 3.** The owner chose to proceed without tests and authorized this untested bank interior checkpoint on existing master. Stage 5 hardware verification is deferred. Stage 4 remains the latest completed gameplay milestone.
+- **Git:** parent `ad9647f842b366e249a3d93e2934dc67ce15dc2c` (Stage 6 checkpoint 2). This file accompanies the Stage 6 bank interior checkpoint. Find its SHA with `git log -1 -- PROJECT_STATUS.md`. No deployment, PR, branch, tag or shared playbook changes.
 
 ## Stage 6 — environment pass
 
+- Checkpoint 3 adds [bank interior detailing](src/environment/interiors.js) to existing lobby and gallery batches. Reception has lamps and paperwork. The boardroom and private offices have original river panoramas, wall trim and desk accessories. Storage has document boxes and maintenance has vents and pipes. Six display cases have brass detailing and exposed ingots carry a mint stamp on High and Ultra.
+- No build, tests or new render at owner request. Historical captures and source reviewed. When verification resumes, check desk and counter spacing, print orientation, glass reflections, stamp placement, nearby crew and mission pickup visibility.
+
 - Checkpoint 2 adds [Lantern terrace detailing](src/environment/terrace.js) and [shopfronts and street fittings](src/environment/streets.js). Ceramic fan tiles, a shallow coffee shelf, pendant trim, tabletop props and an awning frame the existing gathering area. Seven storefront bays use three shared procedural window designs. Street fixtures include tree grates, lamp trim, drains and crossing lines. Paper artwork and tree grates are hidden on Low.
-- No tests or new renders for this checkpoint at owner request. Historical café capture and crew routes informed placement. Confirm clearance behind the crew, Prism visibility, floor surfaces, shopfront orientation and the briefing/selection camera framing when verification resumes.
+- No tests or new renders for checkpoint 2 at owner request. Historical café capture and crew routes informed placement. Confirm clearance behind the crew, Prism visibility, floor surfaces, shopfront orientation and the briefing/selection camera framing when verification resumes.
 
 
 - Added [Meridian architectural details](src/environment/meridian.js), solar inlays, entry trim, atrium pendants, gallery lighting and vault markings, plus [three skyline profiles](src/environment/skyline.js). Foundry adds service channels, overhead trays and lane wear. See [design direction](GAME_DESIGN.md).
@@ -31,6 +34,6 @@
 
 ## Resume here
 
-- Next proposed Stage 6 task is detailing the bank’s side rooms, reception desks and display cases. Use GPT-6.3 Astra with Medium effort for this bounded materials and geometry pass. Confirm model and scope per AGENTS.md. Leave Stage 7 for separate approval.
+- Stage 6 source passes cover the planned environments, materials, lighting and shadows. Visual and performance verification remains open. If the owner continues to defer testing, the next proposed development task is Stage 7 character detailing, starting with Wren’s original outfit and rig. Recommend GPT-6.3 Astra with High effort for Blender, skinning and animation compatibility. Confirm the new stage and model before implementation.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.

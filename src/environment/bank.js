@@ -1,3 +1,4 @@
+import {interiors,stackHeight} from './interiors.js'
 import * as T from 'three'
 export function bank(b){
  const {m,put,box,solid,round,cyl,shadow,emblem,sign,plant,zone,physics,scene}=b
@@ -208,7 +209,7 @@ export function bank(b){
    for(const a of [-1,1])box(m.bronze,x+a*1.78,-3.92,z+1.095,.043,1.02,.018)
    sign(s>0?'AU   /   MERIDIAN RESERVE':'ARCHIVES   /   FIRST SERIES',x,-3.83,z+1.105,2.51,.193)
    solid(m.glass,x,-2.86,z,3.7,.98,2.2)
-   for(let i=-4;i<=4;i++)for(let j=-2;j<=2;j++)for(let k=0;k<3-Math.abs(i)*.48;k++){
+   for(let i=-4;i<=4;i++)for(let j=-2;j<=2;j++)for(let k=0;k<stackHeight(i);k++){
      put(round,s===1?m.gold:m.ivory,x+i*.377,-3.276+k*.148,z+j*.355,.33,.144,.25)
      if(s===-1)box(m.bronze,x+i*.377,-3.201+k*.148,z+j*.355,.07,.01,.25)
    }
@@ -231,5 +232,6 @@ export function bank(b){
  }
  emblem(0,-2.39,-42.855,1.016)
  physics.box(0,-2.39,-43.56,4,4,.91)
+ interiors(b)
  return panels
 }
