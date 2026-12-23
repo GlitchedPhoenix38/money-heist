@@ -39,6 +39,10 @@ For civilian body movement, favor a relaxed distance-driven walk, stable stance 
 
 Use the [Foundry aim](docs/stage3/aim.jpg), [action](docs/stage3/action.jpg) and [facility](docs/stage3/facility.jpg) captures for silhouette, readability and lighting. Preserve the original kinetic jewelry designs, cyan/ultraviolet/amber device palettes, bright red incoming orbs and three drone silhouettes. Halo reads as a narrow focused trace, Ripple as a short moving wavelet and Eclipse as a wider amber impulse with a broader expanding contact ring. Open-space endpoints should not produce false contact sparks. Drone charge arcs visualize the existing state rather than changing its duration, and equipment brightness reflects existing recharge. Keep essential cues legible on Low effects without decorative bloom or extra camera motion. Original controls, timing, hitboxes, scoring, balance, mission cues and audio remain unchanged; hardware/visual validation is still outstanding.
 
+### Equipment and drone silhouette detailing
+
+Refine Halo with three compact ceramic pods and a cyan jewel, Ripple with six copper links and violet rails, and Eclipse with a reinforced graphite dual ring, four armored pods and amber jewel. Keep their original ring scale, wrist-side grip, pivot, emitter clearance and animation interface. Use original metal, ceramic and inset energy surfaces rather than external weapon designs. Scout keeps its thin swept silhouette, Standard its four revolving pods with circular hubs, and Heavy its broad armored shoulders with framed vents. Optical collars and restrained silver accents should support, not overpower, the existing colored core and red charge cues. Preserve their hitboxes and all combat state/timing. The standalone equipment preview is not evidence of in-game lighting or mounting; drone geometry remains unverified in-game.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

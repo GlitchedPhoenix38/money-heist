@@ -4,6 +4,7 @@
 
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
+| Stage 8 equipment housings and drone detailing | tools/blender/equipment.py → public/assets/models/halo.glb, ripple.glb and eclipse.glb; src/training/models.js | Original script-modeled beveled housings, annular supports, inset energy surfaces and procedural drone details; no third-party assets |
 | Stage 8 energy effects and drone state cues | src/training/effects.js, models.js | Original procedural energy traces, rings, pooled effects, and state-driven light materials; existing original equipment assets unchanged |
 | Stage 7 civilian tailored wardrobe and procedural motion | tools/blender/citizen.py → public/assets/models/citizen.glb; src/cast/motion.js and wardrobe.js | Original script-modeled garment details, two-link visual pose and existing original twill texture |
 | Stage 7 civilian faces, hairstyles, optical frames and expression rig | tools/blender/citizen.py → public/assets/models/citizen.glb; src/cast/face.js and wardrobe.js | Original script-modeled geometry, skinning and procedural expressions; no external assets |

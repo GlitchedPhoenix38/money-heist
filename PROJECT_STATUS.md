@@ -1,7 +1,14 @@
 # Project status — The Grand Heist
 
-- **2026-12-23 · Stage 8 combat overhaul, checkpoint 1 (fictional energy-combat presentation and feedback).** Owner approved implementation and a single Stage 8 checkpoint 1 push to existing master without deployment. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6–7 in-game verification remain deferred.
-- **Git:** verified master baseline `94a07ec0db5ce11da683eb83ca533e4f1cf70a48` (Stage 7 checkpoint 3). This document accompanies the authorized Stage 8 checkpoint 1 commit. Verify the current head before starting the next task.
+- **2026-12-23 · Stage 8 combat overhaul, checkpoint 2 (original energy devices and drones).** Owner approved checkpoint implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6–8 in-game verification remain deferred.
+- **Git:** verified master baseline `fbbc91b60210f820639780a81d86f5e4a8754cd1` (Stage 8 checkpoint 1). This document accompanies the authorized Stage 8 checkpoint 2 commit. Verify the current head before starting the next task.
+
+## Stage 8 — original equipment and drone model refinement (checkpoint 2)
+
+- Updated [Blender equipment generator](tools/blender/equipment.py) and exported all three original device GLBs. Halo retains its compact three-pod cyan ring with beveled ceramic shells, Ripple its six copper/violet links with inset energy rails, and Eclipse its four-pod amber dual-ring silhouette with reinforced annular bands. Added original chamfered supports, graphite inserts, palladium collars, jewel bezels and small fitted fasteners. Preserve the grip and scene origin, original ring radii, original glow material names and forward tip coordinates. The model fits behind the existing emitter tip in each kit's local space.
+- Blender 4.3.2 export completed: Halo 510,800 bytes (five material primitives), Ripple 830,440 (four), Eclipse 764,100 (five); 2,105,340 bytes total. Optional Draco unavailable; standard GLBs exported. No imported artwork or external dependencies.
+- [Drone models](src/training/models.js) retain their original core, rotating ring, colors and archetype silhouettes. Scout receives thin swept-wing inlays, Standard receives four rotating inset hubs, Heavy receives reinforced faceplates and framed vent banks. Shared optical collars and service panels add material separation. Static visual pieces are grouped into merged geometries by archetype, material and moving parent, with an unmerged fallback. Per-drone accent and light materials, animated shell/spin hierarchy, existing charge arcs and update logic remain intact. No equipment mount/tip code, simulation hitbox, damage, timing, AI, mission, input, save, shader or audio edits.
+- **Verification:** reviewed source, focused diff, historical Foundry captures and a standalone neutral Blender Workbench render of the three exported device GLBs; checked exported local extents against the existing forward tip coordinates. Drone geometry was source-reviewed only. No game tests, game build, browser preview, animation playback, deployment or performance measurements, by owner request. In-game appearance, emissive material compatibility, both shoulder mounts, hand/scene clipping, readability at all quality settings, merged geometry rendering and GPU cost remain unverified. Review all three drone states and device rotations in Training and Crimson Dawn when testing is authorized.
 
 ## Stage 8 — energy presentation and feedback (checkpoint 1)
 
@@ -63,7 +70,7 @@
 
 ## Resume here
 
-- **Next proposed task:** Stage 8 checkpoint 2, original fictional device and drone model detailing, with Blender for actual device geometry if useful. Preserve model origins, equipment mounts and simulation hitboxes. Recommend a capable 3D/coding model at High effort; confirm exact task/model before implementing. Defer gameplay balance changes until suitable validation can be authorized.
+- **Next proposed task:** Stage 8 checkpoint 3, focused opponent behavior and balance review. Confirm scope against ROADMAP.md, recommend a capable coding/reasoning model at High effort and wait for owner approval before implementation. Keep original combat mechanics and balance unless explicitly approved; do not claim gameplay improvements or rebalancing without appropriate validation.
 - Keep tests deferred as requested. Future review should include the Stage 7 character gate and verify equipment, energy trace clarity and all drone cue states in both modes.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
