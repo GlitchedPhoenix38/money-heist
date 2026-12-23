@@ -31,6 +31,8 @@ Use the [atrium](docs/atrium.jpg), [boardroom](docs/office.jpg) and [display cas
 
 Use the [menu portrait](docs/stage4/menu.jpg), [crew briefing](docs/stage4/crew.jpg) and [Foundry aiming view](docs/stage3/aim.jpg) for silhouette and scale. Preserve the angular masked face, crimson hood, shoulder line and rear V. Layer darker reinforcement and narrow metal accents around existing shapes. Retain crew palette variation, hand pivots and equipment clearance. The player’s stance should follow actual travel, with no change to simulation speed.
 
+Civilian faces retain Meridian's stylized proportions and original tailored uniforms. Use a connected cheek and nasal profile, deliberate hairline silhouettes, subtle skin-derived lips and socket tones, clear eye shapes and open spectacle rims. Vary cranial and jaw proportions without changing body scale or the original crew's masks. Close conversations use restrained blinks, expression and brief non-lip-synced speech motion; distant civilians remain neutral. Keep the existing portrait framing and dialogue freeze, and preserve the original color hierarchy and crew focal silhouettes. The existing city and dialogue captures inform scale and composition; visual confirmation in-game remains deferred.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

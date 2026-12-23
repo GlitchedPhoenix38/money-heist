@@ -4,6 +4,7 @@
 
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
+| Stage 7 civilian faces, hairstyles, optical frames and expression rig | tools/blender/citizen.py → public/assets/models/citizen.glb; src/cast/face.js and wardrobe.js | Original script-modeled geometry, skinning and procedural expressions; no external assets |
 | Stage 7 shared costume, mask trim and fabric textures | tools/blender/crew.py → public/assets/models/wren.glb and src/player/crew.js | Original modeled details and locally generated weave |
 | Bank interior fixtures, river panoramas and mint stamp | src/environment/interiors.js | Original instanced geometry and procedural canvas artwork |
 | Lantern ceramics, coffee service, printed paper, shop windows and street fittings | src/environment/terrace.js and src/environment/streets.js | Original procedural canvas illustrations and instanced geometry. Uses the local serif font stack. |

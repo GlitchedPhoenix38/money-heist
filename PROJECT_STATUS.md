@@ -1,13 +1,21 @@
 # Project status — The Grand Heist
 
-- **2026-12-23 · Stage 7 character overhaul, checkpoint 1.** Owner approved the first untested character pass and one push to existing master without deployment. No new branch, PR, tag or playbook change. Stage 5 hardware checks and Stage 6 visual verification remain deferred.
-- **Git:** parent `c41a786b4cb7ea1f4683f997b1f8c1a6d23b6b10` (Stage 6 checkpoint 3). This document accompanies Stage 7 checkpoint 1. Check current head before editing.
+- **2026-12-23 · Stage 7 character overhaul, checkpoint 2 (civilian faces and expressions).** Owner approved implementation and a single checkpoint 2 push to existing master without deployment. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6 visual verification remain deferred.
+- **Git:** verified master baseline `9feae2e8ad0dbb266ce695fd8cddaf104cf876e3` (Stage 7 checkpoint 1). This document accompanies the authorized checkpoint 2 commit. Verify the current head before beginning another task.
 
-## Stage 7 — Wren and movement
+## Stage 7 — civilian faces and expressions (checkpoint 2)
+
+- Reworked the original [civilian generator](tools/blender/citizen.py): connected sculpted face with recessed eyes, nasal bridge, cheek/jaw profile, lip contours, ears, fitted scalp, cropped/swept/long/bun hair variations, outlined glasses instead of opaque discs and original uniforms/insignia. Added civilian-only face, jaw, nose, eye, pupil, brow and mouth-corner joints; retained existing body-bone names and rest transforms. Shared rig.py and Wren GLB unchanged.
+- Exported `public/assets/models/citizen.glb` using Blender 4.3.2 (693,916 bytes; 25 material primitives; optional Draco unavailable, ordinary GLB export succeeded). Original assets and pose/wardrobe conventions retained.
+- [Civilian face controller](src/cast/face.js) uses five subtle face profiles, independent blink phase, gaze, jaw articulation, brow and smile movements with distance-based neutral fallback. [Wardrobe](src/cast/wardrobe.js) selects compatible hair, eye and skin-derived palettes and neutral portrait expressions. No face controller is attached to masked crew.
+- Crowd uses existing animation cadence and moods. During exploration dialogue, only the selected civilian face advances; the existing frozen body, navigation, physics and dialogue panel are preserved. Each text line triggers finite approximate articulation rather than phoneme/lip sync; it settles while the reader chooses a response. No intentional gameplay, collision, controls, saves, audio or mission changes.
+- **Verification:** source and historical reference images reviewed; generated asset exported and a standalone neutral swept-hair Blender Workbench preview inspected and revised for hairline fit and nose integration. No game tests, game build, browser render, playthrough or performance measurements, by owner request. Browser rig transforms, all hair/cap/glasses variants, close-up clipping, blink and speech poses, portrait and seated/work compatibility remain unverified. The preview is an asset view, not in-game footage.
+
+## Stage 7 — Wren and movement (checkpoint 1)
 
 - Updated `tools/blender/crew.py` and exported `public/assets/models/wren.glb` with Blender 4.3.2. Shared crew geometry includes reinforced shoulders, pocket hardware, rear harness details, gaiters, boot trim and mask inlays. Existing material names and joint layout retained. GLB grew from 1,601,484 to 1,724,868 bytes. Optional Draco library unavailable, standard uncompressed export completed.
 - `src/player/crew.js` separates twill from harness weave and blends toward linear stance travel for Wren in exploration. Airborne exploration suspends the walk phase. No changes to collision, movement speed, camera, equipment mount, checkpoint schema or mission scripts.
-- Owner requested no tests. No game build, render or playthrough. Foot drift reduction, skinning, portrait framing, shared crew colors and clipping remain unverified. The civilian face and expression pass has not started.
+- Owner requested no tests. No game build, render or playthrough. Foot drift reduction, skinning, portrait framing, shared crew colors and clipping remain unverified. Civilian face and expression work is recorded above.
 
 ## Stage 6 — environment pass
 
@@ -40,7 +48,7 @@
 
 ## Resume here
 
-- **Next proposed task: Stage 7 checkpoint 2, civilian faces and expressions.** Recommend GPT-6.3 Astra with High effort for shared Blender rig, material and portrait compatibility. Confirm selection before implementation per AGENTS.md. Inspect `tools/blender/citizen.py`, `tools/blender/rig.py`, `src/cast/wardrobe.js`, `src/cast/crowd.js` and the shared skeleton in `src/player/crew.js`. Preserve masked crew, NPC variation, seated/work/talk states and original game identity. Update citizen.glb with its generator if changed. Do not repeat prior passes or begin Stage 8.
-- Keep tests deferred as requested. A future visual review should include Wren's mask, foot contact, shoulders during aiming, crew portraits and citizen dialogue.
+- **Next proposed task:** Stage 7 checkpoint 3, remaining character motion and clothing polish, scoped after inspecting the current assets. Recommend a capable coding/3D reasoning model at High effort if rig changes are needed, otherwise Medium. Confirm the exact task/model with the owner before implementation. Do not begin Stage 8 yet.
+- Keep tests deferred as requested. A future visual review should include Wren's mask, foot contact, shoulders during aiming, crew portraits and civilian facial expressions, dialogue, hair and uniform accessories.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.

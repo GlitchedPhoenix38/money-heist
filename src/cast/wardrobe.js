@@ -2,6 +2,7 @@ import * as T from 'three'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {skeleton} from '../player/crew.js'
+import {civilianFace} from './face.js'
 
 export async function wardrobe(wren){
  const citizen=(await new GLTFLoader().loadAsync('./assets/models/citizen.glb')).scene
@@ -9,16 +10,25 @@ export async function wardrobe(wren){
  const skins=[0xd29873,0x91563a,0xf0b493,0xae7154,0x734532]
  const coats=[0x963632,0x235357,0x465879,0xaa7645,0x333846,0x837377,0x624367]
  const hair=[0x2d1911,0x63402c,0x211c1c,0x94734b,0x534849]
+ const irises=[0x61412e,0x556a60,0x344d65,0x776042,0x453425]
  function make(d){
    const i=d.style,officer=d.kind==='guard',employee=d.kind==='desk',service=d.kind==='maintenance'
    const root=clone(d.crew?template:citizen)
    root.position.setScalar(0)
    const jacket=officer?0x19314e:employee?0x233444:service?0x3d655e:coats[i%coats.length]
+   const skin=skins[i%skins.length],hairColor=officer?0x231915:hair[i*3%5]
+   const shade=(hex,f)=>new T.Color(hex).multiplyScalar(f).getHex()
    const colors=d.crew?{Crimson:d.color,Piping:d.color,Stitch:d.edge,Mask:d.mask,Champagne:d.edge}:
-   {Skin:skins[i%5],Hair:officer?0x231915:hair[i*3%5],LongHair:hair[i*3%5],Beard:officer?0x231915:hair[i*3%5],Jacket:jacket,
+   {Skin:skin,SkinShade:shade(skin,.58),Lip:shade(skin,.72),Mouth:shade(skin,.19),
+    Hair:hairColor,Brow:hairColor,SweepHair:hairColor,LongHair:hairColor,BunHair:hairColor,Beard:hairColor,
+    Iris:irises[(i+Math.floor(i/5))%irises.length],Jacket:jacket,
     Lapel:new T.Color(jacket).multiplyScalar(1.38).getHex(),Trousers:officer?0x172535:[0x252534,0x433931,0x363b44][i%3],
     Scarf:officer?0xd9a251:employee?0xd05441:coats[(i+3)%7],Peak:service?0xdb8127:0x182539}
-   const parts={Braid:officer,PeakLeather:officer||service,Peak:officer||service,LongHair:!officer&&!service&&i%2===0,Beard:i%4===1,Glasses:i%3===1,Badge:officer||service||employee}
+   const hairStyle=i%4,cap=officer||service,badge=cap||employee
+   const parts=d.crew?{Braid:officer,PeakLeather:officer||service,Peak:officer||service,LongHair:!officer&&!service&&i%2===0,Beard:i%4===1,Glasses:i%3===1,Badge:officer||service||employee}:
+   {Braid:officer,PeakLeather:cap,Peak:cap,
+    SweepHair:!cap&&hairStyle===1,LongHair:!cap&&hairStyle===2,BunHair:!cap&&hairStyle===3,
+    Beard:i%4===1,Glasses:i%3===1,Badge:badge,BadgeTrim:badge}
    root.traverse(o=>{
     if(!o.isMesh)return
     const name=o.material.name
@@ -41,6 +51,7 @@ export async function wardrobe(wren){
     }
    })
    const actor=skeleton(root,d.seed)
+   if(!d.crew)actor.face=civilianFace(root,d)
    root.scale.set(d.width,d.height,d.width)
    return actor
  }
@@ -52,7 +63,7 @@ export function portrait(renderer,wardrobe,d){
  if(d.photo)return d.photo
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.01,5)
  const actor=wardrobe.make(d)
- actor.root.scale.setScalar(1);actor.animate(.1,0,false,true,0,0,true)
+ actor.root.scale.setScalar(1);actor.animate(.1,0,false,true,0,0,true);actor.face?.update(.1,'portrait')
  scene.add(actor.root,new T.HemisphereLight(0xfff1e6,0x9aa8cf,1.38))
  const key=new T.DirectionalLight(0xffedce,3.5),rim=new T.DirectionalLight(0xff3751,4.6)
  key.position.set(2,3,3);rim.position.set(-2,2,-1);scene.add(key,rim)

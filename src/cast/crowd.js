@@ -131,7 +131,11 @@ export async function crowd(v,wren,phys,shadow,cfg){
     a.animTime+=dt
     if(a.animTime>(dist<8?0:dist<16?.05:.12)){
      const gesture=speaker===a.d.id||['curious','alert'].includes(a.state)?'talk':a.d.action
-     a.actor.animate(Math.min(.16,a.animTime),a.speed,false,true,0,0,false,gesture)
+     const step=Math.min(.16,a.animTime)
+     a.actor.animate(step,a.speed,false,true,0,0,false,gesture)
+     const mood=['alert','curious'].includes(a.state)?a.state:
+       speaker===a.d.id?'speaking':a.d.action==='work'?'work':gesture==='talk'?'ambient':'idle'
+     a.actor.face?.update(step,mood,dist<12)
      a.animTime=0
     }
     const cast=cfg.quality>=2&&dist<15
@@ -149,7 +153,18 @@ export async function crowd(v,wren,phys,shadow,cfg){
    }
    return best
  }
+ // While the dialogue overlay is open, locomotion and physics remain frozen.
+ // Only the addressed civilian face updates, for a bounded duration per line.
+ function speak(id,line){
+   const a=active.get(id)
+   if(a?.actor.face)a.speechTime=Math.min(3.6,Math.max(.9,line.length*.032))
+ }
+ function express(a,dt){
+   if(!a?.actor.face)return
+   a.speechTime=Math.max(0,(a.speechTime||0)-dt)
+   a.actor.face.update(dt,a.speechTime>0?'speaking':'listening')
+ }
  configure()
- return {active,direct,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
+ return {active,direct,speak,express,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
   dispose(){for(const id of active.keys())despawn(id);ground.dispose();factory.dispose()}}
 }

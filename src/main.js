@@ -192,6 +192,7 @@ async function init(){
   if(missionOn&&state==='Game'){operation.update(dt);if(state==='Game')operation.renderMode()}
   if(chat.speaker){
     camera.talk(chat.speaker,hero,dt)
+    cast.express(chat.speaker,dt)
   }
   if(!sim.active&&(front||state==='Game')){
     elapsed+=dt;atmosphere(elapsed,missionOn?operation.subject.p:hero.p,missionOn)
