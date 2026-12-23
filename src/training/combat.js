@@ -6,7 +6,7 @@ export function combat(physics,blocks,notify){
  const orbs=Array.from({length:32},()=>({p:new Vector3(),v:new Vector3(),live:false}))
  const bots=opponents(physics,blocks,event)
  const s={bots,orbs,active:false,ammo:[],slot:0,get kit(){return kits[this.slot]}}
- function event(type,a,b){
+ function event(type,a,b,visual){
    if(type==='orb'){
      const o=orbs.find(o=>!o.live)
      if(!o)return
@@ -14,7 +14,7 @@ export function combat(physics,blocks,notify){
      o.range=physics.range(o.p,o.v,37);o.speed=6.8*s.level.speed
    }
    if(type==='down'){s.remaining--;s.score+=Math.round(a.spec.hp*10)}
-   notify(type,a,b)
+   notify(type,a,b,visual)
  }
  function stop(){
    bots.stop();s.active=false
@@ -48,6 +48,7 @@ export function combat(physics,blocks,notify){
    s.ammo[s.slot]--;s.cool=k.interval;s.ready=1;s.kick=k.kick
    cam.getWorldDirection(dir)
    let range=physics.range(cam.position,dir,46),target=null
+   let surface=range<46-.015
    for(const a of bots.pool){
      if(!a.active||!a.hp)continue
      diff.subVectors(a.p,cam.position)
@@ -64,9 +65,10 @@ export function combat(physics,blocks,notify){
    const limit=physics.range(body,diff.normalize(),reach)
    body.addScaledVector(diff,Math.max(0,limit-.02))
    const path=diff.subVectors(end,body).length(),wall=physics.range(body,diff.normalize(),path)
-   if(wall<path-.015){target=null;end.copy(body).addScaledVector(diff,wall)}
+   if(wall<path-.015){target=null;surface=true;end.copy(body).addScaledVector(diff,wall)}
    if(target){bots.hurt(target,k.power);s.hit=.19;s.score+=25}
-   event('burst',body,end)
+   // Presentation-only contact classification; all hit/scoring rules are above.
+   event('burst',body,end,{contact:target?'drone':surface?'surface':'air'})
  }
  const timers=['cool','swap','hit','hurt','empty','ready']
  function tick(dt,hero,cam,origin){

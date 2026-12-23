@@ -35,6 +35,10 @@ Civilian faces retain Meridian's stylized proportions and original tailored unif
 
 For civilian body movement, favor a relaxed distance-driven walk, stable stance and natural pauses over exaggerated motion. Preserve the authored bench and desk positions, use small gestures and head movement, and avoid modifying masked crew cinematics or playable movement in this pass. Tailored wool, curved lapel edges, a close-fitting shirt and tie, subtle seam and sole detail should read as quieter silhouettes against the crew's costumes. Geometry is shared and local cloth maps keep the presentation self-contained; in-game motion and material review is outstanding.
 
+## Stage 8 combat presentation
+
+Use the [Foundry aim](docs/stage3/aim.jpg), [action](docs/stage3/action.jpg) and [facility](docs/stage3/facility.jpg) captures for silhouette, readability and lighting. Preserve the original kinetic jewelry designs, cyan/ultraviolet/amber device palettes, bright red incoming orbs and three drone silhouettes. Halo reads as a narrow focused trace, Ripple as a short moving wavelet and Eclipse as a wider amber impulse with a broader expanding contact ring. Open-space endpoints should not produce false contact sparks. Drone charge arcs visualize the existing state rather than changing its duration, and equipment brightness reflects existing recharge. Keep essential cues legible on Low effects without decorative bloom or extra camera motion. Original controls, timing, hitboxes, scoring, balance, mission cues and audio remain unchanged; hardware/visual validation is still outstanding.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

@@ -55,9 +55,9 @@ async function init(){
  await progress(88,'Calibrating the Foundry')
  const battle=new Group()
  v.scene.add(battle);battle.visible=false
- const kit=await gear(actor.root),fx=effects(battle,cfg)
- const sim=combat(phys,foundry.blocks,(type,a,b)=>{fx.event(type,a,b,sim);audio.event(type,sim)})
- const drawBots=drones(battle,sim,b.m),board=dashboard(sim,phys)
+ const kit=await gear(actor.root,cfg),fx=effects(battle,cfg)
+ const sim=combat(phys,foundry.blocks,(type,a,b,visual)=>{fx.event(type,a,b,sim,visual);audio.event(type,sim)})
+ const drawBots=drones(battle,sim,b.m,cfg),board=dashboard(sim,phys)
  function train(on){
    fx.reset();battle.visible=on
    if(on){sim.start(cfg);fx.spawn(sim.bots)}

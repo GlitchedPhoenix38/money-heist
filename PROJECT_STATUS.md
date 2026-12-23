@@ -1,7 +1,15 @@
 # Project status — The Grand Heist
 
-- **2026-12-23 · Stage 7 character overhaul, checkpoint 3 (civilian motion and tailored clothing).** Owner approved implementation and a single checkpoint 3 push to existing master without deployment. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6–7 in-game verification remain deferred.
-- **Git:** verified master baseline `9a9bb8d03719f67b89b467db9bf86442d1381f79` (Stage 7 checkpoint 2). This document accompanies the authorized checkpoint 3 commit. Verify the current head before starting the next task.
+- **2026-12-23 · Stage 8 combat overhaul, checkpoint 1 (fictional energy-combat presentation and feedback).** Owner approved implementation and a single Stage 8 checkpoint 1 push to existing master without deployment. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6–7 in-game verification remain deferred.
+- **Git:** verified master baseline `94a07ec0db5ce11da683eb83ca533e4f1cf70a48` (Stage 7 checkpoint 3). This document accompanies the authorized Stage 8 checkpoint 1 commit. Verify the current head before starting the next task.
+
+## Stage 8 — energy presentation and feedback (checkpoint 1)
+
+- [Pooled combat effects](src/training/effects.js) distinguish Halo (focused cyan trace), Ripple (short violet wavelet) and Eclipse (wider amber impulse and expanding contact ring). Visual-only contact classification distinguishes a drone hit, scenery contact and an open-space endpoint; no changes to damage, timing, range, collision, scoring or actual projectile simulation. Red incoming orbs remain distinct, with a tapered optional trail; defeated drones disperse in a bounded ring and spark burst.
+- Effect tier clamps Low/Medium/High/Ultra to a valid visual budget. Low keeps readable traces, contact rings and incoming orb cores without extra light, smoke, outer halo or secondary rings. High/Ultra retain eight effect slots, 32 orb meshes, 240 instanced fragments and 18 smoke sprites; additional pooled trace/ring meshes and state-only cue arcs add draw work that is **unmeasured**. The visual random stream is local and all pool visibility, counts and light reset between encounters.
+- [Equipment and drone presentation](src/training/models.js) reads existing energy/recharge and drone state. Three progressive arcs mark the existing Engaging phase, interrupted when that state ends. Emission/reaction changes and a non-accumulating visual collapse offset only affect display. Original GLB assets, device mounts/tip coordinates, Wren rig, controls, opponent AI, presets and mission definitions retained. Blender regeneration unnecessary for this presentation-only checkpoint.
+- Shared training and Crimson Dawn use the same effects/model integration from src/main.js. src/training/combat.js forwards optional presentation metadata only; combat and scoring lines unchanged. No dependencies, new downloaded assets, save or progression changes.
+- **Verification:** reviewed source, Foundry historical aim/action/facility captures and focused diffs only. No game tests, builds, new browser/rendered previews, playthrough or performance profiling by owner request. Validate all device and drone tiers, contact/ring placement, restricted effects, readability, resize, restart/escape and both Training/Crimson Dawn when hardware verification is authorized.
 
 ## Stage 7 — civilian motion and tailored clothing (checkpoint 3)
 
@@ -55,7 +63,7 @@
 
 ## Resume here
 
-- **Next proposed task:** Stage 8 checkpoint 1, fictional energy-combat presentation/feedback audit and focused refinement, preserving existing controls, balance, mission/training completion and equipment mounts. Stage 7 implementation passes are recorded, not hardware-verified. Recommend a capable model at High effort; confirm the exact task/model with the owner before implementation. Do not start Stage 8 without confirmation.
-- Keep tests deferred as requested. Future character review should include Wren's mask, foot contact, shoulders during aiming, crew portraits, civilians' movement and expressions, dialogue and uniform accessories.
+- **Next proposed task:** Stage 8 checkpoint 2, original fictional device and drone model detailing, with Blender for actual device geometry if useful. Preserve model origins, equipment mounts and simulation hitboxes. Recommend a capable 3D/coding model at High effort; confirm exact task/model before implementing. Defer gameplay balance changes until suitable validation can be authorized.
+- Keep tests deferred as requested. Future review should include the Stage 7 character gate and verify equipment, energy trace clarity and all drone cue states in both modes.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
