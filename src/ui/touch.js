@@ -51,7 +51,9 @@ export function touchControls(canvas,look,fire,aim){
      drag=e
    }
  })
- canvas.addEventListener('lostpointercapture',e=>{if(e.pointerId===drag?.pointerId)drag=null})
+ for(const event of ['pointerup','pointercancel','lostpointercapture']){
+   canvas.addEventListener(event,e=>{if(e.pointerId===drag?.pointerId)drag=null})
+ }
  window.addEventListener('blur',clear)
  return function update(next){
    if(!media.matches)next=''

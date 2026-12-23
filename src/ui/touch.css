@@ -6,3 +6,13 @@
  body.play>canvas{touch-action:none}
  #social .fieldBook{overscroll-behavior:contain}
 }
+#objective{max-width:min(54vw,38rem);overflow-wrap:anywhere}
+main nav.wide{max-height:72vh;overflow-y:auto;overscroll-behavior:contain}
+@media(any-pointer:coarse) and (orientation:landscape){
+ main{overflow-y:auto;justify-content:safe center;padding-block:1rem}
+ main nav,main nav.wide{width:min(76vw,32rem);flex-shrink:0}
+ main nav button,main nav button.primary,main nav.wide button{min-height:44px;width:100%;font-size:14px;letter-spacing:.06em}
+ main nav label,main nav p,main nav .row{font-size:14px}
+ #objective{font-size:clamp(12px,2.4vh,17px);max-width:55vw}
+ #touchPad button{justify-content:center;letter-spacing:0;transform:none}
+}

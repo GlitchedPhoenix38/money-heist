@@ -160,6 +160,7 @@ async function init(){
  })
  canvas.onclick=()=>{if(state==='Game'&&!operation.modal)lock()}
  addEventListener('mousemove',e=>{
+  if(e.sourceCapabilities?.firesTouchEvents)return
   if(state==='Game'&&!operation.modal&&(document.pointerLockElement||e.buttons&3))camera.look(e.movementX,e.movementY,cfg.mouse*(sim.aim?cfg.aimSpeed:1))
  })
  document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!chat.opened&&!operation.modal)pause()})
