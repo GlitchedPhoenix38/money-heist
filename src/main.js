@@ -1,3 +1,4 @@
+import './ui/fieldBook.css'
 import {meridian} from './environment/meridian.js'
 import './ui/social.css'
 import {Group} from 'three'
@@ -122,6 +123,9 @@ async function init(){
     else if(state!=='Home')ui.back()
    }else if(state==='Game'&&!operation.modal){
     if(['ControlLeft','AltLeft','Space'].includes(e.code)||e.ctrlKey)e.preventDefault()
+    if(!sim.active&&!operation.active&&e.code==='KeyJ'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      chat.journal(explore.journal);return
+    }
     keys.add(e.code)
     if(sim.active){
       if(e.code==='KeyQ'){camera.swap();sim.swap=Math.max(.29,sim.swap)}

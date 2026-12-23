@@ -1,0 +1,5 @@
+#social .fieldBook{width:min(31rem,90vw);max-height:85vh;overflow:auto;padding:2rem;box-sizing:border-box;background:#101722;color:#fff2db;border-top:2px solid #d8ae68}
+#social .fieldBook small{letter-spacing:.16em;color:#dbbb87}
+#social .fieldBook .answers{display:grid;gap:.5rem}
+#social .fieldBook button{height:auto;white-space:normal;text-align:left;padding:.75rem}
+#social .fieldBook button:focus-visible{outline:2px solid #ffe0aa;outline-offset:-3px}

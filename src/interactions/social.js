@@ -73,6 +73,21 @@ export function social(crowd,audio,onMode,study){
   if(target==='prism')draw();else talk(target.d)
   return true
  }
+ function journal(book){
+   if(opened)return
+   target='journal';opened=true;onMode(true)
+   document.body.classList.add('conversation');panel.hidden=false
+   panel.setAttribute('aria-label','Field assignments')
+   panel.innerHTML='<article class="fieldBook"><small>MERIDIAN ARCHIVE</small><h2>Field assignments</h2><div class="answers"></div></article>'
+   const list=panel.querySelector('.answers')
+   for(const r of book.routes){
+     const n=book.count(r)
+     control(list,r.title+' · '+(n===r.steps.length?'Replay':n+'/'+r.steps.length),()=>{book.choose(r);close()})
+   }
+   control(list,'Return to free tour',()=>{book.choose(null);close()})
+   control(list,'Close',()=>close())
+   list.firstChild.focus()
+ }
  function openStudy(){
    if(!studyUI||!study.available||opened)return false
    target='study';opened=true;onMode(true);audio.click()
@@ -92,5 +107,5 @@ export function social(crowd,audio,onMode,study){
    const dir=['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k)||k==='Tab'&&e.shiftKey?-1:1
    if(k.startsWith('Arrow')||['Tab','KeyW','KeyS','KeyA','KeyD'].includes(k))buttons[(i+dir+buttons.length)%buttons.length].focus()
  }
- return {scan,open,openStudy,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
+ return {journal,scan,open,openStudy,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
 }

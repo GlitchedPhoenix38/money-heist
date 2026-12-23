@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 11 — Field assignment journal and checkpoints
+
+J opens a field assignment selector via the social modal. Ordered inspections advance one step at a time. Independent versioned storage, per-route resume and replay. Review reload, blocked storage, dialogue and mission isolation in play.
+
+Parent on master: 23f31256ccae436ca7f7acdb02a847e499374c7e. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 10 checkpoint 2 — Vale escort and hold
 
 V toggles Vale between holding position and escorting Wren in the square after meeting. Preserve scripted entrance cutoff, restore escort on restart, no save changes. Inspect crossing and spacing on hardware.
@@ -107,4 +113,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 11 — independent field assignment framework. Keep testing deferred and playbook read-only.
+Stage 12 — add new walkable destinations to the exploration route. Keep testing deferred and playbook read-only.

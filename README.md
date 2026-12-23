@@ -103,3 +103,6 @@ Double-click **Build Game.bat** to regenerate dist and, when Python is available
 - docs contains [crew](docs/lantern.jpg), [dialogue](docs/dialogue.jpg), [Prism](docs/prism.jpg), [menu](docs/menu.jpg), [city](docs/square.jpg), [atrium](docs/atrium.jpg), [gallery](docs/vault.jpg), additional gameplay captures and [measurements](docs/benchmark.json).
 
 See [development report](DEVELOPMENT_REPORT.md) and [license manifest](ASSET_LICENSES.md).
+
+### Field assignments
+In Free exploration press J to select or resume a route. Inspect landmarks in order with E. Progress saves separately in this browser when storage is available. Select a completed route to replay from the start.

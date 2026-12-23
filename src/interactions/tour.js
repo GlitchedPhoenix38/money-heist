@@ -1,3 +1,4 @@
+import {assignments} from '../missions/assignments.js'
 import {discoveries} from './discoveries.js'
 import {sunriseStudy,studyNear,studyRequirement} from './sunriseStudy.js'
 
@@ -11,6 +12,7 @@ export function tour(panels,audio){
    {point:[-5,-4.5,-35],action:'Inspect notes',message:'ARCHIVE     /     First issue banknotes',note:'first-series'},
    {point:[0,-4.5,-42],action:'Inspect seal',message:'The Meridian Seal     /     Founders’ collection',note:'meridian-seal'}
  ]
+ const journal=assignments()
  const notes=discoveries(),study=sunriseStudy(()=>notes.view.count)
  // Existing door and exhibit/directory interactions always keep priority.
  function resolve(p){
@@ -24,7 +26,7 @@ export function tour(panels,audio){
      'Sunrise Study · '+studyRequirement+' field notes needed'}
    return null
  }
- function reset(){open=false;fraction=index=timer=0;near=null;message='';notes.reset();study.reset();move(0)}
+ function reset(){journal.choose(null);open=false;fraction=index=timer=0;near=null;message='';notes.reset();study.reset();move(0)}
  function move(dt){
   fraction=Math.max(0,Math.min(1,fraction+dt*(open?1.58:-1.58)))
   for(let {s,g,c} of panels){
@@ -43,7 +45,7 @@ export function tour(panels,audio){
    if(index===2&&gallery)index=3
    near=resolve(p)
    hud.place.textContent=name
-   hud.goal.textContent=route[index]
+   hud.goal.textContent=journal.goal(route[index])
    hud.prompt.textContent=timer>0?message:near?'[ E ]   '+(near==='door'?(open?'Close doors':'Open doors'):near.action):''
    hud.prompt.hidden=!hud.prompt.textContent
  }
@@ -60,9 +62,9 @@ export function tour(panels,audio){
     if(near.message){message=near.message;timer=3}
     else{message='';timer=0}
     audio.click()
-    if(near.note)notes.record(near.note)
+    if(near.note){notes.record(near.note);journal.inspect(near.note)}
     if(near===spots[2])index=4
   }
  }
- return {update,reset,interact,notes:notes.view,study,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
+ return {journal,update,reset,interact,notes:notes.view,study,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
 }
