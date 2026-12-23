@@ -1,3 +1,4 @@
+import {terraceFloor,terraceDetails} from './terrace.js'
 import * as T from 'three'
 import {prism} from '../cast/roster.js'
 import {tiles} from '../interactions/prism.js'
@@ -5,7 +6,7 @@ export function lantern(b){
  const {m,scene,solid,put,cyl,box,sign,zone,shadow,plant}=b
  zone('city')
  const garnet=m.p(0x711828,.45,.22)
- const floor=m.p(0x302932,.74)
+ const floor=terraceFloor(m)
  const glass=m.p(0x4e2731,.26,.57)
  box(floor,11.98,.008,10.98,6.52,.015,5.32)
  for(let a of [-1,1]){
@@ -47,6 +48,7 @@ export function lantern(b){
    box(m.bronze,x+.073,1.079,z,.032,.065,.02)
  }
  box(m.ivory,12,1.009,10.62,.37,.021,.27,.54)
+ terraceDetails(b,garnet)
  // Freestanding, fictional pattern game
  solid(m.onyx,prism.x,.583,prism.z,.824,1.133,.67)
  box(m.red,prism.x,1.126,prism.z,.864,.069,.71)

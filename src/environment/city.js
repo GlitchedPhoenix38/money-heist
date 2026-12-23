@@ -1,3 +1,4 @@
+import {highStreet,streetDetails} from './streets.js'
 import * as T from 'three'
 import {skyline} from './skyline.js'
 import {canvas,rand} from '../rendering/materials.js'
@@ -19,12 +20,8 @@ export function city(b){
    tower(16*i,a*73,14,h*1.64,17,i+7*a,false)
   }
  }
- for(let i=-3;i<=3;i++){
-  box(m.city,i*13,11,40,12.9,22,10)
-  box(m.onyx,i*13,2,34.95,13,4,.3)
-  box(m.warm,i*13,3.6,34.7,12,.055,.18)
-  for(let j=-2;j<=2;j++)box(m.facade,i*13+j*2.43,1.7,34.7,2.24,3,.1)
- }
+ highStreet(b)
+ streetDetails(b)
  // Plinth and surrounding pavement
  for(let i=-12;i<12;i++)for(let j=-16;j<7;j++){
    if(Math.abs(i+.5)<8&&j<0&&j>=-15)continue

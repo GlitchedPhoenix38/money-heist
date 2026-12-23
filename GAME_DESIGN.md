@@ -19,6 +19,10 @@ Use the original [square](docs/outside.jpg), [atrium](docs/atrium.jpg), [gallery
 
 Keep existing signs, HUD hierarchy, controls, camera movement and shot timing. No new motion, external imagery or web fonts. Low graphics skips the new additive light pools. High and Ultra add training-lane scuffs. Desktop WebGL 2 remains the target. Retain scalable details for smaller screens without implying mobile support.
 
+### Lantern and surrounding streets
+
+Use the [original Lantern composition](docs/lantern.jpg) and the [crew briefing](docs/stage4/briefing.jpg) as references. Keep crew faces, the café sign and the colored Prism tiles as the focal points. Use garnet ceramic, walnut, brass and coffee service details around the edges. Across the crossing, vary the shop interiors with books, foliage and framed skyline art. Keep the pavement clear and preserve the existing cameras, dialogue, controls and street boundaries.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?
