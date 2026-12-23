@@ -10,14 +10,16 @@ export function tour(panels,audio){
    {point:[-4.2,0,-11],action:'Read directory',message:'Private offices  /  West     •     Lifts  /  North'},
    {point:[5,-4.5,-35],action:'Inspect gold',message:'MERIDIAN COLLECTION     /     Cast gold, 1924',note:'cast-gold'},
    {point:[-5,-4.5,-35],action:'Inspect notes',message:'ARCHIVE     /     First issue banknotes',note:'first-series'},
-   {point:[0,-4.5,-42],action:'Inspect seal',message:'The Meridian Seal     /     Founders’ collection',note:'meridian-seal'}
+   {point:[0,-4.5,-42],action:'Inspect seal',message:'The Meridian Seal     /     Founders’ collection',note:'meridian-seal'},
+   {point:[-22,0,-8.55],radius:1.45,action:'Read the proof',event:'proof',message:'A gap in the skyline · Plate 07 went east on the last tram.'},
+   {point:[22,0,-8.55],radius:1.45,action:'Read tram ledger',event:'ledger',message:'Plate 07 · Donated to the bank for its first issue.'}
  ]
  const journal=assignments()
  const notes=discoveries(),study=sunriseStudy(()=>notes.view.count)
  // Existing door and exhibit/directory interactions always keep priority.
  function resolve(p){
    if(Math.abs(p.z)<2.75&&Math.abs(p.x)<2.6)return 'door'
-   const spot=spots.find(({point:[x,y,z]})=>Math.hypot(x-p.x,y-p.y,z-p.z)<3.61)
+   const spot=spots.find(({point:[x,y,z],radius=3.61})=>Math.hypot(x-p.x,y-p.y,z-p.z)<radius)
    if(spot)return spot
    const extra=notes.nearest(p)
    if(extra)return {action:extra.action,note:extra.id}
@@ -44,7 +46,7 @@ export function tour(panels,audio){
    if(index===1&&inside&&p.z<-8)index=2
    if(index===2&&gallery)index=3
    near=resolve(p)
-   hud.place.textContent=name
+   hud.place.textContent=Math.abs(Math.abs(p.x)-22)<1.7&&p.z<-6&&p.z>-10?(p.x<0?'West Print Room':'East Tram Shelter'):name
    hud.goal.textContent=journal.goal(route[index])
    hud.prompt.textContent=timer>0?message:near?'[ E ]   '+(near==='door'?(open?'Close doors':'Open doors'):near.action):''
    hud.prompt.hidden=!hud.prompt.textContent
@@ -63,6 +65,7 @@ export function tour(panels,audio){
     else{message='';timer=0}
     audio.click()
     if(near.note){notes.record(near.note);journal.inspect(near.note)}
+    if(near.event)journal.inspect(near.event)
     if(near===spots[2])index=4
   }
  }

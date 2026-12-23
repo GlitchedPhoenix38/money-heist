@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 12 — West print room and east tram shelter
+
+Two open-front street interiors flank the bank outside the pedestrian lanes. E reads each display. Check approach, roof clearance, street props, side walls and night lighting in play. No new district streaming.
+
+Parent on master: 5f5a60622c6e98a76707a313bd1ca0cff1dd87b5. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 11 — Field assignment journal and checkpoints
 
 J opens a field assignment selector via the social modal. Ordered inspections advance one step at a time. Independent versioned storage, per-route resume and replay. Review reload, blocked storage, dialogue and mission isolation in play.
@@ -113,4 +119,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 12 — add new walkable destinations to the exploration route. Keep testing deferred and playbook read-only.
+Stage 13 — link the print and tram stories. Keep testing deferred and playbook read-only.

@@ -1,3 +1,4 @@
+import {arcades} from './arcades.js'
 import {highStreet,streetDetails} from './streets.js'
 import * as T from 'three'
 import {skyline} from './skyline.js'
@@ -22,6 +23,7 @@ export function city(b){
  }
  highStreet(b)
  streetDetails(b)
+ arcades(b)
  // Plinth and surrounding pavement
  for(let i=-12;i<12;i++)for(let j=-16;j<7;j++){
    if(Math.abs(i+.5)<8&&j<0&&j>=-15)continue
