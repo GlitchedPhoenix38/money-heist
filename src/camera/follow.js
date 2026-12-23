@@ -22,7 +22,7 @@ export function follow(cam,physics){
    player.rig.visible=false
    from.copy(a.p);from.y+=1.42*a.d.height-(seated?.32:0)
    offset.set(.35,.19,1.43).applyAxisAngle(T.Object3D.DEFAULT_UP,angle)
-   cam.position.copy(from).addScaledVector(offset,Math.max(.31,physics.clearance(from,offset)-.018))
+   cam.position.copy(from).addScaledVector(offset,Math.max(0,physics.clearance(from,offset)-.018))
    cam.lookAt(from)
  },
  update(dt,player,action,cfg){

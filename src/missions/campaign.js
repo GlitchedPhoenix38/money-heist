@@ -1,3 +1,5 @@
+import {kits} from '../training/config.js'
+
 // A run has one required route and any number of parallel bonuses.
 // Save at objective boundaries, so incomplete puzzles and waves always restart cleanly.
 export function campaign(def){
@@ -11,12 +13,21 @@ export function campaign(def){
  let saved=read('.checkpoint'),best=read('.best'),run
  if(!Number.isSafeInteger(best)||best<0)best=0
  function valid(r){
-   if(r?.version!==1||!def.levels[r.level]||!Array.isArray(r.done)||!Array.isArray(r.position))return false
-   const i=route.findIndex(o=>!r.done.includes(o.id))
+   if(r?.version!==1||!Number.isInteger(r.level)||!def.levels[r.level]||
+     !Array.isArray(r.done)||!Array.isArray(r.position))return false
+   const level=def.levels[r.level],i=route.findIndex(o=>!r.done.includes(o.id))
    return i>=0&&r.position.length===3&&r.position.every(Number.isFinite)&&
-     r.done.every(id=>known.has(id))&&route.slice(i).every(o=>!r.done.includes(o.id))&&
-     r.phase===route[i].phase&&[r.elapsed,r.hp,r.arcade,r.slot,...(Array.isArray(r.ammo)?r.ammo:[])].every(Number.isFinite)&&
-     r.hp>0&&r.ammo?.length===3&&Array.isArray(r.crew)&&r.crew.every(a=>Array.isArray(a)&&a.length===5&&a.slice(1).every(Number.isFinite))
+     new Set(r.done).size===r.done.length&&r.done.every(id=>known.has(id))&&
+     nodes.every(o=>!r.done.includes(o.id)||depends(o).every(id=>r.done.includes(id)))&&
+     route.slice(i).every(o=>!r.done.includes(o.id))&&r.phase===route[i].phase&&
+     Number.isFinite(r.elapsed)&&r.elapsed>=0&&Number.isSafeInteger(r.arcade)&&r.arcade>=0&&
+     Number.isFinite(r.hp)&&r.hp>0&&r.hp<=level.tolerance&&
+     Number.isInteger(r.slot)&&r.slot>=0&&r.slot<kits.length&&
+     Array.isArray(r.ammo)&&r.ammo.length===kits.length&&
+     r.ammo.every((n,j)=>Number.isInteger(n)&&n>=0&&n<=kits[j].capacity)&&
+     (r.remaining===null||Number.isFinite(r.remaining)&&r.remaining>=0&&r.remaining<=level.seconds)&&
+     Array.isArray(r.crew)&&r.crew.every(a=>Array.isArray(a)&&a.length===5&&
+       typeof a[0]==='string'&&a.slice(1).every(Number.isFinite))
  }
  if(!valid(saved))saved=null
  const current=()=>route.find(o=>!run.done.includes(o.id))
