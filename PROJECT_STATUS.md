@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 10 checkpoint 2 — Vale escort and hold
+
+V toggles Vale between holding position and escorting Wren in the square after meeting. Preserve scripted entrance cutoff, restore escort on restart, no save changes. Inspect crossing and spacing on hardware.
+
+Parent on master: ab6179f2dcea713570482a10bf3530712e6f6345. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 10 checkpoint 1 — Contextual crew radio
 
 C requests help in Crimson Dawn. Crew roles derive from live mission state, with no saved fields. Check radio overlap, subtitles, cooldown, pause and retry in play.
@@ -101,4 +107,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 10 checkpoint 2 — companion commands and movement. Keep testing deferred and playbook read-only.
+Stage 11 — independent field assignment framework. Keep testing deferred and playbook read-only.

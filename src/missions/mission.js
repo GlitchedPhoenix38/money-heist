@@ -111,6 +111,13 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return e.code!=='Escape'
    }
    if(puzzle.open){puzzle.key(e);return true}
+   if(e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&run.current()?.id==='atrium'){
+     const vale=cast.active.get('vale')
+     if(vale&&vale.p.z>.9&&hero.p.z>0)
+       hud.notify(cast.toggleHold()?'Vale · Holding here':'Vale · Following to the doors')
+     else hud.notify('Vale · At the entrance')
+     return true
+   }
    if(e.code==='KeyC'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
      if(!e.repeat&&!hud.speaking){
        const report=crewReport(run,sim,hero.p)

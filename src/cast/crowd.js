@@ -25,12 +25,12 @@ export async function crowd(v,wren,phys,shadow,cfg){
   a.actor.root.traverse(o=>o.skeleton?.dispose())
   active.delete(id)
  }
- let scripted=false,speaker='',follow=false
+ let holding=false,scripted=false,speaker='',follow=false
  function place(a,x,y,z,yaw){
    a.p.set(x,y,z);a.group.rotation.y=yaw;a.c.setTranslation({x,y:y+.85,z})
  }
  function direct(on,positions){
-   scripted=on;follow=false;speaker=''
+   holding=false;scripted=on;follow=false;speaker=''
    if(!on)return
    for(const [id,a] of active)if(!a.d.crew)despawn(id)
    for(const a of active.values()){
@@ -43,11 +43,14 @@ export async function crowd(v,wren,phys,shadow,cfg){
    a.speed=0
    const dx=hero.p.x-a.p.x,dz=hero.p.z-a.p.z
    let angle=Math.atan2(dx,dz)
-   if(follow&&a.d.id==='vale'&&a.p.z>0.9){
+   if(follow&&!holding&&a.d.id==='vale'&&a.p.z>0.9){
      const x=Math.max(-1.4,Math.min(1.4,hero.p.x+1.17)),z=Math.max(.86,Math.min(a.p.z,hero.p.z+1.7))
      const dist=Math.hypot(x-a.p.x,z-a.p.z)
      if(dist>.15&&Math.hypot(dx,dz)>1.12){
        const stride=Math.min(dist,dt*2.3)
+       // Don't cut across Wren when the escort target changes sides.
+       const nx=a.p.x+(x-a.p.x)*stride/dist,nz=a.p.z+(z-a.p.z)*stride/dist
+       if(Math.hypot(nx-hero.p.x,nz-hero.p.z)<1.05)return
        angle=Math.atan2(x-a.p.x,z-a.p.z)
        place(a,a.p.x+Math.sin(angle)*stride,0,a.p.z+Math.cos(angle)*stride,angle)
        a.speed=stride/dt
@@ -186,6 +189,6 @@ export async function crowd(v,wren,phys,shadow,cfg){
    a.actor.face.update(dt,a.speechTime>0?'speaking':'listening')
  }
  configure()
- return {active,direct,speak,express,attention,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
+ return {active,direct,toggleHold(){holding=!holding;return holding},speak,express,attention,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
   dispose(){for(const id of active.keys())despawn(id);ground.dispose();factory.dispose()}}
 }

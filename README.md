@@ -20,6 +20,8 @@ Existing Meridian stewards can become curious, startled or settle back to calm. 
 
 ## Operation: Crimson Dawn
 
+After speaking to Vale in the square, **V** toggles hold or follow until the entrance. Vale stays outside.
+
 Press **C** between radio lines for optional crew guidance during play. Enable subtitles to read replies. No requests during films or puzzles.
 
 Choose a difficulty and **Start mission**. Wren joins Vale, Lumen, Rook and Sable to recover the city’s lost sunrise. Meet Vale by Meridian’s glass doors, follow the diamond markers into the atrium and match the Prism row with number keys 1–4. In the light engine, press each dial’s number to turn its arrow clockwise. All arrows must point up. The timer starts when Prism is solved. Running out of time only costs the optional bonus.
