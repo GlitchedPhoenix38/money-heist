@@ -127,7 +127,7 @@ export function social(crowd,audio,onMode,study){
    if(k==='Escape'){close();return}
    if(['KeyE','Enter','Space'].includes(k)){buttons[Math.max(i,0)]?.click();return}
    if(k==='KeyR'&&target==='prism'){puzzle.reset();draw();return}
-   if(target==='journal'&&/^Digit[1-9]$/.test(k)){buttons[Number(k.at(-1))-1]?.click();return}
+   if(target==='journal'&&/^Digit[1-9]$/.test(k)){panel.querySelectorAll('button')[Number(k.at(-1))-1]?.click();return}
    if(k.startsWith('Digit')){panel.querySelectorAll(target==='prism'?'.tiles button':'.answers button')[Number(k.slice(-1))-1]?.click();return}
    const dir=['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k)||k==='Tab'&&e.shiftKey?-1:1
    if(k.startsWith('Arrow')||['Tab','KeyW','KeyS','KeyA','KeyD'].includes(k))buttons[(i+dir+buttons.length)%buttons.length].focus()

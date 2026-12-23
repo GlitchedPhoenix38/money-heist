@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 21 preparation — Field regression cases and survival feedback
+
+Added unexecuted Node regression cases for field progression, storage and relay. Allow isolated storage injection. In-game wave counter and disabled-entry navigation fix. No alpha pass claimed.
+
+Parent on master: f00b86089db98711e947d7a036fbe7b1966d9f3c. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 20 — Reduce repeated HUD and marker work
 
 Skip unchanged text writes in exploration and reuse the camera transform between mission markers. Cache formatted loot until the value changes. No frame rate claims. Hardware profiling deferred.
@@ -173,4 +179,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stages 21–22 — source review and outstanding verification. No tests authorized. Keep testing deferred and playbook read-only.
+Stage 22 compatibility work. Run tests/field-regression.js only once authorized. Keep testing deferred and playbook read-only.

@@ -31,7 +31,7 @@ export function dashboard(s,physics){
  function update(camera){
    let used=0
    health.value=s.hp/s.max
-   label(goal,'Clear the drones   /   '+s.remaining+' left')
+   label(goal,(s.survivalWave?'Wave '+s.survivalWave+'/3   /   ':'Clear the drones   /   ')+s.remaining+' left')
    label(place,clock(s.time)+'    •    '+String(s.score).padStart(5,'0')+' PTS')
    const k=s.kit,n=s.ammo[s.slot]
    panel.style.setProperty('--tone','#'+k.color.toString(16).padStart(6,'0'))

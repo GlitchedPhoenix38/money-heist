@@ -21,7 +21,7 @@ export const routes=[
  ],ending:'Vale · No patron. Every worker gave one hour of pay. That tower belongs to them.'}
 ]
 const key='meridian.field.v1'
-export function assignments(){
+export function assignments(storage=()=>globalThis.localStorage){
  const progress=new Map(),finished=new Set()
  let selected=null,relay=-1,elapsed=0,best=Infinity
  const circuit=[
@@ -39,7 +39,7 @@ export function assignments(){
  }
  function record(){return Number.isFinite(best)?' · Best '+best.toFixed(1)+' s':''}
  try{
-   const data=JSON.parse(localStorage.getItem(key))
+   const data=JSON.parse(storage().getItem(key))
    for(const r of routes){
      const n=data?.[r.id]
      if(Number.isInteger(n)&&n>=0&&n<=r.steps.length)progress.set(r,n)
@@ -47,7 +47,7 @@ export function assignments(){
    }
  }catch{}
  function save(){
-   try{localStorage.setItem(key,JSON.stringify({...Object.fromEntries(routes.map(r=>[r.id,count(r)])),completed:[...finished].map(r=>r.id)}))}catch{}
+   try{storage().setItem(key,JSON.stringify({...Object.fromEntries(routes.map(r=>[r.id,count(r)])),completed:[...finished].map(r=>r.id)}))}catch{}
  }
  const count=r=>progress.get(r)||0
  function unlocked(r){
