@@ -88,6 +88,25 @@ export function social(crowd,audio,onMode,study){
      const n=book.count(r)
      control(list,r.title+' · '+(n===r.steps.length?'Replay':n+'/'+r.steps.length),()=>{book.choose(r);close()})
    }
+   const earned=book.rewards()
+   if(earned.length){
+     control(list,'Archive stamps · '+earned.length+'/'+book.routes.length,()=>{
+       const page=panel.querySelector('article')
+       page.querySelector('h2').textContent='Archive stamps'
+       list.replaceChildren()
+       for(const [title,detail] of earned){
+         const paragraph=document.createElement('p')
+         paragraph.textContent=title+' · '+detail
+         list.append(paragraph)
+       }
+       if(earned.length===book.routes.length){
+         const end=document.createElement('p')
+         end.textContent=book.routes.at(-1).ending
+         list.append(end)
+       }
+       control(list,'Close',()=>close()).focus()
+     })
+   }
    control(list,'Return to free tour',()=>{book.choose(null);close()})
    control(list,'Close',()=>close())
    list.firstChild.focus()

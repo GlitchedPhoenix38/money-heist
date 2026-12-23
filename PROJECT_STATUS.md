@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 14 — Archive stamps and collector commentary
+
+Earn three permanent journal stamps. Each unlocks a story detail, and collecting all three adds a transcript of the archive ending. Preserve earlier field counts. Verify first completion, replay and storage refusal.
+
+Parent on master: b18bfd99ce8e44c1d555b21364d2b7e12764fa4d. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 13 — The last tram and First issue
 
 Two new chapters follow the missing print across both street rooms and the gallery. Ordered prerequisites are retained on replay. Check the west and east approaches, inspections, chapter transitions and reload.
@@ -125,4 +131,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 14 — journal rewards and persistent achievement records. Keep testing deferred and playbook read-only.
+Stage 15 — cinematic direction and motion accessibility. Keep testing deferred and playbook read-only.

@@ -1,3 +1,8 @@
+const stamps=[
+ ['Proofreader','The missing tower was left out on purpose. A blank plate kept the ink off the windows.'],
+ ['Night passenger','The last eastbound tram carried the plate wrapped in a conductor’s blue scarf.'],
+ ['Keeper of light','The tower windows spell the initials of the night shift in pairs of brass dots.']
+]
 export const routes=[
  {id:'print',title:'The missing print',steps:[
    ['collection-poster','Read the poster west of the bank doors'],
@@ -24,7 +29,7 @@ export function assignments(){
    for(const r of routes){
      const n=data?.[r.id]
      if(Number.isInteger(n)&&n>=0&&n<=r.steps.length)progress.set(r,n)
-     if(n===r.steps.length||data?.completed?.includes?.(r.id)===true)finished.add(r)
+     if(n===r.steps.length||(Array.isArray(data?.completed)&&data.completed.includes(r.id)))finished.add(r)
    }
  }catch{}
  function save(){
@@ -50,5 +55,8 @@ export function assignments(){
    const n=count(selected)
    return selected.title+'   '+n+'/'+selected.steps.length+'   ·   '+(selected.steps[n]?.[1]||selected.ending+' [J]')
  }
- return {unlocked,choose,count,inspect,goal,routes}
+ function rewards(){
+   return routes.flatMap((r,i)=>finished.has(r)?[stamps[i]]:[])
+ }
+ return {rewards,unlocked,choose,count,inspect,goal,routes}
 }
