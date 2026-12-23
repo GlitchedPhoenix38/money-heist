@@ -36,6 +36,9 @@ export function tour(panels,audio){
     c.setTranslation({x:g.position.x,y:1.65,z:0})
   }
  }
+ function label(el,value){
+   if(el.textContent!==value)el.textContent=value
+ }
  function update(dt,p,hud){
    if(Math.abs(p.z)<.63&&Math.abs(p.x)<2&&!open&&fraction>.05)open=true
    move(dt);timer-=dt;notes.update(dt);journal.tick(dt)
@@ -46,10 +49,11 @@ export function tour(panels,audio){
    if(index===1&&inside&&p.z<-8)index=2
    if(index===2&&gallery)index=3
    near=resolve(p)
-   hud.place.textContent=Math.abs(Math.abs(p.x)-22)<1.7&&p.z<-6&&p.z>-10?(p.x<0?'West Print Room':'East Tram Shelter'):name
-   hud.goal.textContent=journal.goal(route[index])
-   hud.prompt.textContent=timer>0?message:near?'[ E ]   '+(near==='door'?(open?'Close doors':'Open doors'):near.action):''
-   hud.prompt.hidden=!hud.prompt.textContent
+   label(hud.place,Math.abs(Math.abs(p.x)-22)<1.7&&p.z<-6&&p.z>-10?(p.x<0?'West Print Room':'East Tram Shelter'):name)
+   label(hud.goal,journal.goal(route[index]))
+   label(hud.prompt,timer>0?message:near?'[ E ]   '+(near==='door'?(open?'Close doors':'Open doors'):near.action):'')
+   const hidden=!hud.prompt.textContent
+   if(hud.prompt.hidden!==hidden)hud.prompt.hidden=hidden
  }
  function interact(p){
   // Recheck current position on E instead of acting on a stale frame target.

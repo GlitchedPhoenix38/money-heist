@@ -8,7 +8,7 @@ export function missionHUD(cfg,cast,audio,campaign){
  document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span></span></div></div>')
  const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')
  const title=$('#objective small'),goal=$('#goal'),health=$('#bars meter'),place=$('#place'),reserve=$('#reserve'),prompt=$('#prompt')
- let line=0,toast=0
+ let line=0,toast=0,lastLoot=-1,formatted=''
  function say(id,text){
    const d=cast.active.get(id).d
    cast.cue(id,campaign.data?.done.includes('vale'))
@@ -41,7 +41,8 @@ export function missionHUD(cfg,cast,audio,campaign){
    const opt=def.objectives.find(o=>o.optional&&campaign.available(o))
    label(title,'0'+(data.phase+1)+'  /  '+def.phases[data.phase]+'    •    '+stats.count+' / '+stats.required)
    label(goal,obj.text+(sim.active?'   /   '+sim.remaining+' left':''))
-   label(place,def.tension[data.phase]+'    /    '+stats.loot.toLocaleString('en-US')+' PTS')
+   if(lastLoot!==stats.loot){lastLoot=stats.loot;formatted=lastLoot.toLocaleString('en-US')}
+   label(place,def.tension[data.phase]+'    /    '+formatted+' PTS')
    health.value=sim.active?sim.hp/sim.max:data.hp/def.levels[data.level].tolerance
    reserve.hidden=sim.active
    label(reserve,'WREN    /    '+['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]+(cfg.guides?'    [H] Crew':''))
@@ -49,7 +50,7 @@ export function missionHUD(cfg,cast,audio,campaign){
    if(opt)label(optional,opt.id==='tempo'&&data.remaining===0?'Bonus expired   /   No time limit':'☆  '+opt.text+(opt.id==='tempo'?'    '+clock(Math.ceil(data.remaining)):''))
    prompt.hidden=!near
    if(near)label(prompt,'[ E ]    '+(near.prompt||near.text)+(near.value?'   +'+near.value+' PTS':''))
-   cam.updateMatrixWorld()
+   if(cfg.guides&&(obj.at||opt?.at))cam.updateMatrixWorld()
    mark(markers.children[0],obj.at?obj:null,cam,p)
    mark(markers.children[1],opt?.at?opt:null,cam,p)
    if((toast-=dt)<=0)notice.hidden=true

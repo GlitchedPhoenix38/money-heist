@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 20 — Reduce repeated HUD and marker work
+
+Skip unchanged text writes in exploration and reuse the camera transform between mission markers. Cache formatted loot until the value changes. No frame rate claims. Hardware profiling deferred.
+
+Parent on master: 283a68de7515e76a065a75a35d24b49bd1fd4e90. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 18 follow-up — Three-wave Foundry survival
 
 Optional survival drill resets arena between waves and carries health, score and time. Uses selected training configuration. Inspect wave transition, defeat, restart and mission isolation in play.
@@ -167,4 +173,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 20 — reduce redundant HUD work. Keep testing deferred and playbook read-only.
+Stages 21–22 — source review and outstanding verification. No tests authorized. Keep testing deferred and playbook read-only.
