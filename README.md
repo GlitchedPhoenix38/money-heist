@@ -118,3 +118,5 @@ Experimental touch controls appear in landscape on coarse-pointer devices. Drag 
 **Foundry survival** — Select Survival in Training to play three waves on one health pool. Equipment refills at the start of each wave. A restart begins at wave one.
 
 The standalone document emits `meridian:ready` after initialization and `meridian:play` / `meridian:pause` on gameplay transitions. No parent frame messages or publisher SDK are included.
+
+Each field chapter earns a stamp and unlocks crew guidance for assignments. Rook estimates straight-line distance, Lumen identifies the floor and Sable previews the following inspection. Toggle Crew tools in J. The relay stays unaided.

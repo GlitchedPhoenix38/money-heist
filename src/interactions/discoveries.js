@@ -45,5 +45,5 @@ export function discoveries(){
    remaining=Math.max(0,remaining-dt)
    if(!remaining)view.entry=null
  }
- return {view,nearest,record,update,reset}
+ return {view,nearest,record,update,reset,location:id=>byId.get(id)?.point}
 }

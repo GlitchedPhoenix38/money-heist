@@ -91,6 +91,13 @@ export function social(crowd,audio,onMode,study){
    control(list,(book.racing?'Restart relay':'Meridian relay')+book.record(),()=>{book.trial();close()})
    const earned=book.rewards()
    if(earned.length){
+     const toolLabel=()=>'Crew tools · '+(book.tools?'On':'Off')
+     const toggle=control(list,toolLabel(),()=>{
+       book.toggleTools()
+       toggle.textContent=toolLabel()
+       toggle.setAttribute('aria-pressed',String(book.tools))
+     })
+     toggle.setAttribute('aria-pressed',String(book.tools))
      control(list,'Archive stamps · '+earned.length+'/'+book.routes.length,()=>{
        const page=panel.querySelector('article')
        page.querySelector('h2').textContent='Archive stamps'

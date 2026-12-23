@@ -47,3 +47,12 @@ memory.inspect('collection-poster')
 assert.equal(memory.count(first),1)
 values.set('meridian.field.v1','{')
 assert.equal(assignments(storage).count(first),0)
+
+book.choose(first)
+const position={x:0,y:0,z:0}
+const goal=()=>book.goal('',position,()=>[3,0,4])
+assert.match(goal(),/Rook: 5 m/)
+assert.match(goal(),/Lumen: Ground/)
+assert.match(goal(),/Sable: next/)
+book.toggleTools()
+assert.doesNotMatch(goal(),/Rook:/)

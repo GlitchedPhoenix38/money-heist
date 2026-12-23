@@ -23,6 +23,7 @@ export const routes=[
 const key='meridian.field.v1'
 export function assignments(storage=()=>globalThis.localStorage){
  const progress=new Map(),finished=new Set()
+ let tools=true
  let selected=null,relay=-1,elapsed=0,best=Infinity
  const circuit=[
    ['square-sun','Inspect the square sun to start'],
@@ -68,14 +69,28 @@ export function assignments(storage=()=>globalThis.localStorage){
    if(count(selected)===selected.steps.length)finished.add(selected)
    save()
  }
- function goal(fallback){
+ function guidance(p,location){
+   if(!tools||!p||!location||!finished.size||!selected)return ''
+   const n=count(selected),step=selected.steps[n]
+   if(!step)return ''
+   const point=location(step[0])
+   if(!point)return ''
+   const [x,y,z]=point
+   let text=''
+   if(finished.has(routes[0]))text+=' · Rook: '+Math.ceil(Math.hypot(p.x-x,p.y-y,p.z-z))+' m'
+   if(finished.has(routes[1]))text+=' · Lumen: '+(y<0?'B1':'Ground')
+   const next=selected.steps[n+1]
+   if(finished.has(routes[2])&&next)text+=' · Sable: next, '+next[1].toLowerCase()
+   return text
+ }
+ function goal(fallback,p,location){
    if(relay>=0)return 'Relay · '+elapsed.toFixed(1)+' s · '+(circuit[relay]?.[1]||'Finished'+record()+' [J]')
    if(!selected)return fallback+'   ·   [J] Journal'
    const n=count(selected)
-   return selected.title+'   '+n+'/'+selected.steps.length+'   ·   '+(selected.steps[n]?.[1]||selected.ending+' [J]')
+   return selected.title+'   '+n+'/'+selected.steps.length+'   ·   '+(selected.steps[n]?.[1]||selected.ending+' [J]')+guidance(p,location)
  }
  function rewards(){
    return routes.flatMap((r,i)=>finished.has(r)?[stamps[i]]:[])
  }
- return {trial,tick,record,get racing(){return relay>=0},rewards,unlocked,choose,count,inspect,goal,routes}
+ return {toggleTools(){tools=!tools},get tools(){return tools},trial,tick,record,get racing(){return relay>=0},rewards,unlocked,choose,count,inspect,goal,routes}
 }

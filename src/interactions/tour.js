@@ -14,6 +14,7 @@ export function tour(panels,audio){
    {point:[-22,0,-8.55],radius:1.45,action:'Read the proof',event:'proof',message:'A gap in the skyline · Plate 07 went east on the last tram.'},
    {point:[22,0,-8.55],radius:1.45,action:'Read tram ledger',event:'ledger',message:'Plate 07 · Donated to the bank for its first issue.'}
  ]
+ const locations=new Map(spots.map(spot=>[spot.event||spot.note,spot.point]))
  const journal=assignments()
  const notes=discoveries(),study=sunriseStudy(()=>notes.view.count)
  // Existing door and exhibit/directory interactions always keep priority.
@@ -36,6 +37,7 @@ export function tour(panels,audio){
     c.setTranslation({x:g.position.x,y:1.65,z:0})
   }
  }
+ function location(id){return locations.get(id)||notes.location(id)}
  function label(el,value){
    if(el.textContent!==value)el.textContent=value
  }
@@ -50,7 +52,7 @@ export function tour(panels,audio){
    if(index===2&&gallery)index=3
    near=resolve(p)
    label(hud.place,Math.abs(Math.abs(p.x)-22)<1.7&&p.z<-6&&p.z>-10?(p.x<0?'West Print Room':'East Tram Shelter'):name)
-   label(hud.goal,journal.goal(route[index]))
+   label(hud.goal,journal.goal(route[index],p,location))
    label(hud.prompt,timer>0?message:near?'[ E ]   '+(near==='door'?(open?'Close doors':'Open doors'):near.action):'')
    const hidden=!hud.prompt.textContent
    if(hud.prompt.hidden!==hidden)hud.prompt.hidden=hidden

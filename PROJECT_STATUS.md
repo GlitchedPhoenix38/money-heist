@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stages 10 and 14 — Unlock crew tools for field assignments
+
+Completed chapters unlock Rook’s straight-line range, Lumen’s floor cue and Sable’s next inspection preview. Toggle in J. Shared authored locations with the inspection system. Added unexecuted regression cases. The earlier Stage 10 note refers to C, superseded by H.
+
+Parent on master: 06c3fcaad5d215ad5456e0eefb58adf7eb268d62. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 24 preparation — Validate candidate archive before replacement
 
 Packaging source checks both license notices, all six GLBs against public originals, ZIP integrity and development references before replacing a candidate. Historical Stage 4 archive stays separate. No archive generated, signed off or published.
@@ -197,4 +203,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Open work: hardware and gameplay verification from Stage 5 onward, visual and device review, crew ability depth, district expansion, progression balance, audio policy, profiling, alpha and beta evidence, selected portal and authorized SDK, production build and approved release. See ROADMAP.md. No further tests, builds or deployment under current restrictions. Keep testing deferred and playbook read-only.
+Runtime verification remains deferred. Priorities when authorized: field and campaign regression, fresh and existing saves, mobile, visual/audio review and hardware profiling. Alpha/beta, portal selection, SDK approval, build and deployment still open. See ROADMAP.md. Keep testing deferred and playbook read-only.
