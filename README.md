@@ -106,3 +106,5 @@ See [development report](DEVELOPMENT_REPORT.md) and [license manifest](ASSET_LIC
 
 ### Field assignments
 In Free exploration press J to select or resume a route. Inspect landmarks in order with E. Progress saves separately in this browser when storage is available. Select a completed route to replay from the start.
+
+The missing print leads into The last tram and First issue. Follow the bank’s outer walls to the West Print Room and East Tram Shelter. Stand under the roof near the display and press E. Replaying a chapter keeps later chapters unlocked.

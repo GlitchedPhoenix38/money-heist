@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 13 — The last tram and First issue
+
+Two new chapters follow the missing print across both street rooms and the gallery. Ordered prerequisites are retained on replay. Check the west and east approaches, inspections, chapter transitions and reload.
+
+Parent on master: fb1ecd60901606fef5847dd5e84835b5b7df09b9. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 12 — West print room and east tram shelter
 
 Two open-front street interiors flank the bank outside the pedestrian lanes. E reads each display. Check approach, roof clearance, street props, side walls and night lighting in play. No new district streaming.
@@ -119,4 +125,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 13 — link the print and tram stories. Keep testing deferred and playbook read-only.
+Stage 14 — journal rewards and persistent achievement records. Keep testing deferred and playbook read-only.

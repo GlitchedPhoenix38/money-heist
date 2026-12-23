@@ -81,6 +81,10 @@ export function social(crowd,audio,onMode,study){
    panel.innerHTML='<article class="fieldBook"><small>MERIDIAN ARCHIVE</small><h2>Field assignments</h2><div class="answers"></div></article>'
    const list=panel.querySelector('.answers')
    for(const r of book.routes){
+     if(!book.unlocked(r)){
+       control(list,r.title+' · Locked',()=>{}).disabled=true
+       continue
+     }
      const n=book.count(r)
      control(list,r.title+' · '+(n===r.steps.length?'Replay':n+'/'+r.steps.length),()=>{book.choose(r);close()})
    }
