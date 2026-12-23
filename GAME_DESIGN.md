@@ -51,6 +51,10 @@ Scout turns more responsively, Standard uses a measured orbit and Heavy changes 
 
 The first checkpoint is a non-punitive fictional social-awareness foundation. Existing Meridian stewards react to the previously authored theatrical cues; use calm, curious, startled and settling as readable states, with a restrained amber, rose and muted teal indicator attached to the exploration objective. Text carries state meaning independently of color, and the HUD is absent when no reaction is active. Preserve the original prompt and character gestures, avoid camera shake or extra sound, and keep awareness separate from mission completion, combat, route access, health, scoring and persistent saves. Future optional exploration interactions should relate to the dream-archive fiction, without modeling real-world security procedures. In-game validation is deferred.
 
+### Optional field notes
+
+Reward close inspection of Meridian's original art with six short observations: the square sun mosaic, exterior exhibition poster, atrium rings, gold ingots, first-issue banknotes and founders’ seal. Connect the sun/chevron motif across existing objects, without adding clues that alter Crimson Dawn or changing its story. The player inspects with the existing E action in free exploration. Notes are optional, unique within a tour session and readable again at the landmark. Display a quiet gold count and a brief note preview within the objective block, with text indicating completion. Keep existing doors, tour prompts, conversation and Prism priority, and all mission/save/scoring behavior. No new art assets or real-world security detail; reachability and visual layout remain unverified.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

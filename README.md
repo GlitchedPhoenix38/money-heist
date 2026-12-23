@@ -14,6 +14,8 @@ To continue this project in any AI coding session, provide this repository and t
 
 Existing Meridian stewards can become curious, startled or settle back to calm. A small **Awareness** readout in the exploration objective panel appears while a reaction is active. This is fictional, non-punitive feedback: it does not change your route access, mission, score or save.
 
+**Field notes:** in free exploration, inspect six original landmarks and gallery exhibits with **E** when prompted. The objective panel shows the unique notes recorded in this exploration session. Reinspect a landmark to reread its note. These observations are optional and do not affect mission progress or saved scores; restarting exploration clears them.
+
 ## Operation: Crimson Dawn
 
 Choose a difficulty and **Start mission**. Wren joins Vale, Lumen, Rook and Sable to recover the city’s lost sunrise. Meet Vale by Meridian’s glass doors, follow the diamond markers into the atrium and match the Prism row with number keys 1–4. In the light engine, press each dial’s number to turn its arrow clockwise. All arrows must point up. The timer starts when Prism is solved. Running out of time only costs the optional bonus.

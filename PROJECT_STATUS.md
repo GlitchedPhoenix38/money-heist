@@ -1,7 +1,14 @@
 # Project status — The Grand Heist
 
-- **2026-12-24 · Stage 9 stealth/exploration, checkpoint 1 (fictional awareness foundation).** Owner approved implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6–9 in-game verification remain deferred.
-- **Git:** verified master baseline `52ece34522fda28a4e79956dff4126ad45d9f3a0` (Stage 8 checkpoint 3). This document accompanies the authorized Stage 9 checkpoint 1 commit. Verify the current head before starting the next task.
+- **2026-12-24 · Stage 9 stealth/exploration, checkpoint 2 (optional field notes).** Owner approved implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware and Stage 6–9 in-game verification remain deferred.
+- **Git:** verified master baseline `92aace0f063f9a5dea4c54ec92e5f26988534fb1` (Stage 9 checkpoint 1). This document accompanies the authorized Stage 9 checkpoint 2 commit. Verify the current head before starting the next task.
+
+## Stage 9 — optional environmental discoveries and feedback (checkpoint 2)
+
+- Added [six original field notes](src/interactions/discoveries.js) linked to existing Meridian art/exhibits: square solar mosaic, exterior exhibition poster, atrium mosaic/chandelier, cast gold, first-series notes and founders’ seal. The first three are additional public-space interactions on their own floor, and the latter three enrich the existing exhibit inspections without replacing their original messages. Entries describe the fictional city’s original artwork, not security systems.
+- [Tour](src/interactions/tour.js) keeps the original door and five directory/exhibit locations, ranges, interaction text and route-index progression. Existing door/directory/exhibit priority and the main loop's conversation/Prism priority are unchanged. Re-evaluate the interaction target from current player position when E is pressed. Notes can be collected in any order; repeat inspection displays the same note without incrementing the unique count.
+- [Field note HUD](src/ui/discoveries.js) adds a compact count, completion text and seven-second title/text preview inside the existing exploration objective. Hidden in menu, pause, dialogue, training and Crimson Dawn; timer advances only during the existing exploration update. Session-only set resets with the existing tour reset, not serialized to localStorage. No score/unlock, mission prerequisite, new input, path or door changes, no new art/model/audio, no Blender or dependencies needed.
+- **Verification:** source-reviewed the original art generators, walkable-area placement, tour, main loop and HUD/mission lifecycle; focused diffs only. No tests, game build, rendered preview, deployment or performance measurements, at owner request. Verify the three new inspection locations are reachable without conflicting NPC prompts, all six notes are obtainable and count exactly once, reinspection/expiry and pause/dialogue/resume, reset/mode isolation, UI legibility and original tour/mission interactions. Optional discoveries are not evidence of a complete stealth challenge.
 
 ## Stage 9 — fictional awareness foundation (checkpoint 1)
 
@@ -84,7 +91,7 @@
 
 ## Resume here
 
-- **Next proposed task:** Stage 9 checkpoint 2, optional fictional exploration discoveries and clearer environmental interaction feedback without changing mission prerequisites or adding real-world security/evasion mechanics. Confirm exact scope, recommend the lowest suitable model/effort and wait for owner approval.
+- **Next proposed task:** Stage 9 checkpoint 3, a bounded fictional dream-archive exploration challenge using original abstract puzzles and the existing awareness/field-note foundations. Keep it optional and independent of existing mission progression; confirm scope and model/effort before implementation. Hardware verification remains deferred.
 - Keep tests deferred as requested. Future review should include the Stage 7 character gate and verify equipment, energy trace clarity and all drone cue states in both modes.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
