@@ -22,7 +22,7 @@ Existing Meridian stewards can become curious, startled or settle back to calm. 
 
 After speaking to Vale in the square, **V** toggles hold or follow until the entrance. Vale stays outside.
 
-Press **C** between radio lines for optional crew guidance during play. Enable subtitles to read replies. No requests during films or puzzles.
+Press **H** between radio lines for optional crew guidance during play. Enable subtitles to read replies. No requests during films or puzzles.
 
 Choose a difficulty and **Start mission**. Wren joins Vale, Lumen, Rook and Sable to recover the city’s lost sunrise. Meet Vale by Meridian’s glass doors, follow the diamond markers into the atrium and match the Prism row with number keys 1–4. In the light engine, press each dial’s number to turn its arrow clockwise. All arrows must point up. The timer starts when Prism is solved. Running out of time only costs the optional bonus.
 
@@ -108,3 +108,5 @@ See [development report](DEVELOPMENT_REPORT.md) and [license manifest](ASSET_LIC
 In Free exploration press J to select or resume a route. Inspect landmarks in order with E. Progress saves separately in this browser when storage is available. Select a completed route to replay from the start.
 
 The missing print leads into The last tram and First issue. Follow the bank’s outer walls to the West Print Room and East Tram Shelter. Stand under the roof near the display and press E. Replaying a chapter keeps later chapters unlocked.
+
+Cinematics follow the system reduced-motion preference when a scene starts. Space or Enter skips the current sequence.

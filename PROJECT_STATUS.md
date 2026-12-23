@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 15 — Framing, shot transitions and reduced motion
+
+Give the opening a slow push, hold the crew portraits, pull back for the skyline. Respect reduced motion with fixed compositions and immediate camera return. Preserve authored duration, captions and skip. Restore C crouch by moving radio to H. Check first-frame skips, FOV, clipping and final skyline in play.
+
+Parent on master: 68d98005dc1ca8406e56cb8519a6224694390d2b. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 14 — Archive stamps and collector commentary
 
 Earn three permanent journal stamps. Each unlocks a story detail, and collecting all three adds a transcript of the archive ending. Preserve earlier field counts. Verify first completion, replay and storage refusal.
@@ -131,4 +137,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 15 — cinematic direction and motion accessibility. Keep testing deferred and playbook read-only.
+Stage 16 — mission controls and journal navigation. Keep testing deferred and playbook read-only.

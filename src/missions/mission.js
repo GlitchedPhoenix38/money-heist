@@ -118,7 +118,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      else hud.notify('Vale · At the entrance')
      return true
    }
-   if(e.code==='KeyC'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   if(e.code==='KeyH'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
      if(!e.repeat&&!hud.speaking){
        const report=crewReport(run,sim,hero.p)
        if(report&&cast.active.has(report[0]))hud.say(...report)
