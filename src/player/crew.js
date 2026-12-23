@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {canvas} from '../rendering/materials.js'
+import {civilianMotion} from '../cast/motion.js'
 
 export async function crew(){
  const root=(await new GLTFLoader().loadAsync('./assets/models/wren.glb')).scene
@@ -37,7 +38,7 @@ export async function crew(){
 }
 
 // Apply rotations in the character's rest space, independent of glTF bone axes.
-export function skeleton(root,seed=0,player=false){
+export function skeleton(root,seed=0,player=false,civilian=null){
  const bones={},rot=new T.Quaternion(),e=new T.Euler()
  root.updateMatrixWorld()
  root.traverse(o=>{
@@ -50,8 +51,12 @@ export function skeleton(root,seed=0,player=false){
   const {o,q,world}=bones[name]
   o.quaternion.copy(q).multiply(rot.setFromEuler(e.set(x,y,z))).multiply(world)
  }
+ const npc=!player&&civilian?civilianMotion(root,pose,civilian):null
  let ready=0,tilt=0,phase=0,t=seed,duck=0,air=0,pace=0,impact=0,turn=0,run=0,wasAir=false
- function animate(dt,speed,crouch,ground,vy,spin,menu,action=''){
+ function animate(dt,speed,crouch,ground,vy,spin,menu,action='',travel){
+   // Opt-in only for unmasked civilian world actors. Player, crew, portraits
+   // and any equipment-driven pose continue through the existing animation.
+   if(npc&&!menu&&!action?.kit){npc(dt,speed,action,travel);return}
    const mix=(a,b)=>T.MathUtils.damp(a,b,14,dt)
    t+=dt;duck=mix(duck,Number(crouch));air=mix(air,ground?0:1)
    turn=mix(turn,T.MathUtils.clamp(spin,-1,1))

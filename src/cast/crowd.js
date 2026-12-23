@@ -15,7 +15,7 @@ export async function crowd(v,wren,phys,shadow,cfg){
    group.add(actor.root,blob);v.scene.add(group)
    const c=phys.addNPC(p,d.action==='sit'||d.action==='work')
    active.set(d.id,{d,p,group,c,actor,next:1,direction:1,wait:d.crew?3+d.seed:Math.random()*1.2,
-    state:'idle',speed:0,elapsed:0,alert:0,blocked:0,animTime:0,travel:0})
+    state:'idle',speed:0,elapsed:0,alert:0,blocked:0,animTime:0,travel:0,poseTravel:0})
  }
  function despawn(id){
   const a=active.get(id);if(!a)return
@@ -126,13 +126,15 @@ export async function crowd(v,wren,phys,shadow,cfg){
     sphere.center.copy(a.p);sphere.center.y+=.96
     const show=!!(sameFloor&&dist<[18,25,34,40][cfg.quality]&&frustum.intersectsSphere(sphere)&&cam.position.distanceTo(sphere.center)>.59)
     a.group.visible=show
-    if(!show)continue
+    if(!show){a.poseTravel=a.travel;continue}
     visible++
     a.animTime+=dt
     if(a.animTime>(dist<8?0:dist<16?.05:.12)){
      const gesture=speaker===a.d.id||['curious','alert'].includes(a.state)?'talk':a.d.action
      const step=Math.min(.16,a.animTime)
-     a.actor.animate(step,a.speed,false,true,0,0,false,gesture)
+     const walked=Math.max(0,a.travel-a.poseTravel)
+     a.poseTravel=a.travel
+     a.actor.animate(step,a.speed,false,true,0,0,false,gesture,walked)
      const mood=['alert','curious'].includes(a.state)?a.state:
        speaker===a.d.id?'speaking':a.d.action==='work'?'work':gesture==='talk'?'ambient':'idle'
      a.actor.face?.update(step,mood,dist<12)

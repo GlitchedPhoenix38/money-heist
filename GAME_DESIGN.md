@@ -33,6 +33,8 @@ Use the [menu portrait](docs/stage4/menu.jpg), [crew briefing](docs/stage4/crew.
 
 Civilian faces retain Meridian's stylized proportions and original tailored uniforms. Use a connected cheek and nasal profile, deliberate hairline silhouettes, subtle skin-derived lips and socket tones, clear eye shapes and open spectacle rims. Vary cranial and jaw proportions without changing body scale or the original crew's masks. Close conversations use restrained blinks, expression and brief non-lip-synced speech motion; distant civilians remain neutral. Keep the existing portrait framing and dialogue freeze, and preserve the original color hierarchy and crew focal silhouettes. The existing city and dialogue captures inform scale and composition; visual confirmation in-game remains deferred.
 
+For civilian body movement, favor a relaxed distance-driven walk, stable stance and natural pauses over exaggerated motion. Preserve the authored bench and desk positions, use small gestures and head movement, and avoid modifying masked crew cinematics or playable movement in this pass. Tailored wool, curved lapel edges, a close-fitting shirt and tie, subtle seam and sole detail should read as quieter silhouettes against the crew's costumes. Geometry is shared and local cloth maps keep the presentation self-contained; in-game motion and material review is outstanding.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

@@ -7,6 +7,9 @@ import {civilianFace} from './face.js'
 export async function wardrobe(wren){
  const citizen=(await new GLTFLoader().loadAsync('./assets/models/citizen.glb')).scene
  const template=clone(wren),cache=new Map()
+ let cloth
+ template.traverse(o=>{if(o.material?.name==='Crimson')cloth=o.material.map})
+ const fabricNames=new Set(['Jacket','Trousers','Lapel'])
  const skins=[0xd29873,0x91563a,0xf0b493,0xae7154,0x734532]
  const coats=[0x963632,0x235357,0x465879,0xaa7645,0x333846,0x837377,0x624367]
  const hair=[0x2d1911,0x63402c,0x211c1c,0x94734b,0x534849]
@@ -33,24 +36,27 @@ export async function wardrobe(wren){
     if(!o.isMesh)return
     const name=o.material.name
     o.visible=parts[name]??true;o.frustumCulled=false;o.castShadow=true
+    // UV projection is shared by all civilian clones; only materials vary.
+    if(!d.crew&&cloth&&fabricNames.has(name)&&!o.geometry.attributes.uv){
+     const p=o.geometry.attributes.position,uv=[]
+     for(let j=0;j<p.count;j++)uv.push((p.getX(j)+p.getZ(j)*.48)*3.8,p.getY(j)*3.8)
+     o.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+    }
     if(colors[name]!==undefined){
      const id=name+':'+colors[name]
      if(!cache.has(id)){
        const mat=o.material.clone();mat.color.setHex(colors[name])
-       if(['Jacket','Trousers','Lapel'].includes(name)){
-        let cloth
-        template.traverse(o=>{if(o.material?.name==='Crimson')cloth=o.material.map})
-        mat.map=cloth
-        const p=o.geometry.attributes.position,uv=[]
-        for(let j=0;j<p.count;j++)uv.push((p.getX(j)+p.getZ(j)*.48)*3.8,p.getY(j)*3.8)
-        if(!o.geometry.attributes.uv)o.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+       if(!d.crew&&cloth&&fabricNames.has(name)){
+        // Reuse the existing original twill and keep wool less specular than
+        // the leather, without additional downloaded textures or materials.
+        Object.assign(mat,{map:cloth,roughnessMap:cloth,bumpMap:cloth,bumpScale:.0009,roughness:.87})
        }
        cache.set(id,mat)
      }
      o.material=cache.get(id)
     }
    })
-   const actor=skeleton(root,d.seed)
+   const actor=skeleton(root,d.seed,false,d.crew?null:d)
    if(!d.crew)actor.face=civilianFace(root,d)
    root.scale.set(d.width,d.height,d.width)
    return actor

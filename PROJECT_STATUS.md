@@ -1,7 +1,14 @@
 # Project status — The Grand Heist
 
-- **2026-12-23 · Stage 7 character overhaul, checkpoint 2 (civilian faces and expressions).** Owner approved implementation and a single checkpoint 2 push to existing master without deployment. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6 visual verification remain deferred.
-- **Git:** verified master baseline `9feae2e8ad0dbb266ce695fd8cddaf104cf876e3` (Stage 7 checkpoint 1). This document accompanies the authorized checkpoint 2 commit. Verify the current head before beginning another task.
+- **2026-12-23 · Stage 7 character overhaul, checkpoint 3 (civilian motion and tailored clothing).** Owner approved implementation and a single checkpoint 3 push to existing master without deployment. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6–7 in-game verification remain deferred.
+- **Git:** verified master baseline `9a9bb8d03719f67b89b467db9bf86442d1381f79` (Stage 7 checkpoint 2). This document accompanies the authorized checkpoint 3 commit. Verify the current head before starting the next task.
+
+## Stage 7 — civilian motion and tailored clothing (checkpoint 3)
+
+- Added opt-in [civilian motion](src/cast/motion.js): path-distance-driven step phase, two-link sagittal leg pose with linear support travel, bounded swing/sole roll, posture blend, counter-swing, idle breathing/gaze, restrained conversational gestures and seated/desk arm variation. Crowd uses its existing accumulated travel and visible animation cadence; off-screen travel is discarded for visual phase. Foot placement approximates flat ground only; no collision or navigation changes.
+- [Shared skeleton](src/player/crew.js) dispatches only unmasked civilian world poses to the new controller. Existing Wren/player, masked crew, combat, original portrait pose and frozen dialogue remain unchanged; seated positions retain the previous visual root height. Existing face controller and its rig are untouched.
+- [Civilian Blender generator](tools/blender/citizen.py) subdivides garment surfaces with the original blended waist/knee/elbow joints, adds conforming shirt insert/lapels, folded collar and shaped tie, fitted pocket welts, hem clearance, sleeve/side seams and shoe details. Wardrobe shares the original twill for subtle fabric roughness/bump; no external textures or additional dependencies. The civilian GLB exported using Blender 4.3.2 (969,144 bytes, up from 693,916; one additional material primitive, 26 in total). Optional Draco unavailable; standard GLB export succeeded. Wren, rig.py, roster, physics, route and mission code unchanged.
+- **Verification:** reviewed source and two standalone neutral Blender Workbench asset views (full body and jacket close-up), revised floating/clipping shirt, pockets and hem. No game tests, build, browser preview, animation playback or performance measurements, at owner request. Verify foot contact/turning, transitions and seated desk/chair clearance, clothing deformation, all variants, textures and rendering cost on hardware. The preview is a neutral asset render, not in-game evidence.
 
 ## Stage 7 — civilian faces and expressions (checkpoint 2)
 
@@ -48,7 +55,7 @@
 
 ## Resume here
 
-- **Next proposed task:** Stage 7 checkpoint 3, remaining character motion and clothing polish, scoped after inspecting the current assets. Recommend a capable coding/3D reasoning model at High effort if rig changes are needed, otherwise Medium. Confirm the exact task/model with the owner before implementation. Do not begin Stage 8 yet.
-- Keep tests deferred as requested. A future visual review should include Wren's mask, foot contact, shoulders during aiming, crew portraits and civilian facial expressions, dialogue, hair and uniform accessories.
+- **Next proposed task:** Stage 8 checkpoint 1, fictional energy-combat presentation/feedback audit and focused refinement, preserving existing controls, balance, mission/training completion and equipment mounts. Stage 7 implementation passes are recorded, not hardware-verified. Recommend a capable model at High effort; confirm the exact task/model with the owner before implementation. Do not start Stage 8 without confirmation.
+- Keep tests deferred as requested. Future character review should include Wren's mask, foot contact, shoulders during aiming, crew portraits, civilians' movement and expressions, dialogue and uniform accessories.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
