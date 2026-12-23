@@ -2,6 +2,14 @@
 
 Stage 4 is a single-player Three.js and Rapier game for desktop WebGL 2 browsers. **Play mission** and **Mission selection** open the same dossier while Crimson Dawn is the only operation. **Free exploration** opens Meridian City. **Training facility** opens the Foundry.
 
+## AI development handoff
+
+To continue this project in any AI coding session, provide this repository and the [shared AI Project Playbook](https://github.com/GlitchedPhoenix38/ai-project-playbook), then ask to continue from the latest project status.
+
+- Start with [AGENTS.md](AGENTS.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).
+- Consult [ROADMAP.md](ROADMAP.md) for proposed milestones and [GAME_DESIGN.md](GAME_DESIGN.md) for the established design and unresolved decisions.
+- Use the playbook's continue and handoff prompts; preserve the existing code and follow the repository's approval rules.
+
 ## Operation: Crimson Dawn
 
 Choose a difficulty and **Start mission**. Wren joins Vale, Lumen, Rook and Sable to recover the city’s lost sunrise. Meet Vale by Meridian’s glass doors, follow the diamond markers into the atrium and match the Prism row with number keys 1–4. In the light engine, press each dial’s number to turn its arrow clockwise. All arrows must point up. The timer starts when Prism is solved. Running out of time only costs the optional bonus.

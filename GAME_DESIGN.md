@@ -1,0 +1,23 @@
+# The Grand Heist — design baseline
+
+## Established identity (Stage 4)
+Original stylized, third-person, single-player sci-fi/fantasy heist adventure set in Meridian City. The playable character Wren and the crew (Vale, Lumen, Rook and Sable) recover a lost sunrise from the city's dream archive. The title in the game is The Grand Heist; money-heist is the repository name. The actual game's artwork, story, characters and locations govern the identity; do not import unrelated franchise material.
+
+### Existing gameplay
+- Free exploration: third-person traversal, stamina, doors, interiors, cast conversations and Prism.
+- Training: the Foundry simulation with Scout, Standard and Heavy drones; Halo, Ripple and Eclipse fictional energy devices; adjustable difficulty and encounter size, health, charge and scores.
+- Operation Crimson Dawn: cinematic briefing, exploration and puzzle objectives, fragment collection, drone encounter and finale. Three difficulty levels, optional timed/collectible goals, results, rating and replay.
+- Checkpoints at objective boundaries; unfinished puzzles/encounters restart on retry. Local settings and personal best persist when browser storage is available. Training scores do not carry into exploration.
+- Current input is keyboard and mouse, including pointer-lock or mouse-drag fallback. Graphics, resolution, shadows, crowd density, sensitivity, effects, shake, subtitles, objective guidance and audio levels are configurable.
+
+### Art and technical baseline
+Original procedural city/interiors, original script-generated Blender models and Three.js presentation. See [ASSET_LICENSES.md](ASSET_LICENSES.md), [Stage 4 screenshots](docs/stage4/) and [README](README.md). Skippable in-engine cinematics with subtitles, portraits and synthesized audio. Current supported target is desktop WebGL 2, with static hosting and iframe testing recorded; this is not evidence of mobile or publisher readiness.
+
+## Design questions to confirm before major expansion
+- Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
+- What is the desired campaign length, level of freedom, and intended audience?
+- Which platform comes first: desktop browser, mobile browser, or specific game portal?
+- Should the game have only permitted non-musical effects (halal audio policy)? Current Stage 4 contains synthesized music, so compliance must not be claimed unless addressed.
+- Should progression remain mission scores/checkpoints or introduce a larger campaign and unlocks?
+
+No new lore, missions, characters, monetization, multiplayer or release requirements are approved by this document. See [ROADMAP.md](ROADMAP.md) for proposed work only.
