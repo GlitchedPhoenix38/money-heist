@@ -23,7 +23,21 @@ export const routes=[
 const key='meridian.field.v1'
 export function assignments(){
  const progress=new Map(),finished=new Set()
- let selected=null
+ let selected=null,relay=-1,elapsed=0,best=Infinity
+ const circuit=[
+   ['square-sun','Inspect the square sun to start'],
+   ['proof','West Print Room'],
+   ['ledger','East Tram Shelter'],
+   ['atrium-rings','Atrium rings'],
+   ['meridian-seal','Gallery seal']
+ ]
+ function trial(){
+   selected=null;relay=0;elapsed=0
+ }
+ function tick(dt){
+   if(relay>0&&relay<circuit.length)elapsed+=dt
+ }
+ function record(){return Number.isFinite(best)?' · Best '+best.toFixed(1)+' s':''}
  try{
    const data=JSON.parse(localStorage.getItem(key))
    for(const r of routes){
@@ -41,16 +55,21 @@ export function assignments(){
  }
  function choose(r){
    if(r&&!unlocked(r))return
-   selected=r
+   relay=-1;selected=r
    if(r&&count(r)===r.steps.length){progress.set(r,0);save()}
  }
  function inspect(id){
+   if(relay>=0){
+     if(circuit[relay]?.[0]===id&&++relay===circuit.length)best=Math.min(best,elapsed)
+     return
+   }
    if(!selected||selected.steps[count(selected)]?.[0]!==id)return
    progress.set(selected,count(selected)+1)
    if(count(selected)===selected.steps.length)finished.add(selected)
    save()
  }
  function goal(fallback){
+   if(relay>=0)return 'Relay · '+elapsed.toFixed(1)+' s · '+(circuit[relay]?.[1]||'Finished'+record()+' [J]')
    if(!selected)return fallback+'   ·   [J] Journal'
    const n=count(selected)
    return selected.title+'   '+n+'/'+selected.steps.length+'   ·   '+(selected.steps[n]?.[1]||selected.ending+' [J]')
@@ -58,5 +77,5 @@ export function assignments(){
  function rewards(){
    return routes.flatMap((r,i)=>finished.has(r)?[stamps[i]]:[])
  }
- return {rewards,unlocked,choose,count,inspect,goal,routes}
+ return {trial,tick,record,get racing(){return relay>=0},rewards,unlocked,choose,count,inspect,goal,routes}
 }

@@ -110,3 +110,5 @@ In Free exploration press J to select or resume a route. Inspect landmarks in or
 The missing print leads into The last tram and First issue. Follow the bank’s outer walls to the West Print Room and East Tram Shelter. Stand under the roof near the display and press E. Replaying a chapter keeps later chapters unlocked.
 
 Cinematics follow the system reduced-motion preference when a scene starts. Space or Enter skips the current sequence.
+
+**Meridian relay** — In J select the relay and inspect the square mosaic to start. Visit the print room, tram shelter, atrium rings and gallery seal in sequence. The simulation clock pauses outside active exploration. Best time lasts until reload. Choose Free tour to leave the relay.

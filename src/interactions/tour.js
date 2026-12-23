@@ -38,7 +38,7 @@ export function tour(panels,audio){
  }
  function update(dt,p,hud){
    if(Math.abs(p.z)<.63&&Math.abs(p.x)<2&&!open&&fraction>.05)open=true
-   move(dt);timer-=dt;notes.update(dt)
+   move(dt);timer-=dt;notes.update(dt);journal.tick(dt)
    const inside=p.z<0&&Math.abs(p.x)<16&&p.z>-30
    const gallery=p.y< -3.8
    let name=gallery?'Gold Gallery':!inside?'Meridian Square':p.y<-.3?'Gallery Stairs':p.z<-14&&Math.abs(p.x)>7.8?(p.z<-22?(p.x>0?'Storage':'Maintenance'):(p.x>0?'Boardroom':'Private Offices')):'Grand Atrium'

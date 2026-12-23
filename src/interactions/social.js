@@ -88,6 +88,7 @@ export function social(crowd,audio,onMode,study){
      const n=book.count(r)
      control(list,r.title+' · '+(n===r.steps.length?'Replay':n+'/'+r.steps.length),()=>{book.choose(r);close()})
    }
+   control(list,(book.racing?'Restart relay':'Meridian relay')+book.record(),()=>{book.trial();close()})
    const earned=book.rewards()
    if(earned.length){
      control(list,'Archive stamps · '+earned.length+'/'+book.routes.length,()=>{

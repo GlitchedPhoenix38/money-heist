@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 18 — Meridian relay time trial
+
+Optional five-stop relay starts on the square mosaic. Clock tracks active exploration simulation only, with session best and explicit restart. No progression rewards. Validate pause, finish, reset, competing prompts and timer accuracy. Survival mode still outstanding.
+
+Parent on master: ce5e66bcb1148267b0d421506b167a8c13beb734. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 17 — Immediate mute and channel updates
 
 Apply gain changes when settings change, cancel pending transitions on mute, and avoid re-scheduling unchanged channel levels. Existing music and synthesis remain. Audio redesign awaits policy confirmation. Listen for transition clicks and verify pause, resume and individual channels.
@@ -149,4 +155,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 18 — optional timed field circuit. Keep testing deferred and playbook read-only.
+Stage 19 — touch input for landscape exploration. Keep testing deferred and playbook read-only.
