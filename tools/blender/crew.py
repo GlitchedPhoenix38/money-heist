@@ -121,4 +121,54 @@ for s in [-1,1]:
     box('spine',5,.129*s,-.161,1.34,.033,.004,.006)
     box('spine',3,.095*s,-.137,1.456,.026,.018,.032)
 band('spine',6,0,.035,1.554,.164,.148,.009)
+# Stage 7: articulated panels use the existing joints and palette slots.
+# Keep the glove pivot, lens opening and front zipper clear.
+for side,name in [(-1,'L'),(1,'R')]:
+    arm='arm'+name
+    shin='shin'+name
+    boot='foot'+name
+    # Reinforced shoulder yoke with a narrow contrasting edge.
+    x=side*.235
+    tube(arm,6,[(1.392,.086,.099,x+side*.019,0),
+                (1.444,.088,.098,x,0),
+                (1.484,.068,.078,x-side*.011,0),
+                (1.51,.029,.035,x-side*.019,0)],20)
+    band(arm,1,x+side*.018,0,1.401,.09,.102,.018)
+    band(arm,8,x+side*.018,0,1.414,.09,.101,.006)
+    # Chest seam and miniature metal toggles on the existing pockets.
+    box('spine',6,side*.077,-.14,1.387,.008,.012,.133,side*.14)
+    box('spine',3,side*.119,-.175,1.239,.024,.009,.022)
+    box('spine',1,side*.119,-.181,1.239,.014,.005,.011)
+    for row in range(3):
+        box('spine',6,side*.119,-.165,1.185+.013*row,.079,.007,.004)
+    # Rear webbing reads around the V when viewed from the follow camera.
+    box('spine',6,side*.113,.181,1.302,.012,.011,.261)
+    for z in [1.191,1.416]:
+        box('spine',3,side*.113,.189,z,.027,.008,.026)
+        box('spine',1,side*.113,.195,z,.017,.005,.013)
+    for j in range(4):
+        box('spine',8,side*(.061+j*.011),.182,1.211,.006,.006,.008)
+    box('hips',2,side*.146,.158,1.004,.033,.014,.05)
+    box('hips',3,side*.146,.17,1.017,.025,.007,.012)
+    # Articulated gaiters: the top edge sits below the knee hinge.
+    x=side*.123
+    tube(shin,1,[(.256,.082,.087,x,.005),(.275,.086,.093,x,.005),
+                 (.364,.09,.104,x,.012),(.448,.087,.096,x,.004)],20)
+    band(shin,6,x,.004,.437,.09,.101,.023)
+    for j in range(3):
+        box(shin,2,x,-.09,.31+.035*j,.108,.022,.023)
+    box(shin,6,x,.114,.356,.035,.012,.098)
+    box(shin,8,x,.122,.375,.027,.006,.012)
+    box(boot,1,x,.096,.081,.121,.032,.046)
+    box(boot,3,x,.114,.084,.071,.006,.009)
+    # Temple escutcheon and narrow lower cheek trim, bound to head only.
+    box('head',1,side*.136,-.015,1.713,.018,.075,.073)
+    box('head',4,side*.146,-.015,1.713,.009,.062,.059)
+    for j in range(3):
+        box('head',5,side*.152,-.032+j*.017,1.715,.004,.007,.033,0,.27)
+    mesh([(side*x,-y,z) for x,y,z in [(.016,.223,1.659),(.078,.15,1.626),
+          (.075,.15,1.618),(.017,.221,1.65)]],[(0,1,2,3)],5,'head',False)
+# Pull tab under the collar; leave the mask and head range unobstructed.
+box('spine',3,0,-.161,1.432,.021,.008,.046)
+box('spine',1,0,-.166,1.428,.009,.004,.021)
 export('wren')

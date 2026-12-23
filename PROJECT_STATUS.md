@@ -1,7 +1,13 @@
 # Project status — The Grand Heist
 
-- **2026-12-23 · Stage 6 graphics overhaul in progress, checkpoint 3.** The owner chose to proceed without tests and authorized this untested bank interior checkpoint on existing master. Stage 5 hardware verification is deferred. Stage 4 remains the latest completed gameplay milestone.
-- **Git:** parent `ad9647f842b366e249a3d93e2934dc67ce15dc2c` (Stage 6 checkpoint 2). This file accompanies the Stage 6 bank interior checkpoint. Find its SHA with `git log -1 -- PROJECT_STATUS.md`. No deployment, PR, branch, tag or shared playbook changes.
+- **2026-12-23 · Stage 7 character overhaul, checkpoint 1.** Owner approved the first untested character pass and one push to existing master without deployment. No new branch, PR, tag or playbook change. Stage 5 hardware checks and Stage 6 visual verification remain deferred.
+- **Git:** parent `c41a786b4cb7ea1f4683f997b1f8c1a6d23b6b10` (Stage 6 checkpoint 3). This document accompanies Stage 7 checkpoint 1. Check current head before editing.
+
+## Stage 7 — Wren and movement
+
+- Updated `tools/blender/crew.py` and exported `public/assets/models/wren.glb` with Blender 4.3.2. Shared crew geometry includes reinforced shoulders, pocket hardware, rear harness details, gaiters, boot trim and mask inlays. Existing material names and joint layout retained. GLB grew from 1,601,484 to 1,724,868 bytes. Optional Draco library unavailable, standard uncompressed export completed.
+- `src/player/crew.js` separates twill from harness weave and blends toward linear stance travel for Wren in exploration. Airborne exploration suspends the walk phase. No changes to collision, movement speed, camera, equipment mount, checkpoint schema or mission scripts.
+- Owner requested no tests. No game build, render or playthrough. Foot drift reduction, skinning, portrait framing, shared crew colors and clipping remain unverified. The civilian face and expression pass has not started.
 
 ## Stage 6 — environment pass
 
@@ -34,6 +40,7 @@
 
 ## Resume here
 
-- Stage 6 source passes cover the planned environments, materials, lighting and shadows. Visual and performance verification remains open. If the owner continues to defer testing, the next proposed development task is Stage 7 character detailing, starting with Wren’s original outfit and rig. Recommend GPT-6.3 Astra with High effort for Blender, skinning and animation compatibility. Confirm the new stage and model before implementation.
+- **Next proposed task: Stage 7 checkpoint 2, civilian faces and expressions.** Recommend GPT-6.3 Astra with High effort for shared Blender rig, material and portrait compatibility. Confirm selection before implementation per AGENTS.md. Inspect `tools/blender/citizen.py`, `tools/blender/rig.py`, `src/cast/wardrobe.js`, `src/cast/crowd.js` and the shared skeleton in `src/player/crew.js`. Preserve masked crew, NPC variation, seated/work/talk states and original game identity. Update citizen.glb with its generator if changed. Do not repeat prior passes or begin Stage 8.
+- Keep tests deferred as requested. A future visual review should include Wren's mask, foot contact, shoulders during aiming, crew portraits and citizen dialogue.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.

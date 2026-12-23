@@ -27,6 +27,10 @@ Use the [original Lantern composition](docs/lantern.jpg) and the [crew briefing]
 
 Use the [atrium](docs/atrium.jpg), [boardroom](docs/office.jpg) and [display case](docs/gold.jpg) captures for sightlines. Keep reception signage and the centre aisle clear. Pair a warm tram viaduct print with its cool river counterpart in the opposite office. Restrict small items to existing wall, cabinet and desk surfaces. Distinguish maintenance from storage through materials and equipment. Reserve the finest mint stamp for High and Ultra, with the existing mission rings and prompts carrying the interaction cues.
 
+### Stage 7 character direction
+
+Use the [menu portrait](docs/stage4/menu.jpg), [crew briefing](docs/stage4/crew.jpg) and [Foundry aiming view](docs/stage3/aim.jpg) for silhouette and scale. Preserve the angular masked face, crimson hood, shoulder line and rear V. Layer darker reinforcement and narrow metal accents around existing shapes. Retain crew palette variation, hand pivots and equipment clearance. The player’s stance should follow actual travel, with no change to simulation speed.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

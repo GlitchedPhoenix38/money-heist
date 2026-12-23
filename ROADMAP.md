@@ -12,7 +12,7 @@ Stage 4 is the latest recorded milestone. See [DEVELOPMENT_REPORT.md](DEVELOPMEN
 
 ## Current and proposed stages
 
-Stage 5 hardware verification is deferred by the owner. Stage 6 environment work has started. See [project status](PROJECT_STATUS.md) for the current pass. Subsequent stages remain proposed. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
+Stage 5 hardware verification is deferred by the owner. Three Stage 6 environment passes are in source, awaiting visual review. Stage 7 character work has started. See [project status](PROJECT_STATUS.md) for the current pass. Subsequent stages remain proposed. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
 
 | Stage | Milestone | Outcome / acceptance direction |
 | --- | --- | --- |

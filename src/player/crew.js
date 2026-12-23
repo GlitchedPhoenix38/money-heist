@@ -4,13 +4,24 @@ import {canvas} from '../rendering/materials.js'
 
 export async function crew(){
  const root=(await new GLTFLoader().loadAsync('./assets/models/wren.glb')).scene
- const fabric=canvas(128,128,c=>{
-   for(let i=0;i<128;i++)for(let j=0;j<128;j++){
-    const b=178+Math.random()*45+((i+j)%3===0?32:0)
-    c.fillStyle='rgb('+b+','+b+','+b+')';c.fillRect(i,j,1,1)
-   }
- })
- fabric.colorSpace=T.NoColorSpace
+ // Repeatable twill with a coarser cross-weave for the harness.
+ function weave(webbing){
+   const texture=canvas(128,128,c=>{
+     const image=c.createImageData(128,128),pixels=image.data
+     for(let y=0;y<128;y++)for(let x=0;x<128;x++){
+       const offset=(y*128+x)*4
+       const thread=webbing?((x>>2)+(y>>1))&1:((x+y)&7)<4
+       const grain=((x*37+y*59+x*y*7)&15)-8
+       const value=(webbing?187:204)+(thread?17:-10)+grain
+       pixels[offset]=pixels[offset+1]=pixels[offset+2]=value
+       pixels[offset+3]=255
+     }
+     c.putImageData(image,0,0)
+   })
+   texture.colorSpace=T.NoColorSpace
+   return texture
+ }
+ const fabric=weave(false),webbing=weave(true)
  root.traverse(o=>{
   if(!o.isMesh)return
   o.frustumCulled=false;o.castShadow=true;o.material.side=T.DoubleSide
@@ -18,14 +29,15 @@ export async function crew(){
    const p=o.geometry.attributes.position,uv=[]
    for(let i=0;i<p.count;i++)uv.push((p.getX(i)+p.getZ(i)*.48)*3.8,p.getY(i)*3.8)
    o.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
-   Object.assign(o.material,{map:fabric,roughnessMap:fabric,bumpMap:fabric,bumpScale:.003,roughness:.83})
+   const cloth=o.material.name==='Cordura'?webbing:fabric
+   Object.assign(o.material,{map:cloth,roughnessMap:cloth,bumpMap:cloth,bumpScale:.0025,roughness:.83})
   }
  })
- return skeleton(root)
+ return skeleton(root,0,true)
 }
 
 // Apply rotations in the character's rest space, independent of glTF bone axes.
-export function skeleton(root,seed=0){
+export function skeleton(root,seed=0,player=false){
  const bones={},rot=new T.Quaternion(),e=new T.Euler()
  root.updateMatrixWorld()
  root.traverse(o=>{
@@ -46,7 +58,9 @@ export function skeleton(root,seed=0){
    pace=mix(pace,Math.min(1,speed*.93)*(1-air))
    run=mix(run,T.MathUtils.clamp((speed-1.9)/4,0,1))
    // One phase per stride, integrated from actual displacement after collision.
-   phase+=dt*speed*Math.PI/(.67+.93*run-.21*duck)
+   // Only the player receives every physics step. Crowd poses are updated
+   // at variable intervals, so retain their independent animation cycle.
+   if(!player||ground||action?.kit)phase+=dt*speed*Math.PI/(.67+.93*run-.21*duck)
    if(wasAir&&ground&&vy<-2)impact=1
    impact=T.MathUtils.damp(impact,0,9,dt);wasAir=!ground
    const sit=action==='sit'||action==='work',work=action==='work',talk=action==='talk'
@@ -60,13 +74,22 @@ export function skeleton(root,seed=0){
    root.position.y=(sit?-.333:-.374*bend)+pace*(.023*Math.cos(phase*2)-.021)+.003*Math.sin(t*2)
    pose('spine',lean,(-.126*pace*Math.sin(phase)+turn*.18)*(1-ready)+ready*.04*(action?.sideSign||1),turn*.065+.019*pace*Math.sin(phase))
    pose('head',-.038-run*.18-bend*.34+ready*tilt*.61+down*.44+.026*Math.sin(t*1.73)+(talk?.058*Math.sin(t*6):0)+(work?.185:0),menu?-.059+.132*Math.sin(t*.61):turn*.26+.17*Math.sin(t*.91)*(1-pace)*(1-ready))
+   // Blend toward linear stance travel to limit sinusoidal foot drift.
+   // Blend out for jumping, crouching and combat to retain authored poses.
+   const plant=player&&!kit&&!menu&&ground?pace*(1-duck)*(1-air)*(1-run):0
+   const wave=Math.sin(phase),cycle=Math.cos(phase)
+   const linear=plant?2*Math.asin(T.MathUtils.clamp(wave,-1,1))/Math.PI:wave
    for(let [n,s] of [['L',-1],['R',1]]){
-    const sway=s*Math.sin(phase)*pace,swing=sway*(kit?action.forward:1),lift=Math.max(0,s*Math.cos(phase))*pace
+    const sway=s*wave*pace,swing=sway*(kit?action.forward:1),lift=Math.max(0,s*cycle)*pace
+    const stance=plant*T.MathUtils.smoothstep(-s*cycle,0,.28)
+    const legSwing=T.MathUtils.lerp(swing,s*linear*pace,stance)
     const stride=.42+run*.47-duck*.12
     const shin=.068+lift*(.66+run*.78)+bend*1.91+air*.81
-    pose('thigh'+n,sit?-1.52:-stride*swing-.24*lift-1.076*bend-air*(s===1?1.03:.12),0,s*(.027+.13*duck+.069*ready)+(kit?action.side*sway*.4:0))
+    pose('thigh'+n,sit?-1.52:-stride*legSwing-.24*lift-1.076*bend-air*(s===1?1.03:.12),0,s*(.027+.13*duck+.069*ready)+(kit?action.side*sway*.4:0))
     pose('shin'+n,sit?1.59:shin)
-    pose('foot'+n,sit?-.07:-.068-lift*.42-bend*.834+swing*stride*.83)
+    // Settle the sole as weight transfers and lift the toe during recovery.
+    const ankle=-.068-lift*.42-bend*.834+legSwing*stride*(.83+.17*stance)
+    pose('foot'+n,sit?-.07:ankle-plant*lift*.085)
     if(kit){
       const right=s===-action.sideSign,hold=right?1:action.slot===2?.93:action.slot===1?.54:.19
       const raise=ready*hold
