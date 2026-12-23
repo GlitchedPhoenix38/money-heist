@@ -107,6 +107,7 @@ async function init(){
  await progress(90,'Opening the dream archive')
  const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,lock,show:page=>ui.show(page)})
  const ui=menu(cfg,change,audio,k=>{
+  audio.mix()
   try{localStorage.setItem('meridian-settings',JSON.stringify(cfg))}catch{}
   if(!['quality','scale','shadow','density'].includes(k))return
   v.configure(cfg);cast.configure()

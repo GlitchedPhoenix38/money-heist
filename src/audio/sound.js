@@ -20,6 +20,20 @@ export function sound(cfg){
    if(seconds){g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+seconds);src.stop(ctx.currentTime+seconds)}
    return g.gain
  }
+ let lastMix=[]
+ const buses=[]
+ function mix(){
+   if(!ctx)return
+   for(let i=0;i<buses.length;i++){
+     const [gain,key]=buses[i],value=cfg[key]
+     if(lastMix[i]===value||!Number.isFinite(value))continue
+     lastMix[i]=value
+     const now=ctx.currentTime
+     gain.cancelScheduledValues(now)
+     if(value<=0)gain.setValueAtTime(0,now)
+     else gain.setTargetAtTime(Math.min(1,value),now,.04)
+   }
+ }
  function start(){
    if(!ctx){
     ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination)
@@ -27,11 +41,12 @@ export function sound(cfg){
       const gain=ctx.createGain();gain.gain.value=value;gain.connect(master);return gain
     }
     fx=channel(cfg.effects);voices=channel(cfg.dialogue);air=channel(cfg.ambient);music=channel(cfg.music)
+    buses.push([master.gain,'volume'],[fx.gain,'effects'],[voices.gain,'dialogue'],[air.gain,'ambient'],[music.gain,'music'])
     master.gain.value=cfg.volume;wind=noise(420,.17,0,air);room=noise(124,.02,0,air)
    }
-   suspended=false;ctx.resume()
+   mix();suspended=false;ctx.resume()
  }
- return {start,pause(){suspended=true;ctx?.suspend()},dispose(){ctx?.close()},
+ return {start,mix,pause(){suspended=true;ctx?.suspend()},dispose(){ctx?.close()},
  click(){if(ctx&&!suspended)voice(680,.118,.072,'triangle',411)},
  door(){if(ctx){noise(1710,.21,.91);voice(154,.77,.091,'triangle',74)}},
  chime(i,status){
@@ -76,6 +91,7 @@ export function sound(cfg){
  },
  update(dt,inside,people,training,score){
   if(!ctx||suspended)return
+  mix()
   // Soft overlapping vowel-like tones and room transients.
   if(!training&&(linger-=dt)<0&&people>0){
     linger=.25+Math.random()*1.5
@@ -89,11 +105,6 @@ export function sound(cfg){
     else{noise(670,.064,1.95,air);voice(91,2.7,.034,'triangle',75,air)}
   }
   if(!ctx||suspended)return
-  fx.gain.setTargetAtTime(cfg.effects,ctx.currentTime,.04)
-  voices.gain.setTargetAtTime(cfg.dialogue,ctx.currentTime,.04)
-  air.gain.setTargetAtTime(cfg.ambient,ctx.currentTime,.04)
-  music.gain.setTargetAtTime(cfg.music,ctx.currentTime,.04)
-  master.gain.setTargetAtTime(cfg.volume,ctx.currentTime,.05)
   wind.setTargetAtTime(inside?.013:.19,ctx.currentTime,.45)
   room.setTargetAtTime(inside?.129:.01,ctx.currentTime,.45)
   if((clock-=dt)<0){

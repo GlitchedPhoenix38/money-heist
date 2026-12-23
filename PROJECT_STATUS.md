@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## Stage 17 — Immediate mute and channel updates
+
+Apply gain changes when settings change, cancel pending transitions on mute, and avoid re-scheduling unchanged channel levels. Existing music and synthesis remain. Audio redesign awaits policy confirmation. Listen for transition clicks and verify pause, resume and individual channels.
+
+Parent on master: e909f91ac471ebc52d758fe28b741b81a9dcb197. Owner authorized Stage 10–24 implementation and checkpoint pushes on master with current settings. Source review only. No tests, build, render or deployment. Stage 5 hardware and later runtime acceptance remain open.
+
 ## Stage 16 — Control reference, journal navigation and readable guidance
 
 Add field assignments to the dossier and bindings. Journal keyboard selection skips locked entries and scrolls on short screens. Preserve original menu button labels. Verify keyboard focus, long subtitles and settings at narrow widths.
@@ -143,4 +149,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Stage 17 — audio lifecycle only pending audio policy. Keep testing deferred and playbook read-only.
+Stage 18 — optional timed field circuit. Keep testing deferred and playbook read-only.
