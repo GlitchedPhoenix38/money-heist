@@ -12,7 +12,7 @@ Stage 4 is the latest recorded milestone. See [DEVELOPMENT_REPORT.md](DEVELOPMEN
 
 ## Current and proposed stages
 
-Stage 5 hardware verification is deferred by the owner. Three Stage 6 environment passes are in source, awaiting visual review. Stage 7 character work has started. See [project status](PROJECT_STATUS.md) for the current pass. Subsequent stages remain proposed. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
+Stage 5 hardware verification is deferred by the owner. Stage 6 environment, Stage 7 character and Stage 8 fictional combat checkpoints are implemented in source and recorded in [project status](PROJECT_STATUS.md); in-game verification remains outstanding. Stage 9 and later remain proposed. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
 
 | Stage | Milestone | Outcome / acceptance direction |
 | --- | --- | --- |

@@ -43,6 +43,10 @@ Use the [Foundry aim](docs/stage3/aim.jpg), [action](docs/stage3/action.jpg) and
 
 Refine Halo with three compact ceramic pods and a cyan jewel, Ripple with six copper links and violet rails, and Eclipse with a reinforced graphite dual ring, four armored pods and amber jewel. Keep their original ring scale, wrist-side grip, pivot, emitter clearance and animation interface. Use original metal, ceramic and inset energy surfaces rather than external weapon designs. Scout keeps its thin swept silhouette, Standard its four revolving pods with circular hubs, and Heavy its broad armored shoulders with framed vents. Optical collars and restrained silver accents should support, not overpower, the existing colored core and red charge cues. Preserve their hitboxes and all combat state/timing. The standalone equipment preview is not evidence of in-game lighting or mounting; drone geometry remains unverified in-game.
 
+### Drone movement behavior
+
+Scout turns more responsively, Standard uses a measured orbit and Heavy changes course more deliberately. Preserve the existing simulation sizes, speed presets, charge and recovery timings, and red charging cues. Drones ease toward a neutral bank while preparing or recovering; the direction of lean follows actual lateral movement. Prefer coherent movement around the Foundry's original barriers and use the authored gallery boundary; preserve the existing separation buffers and permit an already-overlapping drone to move clear. No additional moves, attacks, weapons, difficulty levels or mission content in this pass. Effective difficulty, route behavior and visual transitions require in-game review.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

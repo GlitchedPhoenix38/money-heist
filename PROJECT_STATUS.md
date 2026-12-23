@@ -1,7 +1,14 @@
 # Project status — The Grand Heist
 
-- **2026-12-23 · Stage 8 combat overhaul, checkpoint 2 (original energy devices and drones).** Owner approved checkpoint implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware checks and Stage 6–8 in-game verification remain deferred.
-- **Git:** verified master baseline `fbbc91b60210f820639780a81d86f5e4a8754cd1` (Stage 8 checkpoint 1). This document accompanies the authorized Stage 8 checkpoint 2 commit. Verify the current head before starting the next task.
+- **2026-12-24 · Stage 8 combat overhaul, checkpoint 3 (drone navigation and movement behavior).** Owner approved implementation and explicitly authorized a single checkpoint push to existing master. No new branch, PR, tag or deployment. Stage 5 hardware and Stage 6–8 in-game verification remain deferred.
+- **Git:** verified master baseline `744f871116aaed4c2b5a3d8daed73fc6dfea140a` (Stage 8 checkpoint 2). This document accompanies the authorized Stage 8 checkpoint 3 commit. Verify the current head before starting the next task.
+
+## Stage 8 — drone navigation and movement behavior (checkpoint 3)
+
+- [Opponent controller](src/training/opponents.js) uses three cached 25×29 Foundry distance fields based on the existing archetype sizes. Neighbor enumeration is row/column bounded. A blocked or edge player cell maps to the nearest traversable grid cell for each type. Rebuild on a change of rounded target cell and invalidate on start. Existing continuous arena clearance and the authored Crimson Dawn gallery boundary remain the final movement gates. This is coarse navigation, not a general obstacle-avoidance/optimal routing guarantee.
+- Distinct turn rates and orbit tendencies use the original configured travel speeds: responsive Scout, measured Standard and heavier turning Heavy. Orbit side persists rather than flipping on a sine wave; sustained severe obstruction permits a reversal. Blend approach/orbit/retreat directions and permit only overlap-reducing steps when a player or another drone is already inside the existing spacing buffer. Limit one movement step to .15 units (ordinary fixed-step movement stays below that cap). Direction and obstruction memory resets on start or movement-state entry as appropriate.
+- Banking now follows movement relative to the existing facing direction, with bounded settling during Idle, Active, Engaging and Recovering. Preserve original 0.71-second charge, 0.58-second recovery, hit interruption, cooldown formulas, health, power, size, collider creation, projectile speed/aim, scoring, presets, encounter counts, mission timing, controls, and saves. Actual movement changes can affect visibility and difficulty; no balance improvement or identical playthrough timing is claimed. No asset or Blender regeneration needed.
+- **Verification:** read the relevant opponent, combat, physics, facility, mission and render source; reviewed the focused diff only. No tests, game build, browser run, deployment or performance profiling by owner request. Confirm Foundry barrier routing, gallery clearance, overlap recovery, stationary target and visibility transitions, charge interruptions and defeat/retry/restart across all three difficulties and encounter sizes. Verify device cues, movement readability, difficulty and performance on hardware before treating Stage 8 as validated.
 
 ## Stage 8 — original equipment and drone model refinement (checkpoint 2)
 
@@ -70,7 +77,7 @@
 
 ## Resume here
 
-- **Next proposed task:** Stage 8 checkpoint 3, focused opponent behavior and balance review. Confirm scope against ROADMAP.md, recommend a capable coding/reasoning model at High effort and wait for owner approval before implementation. Keep original combat mechanics and balance unless explicitly approved; do not claim gameplay improvements or rebalancing without appropriate validation.
+- **Next proposed task:** Stage 9 checkpoint 1, bounded stealth/exploration foundation. Inspect the existing exploration, visibility, mission and crowd systems before agreeing scope. Recommend a capable coding/reasoning model at High effort for cross-system state design; wait for owner confirmation. Preserve existing exploration and missions; no balance or hardware verification bypass.
 - Keep tests deferred as requested. Future review should include the Stage 7 character gate and verify equipment, energy trace clarity and all drone cue states in both modes.
 - When testing is authorized, build and inspect the entrance, atrium, gallery, training hall and finale at multiple quality settings. Check floor inlays, transparency, lighting transitions, shadow artifacts and draw cost. Use [Stage 5 hardware instructions](docs/stage5/README.md) for the outstanding full regressions and hitch investigation. Keep Stage 5 and Stage 6 verification open until supported by results.
 - Future remote writes need applicable owner authorization. Keep the AI playbook read-only and update this handoff at the next checkpoint.
