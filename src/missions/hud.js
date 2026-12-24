@@ -9,7 +9,9 @@ export function missionHUD(cfg,cast,audio,getRun){
  const title=$('#objective small'),goal=$('#goal'),health=$('#bars meter'),place=$('#place'),reserve=$('#reserve'),prompt=$('#prompt')
  let line=0,toast=0,lastLoot=-1,formatted=''
  function say(id,text){
-   const d=cast.active.get(id).d
+   const member=cast.active.get(id)
+   if(!member)return
+   const d=member.d
    cast.cue(id,getRun().data?.done.includes(getRun().def.runtime.doorAfter))
    audio.line();line=4.7
    radio.hidden=!cfg.subtitles
@@ -61,6 +63,7 @@ export function missionHUD(cfg,cast,audio,getRun){
  function toggle(on){
    $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true
    $('#crewHint').hidden=true;line=toast=0
+   cast.cue('',on&&!!getRun().data?.done.includes(getRun().def.runtime.doorAfter))
  }
  return {say,notify,update,tick,toggle,get speaking(){return line>0}}
 }
