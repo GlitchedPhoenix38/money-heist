@@ -1,5 +1,9 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stage 18 Normal and Hard survival clears
+
+At parent `2a40573a6c50f9a9a6b2ce7fbe5b0a5d8bc1dc9d`, `CHROME_PATH=/tmp/chromium PROFILE_SW=1 CHALLENGE_DIFFICULTY=1 node tests/challenge-run-browser.js survival` and `CHALLENGE_DIFFICULTY=2` both PASS: 1,410 points each, full 115/100 HP, 4.8222/4.0778 active seconds, persisted category after reload. Three genuine one-Scout waves per difficulty; fresh profiles, actual hits, synthetic public view/button events and draw suppression after real asset load. No forced result, no runtime change. All difficulties have bounded one-drone survival evidence. Multi-drone, human balance and full visual/hardware acceptance remain.
+
 ## Latest session: Stage 18 complete functional Meridian relay
 
 At parent `b781a599253cb20a01b2c5c33c44519a376d8ae7`, `CHROME_PATH=/tmp/chromium PROFILE_SW=1 node tests/challenge-run-browser.js relay` PASS all five inspections from original spawn, 88.2 s displayed, persisted best after reload and unchanged field notes. Actual public input and synthetic relative view through public handler, no placements/record/time manipulation, draws/portraits suppressed after real asset load. Supersedes earlier partial route. Test-only checkpoint, no changed production assets. Local candidate iframe run continues independently. Broader difficulty and real hardware/visual testing remain.

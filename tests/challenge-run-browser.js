@@ -6,6 +6,9 @@ import {chromium} from 'playwright-core'
 import {createServer} from 'vite'
 const mode=process.argv[2]||'survival'
 assert(['survival','relay'].includes(mode))
+const difficulty=Number(process.env.CHALLENGE_DIFFICULTY||0)
+assert([0,1,2].includes(difficulty),'CHALLENGE_DIFFICULTY must be 0, 1, or 2')
+const category='survival:'+difficulty+':1'
 const server=await createServer({server:{host:'127.0.0.1',port:0,strictPort:true}})
 let browser,page
 const errors=[]
@@ -31,7 +34,7 @@ try{
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?test');await ready()
  if(mode==='survival'){
    await click('Training facility')
-   await page.locator('select').first().selectOption('0')
+   await page.locator('select').first().selectOption(String(difficulty))
    await page.locator('select').last().selectOption('1')
    await click('Survival · 3 waves')
    const read=()=>page.evaluate(()=>({wave:qa.sim.survivalWave,remaining:qa.sim.remaining,hp:qa.sim.hp,score:qa.sim.score,time:qa.sim.time,ammo:qa.sim.ammo[0],state:qa.state,ending:qa.sim.ending}))
@@ -94,13 +97,13 @@ try{
    }
    await until(()=>qa.state==='Training complete')
    const record=await page.evaluate(()=>JSON.parse(localStorage.getItem('meridian.foundry.v1')).records)
-   assert.equal(record['survival:0:1'].completed,1);assert(record['survival:0:1'].bestScore>0);assert(record['survival:0:1'].fastest>0)
+   assert.equal(record[category].completed,1);assert(record[category].bestScore>0);assert(record[category].fastest>0)
    assert.equal(Object.keys(record).length,1)
    await click('Main menu');await page.reload();await ready();await click('Training facility')
-   await page.locator('select').first().selectOption('0');await page.locator('select').last().selectOption('1')
+   await page.locator('select').first().selectOption(String(difficulty));await page.locator('select').last().selectOption('1')
    assert.match(await page.locator('.foundryRecords').innerText(),/Survival best\s+[1-9]/)
    assert.equal(await page.evaluate(()=>localStorage.getItem('meridian.mission.v1.crimson-dawn.best')),null)
-   console.log('PASS genuine Easy one-drone three-wave survival and persistent record',record)
+   console.log('PASS genuine '+['Easy','Normal','Hard'][difficulty]+' one-drone three-wave survival and persistent record',record)
  }else{
    await click('Free exploration');await key('j')
    await click('Meridian relay')
