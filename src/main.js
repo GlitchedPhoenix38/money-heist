@@ -28,6 +28,7 @@ import {discoveryHUD} from './ui/discoveries.js'
 import {studyMarker} from './rendering/studyMarker.js'
 import {tour} from './interactions/tour.js'
 import {platform} from './platform/index.js'
+import {loadSettings,saveSettings} from './settings.js'
 function fail(e){
  console.error(e);$('#load').hidden=false;$('#status').textContent='Unable to load. '+e.message+' — Reload in a WebGL 2 browser.'
  $('main').hidden=$('#hud').hidden=true
@@ -39,8 +40,7 @@ async function progress(v,s){
 async function init(){
  await progress(12,'Lighting Meridian Square')
  const v=view(),canvas=v.renderer.domElement
- const cfg={quality:v.quality,scale:[.65,.85,1][v.quality],shadow:v.quality,density:v.quality>=2?2:1,mouse:1,volume:.56,music:.64,effects:.85,ambient:.78,dialogue:.83,aimSpeed:.63,shake:.55,fov:57,fx:v.quality,difficulty:1,count:0,subtitles:1,guides:1,missionLevel:1}
- try{Object.assign(cfg,JSON.parse(localStorage.getItem('meridian-settings')))}catch{}
+ const cfg=loadSettings(v.quality)
  v.configure(cfg)
  await progress(27,'Loading crew and physics')
  const [actor,phys]=await Promise.all([crew(),import('./physics/world.js').then(mod=>mod.physics())])
@@ -118,7 +118,7 @@ async function init(){
  const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,lock,show:page=>ui.show(page)})
  const ui=menu(cfg,change,audio,k=>{
   audio.mix()
-  try{localStorage.setItem('meridian-settings',JSON.stringify(cfg))}catch{}
+  saveSettings(cfg)
   if(!['quality','scale','shadow','density'].includes(k))return
   v.configure(cfg);cast.configure()
   actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
