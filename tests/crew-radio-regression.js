@@ -1,0 +1,70 @@
+// Stage 10: lightweight DOM contract for the real mission radio HUD.
+// This is a fixture, not a public-input, WebGL or hardware acceptance test.
+import assert from 'node:assert/strict'
+import {missionHUD} from '../src/missions/hud.js'
+
+const nodes=new Map()
+const element=()=>({hidden:false,textContent:'',style:{},children:[],insertAdjacentHTML(){},querySelector(){return null}})
+for(const selector of ['#hud','#operation','#radio','#notice','#markers','#bonus','#objective small','#goal','#bars meter','#place','#reserve','#prompt','#crewHint'])nodes.set(selector,element())
+const radio=nodes.get('#radio')
+radio.firstChild={src:''}
+const radioName=element(),radioText=element()
+radio.querySelector=selector=>selector==='small'?radioName:selector==='span'?radioText:null
+nodes.get('#markers').children=[element(),element()]
+globalThis.document={body:element(),querySelector:selector=>nodes.get(selector)??null}
+
+const calls=[],audio={line(){calls.push(['audio'])}}
+const members=new Map(['vale','lumen','rook','sable'].map(id=>[id,{d:{name:id,role:'Crew'}}]))
+const cast={active:members,photo:()=>'',cue:(speaker,follow)=>calls.push(['cue',speaker,follow])}
+const cfg={subtitles:true,guides:false}
+let run={def:{runtime:{doorAfter:'vale'}},data:{done:[]}}
+const hud=missionHUD(cfg,cast,audio,()=>run)
+const lastCue=()=>calls.filter(c=>c[0]==='cue').at(-1)
+
+hud.toggle(true)
+assert.deepEqual(lastCue(),['cue','',false])
+hud.say('vale','Meet me at the entrance')
+assert.deepEqual(lastCue(),['cue','vale',false])
+assert.equal(hud.speaking,true)
+assert.equal(radio.hidden,false)
+assert.equal(radioName.textContent,'vale    /    Crew')
+assert.equal(radioText.textContent,'Meet me at the entrance')
+hud.tick(4)
+assert.equal(hud.speaking,true)
+hud.tick(.8)
+assert.equal(hud.speaking,false)
+assert.deepEqual(lastCue(),['cue','',false])
+
+// Completed entrance objective enables Vale's scripted following; closing
+// the mission must remove that cue, even before a new mission is selected.
+run.data.done.push('vale')
+hud.tick(.01)
+assert.deepEqual(lastCue(),['cue','',true])
+hud.say('lumen','Follow the light')
+assert.deepEqual(lastCue(),['cue','lumen',true])
+hud.toggle(false)
+assert.deepEqual(lastCue(),['cue','',false])
+assert.equal(hud.speaking,false)
+assert.equal(radio.hidden,true)
+
+// A fresh run must not inherit the previous crew cue or cooldown.
+run={def:{runtime:{doorAfter:'witness'}},data:{done:[]}}
+hud.toggle(true)
+assert.deepEqual(lastCue(),['cue','',false])
+const audioCount=calls.filter(c=>c[0]==='audio').length
+hud.say('missing','No actor loaded')
+assert.equal(calls.filter(c=>c[0]==='audio').length,audioCount)
+assert.equal(hud.speaking,false)
+
+// With subtitles disabled the cooldown still runs, without showing radio.
+cfg.subtitles=false
+hud.say('rook','Check the route')
+assert.equal(radio.hidden,true)
+assert.equal(hud.speaking,true)
+hud.tick(5)
+assert.equal(hud.speaking,false)
+assert.deepEqual(lastCue(),['cue','',false])
+hud.toggle(false)
+assert.deepEqual(lastCue(),['cue','',false])
+
+console.log('Crew radio HUD: cooldown, missing actor, entrance cue, mute subtitles, run/reset isolation PASS (DOM fixture only)')
