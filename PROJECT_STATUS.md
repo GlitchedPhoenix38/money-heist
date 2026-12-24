@@ -1,5 +1,15 @@
 # Project status — The Grand Heist
 
+## 2026-12-24 — Regression audit resumed; baseline build verified
+
+- Owner authorized testing and development again and confirmed the selected Sol/Extra High setting. The earlier test/build deferral in historical entries no longer applies. Keep the playbook read-only, preserve prior work, report every meaningful update in chat, and maintain handoff notes at checkpoints. Model/effort confirmation applies to the next materially different task; no SDK, deployment, or audio-policy change authorized.
+- Rollback baseline on `master`: `98341b6627f64269235dc56c8d07a3be3cb61bb6`. Existing `AGENTS.md`, shared playbook and handoff cover the development workflow. No duplicate or unattended CI added.
+- A fresh checkout worked using the environment's trusted CA (`git -c http.sslCAInfo="$SSL_CERT_FILE" clone ...`). `npm ci` with Node v24.24.0 / npm 11.21.3 installed the lockfile without tracked changes (esbuild postinstall approval warning; the actual build worked).
+- PASS at the baseline: `node tests/field-regression.js`, `node tests/foundation.js`, `node tests/stage5-regression.js`, `npm run build` (81 modules), and `python tools/package.py` (12 entries; ZIP 2,695,682 bytes; SHA256 `52f8af5e283e8ed19c29b8d8b4ca17376e0467ff72b4c66eaf38bc67008dbaad`). No public release or package upload. These checks cover journal/relay/guidance logic, Stage 4 v1 save compatibility, collisions and movement, campaign routing and simulation combat, build and archive integrity; not a complete playthrough.
+- Local installed Chromium wrapper initially lacked a binary. Playwright CDN download returned HTTP 403. Isolated `@sparticuz/chromium@158.0.1` installed from npm without changing game dependencies; executable `/tmp/chromium` reports Chromium 158.0.8127.0. No hardware GPU detected. `CHROME_PATH=/tmp/chromium PROFILE_SW=1 node tests/stage5-production-smoke.js` reported PASS: built subdirectory assets, free exploration launch, mission start, cinematic skip, continue, no production QA hook or external requests and no browser errors. Software rendering only.
+
+Historical checkpoint notes below remain evidence for their own commits.
+
 ## Stages 10 and 14 — Unlock crew tools for field assignments
 
 Completed chapters unlock Rook’s straight-line range, Lumen’s floor cue and Sable’s next inspection preview. Toggle in J. Shared authored locations with the inspection system. Added unexecuted regression cases. The earlier Stage 10 note refers to C, superseded by H.
@@ -203,4 +213,4 @@ Parent on master: 8e438153a7c2c31a8138d3c548a72a2f403fe5c6. Owner authorized Sta
 
 ## Resume here
 
-Runtime verification remains deferred. Priorities when authorized: field and campaign regression, fresh and existing saves, mobile, visual/audio review and hardware profiling. Alpha/beta, portal selection, SDK approval, build and deployment still open. See ROADMAP.md. Keep testing deferred and playbook read-only.
+Continue the authorized regression audit. The baseline deterministic tests, build, package and production browser smoke checks passed. Exercise field journal, Sunrise Study, survival, crew guidance, touch input and lifecycle in browser; use deterministic fixture tests where appropriate and fix reproduced defects. Keep hardware profiling and real-device tests open until measured, and retain historical captures. Alpha/beta, portal selection, SDK approval, and approved deployment remain open. See ROADMAP.md. Keep the playbook read-only.
