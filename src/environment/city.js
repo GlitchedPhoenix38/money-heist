@@ -1,5 +1,5 @@
 import {arcades} from './arcades.js'
-import {citySideBoundary} from './aster-layout.js'
+import {citySideBoundary} from './city-limits.js'
 import {highStreet,streetDetails} from './streets.js'
 import * as T from 'three'
 import {skyline} from './skyline.js'
@@ -18,9 +18,9 @@ export function city(b){
   for(let i=-7;i<=7;i++){
    let w=7+rand()*11,h=14+rand()*52,z=a*(40+rand()*14)
    tower(i*11,z,w,h,13,i+11*a)
-   // Move only the two distant west towers behind the new court. Keep all random draws.
+   // Move only the four distant towers behind the two new districts. Keep all random draws.
    const sideX=a*(49+rand()*8)
-   tower(a===-1&&(i===-2||i===-1)?sideX-17:sideX,i*12,16,h*.9,12,i+9*a)
+   tower(a===-1&&(i===-2||i===-1)?sideX-17:a===1&&(i===0||i===1)?sideX+17:sideX,i*12,16,h*.9,12,i+9*a)
    tower(16*i,a*73,14,h*1.64,17,i+7*a,false)
   }
  }

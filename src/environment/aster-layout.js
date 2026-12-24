@@ -20,9 +20,3 @@ export function asterInspection(p){
  return asterLandmarks.find(({point,radius})=>Math.hypot(p.x-point[0],p.y-point[1],p.z-point[2])<radius&&
    (point[0]<aster.hall.east?asterArea(p)==='House of Hours':asterArea(p)==='Aster Court'))||null
 }
-// Keep the previous ±38 city side boundaries everywhere except this opening.
-export function citySideBoundary(physics,side){
- if(side>0){physics.box(38,2,0,.2,5,100);return}
- for(const [a,b] of [[-50,aster.far],[aster.near,50]])
-   physics.box(aster.east,2,(a+b)/2,.2,5,b-a)
-}
