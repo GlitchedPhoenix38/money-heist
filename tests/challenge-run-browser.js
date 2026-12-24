@@ -8,7 +8,9 @@ const mode=process.argv[2]||'survival'
 assert(['survival','relay'].includes(mode))
 const difficulty=Number(process.env.CHALLENGE_DIFFICULTY||0)
 assert([0,1,2].includes(difficulty),'CHALLENGE_DIFFICULTY must be 0, 1, or 2')
-const category='survival:'+difficulty+':1'
+const count=Number(process.env.CHALLENGE_COUNT||1)
+assert(Number.isInteger(count)&&count>=1&&count<=7,'CHALLENGE_COUNT must be 1–7')
+const category='survival:'+difficulty+':'+count
 const server=await createServer({server:{host:'127.0.0.1',port:0,strictPort:true}})
 let browser,page
 const errors=[]
@@ -35,17 +37,17 @@ try{
  if(mode==='survival'){
    await click('Training facility')
    await page.locator('select').first().selectOption(String(difficulty))
-   await page.locator('select').last().selectOption('1')
+   await page.locator('select').last().selectOption(String(count))
    await click('Survival · 3 waves')
    const read=()=>page.evaluate(()=>({wave:qa.sim.survivalWave,remaining:qa.sim.remaining,hp:qa.sim.hp,score:qa.sim.score,time:qa.sim.time,ammo:qa.sim.ammo[0],state:qa.state,ending:qa.sim.ending}))
    for(let wave=1;wave<=3;wave++){
-     await until(n=>qa.sim.survivalWave===n&&qa.sim.remaining===1&&!qa.sim.ending,wave)
+     await until(({wave,count})=>qa.sim.survivalWave===wave&&qa.sim.remaining===count&&!qa.sim.ending,{wave,count})
      await page.evaluate(()=>document.querySelector('canvas').dispatchEvent(new MouseEvent('mousedown',{button:2,buttons:2,bubbles:true})))
      try{
        await until(()=>qa.camera.aim>.9)
        // Use the actual camera-ray error (read-only) and compensate for
        // shoulder offset after each input. Move out of cover if ray is blocked.
-       for(let shot=0;shot<8;shot++){
+       for(let shot=0;shot<count*8;shot++){
          const before=await read()
          if(before.remaining===0||before.wave!==wave||before.ending)break
          if(!before.ammo){await key('r');await until(()=>qa.sim.ammo[0]===12)}
@@ -100,10 +102,10 @@ try{
    assert.equal(record[category].completed,1);assert(record[category].bestScore>0);assert(record[category].fastest>0)
    assert.equal(Object.keys(record).length,1)
    await click('Main menu');await page.reload();await ready();await click('Training facility')
-   await page.locator('select').first().selectOption(String(difficulty));await page.locator('select').last().selectOption('1')
+   await page.locator('select').first().selectOption(String(difficulty));await page.locator('select').last().selectOption(String(count))
    assert.match(await page.locator('.foundryRecords').innerText(),/Survival best\s+[1-9]/)
    assert.equal(await page.evaluate(()=>localStorage.getItem('meridian.mission.v1.crimson-dawn.best')),null)
-   console.log('PASS genuine '+['Easy','Normal','Hard'][difficulty]+' one-drone three-wave survival and persistent record',record)
+   console.log('PASS genuine '+['Easy','Normal','Hard'][difficulty]+' '+count+'-drone three-wave survival and persistent record',record)
  }else{
    await click('Free exploration');await key('j')
    await click('Meridian relay')

@@ -41,24 +41,24 @@ Stages 14 and 18 now also include persistent local personal records for the Meri
 
 ## Handoff status — 2026-12-25
 
-The owner authorized autonomous continuation on master; historical results and current bounded checks are distinguished below. [PROJECT_STATUS.md](PROJECT_STATUS.md) and [HANDOFF.md](HANDOFF.md) are the authoritative evidence and next steps. Tested code/test baseline: `a1f6bcb70c3e625eb63c6f7d4d73a19145182287`. The following handoff commit is documentation-only. “Verified” here means only the stated bounded checks; none of these entries certifies hardware, final stage acceptance or release.
+The owner authorized autonomous continuation on master; historical results and current bounded checks are distinguished below. [PROJECT_STATUS.md](PROJECT_STATUS.md) and [HANDOFF.md](HANDOFF.md) are the authoritative evidence and next steps. Latest production source checkpoint: `b781a599253cb20a01b2c5c33c44519a376d8ae7`; later verified test/docs checkpoints are on master. Fetch actual latest HEAD and read the current resume point. “Verified” here means only the stated bounded checks; none of these entries certifies hardware, final stage acceptance or release.
 
 | Stage | State at transfer | Remaining acceptance / next work |
 | --- | --- | --- |
 | 5 | Foundation fixes and regression/production smoke verified | Original extended gameplay suites on hardware; real frame profile, complete playthroughs |
 | 6 | Environment detailing implemented; some integrated Low renders | Full visual, lighting, quality-tier and GPU performance review |
 | 7 | Models, rig/face/wardrobe/motion source and assets | Actual game motion, clipping, variants, portraits and hardware review |
-| 8 | Fictional devices/drone combat improved; simulation tests pass | Real public-input combat victory, balance, all difficulties, visuals |
+| 8 | Fictional devices/drone combat improved; simulation tests and functional public-input story/survival victories on representative difficulties | Human balance, all-count/difficulty coverage, rendered visuals |
 | 9 | Awareness, notes, Sunrise Study; logic and focused fixtures pass | Continuous public exploration and visual/interaction acceptance |
 | 10 | Explicit escort gating fixed; real game public V/H, cutoff, retry/restart, cooldown, puzzle and save isolation passed at placement checkpoints with renderer submissions suppressed; ten regressions/build/package passed | Full rendered traversal and hardware acceptance; no new crew abilities claimed |
-| 11 | Reusable operation framework and save/catalog regression verified in cloud | Full in-game mission lifecycle and hardware acceptance |
+| 11 | Reusable operation framework and save/catalog regression; both functional Easy story routes verified, selection and records preserved | Full rendered lifecycle/hardware and human unseeded campaign |
 | 12 | Bounded two-district expansion and continuity checkpoint finished; actual software-render modes and static-route test passed | Dynamic from-spawn traversal, crowds/camera, quality tiers, GPU profiling; do not recreate districts |
-| 13 | Lantern Echo and six targeted browser modes; Dawn compatibility verified in cloud | Complete real-time combat/traversal/story and broader campaign scope only if approved |
-| 14 | Stamps/unlock commentary and persistent personal records; focused data/UI checks | Wider progression scope, balance and full runtime acceptance |
+| 13 | Lantern Echo and six targeted fixtures, followed by both continuous functional Easy story victories and saved results | Full rendered real-time story/other difficulties; broader campaign scope only if approved |
+| 14 | Stamps/unlock commentary and persistent personal records; focused data/UI checks and actual mission/relay/survival best persistence | Wider progression scope only if approved, human balance and full runtime acceptance |
 | 15 | Director contract for both operations verified for normal/reduced motion and skips | Natural rendered playback and scene framing on hardware |
 | 16 | Menu rebuild focus, mission puzzle keyboard/modal/labels and short-screen caption/puzzle sizing fixed; desktop/landscape DOM, dossier/records and actual input fixture pass | Full rendered/UI accessibility and real-device acceptance |
 | 17 | Native WebAudio master/channel mute and levels, pause/resume, blur fixture, settings and standalone events verified through real game controls (muted functional browser) | Listening quality and real hardware/OS lifecycle; confirm audio policy before redesign |
-| 18 | Category records; genuine functional-browser three-wave one-drone survival clears Easy 1,335, Normal/Hard 1,410 pts and persisted categories; continuous five-inspection functional relay victory (88.2 s) and persisted best without field note changes | Larger simultaneous encounters, real rendered/hardware controls and balance |
+| 18 | Category records; genuine functional-browser three-wave one-drone survival clears Easy 1,335, Normal/Hard 1,410 pts and persisted categories; continuous five-inspection functional relay victory (88.2 s), Normal/Hard three-drone waves (8,580/8,730 pts) and persisted categories | Other encounter counts, rendered/hardware controls and human balance |
 | 19 | Mission touch parity; unavailable Vale hidden, held movement retained, Focus/Radio/Aim/Pulse multitouch/cancellation and actual emulated game controls pass | Real phone/tablet, safe area, performance and hybrid device acceptance |
 | 20 | Reduced repeated HUD/marker work | Comparable measured GPU/load/frame pacing, weaker hardware; no speedup claim |
 | 21 | Regression/settings recovery; genuine continuous functional Easy victories: Crimson Dawn (12/12, 2/2, 8,935/S) and Lantern Echo (10/10, 2/2, 5,635/S, prerequisite unlock fixture), best persistence, draw suppression after initial load | Remaining mode/difficulty checks, full rendered alpha matrix/hardware acceptance |
