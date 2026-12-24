@@ -62,7 +62,7 @@ The owner authorized autonomous continuation on master; historical results and c
 | 19 | Mission touch parity; unavailable Vale hidden, held movement retained, Focus/Radio/Aim/Pulse multitouch/cancellation and actual emulated game controls pass | Real phone/tablet, safe area, performance and hybrid device acceptance |
 | 20 | Reduced repeated HUD/marker work | Comparable measured GPU/load/frame pacing, weaker hardware; no speedup claim |
 | 21 | Regression/settings recovery; genuine continuous functional Easy victories: Crimson Dawn (12/12, 2/2, 8,935/S) and Lantern Echo (10/10, 2/2, 5,635/S, prerequisite unlock fixture), best persistence, draw suppression after initial load | Remaining mode/difficulty checks, full rendered alpha matrix/hardware acceptance |
-| 22 | Scroll/pointer recovery and short-screen fixes; partial cloud checks | Full beta, user feedback, real cross-browser/device acceptance |
+| 22 | Scroll/pointer recovery and short-screen fixes; Stage 22 stale native-fullscreen checkbox reproduced/fixed with real browser DOM test, build and smoke | Full beta, user feedback, real cross-browser/device and OS fullscreen acceptance |
 | 23 | Standalone document lifecycle contract verified in actual game control/audio test; no publisher integration | Owner portal choice and authorization, current requirements, applicable SDK |
 | 24 | Local candidate: build/archive integrity, local relative entrypoints and lazy chunks, corruption/atomic replacement regression, bundled license byte checks | Full release QA, rights/release acceptance, approved host, explicit release/deploy approval |
 

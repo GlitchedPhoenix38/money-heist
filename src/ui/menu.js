@@ -11,6 +11,12 @@ export const $=q=>document.querySelector(q)
 export function menu(cfg,change,audio,apply,sim,mission,records){
  let back='Home'
  const nav=$('nav')
+ // Fullscreen can change outside the setting (browser controls, host frame,
+ // OS Escape). Synchronize the live control without recreating the menu.
+ document.addEventListener('fullscreenchange',()=>{
+   const control=nav.querySelector('[data-setting=full]')
+   if(control)control.checked=!!document.fullscreenElement
+ })
  function button(title,fn,primary=false){
    const el=document.createElement('button')
    el.className=primary?'primary':''

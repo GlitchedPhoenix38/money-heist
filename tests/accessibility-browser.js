@@ -47,6 +47,18 @@ try{
    assert(await graphics.evaluate(el=>document.activeElement===el),'Graphics selection replaced and lost keyboard focus: '+(await active()).slice(0,90))
    await key('Tab')
    assert(await page.getByLabel('Resolution',{exact:true}).evaluate(el=>document.activeElement===el))
+   if(!mobile){
+     // Native fullscreen may also be exited by browser/OS controls. Keep the
+     // public checkbox truthful without rebuilding the Settings screen.
+     const fullscreen=page.getByLabel('Fullscreen',{exact:true})
+     await fullscreen.click()
+     await page.waitForFunction(()=>!!document.fullscreenElement)
+     assert(await fullscreen.isChecked())
+     await page.evaluate(()=>document.exitFullscreen())
+     await page.waitForFunction(()=>!document.fullscreenElement)
+     await page.waitForFunction(()=>!document.querySelector('[data-setting=full]').checked,null,{timeout:3000})
+     assert(!await fullscreen.isChecked(),'Fullscreen checkbox stayed checked after native exit')
+   }
    await capture('settings')
    await page.getByRole('button',{name:'Back',exact:true}).click()
    await page.getByRole('button',{name:'Mission selection',exact:true}).focus();await key('Enter')

@@ -1,5 +1,9 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stage 22 fullscreen setting correction
+
+At parent `924b424ff40542d3e85e6200061f2827681c2d62`, reproduced stale fullscreen checkbox when native fullscreen exits, then fixed via live fullscreen-change synchronization. Desktop/landscape accessibility fixture, ten regressions, build, actual packager/corruption checks, nested-path rendered production smoke PASS. Candidate hash `70deb2f9e15b17cfa963a0151f4d9330420efe2287d9cbdc9f2da80a0c44ae13`. No other gameplay/save/audio/asset changes. Remaining Stage 18 relay rerun and Stage 23 cross-origin local iframe check are independent; first iframe attempt reached checkpoint write but hit software cap during reload, not a completed test. No real-device/beta/publisher/release acceptance. See PROJECT_STATUS.md.
+
 ## Latest session: Stage 21 continuous Lantern Echo victory
 
 At parent `99fda9e1a0a656109d2642f29205e285e22c5faa`, actual game `CHROME_PATH=/tmp/chromium PROFILE_SW=1 PROFILE_LOGIC_ONLY=1 PROFILE_WIDTH=480 PROFILE_HEIGHT=320 node tests/gameplay-browser.js echo` PASS: 10/10 required, 2/2 optional, 5,635/S, actual combat, finale, best after reload, checkpoint removed and Dawn best unchanged. Fresh profile has valid prior Dawn best-score unlock fixture only. No Echo placements or state overrides; real asset load then draw/portrait suppression and synthetic view/pulse. Both operations therefore have continuous Easy functional victories, not full visual/hardware acceptance. Next: Stage 22 fullscreen checkbox state correction (reproduced native exit leaves checkbox checked), then remaining relay and candidate iframe as feasible.
