@@ -1,5 +1,9 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stage 18 complete functional Meridian relay
+
+At parent `b781a599253cb20a01b2c5c33c44519a376d8ae7`, `CHROME_PATH=/tmp/chromium PROFILE_SW=1 node tests/challenge-run-browser.js relay` PASS all five inspections from original spawn, 88.2 s displayed, persisted best after reload and unchanged field notes. Actual public input and synthetic relative view through public handler, no placements/record/time manipulation, draws/portraits suppressed after real asset load. Supersedes earlier partial route. Test-only checkpoint, no changed production assets. Local candidate iframe run continues independently. Broader difficulty and real hardware/visual testing remain.
+
 ## Latest session: Stage 22 fullscreen setting correction
 
 At parent `924b424ff40542d3e85e6200061f2827681c2d62`, reproduced stale fullscreen checkbox when native fullscreen exits, then fixed via live fullscreen-change synchronization. Desktop/landscape accessibility fixture, ten regressions, build, actual packager/corruption checks, nested-path rendered production smoke PASS. Candidate hash `70deb2f9e15b17cfa963a0151f4d9330420efe2287d9cbdc9f2da80a0c44ae13`. No other gameplay/save/audio/asset changes. Remaining Stage 18 relay rerun and Stage 23 cross-origin local iframe check are independent; first iframe attempt reached checkpoint write but hit software cap during reload, not a completed test. No real-device/beta/publisher/release acceptance. See PROJECT_STATUS.md.

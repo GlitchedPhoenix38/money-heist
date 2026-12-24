@@ -1,6 +1,6 @@
 // Actual public-input challenge attempts. No combat/score/time/health changes,
 // no position placement. Synthetic relative view and mouse-button events use
-// public handlers to avoid headless pointer-lock recentering. PROFILE_SW=1 suppresses world draws after loading for functional QA.
+// public handlers to avoid headless pointer-lock recentering. PROFILE_SW=1 suppresses world/portrait draws after loading for functional QA.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {createServer} from 'vite'
@@ -14,7 +14,7 @@ try{
  const software=process.env.PROFILE_SW==='1'
  const args=['--mute-audio',...(software?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-zygote']:[])]
  browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args}:{channel:'chrome',args})
- page=await browser.newPage({viewport:{width:640,height:440}})
+ page=await browser.newPage({viewport:{width:software?480:640,height:software?320:440}})
  page.setDefaultTimeout(60000)
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('requestfailed',r=>errors.push(r.url()))
  await page.addInitScript(()=>{
@@ -26,7 +26,7 @@ try{
  const until=(fn,arg,timeout=60000)=>page.waitForFunction(fn,arg,{polling:50,timeout})
  const click=name=>page.getByRole('button',{name,exact:true}).click()
  const key=k=>page.keyboard.press(k)
- const ready=async()=>{await until(()=>window.qa&&document.querySelector('#load').hidden);if(software)await page.evaluate(()=>{qa.v.renderer.render=()=>{}})}
+ const ready=async()=>{await until(()=>window.qa&&document.querySelector('#load').hidden);if(software)await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})}
  const point=()=>page.evaluate(()=>qa.hero.p.toArray())
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?test');await ready()
  if(mode==='survival'){
