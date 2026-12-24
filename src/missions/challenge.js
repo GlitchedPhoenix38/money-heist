@@ -3,7 +3,7 @@ import {clock} from '../ui/training.js'
 
 export function challenge(audio,done){
  const panel=document.createElement('section')
- panel.id='challenge';panel.hidden=true;document.body.append(panel)
+ panel.id='challenge';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');document.body.append(panel)
  let rings,game,energy,cursor,timed
  function close(){panel.hidden=true;panel.replaceChildren()}
  function pick(i){
@@ -26,7 +26,7 @@ export function challenge(audio,done){
    const get=q=>panel.querySelector(q)
    if(!energy)game.target.forEach((v,i)=>{
      const a=document.createElement('span')
-     a.textContent=tiles[v][0];a.style.color=tiles[v][2]
+     a.textContent=tiles[v][0];a.style.color=tiles[v][2];a.setAttribute('role','img');a.setAttribute('aria-label',tiles[v][1])
      a.className=i<game.input.length?(game.input[i]===v?'hit':'wrong'):i===game.input.length?'current':''
      get('.sequence').append(a)
    })
@@ -35,6 +35,7 @@ export function challenge(audio,done){
      a.dataset.key=i+1;a.textContent=energy?'↑→↓←'[rings[i]]:tiles[i][0]
      a.style.color=energy?(rings[i]?'#ffd289':'#80ffcf'):tiles[i][2]
      a.disabled=miss;a.onclick=()=>pick(i)
+     a.setAttribute('aria-label',energy?'Dial '+(i+1)+': '+['up','right','down','left'][rings[i]]:tiles[i][1])
      if(energy)a.className='dial'
      get('.tiles').append(a)
    }
@@ -53,16 +54,24 @@ export function challenge(audio,done){
  return {close,get open(){return !panel.hidden},
    show(kind,level,ringCount,hasTimer){
      energy=kind==='rings';timed=hasTimer;rings=Array(ringCount).fill(0);game=prismGame(level)
-     panel.hidden=false;reset()
+     panel.setAttribute('aria-label',energy?'Light engine':'Prism');panel.hidden=false;reset()
    },
    time(n){
      if(energy&&timed)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
    },
    key(e){
-     if(e.code==='Tab'||e.code==='Enter'||e.code==='Space')return
+     const k=e.code
      e.preventDefault()
-     if(e.code==='Escape'){close();done(false)}
-     if(e.code==='KeyR')reset()
-     if(/^Digit[1-4]$/.test(e.code))panel.querySelectorAll('.tiles button')[+e.code[5]-1]?.click()
+     if(k==='Escape'){close();done(false);return}
+     if(k==='KeyR'){reset();return}
+     if(/^Digit[1-4]$/.test(k)){panel.querySelectorAll('.tiles button')[+k[5]-1]?.click();return}
+     const buttons=[...panel.querySelectorAll('button:not(:disabled)')]
+     const i=buttons.indexOf(document.activeElement)
+     if(['Enter','Space','KeyE'].includes(k)){buttons[Math.max(0,i)]?.click();return}
+     if(k==='Tab'||k.startsWith('Arrow')){
+       const backwards=k==='ArrowLeft'||k==='ArrowUp'||k==='Tab'&&e.shiftKey
+       const next=i<0?(backwards?buttons.length-1:0):(i+(backwards?-1:1)+buttons.length)%buttons.length
+       buttons[next]?.focus()
+     }
    }}
 }

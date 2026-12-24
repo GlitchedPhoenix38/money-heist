@@ -90,6 +90,22 @@ try{
    assert.equal((await snapshot()).z,before.z)
    await key('Escape');await current('prism')
    await checkIsolation(saved)
+   // Verify the accessibility controls through the actual mission input
+   // routing, not only the lightweight UI fixture.
+   await until(()=>!document.querySelector('#prompt').hidden)
+   await key('e')
+   const tiles=page.locator('#challenge .tiles button')
+   await tiles.first().waitFor()
+   const symbols=await tiles.allTextContents(),pattern=await page.locator('#challenge .sequence span').allTextContents()
+   for(const symbol of pattern){
+     const index=symbols.indexOf(symbol)
+     for(let i=0;i<6&&!await tiles.nth(index).evaluate(el=>document.activeElement===el);i++)await key('ArrowRight')
+     assert(await tiles.nth(index).evaluate(el=>document.activeElement===el))
+     await key('e')
+   }
+   await current('tide')
+   assert.deepEqual(await page.evaluate(()=>qa.operation.run.data.done),['vale','atrium','prism'])
+   await checkIsolation()
  }else{
    await key('v');await notice('Holding here')
    const held=await snapshot();await north()

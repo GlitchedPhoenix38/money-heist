@@ -56,14 +56,14 @@ The owner authorized autonomous continuation on master; historical results and c
 | 13 | Lantern Echo and six targeted browser modes; Dawn compatibility verified in cloud | Complete real-time combat/traversal/story and broader campaign scope only if approved |
 | 14 | Stamps/unlock commentary and persistent personal records; focused data/UI checks | Wider progression scope, balance and full runtime acceptance |
 | 15 | Director contract for both operations verified for normal/reduced motion and skips | Natural rendered playback and scene framing on hardware |
-| 16 | Journal/dossier/focus/control changes; targeted menu/UI checks | Keyboard/focus/long-caption, layout, accessibility and device audit |
-| 17 | Immediate mute and gain changes only | Listen/test transitions, levels and lifecycle; confirm audio policy before redesign |
+| 16 | Menu rebuild focus, mission puzzle keyboard/modal/labels and short-screen caption/puzzle sizing fixed; desktop/landscape DOM, dossier/records and actual input fixture pass | Full rendered/UI accessibility and real-device acceptance |
+| 17 | Native WebAudio master/channel mute and levels, pause/resume, blur fixture, settings and standalone events verified through real game controls (muted functional browser) | Listening quality and real hardware/OS lifecycle; confirm audio policy before redesign |
 | 18 | Relay and survival with category-separated local records; fixtures pass | Full public challenge runs, scoring/timing/balance and actual victory |
 | 19 | Experimental landscape touch controls; focused touch regression passes | Actual multitouch, safe area, phone/tablet and hybrid device testing |
 | 20 | Reduced repeated HUD/marker work | Comparable measured GPU/load/frame pacing, weaker hardware; no speedup claim |
 | 21 | Regression and corrupted-settings recovery work verified | Full alpha matrix, reproduce unresolved failures and perform end-to-end acceptance |
 | 22 | Scroll/pointer recovery and short-screen fixes; partial cloud checks | Full beta, user feedback, real cross-browser/device acceptance |
-| 23 | Standalone document lifecycle contract; no publisher integration | Owner portal choice and authorization, current requirements, applicable SDK |
+| 23 | Standalone document lifecycle contract verified in actual game control/audio test; no publisher integration | Owner portal choice and authorization, current requirements, applicable SDK |
 | 24 | Local candidate build/archive validation only | Full release QA, licenses, approved host and explicit release/deploy approval |
 
 ## Stage 5 candidate scope

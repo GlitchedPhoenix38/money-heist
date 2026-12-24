@@ -27,17 +27,26 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
    if(select)items.forEach((s,i)=>e.add(new Option(s,i)))
    else if(items)Object.assign(e,{type:'range',min:items[0],max:items[1],step:items[2]})
    else {e.type='checkbox';e.checked=!!document.fullscreenElement}
+   e.dataset.setting=k;e.setAttribute('aria-label',text)
    e.value=cfg[k]
    e.onchange=async()=>{
     if(!items){try{await platform.fullscreen()}catch{label.firstChild.textContent='Fullscreen unavailable'}e.checked=!!document.fullscreenElement;return}
     cfg[k]=+e.value
-    if(k==='quality'){cfg.shadow=cfg.quality;cfg.scale=[.65,.85,1,1.15][cfg.quality];show('Settings')}
+    if(k==='quality'){cfg.shadow=cfg.quality;cfg.scale=[.65,.85,1,1.15][cfg.quality];show('Settings','[data-setting=quality]')}
     apply(k)
    }
    label.append(e);nav.append(label)
   }
  }
- function show(page){
+ function show(page,focusSelector){
+   drawMenu(page)
+   // Recreated controls must keep keyboard users on the same setting/dossier.
+   // On transitions, start at the first enabled control; never focus hidden UI.
+   if(page==='Game')return
+   const target=focusSelector&&nav.querySelector(focusSelector)
+   ;(target||nav.querySelector('button:not(:disabled),select:not(:disabled),input:not(:disabled)'))?.focus({preventScroll:true})
+ }
+ function drawMenu(page){
    const home=page==='Home',paused=page==='Paused',play=page==='Game'
    if(home||paused)back=page
    if(page===sim.ending||page.startsWith('Mission '))back='Home'
@@ -90,9 +99,10 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
        for(const entry of mission.entries){
          const choice=document.createElement('button')
          choice.textContent=entry.def.menu.number+' · '+entry.def.menu.name+(entry.available?'':' · Locked')
+         choice.dataset.operation=entry.def.id
          choice.setAttribute('aria-pressed',String(entry.def.id===def.id));choice.disabled=!entry.available
          if(!entry.available)choice.title='Complete '+mission.entries.find(e=>e.def.id===entry.def.after)?.def.title+' first'
-         choice.onclick=()=>{audio.click();if(mission.select(entry.def.id))show('Mission selection')}
+         choice.onclick=()=>{audio.click();if(mission.select(entry.def.id))show('Mission selection','[data-operation="'+entry.def.id+'"]')}
          choices.append(choice)
        }
        for(const entry of mission.entries.filter(e=>!e.available)){

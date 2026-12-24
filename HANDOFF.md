@@ -1,5 +1,9 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stages 16/17 bounded UI/keyboard and audio lifecycle checkpoint
+
+Stage 10's verified checkpoint is `cd9165ddb22d3a79e79c4fcfc0033b9489ab2198` (connector atomic non-force push; local Git credentials unavailable for pushing, read/fetch works with provided CA, verified remote tree matches local test tree). Stage 16 fixed graphics/menu rebuild focus loss, mission puzzle keyboard/modal navigation/labels and short-screen caption/puzzle readability. New real DOM/CSS accessibility test and existing dossier/records UI tests pass at desktop and landscape emulation; actual mission input Prism solution passes in render-suppressed functional browser fixture. Ten regressions, build, package and rendered nested production smoke pass; UI screenshots inspected. See PROJECT_STATUS.md for scope. Stage 17 native AudioContext/mixer, mute, public Pause/Resume/settings and synthetic blur plus standalone events passed in muted functional Chromium with world rendering suppressed. No audio modifications or listening/halal compliance claim. Next Stage 18 public challenge runs and other independent cloud checks; never redesign audio or deploy. Hardware/device/full visual gates remain open.
+
 ## Latest session: Stage 10 bounded crew checkpoint verified
 
 Current parent at start: `3b92e183d154a460bf0540d864327ad1bdaa18d8`. Terminal checkout now works with `git -c http.sslCAInfo="$CODEX_PROXY_CERT" clone ...`; `npm ci` succeeds. Temporary Chromium 158 from isolated npm install of @sparticuz/chromium at /tmp/chromium, not a project dependency. Stage 10 fixed reproducible non-escort follow in Lantern Echo; follow now requires explicit active escort objective. Crew DOM test integrated into ten-suite regression, all pass; build, 12-entry package and rendered nested production smoke pass.

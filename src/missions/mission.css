@@ -66,3 +66,19 @@ body:not(.play) :is(#radio,#film,#challenge),.rolling #hud,.solving :is(#hud,#ra
  .dossier #brief,.dossier nav>small,.dossier .missionChoices small{font-size:11px}
  .dossier nav>button{min-height:44px}
 }
+
+/* Short viewports retain readable mission text and usable puzzle controls. */
+@media(max-height:480px){
+ #radio{max-width:min(62vw,32rem)}
+ #radio div,.rolling #radio div{font-size:clamp(13px,2.3vh,16px)}
+ #radio small{font-size:clamp(10px,1.5vh,13px)}
+ #radio img{width:clamp(44px,10vh,64px);height:clamp(44px,10vh,64px)}
+ .rolling #radio{max-width:min(85vw,44rem)}
+ #challenge .prism{width:min(93vw,max(91vh,30rem));max-height:94vh;overflow:auto;padding:2.5vh 3vw}
+ #challenge .prism small{font-size:10px}
+ #challenge .prism p{font-size:13px;margin:1.5vh 0}
+ #challenge .prism h2{font-size:clamp(25px,7.2vh,40px);margin:.7vh 0 1.3vh}
+ #challenge .tiles{margin:2.5vh auto}
+ #challenge .commands button{font-size:13px;min-height:44px}
+ #challenge strong{font-size:12px;margin-top:.6vh}
+}
