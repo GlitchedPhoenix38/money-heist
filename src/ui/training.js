@@ -1,5 +1,6 @@
 import {Vector3} from 'three'
 import {levels,kits} from '../training/config.js'
+import {recordTime} from '../training/records.js'
 const $=q=>document.querySelector(q)
 function label(node,value){if(node.textContent!==value)node.textContent=value}
 export function clock(time){
@@ -71,7 +72,7 @@ export function dashboard(s,physics){
  toggle(false)
  return {toggle,update}
 }
-export function briefing(nav,cfg,apply){
+export function briefing(nav,cfg,apply,records){
  nav.innerHTML='<small>FOUNDRY &nbsp; / &nbsp; 03</small><p>Clear the training drones. Move to dodge red orbs. Switch devices at any time, or press R to recharge.</p>'
  const line=document.createElement('div');line.className='loadout'
  for(const [i,k] of kits.entries())line.innerHTML+='<div><small style="color:#'+k.color.toString(16).padStart(6,'0')+'">0'+(i+1)+' / '+k.name+'</small>'+k.type+'</div>'
@@ -84,9 +85,18 @@ export function briefing(nav,cfg,apply){
    el.onchange=()=>{cfg[key]=+el.value;apply();refresh()}
    label.append(el);nav.append(label)
  }
+ const personal=document.createElement('section');personal.className='foundryRecords';personal.setAttribute('aria-label','Personal records');personal.setAttribute('aria-live','polite');nav.append(personal)
  function refresh(){
    const l=levels[cfg.difficulty]
    nav.querySelectorAll('select')[1].options[0].text='Preset · '+l.count
+   personal.replaceChildren()
+   for(const [mode,title] of [['training','Training best'],['survival','Survival best']]){
+     const row=document.createElement('p'),entry=records.get(mode,cfg.difficulty,cfg.count)
+     const caption=document.createElement('span'),value=document.createElement('b')
+     caption.textContent=title
+     value.textContent=entry?entry.bestScore.toLocaleString('en-US')+' pts · fastest '+recordTime(entry.fastest):'No completed run'
+     row.append(caption,value);personal.append(row)
+   }
  }
  refresh()
 }

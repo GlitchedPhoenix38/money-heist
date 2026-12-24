@@ -59,6 +59,10 @@ Reward close inspection of Meridian's original art with six short observations: 
 
 The fictional gallery hosts an optional nine-tile sunrise artwork restoration after any three field notes are recorded. Pair neighboring tiles to reconstruct the reference, rather than repeat the existing Prism or rotate the mission's light engine. Original dark enamel, brass rays, distant skyline and river imagery echo Meridian’s architectural motifs; use a restrained gallery floor ring and the existing field-note HUD for access. The study uses the existing dialogue freeze and input conventions, no timer or penalties, and no effect on mission completion, access, health, points or persistent saves. Progress and completion last only for the exploration session. The art and layout are not yet inspected in-game.
 
+### Stage 14/18 replay records
+
+Extend the existing replay modes without altering challenge rules. The Meridian relay stores a finished fastest time in the optional `relayBest` field of the existing journal save; its current run still resets on exit. The Foundry stores local personal best score, fastest clear and number of completions per mode, difficulty and actual drones per wave in `meridian.foundry.v1`. Preset and matching custom counts share a category. Training requires one completed run, survival requires all three waves; defeat, abandonment and partial waves never update records. Records are separate from mission saves, do not award currency or unlock power, and remain local with memory fallback. Use the existing dark training panels and warm score accent; two concise lines in selection and results convey records without a new screen or artwork.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

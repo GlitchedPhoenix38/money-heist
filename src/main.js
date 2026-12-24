@@ -7,6 +7,7 @@ import {mission} from './missions/mission.js'
 import {facility} from './training/facility.js'
 import {center} from './training/config.js'
 import {combat} from './training/combat.js'
+import {foundryRecords} from './training/records.js'
 import {effects} from './training/effects.js'
 import {gear,drones} from './training/models.js'
 import {dashboard} from './ui/training.js'
@@ -64,6 +65,8 @@ async function init(){
  const sim=combat(phys,foundry.blocks,(type,a,b,visual)=>{fx.event(type,a,b,sim,visual);audio.event(type,sim)})
  const drawBots=drones(battle,sim,b.m,cfg),board=dashboard(sim,phys)
  let survival=false,wave=1
+ const records=foundryRecords()
+ function beginTraining(){records.begin(survival?'survival':'training',cfg.difficulty,cfg.count)}
  function train(on){
    sim.survivalWave=survival&&on?wave:0
    fx.reset();battle.visible=on
@@ -84,11 +87,12 @@ async function init(){
   if(page==='Mission selection')cast.direct(true)
   if(page==='Training')v.prepareHall(hall)
   if(page==='Train'||page==='Survival'){
-    survival=page==='Survival';wave=1;train(true);return
+    survival=page==='Survival';wave=1;beginTraining();train(true);return
   }
   if(page==='Home'||page==='Reset'){
     wave=1
-    if(page==='Home'){survival=false;operation.reset()}
+    if(page==='Home'){survival=false;records.cancel();operation.reset()}
+    else if(sim.active)beginTraining()
     train(page==='Reset'&&sim.active)
     if(!sim.active){explore.reset();cast.reset();chat.reset()}
   }
@@ -118,7 +122,7 @@ async function init(){
   if(!['quality','scale','shadow','density'].includes(k))return
   v.configure(cfg);cast.configure()
   actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
- },sim,operation)
+ },sim,operation,records)
  const pause=()=>{keys.clear();chat.blur();if(state==='Game')ui.show('Paused')}
  addEventListener('keydown',e=>{
    if(chat.opened){chat.key(e);return}
@@ -208,7 +212,7 @@ async function init(){
          const {hp,score,time}=sim
          wave++;keys.clear();train(true)
          Object.assign(sim,{hp,score,time})
-       }else ui.show(sim.ending)
+       }else{records.finish(sim,wave);ui.show(sim.ending)}
      }
      if(!missionOn&&survival)sim.survivalWave=wave
    }else{

@@ -15,6 +15,10 @@
 #readout span{font-size:2vh;color:#ccd1dc}
 #place{white-space:pre;font-variant-numeric:tabular-nums}
 .loadout{display:flex;justify-content:space-between;padding:2vh 0 3vh;font-size:1.75vh}
+.foundryRecords{border-top:1px solid #ffffff27;padding:.75vh 0;display:grid;gap:.4em}
+.foundryRecords p{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:.35em .8em;flex-wrap:wrap;font-size:clamp(12px,1.8vh,16px);line-height:1.3}
+.foundryRecords b{color:#ffc7bd;font-variant-numeric:tabular-nums;font-weight:600}
+nav.trainingMenu button{width:max-content;max-width:100%}
 nav.settings,nav.bindings{grid-template-columns:1fr 1fr;column-gap:5vw;width:min(84vw,131vh)}
 nav.settings button,nav.bindings button{grid-column:1}
 nav.settings label{height:6.1vh}

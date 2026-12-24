@@ -1,13 +1,14 @@
 import './training.css'
 import {briefing,clock} from './training.js'
 import {platform} from '../platform/index.js'
+import {recordTime} from '../training/records.js'
 const icons={
  Training:'M12 1V6M12 18V23M1 12H6M18 12H23M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12ZM10 12H14',
  Play:'M5 3L20 12L5 21Z',Settings:'M3 6H9M13 6H21M3 12H14M18 12H21M3 18H6M10 18H21M9 4H13V8H9ZM14 10H18V14H14ZM6 16H10V20H6Z',
  Controls:'M2 5H22V19H2ZM5 9H7M9 9H11M13 9H15M17 9H19M5 12H7M9 12H11M13 12H15M17 12H19M7 15H17',
  Credits:'M5 3H19V21H5ZM8 8H16M8 12H16M8 16H13'}
 export const $=q=>document.querySelector(q)
-export function menu(cfg,change,audio,apply,sim,mission){
+export function menu(cfg,change,audio,apply,sim,mission,records){
  let back='Home'
  const nav=$('nav')
  function button(title,fn,primary=false){
@@ -109,12 +110,21 @@ export function menu(cfg,change,audio,apply,sim,mission){
      return
    }
    if(page==='Training'){
-     briefing(nav,cfg,apply)
+     nav.classList.add('trainingMenu')
+     briefing(nav,cfg,apply,records)
      button('Start training',()=>{change('Train');show('Game')},true)
      button('Survival · 3 waves',()=>{change('Survival');show('Game')})
    }
    if(page===sim.ending&&!mission.active){
      nav.innerHTML='<small>FOUNDRY &nbsp; / &nbsp; '+sim.level.name+(sim.survivalWave?' · Wave '+sim.survivalWave+'/3':'')+'</small><p>'+sim.score+' PTS &nbsp; / &nbsp; '+clock(sim.time)+' &nbsp; / &nbsp; '+sim.remaining+' drones left</p>'
+     const record=records.result
+     if(record&&page==='Training complete'){
+       const personal=document.createElement('section');personal.className='foundryRecords';personal.setAttribute('aria-label','Personal records')
+       for(const [title,value] of [[record.newScore?'New best score':'Best score',record.bestScore.toLocaleString('en-US')+' pts'],[record.newTime?'New fastest time':'Fastest time',recordTime(record.fastest)]]){
+         const row=document.createElement('p'),label=document.createElement('span'),best=document.createElement('b');label.textContent=title;best.textContent=value;row.append(label,best);personal.append(row)
+       }
+       nav.append(personal)
+     }
      button('Restart',()=>{change(sim.survivalWave?'Survival':'Train');show('Game')},true)
      button('Main menu',()=>show('Home'))
      return

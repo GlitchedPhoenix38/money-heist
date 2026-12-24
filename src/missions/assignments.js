@@ -21,6 +21,7 @@ export const routes=[
  ],ending:'Vale · No patron. Every worker gave one hour of pay. That tower belongs to them.'}
 ]
 const key='meridian.field.v1'
+const validRelayTime=n=>Number.isFinite(n)&&n>0&&n<=Number.MAX_SAFE_INTEGER/10
 export function assignments(storage=()=>globalThis.localStorage){
  const progress=new Map(),finished=new Set()
  let tools=true
@@ -41,6 +42,7 @@ export function assignments(storage=()=>globalThis.localStorage){
  function record(){return Number.isFinite(best)?' · Best '+best.toFixed(1)+' s':''}
  try{
    const data=JSON.parse(storage().getItem(key))
+   if(validRelayTime(data?.relayBest))best=data.relayBest
    for(const r of routes){
      const n=data?.[r.id]
      if(Number.isInteger(n)&&n>=0&&n<=r.steps.length)progress.set(r,n)
@@ -48,7 +50,7 @@ export function assignments(storage=()=>globalThis.localStorage){
    }
  }catch{}
  function save(){
-   try{storage().setItem(key,JSON.stringify({...Object.fromEntries(routes.map(r=>[r.id,count(r)])),completed:[...finished].map(r=>r.id)}))}catch{}
+   try{storage().setItem(key,JSON.stringify({...Object.fromEntries(routes.map(r=>[r.id,count(r)])),completed:[...finished].map(r=>r.id),...(Number.isFinite(best)?{relayBest:best}:{})}))}catch{}
  }
  const count=r=>progress.get(r)||0
  function unlocked(r){
@@ -61,7 +63,7 @@ export function assignments(storage=()=>globalThis.localStorage){
  }
  function inspect(id){
    if(relay>=0){
-     if(circuit[relay]?.[0]===id&&++relay===circuit.length)best=Math.min(best,elapsed)
+     if(circuit[relay]?.[0]===id&&++relay===circuit.length&&validRelayTime(elapsed)&&elapsed<best){best=elapsed;save()}
      return
    }
    if(!selected||selected.steps[count(selected)]?.[0]!==id)return
