@@ -1,7 +1,7 @@
 import {crewReport} from './coordination.js'
 import {Vector3} from 'three'
-import {campaign} from './campaign.js'
-import {dawn,films} from './dawn.js'
+import {missionCatalog} from './catalog.js'
+import {definitions} from './definitions.js'
 import {kits} from '../training/config.js'
 import {collection} from './collection.js'
 import {director} from './director.js'
@@ -9,13 +9,11 @@ import {missionHUD} from './hud.js'
 import {challenge} from './challenge.js'
 import './mission.css'
 
-const gallery={
- floor:-4.5,points:[[-.62,-32],[1.68,-29],[-1.4,-27.4],[1.58,-34.3],[-1.76,-35.6]],
- clear:(x,z,r)=>Math.abs(x)<3.08-r&&z>-42+r&&z<-26.5-r
-}
 export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,lock,show}){
- const run=campaign(dawn),hud=missionHUD(cfg,cast,audio,run),cam=v.camera
- const props=await collection(v.scene,dawn,cfg)
+ const catalog=missionCatalog(definitions)
+ let run=catalog.selected
+ const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
+ const props=await collection(v.scene,run.def,cfg)
  const film=director(cam,hud.say)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
  let time=0,active=false,near=null,cinema='',level,focus,viewpoint
@@ -40,60 +38,68 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function movie(name,caption,done){
    keys.clear();near=null;cinema=name
    if(document.pointerLockElement)document.exitPointerLock()
-   film.play(name,caption,films[name],()=>{
+   film.play(name,caption,run.def.films[name],()=>{
      cinema='';viewpoint=null;keys.clear()
      done()
    })
  }
  function arrive(){
-   const obj=dawn.objectives[0]
-   cast.direct(true,[[obj.id,...obj.at,.18]])
-   place([0,.032,10]);save()
-   movie('arrival','Meridian Square    /    05:42',()=>{lock();hud.notify('Operation: Crimson Dawn')})
+   const {runtime,captions,title}=run.def
+   cast.direct(true,[[runtime.lead,...run.route[0].at,.18]])
+   place(runtime.spawn);save()
+   movie('arrival',captions.arrival,()=>{lock();hud.notify(title)})
  }
  function encounter(){
-   place(run.data.position,Math.PI)
-   sim.start({preset:level,stage:gallery})
+   const staging=run.def.runtime.encounters[run.current().id]
+   place(run.data.position,staging.angle)
+   sim.start({preset:level,stage:staging.stage})
    Object.assign(sim,{hp:run.data.hp,slot:run.data.slot,ammo:[...run.data.ammo],sideSign:1,pitch:camera.pitch})
    sim.forward=sim.side=0
    board.toggle(true);battle.visible=true;fx.spawn(sim.bots);kit.update(sim)
    hud.notify('Hold F to focus   •   Left mouse to pulse')
  }
+ function select(id){
+   if(active||!catalog.select(id))return false
+   run=catalog.selected;props.select(run.def);square.p.fromArray(run.def.runtime.skyline)
+   return true
+ }
  function begin(index,restore=false){
-   reset();active=true;hero.reset();camera.reset();explore.reset()
+   reset();square.p.fromArray(run.def.runtime.skyline);active=true;hero.reset();camera.reset();explore.reset()
    props.root.visible=true;hud.toggle(true)
    if(restore&&run.saved){
      const data=run.restore()
-     level=dawn.levels[data.level]
+     level=run.def.levels[data.level]
      cast.direct(true,data.crew)
-     if(data.done.includes('vale'))explore.open()
+     if(data.done.includes(run.def.runtime.doorAfter))explore.open()
      place(data.position)
      if(run.current().type==='encounter')encounter()
      hud.notify('Checkpoint restored')
    }else{
      index??=run.data?.level??1
-     level=dawn.levels[index]
+     level=run.def.levels[index]
      run.begin(index,{hp:level.tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
-     const first=dawn.objectives[0]
-     cast.direct(true,[[first.id,...first.at,0]]);save()
+     const first=run.route[0]
+     cast.direct(true,[[run.def.runtime.lead,...first.at,0]]);save()
      cast.direct(true);hero.rig.rotation.y=Math.PI
      hero.rig.visible=true
-     movie('briefing','The Lantern    /    Briefing',arrive)
+     movie('briefing',run.def.captions.briefing,arrive)
    }
    show('Game')
  }
  function complete(obj){
-   if(obj.id==='tide'&&run.data.remaining>0)run.emit('bonus','tempo')
+   const {runtime,captions,films}=run.def,timer=runtime.timer
+   if(!run.available(obj))return
+   const bonus=timer&&obj.id===timer.end&&run.data.remaining>0&&run.emit('bonus',timer.bonus)
    if(!run.emit(obj.type,obj.id))return
    near=null
    props.take(obj.id)
    audio.reward(obj.value?'loot':'objective')
-   hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(obj.id==='tide'&&run.data.remaining>0?'    +600 PTS':''))
+   hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(bonus?'    +'+run.def.bonus+' PTS':''))
    if(obj.line)hud.say(...obj.line)
-   if(obj.id==='prism')run.data.remaining=level.seconds
+   if(obj.id===timer?.start)run.data.remaining=level.seconds
    if(!run.current()){
      run.finish()
-     movie('finale','Extraction    /    First light',()=>{
+     movie('finale',captions.finale,()=>{
        const [, ,end,look]=films.finale.at(-1)
        viewpoint=square;cam.position.fromArray(end);cam.lookAt(...look)
        audio.reward('win');show('Mission completed')
@@ -102,7 +108,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    }
    save()
    if(run.current().type==='encounter'){
-     movie('complication','Gold Gallery    /    Echo swarm',()=>{encounter();lock()})
+     movie('complication',captions.complication,()=>{encounter();lock()})
    }
  }
  function key(e){
@@ -111,8 +117,9 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return e.code!=='Escape'
    }
    if(puzzle.open){puzzle.key(e);return true}
-   if(e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&run.current()?.id==='atrium'){
-     const vale=cast.active.get('vale')
+   const escort=run.def.runtime.escort
+   if(escort&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&run.current()?.id===escort.objective){
+     const vale=cast.active.get(escort.crew)
      if(vale&&vale.p.z>.9&&hero.p.z>0)
        hud.notify(cast.toggleHold()?'Vale · Holding here':'Vale · Following to the doors')
      else hud.notify('Vale · At the entrance')
@@ -127,7 +134,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    }
    if(e.code==='KeyE'&&near){
      if(near.type==='puzzle'){
-       keys.clear();puzzle.show(near.id,run.data.level)
+       keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end)
        if(document.pointerLockElement)document.exitPointerLock()
      }else complete(near)
      return true
@@ -143,13 +150,13 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    const data=run.data
    hud.tick(dt)
    if(film.active){
-     viewpoint=cinema==='finale'&&film.index===1?square:null
+     viewpoint=cinema==='finale'&&film.index===run.def.runtime.skylineShot?square:null
      actor.animate(dt,0,false,true,0,0,false,cinema==='finale'?'talk':'')
      film.frame(dt)
    }else{
      film.release(dt)
      data.elapsed+=dt
-     if(data.remaining>0&&!data.done.includes('tide')){
+     if(run.def.runtime.timer&&data.remaining>0&&!data.done.includes(run.def.runtime.timer.end)){
        const prev=data.remaining
        data.remaining=Math.max(0,prev-dt)
        if(!data.remaining||prev>10&&data.remaining<=10){
@@ -162,7 +169,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
        if(!sim.hp){audio.reward('fail');show('Mission failed');return}
        Object.assign(data,{hp:sim.hp,arcade:sim.score,slot:sim.slot,ammo:[...sim.ammo]})
        sim.stop();board.toggle(false);battle.visible=false;kit.update(sim);fx.reset()
-       camera.reset();camera.face(0);hero.rig.rotation.y=Math.PI
+       const angle=run.def.runtime.encounters[run.current().id].afterAngle
+       camera.reset();camera.face(angle);hero.rig.rotation.y=angle+Math.PI
        complete(run.current())
      }
      const o=run.current()
@@ -172,7 +180,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
        if(o.type==='reach'||o.type==='finish'){
          if(d<(o.type==='finish'?.94:2)&&hero.ground){complete(o);return}
        }else if(d<2.26&&hero.ground)near=o
-       for(const a of dawn.objectives){
+       for(const a of run.def.objectives){
          if(a.optional&&a.at&&run.available(a)&&target.fromArray(a.at).distanceTo(hero.p)<1.95&&hero.ground)near=a
        }
      }
@@ -185,12 +193,14 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    document.body.classList.toggle('rolling',film.active)
    document.body.classList.toggle('solving',puzzle.open)
  }
- return {run,reset,begin,update,key,aim,renderMode,
+ return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
+   resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true)}},
+   select,reset,begin,update,key,aim,renderMode,
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},
    get phase(){return cinema==='briefing'?0:run.data?.phase??0},
    get subject(){return viewpoint||hero},
    get score(){return run.stats()},
-   get music(){return cinema||dawn.tension[run.data.phase]},
-   step(dt){if(run.data.done.includes('vale'))explore.admit(dt)}
+   get music(){return cinema||run.def.tension[run.data.phase]},
+   step(dt){if(run.data.done.includes(run.def.runtime.doorAfter))explore.admit(dt)}
  }
 }

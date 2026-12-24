@@ -2,8 +2,7 @@ import {Vector3} from 'three'
 import {clock} from '../ui/training.js'
 const $=q=>document.querySelector(q)
 function label(el,value){if(el.textContent!==value)el.textContent=value}
-export function missionHUD(cfg,cast,audio,campaign){
- const def=campaign.def
+export function missionHUD(cfg,cast,audio,getRun){
  $('#hud').insertAdjacentHTML('beforeend','<aside id="operation" hidden><div id="bonus"></div><div id="markers"><div></div><div></div></div><div id="notice"></div><div id="reserve"></div></aside>')
  document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span></span></div></div>')
  const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')
@@ -11,7 +10,7 @@ export function missionHUD(cfg,cast,audio,campaign){
  let line=0,toast=0,lastLoot=-1,formatted=''
  function say(id,text){
    const d=cast.active.get(id).d
-   cast.cue(id,campaign.data?.done.includes('vale'))
+   cast.cue(id,getRun().data?.done.includes(getRun().def.runtime.doorAfter))
    audio.line();line=4.7
    radio.hidden=!cfg.subtitles
    if(!radio.hidden){
@@ -37,6 +36,7 @@ export function missionHUD(cfg,cast,audio,campaign){
    label(el,icon+'  '+d+' m')
  }
  function update(dt,cam,p,sim,near){
+   const campaign=getRun(),def=campaign.def
    const data=campaign.data,obj=campaign.current(),stats=campaign.stats()
    const opt=def.objectives.find(o=>o.optional&&campaign.available(o))
    label(title,'0'+(data.phase+1)+'  /  '+def.phases[data.phase]+'    •    '+stats.count+' / '+stats.required)
@@ -47,7 +47,7 @@ export function missionHUD(cfg,cast,audio,campaign){
    reserve.hidden=sim.active
    label(reserve,'WREN    /    '+['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]+(cfg.guides?'    [H] Crew':''))
    optional.hidden=!opt
-   if(opt)label(optional,opt.id==='tempo'&&data.remaining===0?'Bonus expired   /   No time limit':'☆  '+opt.text+(opt.id==='tempo'?'    '+clock(Math.ceil(data.remaining)):''))
+   if(opt)label(optional,opt.id===def.runtime.timer?.bonus&&data.remaining===0?'Bonus expired   /   No time limit':'☆  '+opt.text+(opt.id===def.runtime.timer?.bonus?'    '+clock(Math.ceil(data.remaining)):''))
    prompt.hidden=!near
    if(near)label(prompt,'[ E ]    '+(near.prompt||near.text)+(near.value?'   +'+near.value+' PTS':''))
    if(cfg.guides&&(obj.at||opt?.at))cam.updateMatrixWorld()
@@ -56,7 +56,7 @@ export function missionHUD(cfg,cast,audio,campaign){
    if((toast-=dt)<=0)notice.hidden=true
  }
  function tick(dt){
-   if((line-=dt)<=0){radio.hidden=true;cast.cue('',campaign.data?.done.includes('vale'))}
+   if((line-=dt)<=0){radio.hidden=true;cast.cue('',getRun().data?.done.includes(getRun().def.runtime.doorAfter))}
  }
  function toggle(on){
    $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true

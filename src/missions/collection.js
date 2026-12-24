@@ -4,7 +4,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 // Shared miniatures stay resident for retries. Disable the whole subtree outside missions.
 export async function collection(scene,def,cfg){
  const models=(await new GLTFLoader().loadAsync('./assets/models/dawn.glb')).scene
- const root=new T.Group(),pool=new Map()
+ const root=new T.Group(),pools=new Map()
+ let pool=new Map()
  scene.add(root);root.visible=false
  const halo=new T.TorusGeometry(1,.013,5,64)
  const brass=new T.MeshBasicMaterial({color:new T.Color(0xffbf6a).multiplyScalar(2.6)})
@@ -13,7 +14,11 @@ export async function collection(scene,def,cfg){
  root.add(beacon)
  const sparks=new T.InstancedMesh(new T.OctahedronGeometry(.024),brass,144),tmp=new T.Object3D()
  sparks.frustumCulled=false;root.add(sparks)
- for(const o of def.objectives.filter(o=>o.model)){
+ function select(def){
+   reset()
+   if(pools.has(def.id)){pool=pools.get(def.id);return}
+   pool=new Map();pools.set(def.id,pool)
+   for(const o of def.objectives.filter(o=>o.model)){
    const anchor=new T.Group(),model=models.getObjectByName(o.model).clone()
    anchor.position.fromArray(o.at);root.add(anchor);anchor.add(model)
    const rings=[.51,.6].map((radius,i)=>{
@@ -21,20 +26,22 @@ export async function collection(scene,def,cfg){
      ring.rotation.x=-Math.PI/2;ring.scale.setScalar(radius);ring.position.y=.043+i*.026
      anchor.add(ring);return ring
    })
-   pool.set(o.id,{anchor,model,rings,life:0})
+   anchor.visible=false;pool.set(o.id,{anchor,model,rings,life:0})
+   }
  }
  function reset(){
    for(const a of pool.values()){a.life=0;a.anchor.visible=false}
    sparks.count=0;beacon.intensity=0
  }
  function update(dt,t,mission,end){
-   const current=mission.current(),phase=mission.data.phase
+   const def=mission.def,current=mission.current(),phase=mission.data.phase
+   const {actionPhase,finalPhase,finalObject,beaconAt}=def.runtime
    let count=0
    for(const [id,a] of pool){
      const {model,anchor,rings}=a
      const obj=def.objectives.find(o=>o.id===id)
      a.life=Math.max(0,a.life-dt)
-     anchor.visible=!!(a.life||mission.available(obj)||end&&id==='seal')
+     anchor.visible=!!(a.life||mission.available(obj)||end&&id===finalObject)
      if(!anchor.visible)continue
      const u=a.life?1-a.life/.68:0
      model.position.y=1.16+.078*Math.sin(t*2)+u*1.8+(end?1:0)
@@ -55,9 +62,10 @@ export async function collection(scene,def,cfg){
      }
    }
    sparks.count=count;sparks.instanceMatrix.needsUpdate=true
-   beacon.position.fromArray(current?.at||[0,-4.5,-38]);beacon.position.y+=1.75
-   beacon.color.setHex(phase===4?0xff133a:phase===5?0xff9a32:0xff513b)
-   beacon.intensity=(phase===4?68:phase===5?90:12)*(1+(cfg.fx?.15:0)*Math.sin(t*4))
+   beacon.position.fromArray(current?.at||beaconAt);beacon.position.y+=1.75
+   beacon.color.setHex(phase===actionPhase?0xff133a:phase===finalPhase?0xff9a32:0xff513b)
+   beacon.intensity=(phase===actionPhase?68:phase===finalPhase?90:12)*(1+(cfg.fx?.15:0)*Math.sin(t*4))
  }
- return {root,reset,update,take(id){const a=pool.get(id);if(a)a.life=.68}}
+ select(def)
+ return {root,reset,select,update,take(id){const a=pool.get(id);if(a)a.life=.68}}
 }

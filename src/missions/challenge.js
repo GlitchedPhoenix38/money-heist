@@ -4,7 +4,7 @@ import {clock} from '../ui/training.js'
 export function challenge(audio,done){
  const panel=document.createElement('section')
  panel.id='challenge';panel.hidden=true;document.body.append(panel)
- let rings,game,energy,cursor
+ let rings,game,energy,cursor,timed
  function close(){panel.hidden=true;panel.replaceChildren()}
  function pick(i){
    if(energy){
@@ -51,12 +51,12 @@ export function challenge(audio,done){
    draw()
  }
  return {close,get open(){return !panel.hidden},
-   show(id,level){
-     energy=id==='tide';rings=Array(level+2).fill(0);game=prismGame(level)
+   show(kind,level,ringCount,hasTimer){
+     energy=kind==='rings';timed=hasTimer;rings=Array(ringCount).fill(0);game=prismGame(level)
      panel.hidden=false;reset()
    },
    time(n){
-     if(energy)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
+     if(energy&&timed)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
    },
    key(e){
      if(e.code==='Tab'||e.code==='Enter'||e.code==='Space')return

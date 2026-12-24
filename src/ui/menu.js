@@ -50,8 +50,8 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
    if(play)return
    if(home||paused){
     if(home){
-     const saved=mission.run.saved
-     button('Continue',()=>mission.begin(null,true),saved).disabled=!saved
+     const saved=mission.hasResume
+     button('Continue',()=>mission.resume(),saved).disabled=!saved
      button('Play mission',()=>show('Mission selection'),!saved)
      button('Mission selection',()=>show('Mission selection'))
      button('Free exploration',()=>show('Game'))
@@ -72,9 +72,9 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
     return
    }
    if(page==='Mission selection'){
-     const {def,best}=mission.run
-     $('h1').innerHTML='<small>01 &nbsp; / &nbsp; OPERATION</small>CRIMSON DAWN'
-     nav.innerHTML='<small>Meridian &nbsp; / &nbsp; '+(best?'Completed':'Unfinished')+' &nbsp; / &nbsp; Best '+best+' PTS</small><p>'+def.description+'</p><div class="plan">01 &nbsp; Meet Vale and tune the light engine<br>02 &nbsp; Recover four fragments and the dawn core<br>03 &nbsp; Clear the echo swarm and reach the seal</div><label>Difficulty<select></select></label><div id="brief"></div>'
+     const {def,best}=mission.run,details=def.menu
+     $('h1').innerHTML='<small>'+details.number+' &nbsp; / &nbsp; OPERATION</small>'+details.name
+     nav.innerHTML='<small>'+details.location+' &nbsp; / &nbsp; '+(best?'Completed':'Unfinished')+' &nbsp; / &nbsp; Best '+best+' PTS</small><p>'+def.description+'</p><div class="plan">'+details.plan.map((step,i)=>String(i+1).padStart(2,'0')+' &nbsp; '+step).join('<br>')+'</div><label>Difficulty<select></select></label><div id="brief"></div>'
      const el=nav.querySelector('select')
      def.levels.forEach((l,i)=>el.add(new Option(l.name,i)))
      el.value=cfg.missionLevel
@@ -84,6 +84,19 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
        $('#brief').textContent=level.count+' drones    /    '+level.seconds+'s tuning bonus    /    '+level.tolerance+' health'
      }
      el.onchange()
+     if(mission.entries.length>1){
+       const choices=document.createElement('div');choices.className='missionChoices';choices.setAttribute('aria-label','Operations')
+       nav.prepend(choices)
+       for(const entry of mission.entries){
+         const choice=document.createElement('button')
+         choice.textContent=entry.def.menu.number+' · '+entry.def.menu.name+(entry.available?'':' · Locked')
+         choice.setAttribute('aria-pressed',String(entry.def.id===def.id));choice.disabled=!entry.available
+         if(!entry.available)choice.title='Complete '+mission.entries.find(e=>e.def.id===entry.def.after)?.def.title+' first'
+         choice.onclick=()=>{audio.click();if(mission.select(entry.def.id))show('Mission selection')}
+         choices.append(choice)
+       }
+       if(mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true),true)
+     }
      button('Start mission',()=>mission.begin(cfg.missionLevel),true)
      const hint=document.createElement('small')
      hint.textContent='Field assignments · Choose Free exploration from Home and press J.'

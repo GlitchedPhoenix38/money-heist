@@ -1,0 +1,30 @@
+import {campaign} from './campaign.js'
+
+const key='meridian.mission.selection.v1'
+
+// Keep independent v1 campaign records. Only the selected dossier is active.
+export function missionCatalog(definitions){
+ const runs=new Map(definitions.map(def=>[def.id,campaign(def)]))
+ if(!runs.size||runs.size!==definitions.length)throw Error('Invalid mission catalog')
+ for(const def of definitions){
+   if(def.after&&(!runs.has(def.after)||def.after===def.id))throw Error('Invalid mission prerequisite')
+ }
+ const available=run=>!run.def.after||run.saved||run.best>0||runs.get(run.def.after).best>0
+ let selected=runs.values().next().value
+ try{
+   const prior=runs.get(localStorage.getItem(key))
+   if(prior&&available(prior))selected=prior
+ }catch{}
+ return {
+   get selected(){return selected},
+   get resume(){return selected.saved?selected:[...runs.values()].find(r=>r.saved)},
+   get entries(){return [...runs.values()].map(run=>({def:run.def,saved:run.saved,best:run.best,available:available(run)}))},
+   select(id){
+     const run=runs.get(id)
+     if(!run||!available(run))return false
+     selected=run
+     try{localStorage.setItem(key,id)}catch{}
+     return true
+   }
+ }
+}
