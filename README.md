@@ -93,7 +93,7 @@ For the original tour, walk up to the glass doors, press E, and continue past re
 
 ## Build and host
 
-Double-click **Build Game.bat** to regenerate dist and, when Python is available, refresh **The Grand Heist - Web Candidate.zip**. The packager checks the license notices and model files before replacing the previous candidate. A candidate still needs runtime review and release approval. Upload the archive contents with index.html at the hosting root or any subdirectory. Use an HTTP or HTTPS static server with JavaScript module MIME types. In an iframe permit scripts, pointer lock and fullscreen as appropriate. No tools or local server are needed by players accessing hosted files.
+Double-click **Build Game.bat** to regenerate dist and, when Python is available, refresh **The Grand Heist - Web Candidate.zip**. The packager checks the license notices, model files, relative module and stylesheet entrypoints, and literal Vite chunk references before replacing the previous candidate. Run `python tests/package-regression.py` against an existing production build to exercise valid and corrupted packages without changing the real archive. A candidate still needs runtime review and release approval. Upload the archive contents with index.html at the hosting root or any subdirectory. Use an HTTP or HTTPS static server with JavaScript module MIME types. In an iframe permit scripts, pointer lock and fullscreen as appropriate. No tools or local server are needed by players accessing hosted files.
 
 ## Sources
 

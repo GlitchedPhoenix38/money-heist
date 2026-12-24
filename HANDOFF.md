@@ -1,5 +1,13 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stage 21 continuous Crimson Dawn victory
+
+At parent `ed17e7701b1f84d320dbf4cdf32e36690985fdcf`, actual game `CHROME_PATH=/tmp/chromium PROFILE_SW=1 PROFILE_LOGIC_ONLY=1 PROFILE_WIDTH=480 PROFILE_HEIGHT=320 node tests/gameplay-browser.js mission` PASS: 12/12 required, 2/2 optional, 8,935 points/S, actual Echo combat and finale, checkpoint reload and saved best after completion, no browser errors. No placement/state overrides; real asset load then world/portrait draw suppression and synthetic public relative mouse/pulse to avoid headless recenter. Not full rendered/hardware acceptance. First attempt timed out walking past ingots; corrected test navigation. Next continuous Lantern Echo and remaining relay where feasible; all hardware/device/audio-policy/portal/release gates remain. See PROJECT_STATUS.md.
+
+## Latest session: Stage 24 candidate integrity (no release)
+
+Actual Stage 19 production build is unchanged. Packager now checks relative module/style entrypoints and literal Vite lazy/static chunk references; `python tests/package-regression.py` passes valid build and eleven failure cases preserving previous candidate; actual package unchanged hash and both notices match installed libraries. Asset origin manifest updated. Stage 21 functional campaign result is recorded above. No release, deployment or publisher work. See PROJECT_STATUS.md.
+
 ## Latest session: Stage 19 bounded landscape touch checkpoint
 
 Parent `b400b312054b6a6844a8e08470d89b37d9617306`. Fixed unavailable Vale touch action; mission combat now exposes existing Focus and Radio while preserving training controls and held movement across escort eligibility changes. Real touch module regression and actual mobile-emulated `CREW_LOGIC_ONLY=1 CREW_TOUCH=1 node tests/crew-browser.js combat|echo|escort` pass (separate commands; actual touch/CDP, legitimate save placements and draw suppression after load). Ten regressions, build, package and rendered nested production smoke pass. Real devices/graphics still pending. Stage 20 GPU profiling deferred; Stage 21 functional public campaign run is next, then release preparation without deployment. See PROJECT_STATUS.md.

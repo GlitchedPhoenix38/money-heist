@@ -4,6 +4,8 @@
 
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
+| Aster Court, House of Hours, Dawnwater Walk and Glassleaf Pavilion | src/environment/aster.js, aster-layout.js, dawnwater.js and dawnwater-layout.js | Project-authored district geometry, materials, layouts and lore; existing project resources only. |
+| Operation: Lantern Echo | src/missions/lantern-echo.js and shared mission framework | Project-authored story, objective definitions and cinematic paths using existing project models, puzzles and effects. |
 | Field archive, street rooms, touch interface and relay | src/environment/arcades.js, src/missions/assignments.js, src/ui/touch.js | Project-authored geometry, text and controls using existing materials. No additional third-party assets. |
 | Stage 9 Sunrise Study mosaic and optional gallery cue | src/ui/study.js, study.css; src/rendering/studyMarker.js | Original locally generated canvas art and Three.js ring geometry; no imported artwork |
 | Stage 8 equipment housings and drone detailing | tools/blender/equipment.py → public/assets/models/halo.glb, ripple.glb and eclipse.glb; src/training/models.js | Original script-modeled beveled housings, annular supports, inset energy surfaces and procedural drone details; no third-party assets |

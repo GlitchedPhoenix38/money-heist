@@ -1,8 +1,65 @@
 """Pack only the static browser build, with index.html at the archive root."""
 import hashlib, re
 from tempfile import TemporaryDirectory
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 from zipfile import ZipFile, ZIP_DEFLATED
+class BuildEntries(HTMLParser):
+    """Collect the executable/style entrypoints used by the generated HTML."""
+    def __init__(self):
+        super().__init__()
+        self.refs=[]
+        self.module=False
+        self.style=False
+
+    def handle_starttag(self, tag, attrs):
+        attrs=dict(attrs)
+        if tag=='base':
+            raise SystemExit('Unexpected base URL in index.html')
+        if tag=='script' and 'src' in attrs:
+            self.refs.append((attrs['src'],'.js'))
+            self.module |= attrs.get('type')=='module'
+        if tag=='link':
+            rel=(attrs.get('rel') or '').lower().split()
+            if 'stylesheet' in rel:
+                self.refs.append((attrs.get('href'),'.css'))
+                self.style=True
+            if 'modulepreload' in rel:
+                self.refs.append((attrs.get('href'),'.js'))
+
+
+def verify_reference(z, source, value, suffix):
+    # Static Vite entry/chunk references must remain relative under a nested
+    # hosting path. No network, root-relative or traversal dependencies.
+    url=urlsplit(value or '')
+    path=PurePosixPath(url.path)
+    if (not value or url.scheme or url.netloc or url.query or url.fragment
+            or path.is_absolute() or '..' in path.parts
+            or '\\' in value or '%' in value or path.suffix!=suffix):
+        raise SystemExit('Invalid build reference in '+source+': '+str(value))
+    name=(PurePosixPath(source).parent/path).as_posix()
+    if name not in z.namelist() or not z.getinfo(name).file_size:
+        raise SystemExit('Missing or empty build reference in '+source+': '+name)
+
+
+def verify_entrypoints(z):
+    entries=BuildEntries()
+    entries.feed(z.read('index.html').decode('utf-8'))
+    entries.close()
+    if not entries.module or not entries.style:
+        raise SystemExit('Missing module script or stylesheet in index.html')
+    for value,suffix in entries.refs:
+        verify_reference(z,'index.html',value,suffix)
+    # Match Vite's emitted literal relative JS imports (both lazy and static).
+    # This is a build-integrity check, not a general JavaScript parser.
+    for source in z.namelist():
+        if source.endswith('.js'):
+            data=z.read(source).decode('utf-8')
+            for value in re.findall(r"""\b(?:import\s*\(\s*|import\s*|from\s*)["']((?:\./|\.\./)[^"'\s]+\.js)["']""", data):
+                verify_reference(z,source,value,'.js')
+
+
 root=Path(__file__).resolve().parent.parent
 dist=root/'dist'
 archive=root/'The Grand Heist - Web Candidate.zip'
@@ -37,6 +94,7 @@ with TemporaryDirectory(dir=root) as folder:
             if f.endswith(('.js','.html','.css')):
                 if re.search(rb'(localhost|127[.]0[.]0[.]1|\b[a-zA-Z]:\\|window[.]qa\b)',data):
                     raise SystemExit('Development reference in '+f)
+        verify_entrypoints(z)
         print(z.namelist())
     candidate.replace(archive)
 print(archive.name,archive.stat().st_size,'bytes')

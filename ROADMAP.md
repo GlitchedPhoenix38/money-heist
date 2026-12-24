@@ -61,10 +61,10 @@ The owner authorized autonomous continuation on master; historical results and c
 | 18 | Category records; genuine functional-browser Easy three-wave one-drone survival clear (1,335 pts) and replay record; continuous relay 3/5 inspections and atrium arrival before cap | Full relay completion, normal/hard and larger encounters, real rendered/hardware controls and balance |
 | 19 | Mission touch parity; unavailable Vale hidden, held movement retained, Focus/Radio/Aim/Pulse multitouch/cancellation and actual emulated game controls pass | Real phone/tablet, safe area, performance and hybrid device acceptance |
 | 20 | Reduced repeated HUD/marker work | Comparable measured GPU/load/frame pacing, weaker hardware; no speedup claim |
-| 21 | Regression and corrupted-settings recovery work verified | Full alpha matrix, reproduce unresolved failures and perform end-to-end acceptance |
+| 21 | Regression/settings recovery; genuine continuous functional Crimson Dawn victory (12/12, 2/2, 8,935/S) with reload and best persistence, draw suppression after initial load | Continuous Lantern Echo, remaining mode/difficulty checks, full rendered alpha matrix/hardware acceptance |
 | 22 | Scroll/pointer recovery and short-screen fixes; partial cloud checks | Full beta, user feedback, real cross-browser/device acceptance |
 | 23 | Standalone document lifecycle contract verified in actual game control/audio test; no publisher integration | Owner portal choice and authorization, current requirements, applicable SDK |
-| 24 | Local candidate build/archive validation only | Full release QA, licenses, approved host and explicit release/deploy approval |
+| 24 | Local candidate: build/archive integrity, local relative entrypoints and lazy chunks, corruption/atomic replacement regression, bundled license byte checks | Full release QA, rights/release acceptance, approved host, explicit release/deploy approval |
 
 ## Stage 5 candidate scope
 Before changing gameplay: reproduce existing build/tests; inspect actual play; identify high-impact verified issues; agree scope. Acceptance: applicable exploration, training and Crimson Dawn checks pass, save/retry behavior remains compatible, visual changes are inspected, performance claims use comparable measurements, and unresolved gaps are reported. Keep an authorized reversible milestone checkpoint.

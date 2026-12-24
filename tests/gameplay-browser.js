@@ -1,6 +1,7 @@
-// Public-control integration. Read-only QA observations; no teleport, damage,
-// timer or renderer overrides. Run one mode at a time, including on hardware.
-// Software rendering is a functional diagnostic, not a performance benchmark.
+// Public-control integration, no teleport, damage, timer or objective overrides.
+// PROFILE_LOGIC_ONLY=1 suppresses draw submissions/portraits after loading, and
+// uses synthetic public mouse buttons to avoid headless pointer recentering.
+// Rendering and hardware acceptance must use the ordinary mode.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {createServer} from 'vite'
@@ -8,6 +9,7 @@ import {createServer} from 'vite'
 const mode=process.argv[2]||'mission'
 assert(['mission','tour','training'].includes(mode),'Choose mission, tour or training')
 const software=process.env.PROFILE_SW==='1'
+const logicOnly=process.env.PROFILE_LOGIC_ONLY==='1'
 const width=Number(process.env.PROFILE_WIDTH||(software?640:1280))
 const height=Number(process.env.PROFILE_HEIGHT||(software?440:720))
 const server=await createServer({server:{host:'127.0.0.1',port:0,strictPort:true}})
@@ -35,7 +37,17 @@ try{
    await page.keyboard.down(k)
    try{await until(fn,arg,timeout)}finally{await page.keyboard.up(k)}
  }
- const ready=()=>until(()=>window.qa&&document.querySelector('#load').hidden)
+ const ready=async()=>{
+   await until(()=>window.qa&&document.querySelector('#load').hidden)
+   if(logicOnly)await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})
+ }
+ const pulse=async down=>{
+   if(!logicOnly){if(down)await page.mouse.down();else await page.mouse.up();return}
+   await page.evaluate(down=>{
+     if(down)document.querySelector('canvas').dispatchEvent(new MouseEvent('mousedown',{button:0,buttons:1,bubbles:true}))
+     else window.dispatchEvent(new MouseEvent('mouseup',{button:0,buttons:0}))
+   },down)
+ }
  const current=id=>until(id=>qa.operation.run.current()?.id===id,id)
  const prompt=text=>until(text=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes(text),text)
  async function approach(k,text){
@@ -125,17 +137,21 @@ try{
    assert.deepEqual(await page.evaluate(()=>qa.operation.run.data.crew),saved.crew)
    await log('Checkpoint persisted across reload')
    await approach('d','lost letter');await until(()=>qa.operation.run.data.done.includes('letter'))
-   await hold('a',()=>qa.hero.p.x<.26)
-   for(const [text,next] of [['solar ingots','jewel'],['evening star','dial'],['astrolabe','sun'],['Lift the dawn core','echo']]){
+   // Each fragment sits on an alternating side of the gallery. Stay on
+   // the letter/ingot side first; do not walk past it on the opposite side.
+   for(const [side,text,next] of [[1,'solar ingots','jewel'],[-1,'evening star','dial'],[1,'astrolabe','sun'],[0,'Lift the dawn core','echo']]){
+     const x=(await read()).point[0]
+     const target=side*.8
+     if(Math.abs(x-target)>.4)await hold(x<target?'d':'a',({target,right})=>right?qa.hero.p.x>=target:qa.hero.p.x<=target,{target,right:x<target},12000)
      await approach('w',text);await current(next);await log(text)
    }
    await skip('complication');await until(()=>qa.sim.active&&!qa.operation.modal&&qa.sim.time>.1)
    await key('2');await until(()=>qa.sim.slot===1&&!qa.sim.swap)
    await page.keyboard.down('f')
    try{
-     await page.mouse.down()
+     await pulse(true)
      await until(()=>qa.sim.remaining===0||qa.sim.ammo[1]===0||qa.sim.hp===0)
-   }finally{await page.mouse.up();await page.keyboard.up('f')}
+   }finally{await pulse(false);await page.keyboard.up('f')}
    await log('Echo encounter')
    await current('seal');await north();await hold('w',()=>qa.operation.filming);await skip('finale');await state('Mission completed')
    const result=await page.evaluate(()=>({score:qa.operation.score,best:qa.operation.run.best,checkpoint:qa.operation.run.saved}))
