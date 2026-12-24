@@ -150,11 +150,13 @@ async function init(){
    down=>{sim.aim=down})
  canvas.oncontextmenu=e=>e.preventDefault()
  canvas.onmousedown=e=>{
+   if(e.sourceCapabilities?.firesTouchEvents)return
    if(state!=='Game'||!sim.active||sim.ending)return
    if(e.button===2)sim.aim=true
    if(e.button===0){sim.trigger=true;sim.tap=!sim.charge&&!sim.swap}
  }
  addEventListener('mouseup',e=>{
+   if(e.sourceCapabilities?.firesTouchEvents)return
    if(e.button===2)sim.aim=false
    if(e.button===0)sim.trigger=false
  })

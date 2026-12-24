@@ -41,6 +41,8 @@ export function touchControls(canvas,look,fire,aim){
  }
  canvas.addEventListener('pointerdown',e=>{
    if(mode&&mode!=='film'&&e.pointerType==='touch'&&!drag){
+     // A view gesture is look-only; suppress compatibility mouse button events.
+     e.preventDefault()
      canvas.setPointerCapture(e.pointerId)
      drag=e
    }
