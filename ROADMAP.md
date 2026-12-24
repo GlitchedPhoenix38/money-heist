@@ -8,7 +8,7 @@
 | 3 | Foundry training, energy devices and drone encounters | ecaa867e |
 | 4 | Operation Crimson Dawn from briefing to extraction | 87cd9267 |
 
-Stage 4 is the latest recorded milestone. See [DEVELOPMENT_REPORT.md](DEVELOPMENT_REPORT.md) for historical results and limitations. The preceding stage reports are in docs/. Recorded completion means the previous developer delivered that stage, not that all functionality has been independently retested.
+Stage 4 is the latest historical numbered milestone in this table, not the current development head. See [DEVELOPMENT_REPORT.md](DEVELOPMENT_REPORT.md) for historical results and limitations. The preceding stage reports are in docs/. Recorded completion means the previous developer delivered that stage, not that all functionality has been independently retested.
 
 ## Current and proposed stages
 
@@ -38,6 +38,33 @@ Stages 14 and 18 now also include persistent local personal records for the Meri
 | 22 | Beta testing | Feedback, balance and cross-browser/device compatibility with explicit test evidence. |
 | 23 | Publishing integration | Confirm selected portals and their current requirements; implement applicable SDKs only when authorized. |
 | 24 | Final release | Verify release build, licenses, save behavior, host readiness and approved deployment. |
+
+## Handoff status — 2026-12-25
+
+The owner paused development for transfer. [PROJECT_STATUS.md](PROJECT_STATUS.md) and [HANDOFF.md](HANDOFF.md) are the authoritative evidence and next steps. Tested code/test baseline: `a1f6bcb70c3e625eb63c6f7d4d73a19145182287`. The following handoff commit is documentation-only. “Verified” here means only the stated bounded checks; none of these entries certifies hardware, final stage acceptance or release.
+
+| Stage | State at transfer | Remaining acceptance / next work |
+| --- | --- | --- |
+| 5 | Foundation fixes and regression/production smoke verified | Original extended gameplay suites on hardware; real frame profile, complete playthroughs |
+| 6 | Environment detailing implemented; some integrated Low renders | Full visual, lighting, quality-tier and GPU performance review |
+| 7 | Models, rig/face/wardrobe/motion source and assets | Actual game motion, clipping, variants, portraits and hardware review |
+| 8 | Fictional devices/drone combat improved; simulation tests pass | Real public-input combat victory, balance, all difficulties, visuals |
+| 9 | Awareness, notes, Sunrise Study; logic and focused fixtures pass | Continuous public exploration and visual/interaction acceptance |
+| 10 | Radio, Vale hold/follow, unlocked field guidance; partial regression evidence | **Recommended next cloud checkpoint:** focused escort/crew input, cutoff/reset and isolation verification |
+| 11 | Reusable operation framework and save/catalog regression verified in cloud | Full in-game mission lifecycle and hardware acceptance |
+| 12 | Bounded two-district expansion and continuity checkpoint finished; actual software-render modes and static-route test passed | Dynamic from-spawn traversal, crowds/camera, quality tiers, GPU profiling; do not recreate districts |
+| 13 | Lantern Echo and six targeted browser modes; Dawn compatibility verified in cloud | Complete real-time combat/traversal/story and broader campaign scope only if approved |
+| 14 | Stamps/unlock commentary and persistent personal records; focused data/UI checks | Wider progression scope, balance and full runtime acceptance |
+| 15 | Director contract for both operations verified for normal/reduced motion and skips | Natural rendered playback and scene framing on hardware |
+| 16 | Journal/dossier/focus/control changes; targeted menu/UI checks | Keyboard/focus/long-caption, layout, accessibility and device audit |
+| 17 | Immediate mute and gain changes only | Listen/test transitions, levels and lifecycle; confirm audio policy before redesign |
+| 18 | Relay and survival with category-separated local records; fixtures pass | Full public challenge runs, scoring/timing/balance and actual victory |
+| 19 | Experimental landscape touch controls; focused touch regression passes | Actual multitouch, safe area, phone/tablet and hybrid device testing |
+| 20 | Reduced repeated HUD/marker work | Comparable measured GPU/load/frame pacing, weaker hardware; no speedup claim |
+| 21 | Regression and corrupted-settings recovery work verified | Full alpha matrix, reproduce unresolved failures and perform end-to-end acceptance |
+| 22 | Scroll/pointer recovery and short-screen fixes; partial cloud checks | Full beta, user feedback, real cross-browser/device acceptance |
+| 23 | Standalone document lifecycle contract; no publisher integration | Owner portal choice and authorization, current requirements, applicable SDK |
+| 24 | Local candidate build/archive validation only | Full release QA, licenses, approved host and explicit release/deploy approval |
 
 ## Stage 5 candidate scope
 Before changing gameplay: reproduce existing build/tests; inspect actual play; identify high-impact verified issues; agree scope. Acceptance: applicable exploration, training and Crimson Dawn checks pass, save/retry behavior remains compatible, visual changes are inspected, performance claims use comparable measurements, and unresolved gaps are reported. Keep an authorized reversible milestone checkpoint.

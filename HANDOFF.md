@@ -1,0 +1,46 @@
+# The Grand Heist — AI session handoff (2026-12-25)
+
+Owner paused development and requested transfer. No new stage was begun. The tested source/test baseline and parent of the documentation-only handoff commit is `a1f6bcb70c3e625eb63c6f7d4d73a19145182287` on master. Fetch the actual current master before editing, including the final documentation commit; do not blindly reset it to the parent. The initial working tree was clean. No unfinished runtime patch needs recovery.
+
+## Checkpoints delivered after the previous handoff
+
+| Commit | Verified bounded checkpoint |
+| --- | --- |
+| `5bcb06b3344c4d94945ba829d21c076daafe6f27` | Lantern Echo print proof, tram puzzle and encounter retry fixtures |
+| `97212925ae74e69f7f7d49e211790d4f09a0de60` | Both cinematic directors, normal/reduced motion and skips (test only) |
+| `fc70fea7ad43db8544f06fd51e9ee44532f634cb` | Stage 12 Aster Court, House of Hours and two optional free-exploration lore prompts |
+| `ad52a629282ed6c22cdfeb5f3f47bb7bb81e2e05` | Stage 12 Dawnwater Walk, reflection basin, Glassleaf Pavilion and two optional lore prompts |
+| `a1f6bcb70c3e625eb63c6f7d4d73a19145182287` | Stage 12 continuous static-world connectivity from original spawn, without teleport |
+
+Previous Stage 11 reusable catalog/runtime and Stage 13 Lantern Echo implementation are already committed and their recorded cloud verification is finished. Both world districts have targeted rendered software-browser evidence and collision/inspection regression. No changes to legacy save schema or existing artwork files; four distant skyline towers moved to make room for the two districts. Do not duplicate the world expansion or operation framework.
+
+## Verification and recovery
+
+- The handoff reran all nine deterministic regression scripts, production build, local ZIP validation, world-connectivity, cinematic director and nested-path production smoke tests successfully at the exact source/test baseline. Exact numbers, commands and earlier evidence are in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+- To reproduce: use locked `npm ci` if needed; `npm run test:regression`; `npm run build`; `python tools/package.py`. Historical `npm test` is a single play script, not the regression suite. Use installed Chrome or an explicitly configured executable. Previous cloud used Chromium 158, `CHROME_PATH=/tmp/chromium PROFILE_SW=1`; that temporary binary is not part of the repo and may not exist in a fresh session. Do not add project dependencies just to provision a browser. `dist`, local QA captures and candidate ZIP are ignored, not distributed or released. Rebuild locally; do not fetch an unverified archive.
+- The static-world test uses real builders, Rapier and the player at 90 Hz without rendering, crowds or combat. It passed 32 grounded waypoints, 14,253 ticks, about 415 virtual metres; six actual inspections (two old rooms, four new lore), unchanged field-note count (0) and return to spawn. Targeted WebGL street/hall/garden/pavilion fixture tests used software Chromium at Low 800×500; game captures inspected; no real GPU acceptance. Existing Aster evidence is at its gameplay commit, Dawnwater evidence at its gameplay commit; final deterministic tests include both.
+- Director test uses synthetic time, actual authored definitions and DOM, not real-time rendered play. Lantern Echo objective-boundary fixtures verify six modes, including finish, but not actual end-to-end traversal/combat. Initial Echo retry text assertion and tram pause/pointer transition failed; corrected harness and final reruns passed.
+- Outstanding earlier failures: mission-state hit the software process cap; extended exploration fixed-time jump assertion failed; extended training timed out waiting for first opponent clear. Later public-input mission traversal got 2/12 and timed out on walk to Prism; tour timed out approaching closed doors. These are unresolved software runs, not identified production defects or passes. Training input/recharge/restart and checkpoint/combat simulation tests passed separately. Actual full current-story victory with ordinary traversal/combat is not established.
+- Known visual/acceptance limitations: low-resolution aliasing, Wren sometimes obscures plaque, close street camera crops Wren, earlier foot drift/clipping and frame hitches; skyline simplified. Hardware tests (including real frame profiling, high graphics tiers and dynamic world traversal), real mobile/cross-browser, long sessions, alpha/beta acceptance, publisher choice, SDK and final release all pending. Sound policy unconfirmed; no audio redesign approved. There is no knowingly broken new production patch to stash. See [ROADMAP.md](ROADMAP.md) for every stage's remaining scope.
+
+## Recommended next task (not started)
+
+After the owner authorizes continuation, verify Stage 10's existing crew escort and radio with focused public input plus legitimate checkpoint fixtures, rather than adding new abilities. Read the current crew scripts/main input and existing field/late-stage tests first. Use real V/H actions, check Vale hold/follow before entrance, entrance cutoff, reset on restart/retry, radio cooldown/blocked modes, and no unrelated objective/save changes. Start with small targeted scenarios and state-based waits; record any software limitation accurately. Fix only a reproducible narrowly scoped defect; pass relevant regressions and if runtime changes, build/package and production smoke. Preserve all existing artwork, gameplay, settings and backwards-compatible saves. Recommend GPT-6.2 Sol High for the debugging/integration work, subject to actual owner selection.
+
+## Continuation prompt to copy into the next AI session
+
+```text
+Continue development of The Grand Heist from the handoff; do not restart.
+
+Game repository: https://github.com/GlitchedPhoenix38/money-heist
+Shared AI Project Playbook: https://github.com/GlitchedPhoenix38/ai-project-playbook
+Branch: master
+Last tested source/test baseline: a1f6bcb70c3e625eb63c6f7d4d73a19145182287
+The following documentation-only handoff commit is on master. Verify the actual latest remote head and read the handoff before editing.
+
+Read AGENTS.md, PROJECT_STATUS.md (especially Resume here), ROADMAP.md, GAME_DESIGN.md, HANDOFF.md, and the shared playbook. Use GPT-6.2 Sol High if selected. Follow my confirmed existing Stage 10–24 cloud-only autonomous authorization and AGENTS.md; no routine approvals within authorized scope. Do not begin unrelated major work.
+
+Stages 11/13 bounded cloud implementation and verification and Stage 12's two-district expansion and static connectivity are finished. Stage 15 director contract verified. Do not reimplement or duplicate completed work. Hardware testing is pending by my decision. Start with the recommended Stage 10 crew verification checkpoint in HANDOFF.md: inspect existing tests, verify hold/follow/cutoff/reset and radio handling, save isolation using real public controls and legitimate fixtures. Fix only reproduced defects and preserve previous behavior. Test and inspect as appropriate; record real failures and limitations. Do not claim full traversal, combat, hardware, mobile, alpha, beta or release acceptance from fixtures.
+
+Preserve all features, original artwork, settings and backward-compatible saves. Never modify the shared playbook. No paid services, unauthorized audio changes, publisher SDK, deployment or release. Recheck master before each checkpoint, commit/push only verified changes using a non-force fast-forward, and never overwrite concurrent changes. Update PROJECT_STATUS.md, ROADMAP.md as appropriate, and relevant handoff notes after each meaningful checkpoint with exact tests and next action. Report meaningful progress. If a blocker or usage limit arises, stop at a safe recoverable checkpoint with a complete handover. Do not claim unperformed tests.
+```
