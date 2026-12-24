@@ -7,7 +7,7 @@ import {chromium} from 'playwright-core'
 import {createServer} from 'vite'
 
 const mode=process.argv[2]||'mission'
-assert(['mission','tour','training'].includes(mode),'Choose mission, tour or training')
+assert(['mission','echo','tour','training'].includes(mode),'Choose mission, echo, tour or training')
 const software=process.env.PROFILE_SW==='1'
 const logicOnly=process.env.PROFILE_LOGIC_ONLY==='1'
 const width=Number(process.env.PROFILE_WIDTH||(software?640:1280))
@@ -27,6 +27,11 @@ try{
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  page.on('requestfailed',r=>errors.push(r.url()))
  await page.addInitScript(software=>{if(software)localStorage.setItem('meridian-settings',JSON.stringify({quality:0,shadow:0,scale:.65,density:0,volume:0,fx:0,shake:0}))},software)
+ if(mode==='echo')await page.addInitScript(()=>{
+   // Unlock only: reproduce the verified prior Dawn best in a fresh profile.
+   // Echo itself starts at the ordinary spawn without a checkpoint.
+   if(!localStorage.getItem('meridian.mission.v1.crimson-dawn.best'))localStorage.setItem('meridian.mission.v1.crimson-dawn.best','8935')
+ })
  const until=(fn,arg,timeout=90000)=>page.waitForFunction(fn,arg,{polling:100,timeout})
  const state=s=>until(s=>qa.state===s,s)
  const key=k=>page.keyboard.press(k)
@@ -71,6 +76,28 @@ try{
    assert(Math.abs(angle)<.012,'Could not align the camera through view input: '+angle)
    console.log('Camera aligned north through relative view input',angle)
  }
+ // Continuous movement using only the public relative-view and walk input,
+ // with read-only coordinates to stop or correct the route.
+ async function go(x,z,label){
+   for(let attempt=0;attempt<5;attempt++){
+     const p=(await read()).point,distance=Math.hypot(x-p[0],z-p[2])
+     if(distance<.65){console.log(label,p.map(v=>+v.toFixed(2)));return}
+     await page.evaluate(({x,z})=>{
+       const p=qa.hero.p,desired=Math.atan2(p.x-x,p.z-z),delta=qa.camera.yaw-desired
+       window.dispatchEvent(new MouseEvent('mousemove',{movementX:Math.round(Math.atan2(Math.sin(delta),Math.cos(delta))/(.002*qa.cfg.mouse)),buttons:1}))
+     },{x,z})
+     const sprint=distance>8,k=sprint?'Shift':'Alt'
+     await page.keyboard.down(k)
+     try{
+       await hold('w',({x,z,start})=>{const p=qa.hero.p;return Math.hypot(p.x-x,p.z-z)<(Math.hypot(x-start[0],z-start[2])>8?1.5:.4)||((x-start[0])*(x-p.x)+(z-start[2])*(z-p.z))<0||qa.state!=='Game'},{x,z,start:p},30000)
+     }finally{await page.keyboard.up(k)}
+     await page.waitForTimeout(200)
+   }
+   throw Error('Could not approach '+label+' at '+JSON.stringify((await read()).point))
+ }
+ async function interact(text,next){
+   await prompt(text);await key('e');await current(next);await log(text)
+ }
  await page.goto(origin+'/?test');await ready()
  console.log('Loaded',mode,browser.version(),await page.evaluate(()=>[qa.v.gpu,qa.cfg.quality,qa.v.renderer.domElement.width,qa.v.renderer.domElement.height]))
  if(mode==='tour'){
@@ -112,6 +139,51 @@ try{
    assert.equal((await read()).units,3);assert.equal((await read()).score,0)
    await log('Reload, equipment, shoulder, pause and restart')
    await key('Escape');await click('Main menu')
+ }
+ if(mode==='echo'){
+   await click('Mission selection');await click('02 · LANTERN ECHO')
+   await page.locator('select').selectOption('0');await click('Start mission')
+   await skip('briefing');await skip('arrival');await until(()=>qa.operation.active&&!qa.operation.modal)
+   await north();await approach('w','Speak with Vale');await current('proof')
+   const traverse=async points=>{for(const [x,z,label] of points)await go(x,z,label)}
+   await traverse([[0,20,'south crossing'],[-30,20,'west avenue'],[-30,-5.4,'west approach'],[-22,-5.4,'print entrance'],[-22,-8.2,'print proof']])
+   await interact('Read the print proof','tram')
+   await go(-22,-6.75,'printer ticket');await interact('printer’s ticket','tram')
+   assert(await page.evaluate(()=>qa.operation.run.data.done.includes('ticket')))
+   await traverse([[-22,-5.4,'leave print'],[-30,-5.4,'west avenue return'],[-30,20,'west crossing'],[0,20,'square crossing'],[30,20,'east avenue'],[30,-5.4,'east approach'],[22,-5.4,'tram entrance'],[22,-8.2,'tram symbols']])
+   await prompt('Read the ticket symbols');await key('e')
+   const tiles=page.locator('#challenge .tiles button'),sequence=page.locator('#challenge .sequence span')
+   await sequence.first().waitFor()
+   const symbols=await tiles.allTextContents(),target=await sequence.allTextContents()
+   for(const symbol of target)await key(String(symbols.indexOf(symbol)+1))
+   await current('entrance');await log('Tram puzzle solved')
+   await traverse([[22,-5.4,'leave tram'],[30,-5.4,'east avenue return'],[30,20,'east crossing'],[0,20,'square return'],[0,2,'bank entrance'],[0,-4,'atrium']])
+   await current('register-rings')
+   await go(0,-13,'register rings');await prompt('Align the register rings');await key('e')
+   await page.locator('#challenge button.dial').first().waitFor()
+   for(const [i,s] of (await page.locator('#challenge button.dial').allTextContents()).entries())
+     for(let j='↑→↓←'.indexOf(s);j<4;j++)await key(String(i+1))
+   await current('descent');await log('Register rings solved')
+   await go(0,-28,'gallery descent');await current('plate')
+   await go(1,-29.25,'postcard');await interact('conductor’s postcard','plate')
+   assert(await page.evaluate(()=>qa.operation.run.data.done.includes('dedication')))
+   await go(-.8,-31,'name plate');await interact('Recover the name plate','register')
+   await go(0,-39.5,'register');await interact('Restore the names','night-echo')
+   await skip('complication');await until(()=>qa.sim.active&&!qa.operation.modal&&qa.sim.time>.1)
+   await key('2');await until(()=>qa.sim.slot===1&&!qa.sim.swap)
+   await page.keyboard.down('f')
+   try{await pulse(true);await until(()=>qa.sim.remaining===0||qa.sim.ammo[1]===0||qa.sim.hp===0)}
+   finally{await pulse(false);await page.keyboard.up('f')}
+   await log('Night echo encounter')
+   await current('remembrance');await north();await hold('w',()=>qa.operation.filming)
+   await skip('finale');await state('Mission completed')
+   const result=await page.evaluate(()=>({score:qa.operation.score,best:qa.operation.run.best,checkpoint:qa.operation.run.saved}))
+   assert.equal(result.score.count,10);assert.equal(result.score.opts,2);assert.equal(result.checkpoint,false);assert(result.best>3100)
+   console.log('Lantern Echo completed',result)
+   await click('Main menu');await page.reload();await ready();await click('Mission selection');await click('02 · LANTERN ECHO')
+   assert.match(await page.locator('nav small').first().textContent(),/Completed.*Best [1-9]/)
+   assert.equal(await page.evaluate(()=>localStorage.getItem('meridian.mission.v1.crimson-dawn.best')),'8935')
+   assert.equal(await page.evaluate(()=>localStorage.getItem('meridian.mission.v1.crimson-dawn.checkpoint')),null)
  }
  if(mode==='mission'){
    await click('Play mission');await page.locator('select').selectOption('0');await click('Start mission')

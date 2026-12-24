@@ -1,5 +1,9 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stage 21 continuous Lantern Echo victory
+
+At parent `99fda9e1a0a656109d2642f29205e285e22c5faa`, actual game `CHROME_PATH=/tmp/chromium PROFILE_SW=1 PROFILE_LOGIC_ONLY=1 PROFILE_WIDTH=480 PROFILE_HEIGHT=320 node tests/gameplay-browser.js echo` PASS: 10/10 required, 2/2 optional, 5,635/S, actual combat, finale, best after reload, checkpoint removed and Dawn best unchanged. Fresh profile has valid prior Dawn best-score unlock fixture only. No Echo placements or state overrides; real asset load then draw/portrait suppression and synthetic view/pulse. Both operations therefore have continuous Easy functional victories, not full visual/hardware acceptance. Next: Stage 22 fullscreen checkbox state correction (reproduced native exit leaves checkbox checked), then remaining relay and candidate iframe as feasible.
+
 ## Latest session: Stage 21 continuous Crimson Dawn victory
 
 At parent `ed17e7701b1f84d320dbf4cdf32e36690985fdcf`, actual game `CHROME_PATH=/tmp/chromium PROFILE_SW=1 PROFILE_LOGIC_ONLY=1 PROFILE_WIDTH=480 PROFILE_HEIGHT=320 node tests/gameplay-browser.js mission` PASS: 12/12 required, 2/2 optional, 8,935 points/S, actual Echo combat and finale, checkpoint reload and saved best after completion, no browser errors. No placement/state overrides; real asset load then world/portrait draw suppression and synthetic public relative mouse/pulse to avoid headless recenter. Not full rendered/hardware acceptance. First attempt timed out walking past ingots; corrected test navigation. Next continuous Lantern Echo and remaining relay where feasible; all hardware/device/audio-policy/portal/release gates remain. See PROJECT_STATUS.md.
