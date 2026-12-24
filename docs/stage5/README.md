@@ -27,6 +27,8 @@ Run the production checks from the root after building: `node tests/stage5-produ
 
 The profiler measures frame callback gaps, synchronous render-call duration (including driver waiting), player/physics and crowd-call duration, draw counts and program-count changes. Physics is included in player time; these columns are not additive. `PROFILE_HEADED=1` runs a visible browser. `PROFILE_WIDTH`, `PROFILE_HEIGHT`, `PROFILE_MS` are optional. For a different installed Chromium executable use `CHROME_PATH`; `PROFILE_SW=1` explicitly enables SwiftShader for software-only diagnostics. There is no production QA instrumentation.
 
+The later `tests/gameplay-browser.js` modes (`tour`, `training`, `mission`) and `tests/mission-checkpoint-browser.js` modes (`finale`, `retry`, `timeout`) start their own dev servers, so run them individually without the managed dev server if preferred. The first uses real movement/button inputs and synthetic relative view alignment; the second uses engine-generated checkpoint/defeat fixtures. See [current results](../../PROJECT_STATUS.md); neither the fixture tests nor partial software walks replace complete hardware playthroughs. Preserve historical reports when recording new measurements.
+
 ## Software-rendered evidence
 
 [Raw sample](frame-profile-sw.json) is Chromium 158.0.8127.0, SwiftShader, 640×440 viewport, Low quality, effective canvas 416×286. It is **not** comparable to Stage 4's RTX 4050 measurements.
