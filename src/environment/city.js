@@ -1,4 +1,5 @@
 import {arcades} from './arcades.js'
+import {citySideBoundary} from './aster-layout.js'
 import {highStreet,streetDetails} from './streets.js'
 import * as T from 'three'
 import {skyline} from './skyline.js'
@@ -12,12 +13,14 @@ export function city(b){
  for(let s of [-1,1])physics.box(s*16.5,-.26,-20.5,1,.5,19)
  solid(m.asphalt,-37,-.27,-22,40,.52,50);solid(m.asphalt,37,-.27,-22,40,.52,50)
  for(const a of [-1,1]){
-  physics.box(a*38,2,0,.2,5,100)
+  citySideBoundary(physics,a)
   physics.box(0,2,a===1?34:-33,84,5,.25)
   for(let i=-7;i<=7;i++){
    let w=7+rand()*11,h=14+rand()*52,z=a*(40+rand()*14)
    tower(i*11,z,w,h,13,i+11*a)
-   tower(a*(49+rand()*8),i*12,16,h*.9,12,i+9*a)
+   // Move only the two distant west towers behind the new court. Keep all random draws.
+   const sideX=a*(49+rand()*8)
+   tower(a===-1&&(i===-2||i===-1)?sideX-17:sideX,i*12,16,h*.9,12,i+9*a)
    tower(16*i,a*73,14,h*1.64,17,i+7*a,false)
   }
  }

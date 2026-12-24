@@ -1,6 +1,7 @@
 import {touchControls} from './ui/touch.js'
 import './ui/fieldBook.css'
 import {meridian} from './environment/meridian.js'
+import {asterCourt} from './environment/aster.js'
 import './ui/social.css'
 import {Group} from 'three'
 import {mission} from './missions/mission.js'
@@ -50,6 +51,7 @@ async function init(){
  const panels=bank(b),atmosphere=lantern(b)
  const foundry=facility(b)
  meridian(b)
+ asterCourt(b)
  const groups=b.finish(),hall=groups.hall
  v.setGroups(groups);v.scene.add(hall);hall.visible=false
  hall.traverse(o=>{if(o.isInstancedMesh)o.castShadow=o.material.name==='Barrier'})

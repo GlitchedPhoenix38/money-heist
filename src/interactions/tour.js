@@ -1,4 +1,5 @@
 import {assignments} from '../missions/assignments.js'
+import {asterArea,asterInspection} from '../environment/aster-layout.js'
 import {discoveries} from './discoveries.js'
 import {sunriseStudy,studyNear,studyRequirement} from './sunriseStudy.js'
 
@@ -27,7 +28,7 @@ export function tour(panels,audio){
    if(studyNear(p))return {study:true,action:study.available?
      (study.state.completed?'Revisit Sunrise Study':'Open Sunrise Study'):
      'Sunrise Study · '+studyRequirement+' field notes needed'}
-   return null
+   return asterInspection(p)
  }
  function reset(){journal.choose(null);open=false;fraction=index=timer=0;near=null;message='';notes.reset();study.reset();move(0)}
  function move(dt){
@@ -51,8 +52,9 @@ export function tour(panels,audio){
    if(index===1&&inside&&p.z<-8)index=2
    if(index===2&&gallery)index=3
    near=resolve(p)
-   label(hud.place,Math.abs(Math.abs(p.x)-22)<1.7&&p.z<-6&&p.z>-10?(p.x<0?'West Print Room':'East Tram Shelter'):name)
-   label(hud.goal,journal.goal(route[index],p,location))
+   const district=asterArea(p)
+   label(hud.place,district||(Math.abs(Math.abs(p.x)-22)<1.7&&p.z<-6&&p.z>-10?(p.x<0?'West Print Room':'East Tram Shelter'):name))
+   label(hud.goal,journal.goal(district?'Explore '+district:route[index],p,location))
    label(hud.prompt,timer>0?message:near?'[ E ]   '+(near==='door'?(open?'Close doors':'Open doors'):near.action):'')
    const hidden=!hud.prompt.textContent
    if(hud.prompt.hidden!==hidden)hud.prompt.hidden=hidden
