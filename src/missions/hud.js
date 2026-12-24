@@ -8,11 +8,17 @@ export function missionHUD(cfg,cast,audio,getRun){
  const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')
  const title=$('#objective small'),goal=$('#goal'),health=$('#bars meter'),place=$('#place'),reserve=$('#reserve'),prompt=$('#prompt')
  let line=0,toast=0,lastLoot=-1,formatted=''
+ // Escort permission comes from the operation's explicit escort contract,
+ // not its door-unlock objective (Lantern Echo opens doors without an escort).
+ function follows(){
+   const run=getRun(),{escort,doorAfter}=run.def.runtime
+   return !!(escort&&run.data?.done.includes(doorAfter)&&run.current()?.id===escort.objective)
+ }
  function say(id,text){
    const member=cast.active.get(id)
    if(!member)return
    const d=member.d
-   cast.cue(id,getRun().data?.done.includes(getRun().def.runtime.doorAfter))
+   cast.cue(id,follows())
    audio.line();line=4.7
    radio.hidden=!cfg.subtitles
    if(!radio.hidden){
@@ -58,12 +64,12 @@ export function missionHUD(cfg,cast,audio,getRun){
    if((toast-=dt)<=0)notice.hidden=true
  }
  function tick(dt){
-   if((line-=dt)<=0){radio.hidden=true;cast.cue('',getRun().data?.done.includes(getRun().def.runtime.doorAfter))}
+   if((line-=dt)<=0){radio.hidden=true;cast.cue('',follows())}
  }
  function toggle(on){
    $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true
    $('#crewHint').hidden=true;line=toast=0
-   cast.cue('',on&&!!getRun().data?.done.includes(getRun().def.runtime.doorAfter))
+   cast.cue('',false)
  }
  return {say,notify,update,tick,toggle,get speaking(){return line>0}}
 }

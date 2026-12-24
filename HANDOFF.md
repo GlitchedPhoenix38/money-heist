@@ -1,5 +1,13 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stage 10 bounded crew checkpoint verified
+
+Current parent at start: `3b92e183d154a460bf0540d864327ad1bdaa18d8`. Terminal checkout now works with `git -c http.sslCAInfo="$CODEX_PROXY_CERT" clone ...`; `npm ci` succeeds. Temporary Chromium 158 from isolated npm install of @sparticuz/chromium at /tmp/chromium, not a project dependency. Stage 10 fixed reproducible non-escort follow in Lantern Echo; follow now requires explicit active escort objective. Crew DOM test integrated into ten-suite regression, all pass; build, 12-entry package and rendered nested production smoke pass.
+
+`CHROME_PATH=/tmp/chromium PROFILE_SW=1 CREW_LOGIC_ONLY=1 node tests/crew-browser.js echo|escort|puzzle` (run each separately) all PASS. Real game loop, actual Rapier, public keyboard/menu controls and engine-generated placement saves; subsequent draw submissions/portrait readback suppressed in functional fixture. Confirmed hold/follow, cutoff, H cooldown, restart/retry, puzzle restriction and unrelated saves. Full WebGL scenario exceeded software time limit, not an acceptance pass. Exact results in PROJECT_STATUS.md. Next Stage 16 keyboard/focus and mission puzzle accessibility; then Stage 17 lifecycle (no audio redesign), Stage 18 and other independent cloud tasks. Do not repeat verified work. Owner's autonomous master-push authorization remains in force; no deployment/portal SDK/release or hardware claims.
+
+The handoff entries below are historical.
+
 ## Newer session: Stage 10 partial fixture progress (2026-12-25)
 
 The owner authorized cloud-compatible Stage 10–24 work and direct verified checkpoints on `master` without routine confirmation. The preceding handoff remains historical; do not treat its instruction to wait for owner approval as current. The session began at remote `af5f94186bff4085ab07d8de498c50056e9b614e`.

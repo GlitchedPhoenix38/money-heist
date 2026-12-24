@@ -17,7 +17,8 @@ const calls=[],audio={line(){calls.push(['audio'])}}
 const members=new Map(['vale','lumen','rook','sable'].map(id=>[id,{d:{name:id,role:'Crew'}}]))
 const cast={active:members,photo:()=>'',cue:(speaker,follow)=>calls.push(['cue',speaker,follow])}
 const cfg={subtitles:true,guides:false}
-let run={def:{runtime:{doorAfter:'vale'}},data:{done:[]}}
+let objective='vale'
+let run={def:{runtime:{doorAfter:'vale',escort:{crew:'vale',objective:'atrium'}}},data:{done:[]},current:()=>({id:objective})}
 const hud=missionHUD(cfg,cast,audio,()=>run)
 const lastCue=()=>calls.filter(c=>c[0]==='cue').at(-1)
 
@@ -37,19 +38,26 @@ assert.deepEqual(lastCue(),['cue','',false])
 
 // Completed entrance objective enables Vale's scripted following; closing
 // the mission must remove that cue, even before a new mission is selected.
-run.data.done.push('vale')
+run.data.done.push('vale');objective='atrium'
 hud.tick(.01)
 assert.deepEqual(lastCue(),['cue','',true])
 hud.say('lumen','Follow the light')
 assert.deepEqual(lastCue(),['cue','lumen',true])
+objective='prism'
+hud.say('lumen','Enter the archive')
+assert.deepEqual(lastCue(),['cue','lumen',false])
+hud.tick(5)
+assert.deepEqual(lastCue(),['cue','',false])
 hud.toggle(false)
 assert.deepEqual(lastCue(),['cue','',false])
 assert.equal(hud.speaking,false)
 assert.equal(radio.hidden,true)
 
 // A fresh run must not inherit the previous crew cue or cooldown.
-run={def:{runtime:{doorAfter:'witness'}},data:{done:[]}}
+run={def:{runtime:{doorAfter:'witness'}},data:{done:['witness']},current:()=>({id:'proof'})}
 hud.toggle(true)
+assert.deepEqual(lastCue(),['cue','',false])
+hud.tick(.01)
 assert.deepEqual(lastCue(),['cue','',false])
 const audioCount=calls.filter(c=>c[0]==='audio').length
 hud.say('missing','No actor loaded')
@@ -61,6 +69,7 @@ cfg.subtitles=false
 hud.say('rook','Check the route')
 assert.equal(radio.hidden,true)
 assert.equal(hud.speaking,true)
+assert.deepEqual(lastCue(),['cue','rook',false])
 hud.tick(5)
 assert.equal(hud.speaking,false)
 assert.deepEqual(lastCue(),['cue','',false])
