@@ -58,7 +58,7 @@ export function menu(cfg,change,audio,apply,sim,mission){
     }else{
      button('Resume',()=>show('Game'),true)
      if(mission.active){
-       button('Retry checkpoint',()=>mission.begin(null,true))
+       button('Retry checkpoint',()=>mission.begin(null,true)).disabled=!mission.run.saved
        button('Restart mission',()=>mission.begin(mission.run.data.level))
        button('Cancel mission',()=>{mission.run.clear();show('Home')})
      }else button('Restart',()=>{change('Reset');show('Game')})
