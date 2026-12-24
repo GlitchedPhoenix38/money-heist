@@ -50,7 +50,7 @@ The owner paused development for transfer. [PROJECT_STATUS.md](PROJECT_STATUS.md
 | 7 | Models, rig/face/wardrobe/motion source and assets | Actual game motion, clipping, variants, portraits and hardware review |
 | 8 | Fictional devices/drone combat improved; simulation tests pass | Real public-input combat victory, balance, all difficulties, visuals |
 | 9 | Awareness, notes, Sunrise Study; logic and focused fixtures pass | Continuous public exploration and visual/interaction acceptance |
-| 10 | Radio, Vale hold/follow, unlocked field guidance; partial regression evidence | **Recommended next cloud checkpoint:** focused escort/crew input, cutoff/reset and isolation verification |
+| 10 | Radio, Vale hold/follow, field guidance; new HUD reset guard and fixture-level simulation only | **Still open:** real public-input escort V/H, cutoff, retry/restart and isolation checks plus npm/build validation |
 | 11 | Reusable operation framework and save/catalog regression verified in cloud | Full in-game mission lifecycle and hardware acceptance |
 | 12 | Bounded two-district expansion and continuity checkpoint finished; actual software-render modes and static-route test passed | Dynamic from-spawn traversal, crowds/camera, quality tiers, GPU profiling; do not recreate districts |
 | 13 | Lantern Echo and six targeted browser modes; Dawn compatibility verified in cloud | Complete real-time combat/traversal/story and broader campaign scope only if approved |

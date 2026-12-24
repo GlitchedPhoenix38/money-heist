@@ -1,5 +1,13 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Newer session: Stage 10 partial fixture progress (2026-12-25)
+
+The owner authorized cloud-compatible Stage 10–24 work and direct verified checkpoints on `master` without routine confirmation. The preceding handoff remains historical; do not treat its instruction to wait for owner approval as current. The session began at remote `af5f94186bff4085ab07d8de498c50056e9b614e`.
+
+- `src/missions/hud.js` now clears radio/crew follow cues on mission HUD toggle and safely ignores absent radio speakers (`8f39d55`). Added `tests/crew-radio-regression.js` (`7bbff8e`) as a fixture for cue/cooldown/reset/mission isolation and subtitles. No game design, save, audio, asset or dependencies altered.
+- In-memory JavaScript fixture simulations against retrieved actual source **passed**: HUD assertions (minimal DOM/Vector3 stub), crowd Vale hold/follow/entrance/direct reset (mock renderer/collision), and V/H key handler plus radio under synthetic key events. **No full npm/browser, actual public-control V/H playthrough, package build, hardware, restart/retry or persistent save acceptance was performed.** Local git cannot reach GitHub and no project node_modules or GitHub Actions workflows were available. Do not call Stage 10 completed.
+- **First action for next session:** fetch remote `master` and obtain full checkout with npm access, run `npm ci`, then `node tests/crew-radio-regression.js` and `npm run test:regression`; add/run real Chromium public keyboard V/H and reset/retry and save-isolation checks at legitimate objective-boundary fixtures. If any code changes, do production build/package/smoke. Correct reproducible defects and document real evidence before marking verified. Preserve constraints; continue other feasible checkpoints while blocking hardware/portal/release tasks. See the newest PROJECT_STATUS section.
+
 Owner paused development and requested transfer. No new stage was begun. The tested source/test baseline and parent of the documentation-only handoff commit is `a1f6bcb70c3e625eb63c6f7d4d73a19145182287` on master. Fetch the actual current master before editing, including the final documentation commit; do not blindly reset it to the parent. The initial working tree was clean. No unfinished runtime patch needs recovery.
 
 ## Checkpoints delivered after the previous handoff
