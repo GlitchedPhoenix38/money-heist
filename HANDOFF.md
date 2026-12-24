@@ -1,5 +1,9 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stages 23/24 local candidate iframe passed
+
+Parent `4f81d747a936a0def9d551dd529f4ff5a0b2b71d`. Actual extracted ZIP, `CHROME_PATH=/tmp/chromium PROFILE_SW=1 node tests/candidate-iframe-browser.js` PASS distinct loopback origin/port (same site), nested sandboxed iframe, actual unlocked/locked pointer states, public lifecycle/mission skip/checkpoint and parent reload/Continue, no errors or external requests. Rendered software Chromium, no QA or draw suppression. No portal SDK, HTTPS, deployment or real-device certification. Current archive hash unchanged from Stage 22. All completed bounded work documented in PROJECT_STATUS.md; multi-drone Foundry diagnostic next if feasible, then real hardware/cross-browser/alpha/beta/publisher/release acceptance remain blocked.
+
 ## Latest session: Stage 18 Normal and Hard survival clears
 
 At parent `2a40573a6c50f9a9a6b2ce7fbe5b0a5d8bc1dc9d`, `CHROME_PATH=/tmp/chromium PROFILE_SW=1 CHALLENGE_DIFFICULTY=1 node tests/challenge-run-browser.js survival` and `CHALLENGE_DIFFICULTY=2` both PASS: 1,410 points each, full 115/100 HP, 4.8222/4.0778 active seconds, persisted category after reload. Three genuine one-Scout waves per difficulty; fresh profiles, actual hits, synthetic public view/button events and draw suppression after real asset load. No forced result, no runtime change. All difficulties have bounded one-drone survival evidence. Multi-drone, human balance and full visual/hardware acceptance remain.
