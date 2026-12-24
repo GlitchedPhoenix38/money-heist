@@ -179,7 +179,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
        const d=target.fromArray(o.at).distanceTo(hero.p)
        if(o.type==='reach'||o.type==='finish'){
          if(d<(o.type==='finish'?.94:2)&&hero.ground){complete(o);return}
-       }else if(d<2.26&&hero.ground)near=o
+       }else if(d<(o.radius??2.26)&&hero.ground)near=o
        for(const a of run.def.objectives){
          if(a.optional&&a.at&&run.available(a)&&target.fromArray(a.at).distanceTo(hero.p)<1.95&&hero.ground)near=a
        }

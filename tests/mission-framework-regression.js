@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {missionCatalog} from '../src/missions/catalog.js'
 import {dawn,films} from '../src/missions/dawn.js'
-import {definitions,dawnDefinition} from '../src/missions/definitions.js'
+import {definitions,dawnDefinition,echoDefinition} from '../src/missions/definitions.js'
 import {campaign} from '../src/missions/campaign.js'
 import {kits} from '../src/training/config.js'
 
@@ -61,3 +61,41 @@ assert.equal(catalog.selected.def.id,dawn.id)
 catalog.selected.begin(0,initial);catalog.selected.save(position,crew)
 assert.equal(catalog.resume,catalog.selected)
 console.log('Mission framework: v1 save compatibility, unlocks, selection, independent scores and saves, fallback and denied storage passed')
+
+
+// The shipped follow-up is not a copy of the Dawn graph. Its complete route
+// and both optional goals survive reloads independently at every boundary.
+globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
+storage.clear()
+assert.equal(definitions.length,2)
+const echo=echoDefinition
+assert.equal(echo.after,dawn.id)
+assert.deepEqual(echo.objectives.filter(o=>o.type==='puzzle').map(o=>echo.runtime.puzzles[o.id]),['prism','rings'])
+assert(!echo.runtime.timer)
+for(let i=0;i<echo.levels.length;i++){
+ let operation=campaign(echo)
+ operation.begin(i,{hp:echo.levels[i].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
+ assert(!operation.emit('collect','plate'))
+ assert(!operation.emit('collect','ticket'))
+ while(operation.current()){
+   const o=operation.current()
+   assert(operation.emit(o.type,o.id))
+   for(const optional of echo.objectives.filter(o=>o.optional&&operation.available(o)))assert(operation.emit(optional.type,optional.id))
+   if(operation.current()){
+     operation.save(o.at||position,crew)
+     const restored=campaign(echo)
+     assert(restored.saved)
+     assert.deepEqual(restored.restore(),operation.data)
+     operation=restored
+   }
+ }
+ assert.equal(operation.stats().count,10)
+ assert.equal(operation.stats().optional,2)
+ assert.equal(operation.stats().opts,2)
+ assert.equal(operation.stats().loot,3100)
+ operation.finish()
+ assert.equal(operation.best,4300);assert(!operation.saved)
+}
+assert.equal(storage.get(key(dawn.id)+'.best'),undefined)
+assert.equal(storage.get(key(dawn.id)+'.checkpoint'),undefined)
+console.log('Lantern Echo: three difficulties, required order, optional windows, checkpoint boundaries, independent best and untimed puzzles passed')

@@ -63,6 +63,12 @@ The fictional gallery hosts an optional nine-tile sunrise artwork restoration af
 
 Extend the existing replay modes without altering challenge rules. The Meridian relay stores a finished fastest time in the optional `relayBest` field of the existing journal save; its current run still resets on exit. The Foundry stores local personal best score, fastest clear and number of completions per mode, difficulty and actual drones per wave in `meridian.foundry.v1`. Preset and matching custom counts share a category. Training requires one completed run, survival requires all three waves; defeat, abandonment and partial waves never update records. Records are separate from mission saves, do not award currency or unlock power, and remain local with memory fallback. Use the existing dark training panels and warm score accent; two concise lines in selection and results convey records without a new screen or artwork.
 
+## Stage 11/13 — Reusable operations and Lantern Echo
+
+The approved bounded campaign extension continues the sunrise story, not a new franchise or real-world heist scenario. The archive remembers the light but has forgotten the people who stayed awake to print the paper and run the trams. Vale links the two operations; the west print room, east tram shelter, atrium and gallery support a new route with a street Prism, untimed rings, an optional ticket/postcard and a recovered name plate. Reuse project-owned miniatures and the established red, brass and warm skyline palette. The existing briefing portraits, gallery reveal and skyline camera compositions are reused with new dialogue and captions; no generated audio or new assets. Two operations are now interconnected by a completion unlock, with no currency or power progression. Full new environment/campaign expansion is not claimed.
+
+Keep the original Dawn runtime values, story and save namespace. The catalog selects the definition, per-operation record, staging, cinematic cues, menu, HUD, puzzles and encounter. Local selection is separate from the v1 checkpoint and best keys. Replay or cancel affects only that operation. The existing six presentation phases, actor roster and gallery are the current reusable scope; location-specific encounter/camera contracts can be expanded when a new environment is authorized.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

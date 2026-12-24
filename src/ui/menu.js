@@ -81,12 +81,12 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
      el.onchange=()=>{
        cfg.missionLevel=+el.value;apply()
        const level=def.levels[cfg.missionLevel]
-       $('#brief').textContent=level.count+' drones    /    '+level.seconds+'s tuning bonus    /    '+level.tolerance+' health'
+       $('#brief').textContent=level.count+' drones    /    '+(def.runtime.timer?level.seconds+'s tuning bonus':'Untimed puzzles')+'    /    '+level.tolerance+' health'
      }
      el.onchange()
      if(mission.entries.length>1){
        const choices=document.createElement('div');choices.className='missionChoices';choices.setAttribute('aria-label','Operations')
-       nav.prepend(choices)
+       nav.firstElementChild.after(choices)
        for(const entry of mission.entries){
          const choice=document.createElement('button')
          choice.textContent=entry.def.menu.number+' · '+entry.def.menu.name+(entry.available?'':' · Locked')
@@ -95,7 +95,13 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
          choice.onclick=()=>{audio.click();if(mission.select(entry.def.id))show('Mission selection')}
          choices.append(choice)
        }
-       if(mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true),true)
+       for(const entry of mission.entries.filter(e=>!e.available)){
+         const note=document.createElement('small')
+         const prerequisite=mission.entries.find(e=>e.def.id===entry.def.after)
+         note.textContent='Complete '+prerequisite.def.menu.name+' to unlock '+entry.def.menu.name+'.'
+         choices.append(note)
+       }
+       if(mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true))
      }
      button('Start mission',()=>mission.begin(cfg.missionLevel),true)
      const hint=document.createElement('small')

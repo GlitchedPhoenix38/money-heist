@@ -1,6 +1,6 @@
 # THE GRAND HEIST
 
-The Grand Heist is a single-player Three.js and Rapier game for desktop WebGL 2 browsers. **Play mission** and **Mission selection** open the same dossier while Crimson Dawn is the only operation. **Free exploration** opens Meridian City. **Training facility** opens the Foundry.
+The Grand Heist is a single-player Three.js and Rapier game for desktop WebGL 2 browsers. **Play mission** and **Mission selection** open the operation dossier. Complete Crimson Dawn to unlock Lantern Echo. **Free exploration** opens Meridian City. **Training facility** opens the Foundry.
 
 ## AI development handoff
 
@@ -48,6 +48,12 @@ Double-click **Play Game.bat**. Keep the server terminal open while playing. The
 
 This working folder already contains local packages. For a fresh checkout use a recent Node.js with npm and registry access. Tested with Node 26.13.0 and npm 11.20.0. The project folder can be moved as a unit while stopped. Do not copy a running server's .server.json file.
 
+## Operation: Lantern Echo
+
+Complete Crimson Dawn once to unlock the second original operation. Select **02 · LANTERN ECHO** in Mission selection. The night-shift names have been erased from Meridian’s memory: read the west print proof, solve the east tram symbols, return to the atrium, tune the register rings without a timer and recover the name plate in the gallery. Quiet the archive’s echo drones and return the names at the seal. Optional printer’s ticket and conductor’s postcard add points. The three difficulties use 2, 4 and 5 drones; puzzles use the existing difficulty-dependent symbol and ring counts.
+
+Each operation has a separate checkpoint and personal best. The selected dossier is remembered. **Resume checkpoint** in Mission selection resumes that operation; **Continue** on Home prefers the selected operation’s save and falls back to another saved operation if necessary. **Start mission** replaces only the selected operation’s checkpoint. Unlocks, bests and checkpoints remain local to this browser. No changes to Crimson Dawn’s original v1 saved data or exploration assignments.
+
 ## Training
 
 Choose **Training facility**, pick Easy, Normal or Hard and press **Start training**. The default encounters contain 3, 5 and 7 drones respectively. The Drones field overrides the count from 1 to 8. Clear all drones before Wren’s health runs out. Red orbs deplete health. A hit earns 25 points and a cleared Scout, Standard or Heavy adds 420, 740 or 1,450. The timer counts active session time.
@@ -69,7 +75,7 @@ For the original tour, walk up to the glass doors, press E, and continue past re
 | Left Alt / Shift | Walk / sprint |
 | Space | Jump |
 | Ctrl or C | Hold to crouch |
-| F | Hold to follow an echo drone in Crimson Dawn |
+| F | Hold to follow an echo drone in an operation |
 | Space or Enter | Skip the current cinematic |
 | E | Talk, play Prism, open doors, read a directory or inspect an exhibit |
 | Arrows, Enter or E | Navigate and choose during an interaction |

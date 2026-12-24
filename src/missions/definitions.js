@@ -1,4 +1,5 @@
 import {dawn,films} from './dawn.js'
+import {lanternEcho} from './lantern-echo.js'
 
 export const gallery={
  floor:-4.5,points:[[-.62,-32],[1.68,-29],[-1.4,-27.4],[1.58,-34.3],[-1.76,-35.6]],
@@ -22,4 +23,5 @@ export const dawnDefinition={
    skyline:[0,0,10],skylineShot:1
  }
 }
-export const definitions=[dawnDefinition]
+export const echoDefinition=lanternEcho(gallery)
+export const definitions=[dawnDefinition,echoDefinition]

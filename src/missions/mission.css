@@ -51,3 +51,18 @@ body:not(.play) :is(#radio,#film,#challenge),.rolling #hud,.solving :is(#hud,#ra
  #challenge .sequence{gap:1vw}
  #challenge .sequence span{font-size:5vw}
 }
+
+/* A compact, explicit dossier switcher; retain one scrollable menu on short screens. */
+.dossier .missionChoices{display:flex;flex-wrap:wrap;gap:.5vh .8vh;align-items:center;margin-bottom:1vh}
+.dossier .missionChoices button{flex:1 1 45%;width:auto;min-width:0;min-height:36px;height:auto;padding:.9vh .9em;margin:0;border:1px solid #ffffff30;font-size:clamp(10px,1.65vh,16px);letter-spacing:.065em;white-space:normal;transform:none}
+.dossier .missionChoices button[aria-pressed="true"]{border-color:#ff6375;background:#461622}
+.dossier .missionChoices button:disabled{background:#151821;color:#a4a5a9}
+.dossier .missionChoices small{flex-basis:100%;margin:.25vh 0;color:#c3c4cd;letter-spacing:.06em;text-transform:none}
+@media(any-pointer:coarse){.dossier .missionChoices button{min-height:44px;font-size:14px}}
+@media(any-pointer:coarse) and (orientation:landscape){
+ .dossier nav.wide{width:min(76vw,32rem)}
+ .dossier p{font-size:14px}
+ .dossier .plan{font-size:13px}
+ .dossier #brief,.dossier nav>small,.dossier .missionChoices small{font-size:11px}
+ .dossier nav>button{min-height:44px}
+}
