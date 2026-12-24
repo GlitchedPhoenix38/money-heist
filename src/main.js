@@ -240,7 +240,7 @@ async function init(){
   }
   if(sim.active)visible=0
   platform.playing(state==='Game'&&!operation.modal&&(!sim.active||!sim.ending))
-  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?'combat':missionOn?'mission':'tour')
+  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting)
   const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
   attentionHUD.update(freeExplore?cast.attention():null)
   notebookHUD.update(freeExplore?explore.notes:null,explore.study)

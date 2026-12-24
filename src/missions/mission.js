@@ -197,6 +197,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true)}},
    select,reset,begin,update,key,aim,renderMode,
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},
+   get escorting(){const e=run.def.runtime.escort;return !!(active&&e&&run.data&&run.current()?.id===e.objective)},
    get phase(){return cinema==='briefing'?0:run.data?.phase??0},
    get subject(){return viewpoint||hero},
    get score(){return run.stats()},

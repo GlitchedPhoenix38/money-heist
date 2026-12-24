@@ -21,7 +21,7 @@ export function touchControls(canvas,look,fire,aim){
  }
  function button(parent,label,code){
    const b=document.createElement('button')
-   b.textContent=label
+   b.textContent=label;b.dataset.control=code
    b.onpointerdown=e=>{
      e.preventDefault()
      if([...held.values()].includes(code))return
@@ -57,16 +57,24 @@ export function touchControls(canvas,look,fire,aim){
    canvas.addEventListener(event,e=>{if(e.pointerId===drag?.pointerId)drag=null})
  }
  window.addEventListener('blur',clear)
- return function update(next){
+ function escortButton(available){
+   const vale=panel.querySelector('[data-control=KeyV]')
+   if(!vale||vale.hidden===!available)return
+   if(!available)for(const [id,code] of held)if(code==='KeyV')release(id)
+   vale.hidden=!available
+ }
+ return function update(next,escort=false){
    if(!media.matches)next=''
-   if(mode===next)return
+   if(mode===next){if(mode==='mission')escortButton(escort);return}
    clear();mode=next;panel.replaceChildren();panel.hidden=!mode
    if(!mode)return
    if(mode==='film'){row([['Skip','Enter']]);return}
    row([['Run','ShiftLeft'],['↑','KeyW'],['Jump','Space'],['←','KeyA'],['↓','KeyS'],['→','KeyD']])
-   const actions=mode==='combat'?
-     [['Aim','aim'],['Pulse','fire'],['Load','KeyR'],['1','Digit1'],['2','Digit2'],['3','Digit3']]:
+   const combat=mode==='combat'||mode==='mission-combat'
+   const actions=combat?
+     [['Aim','aim'],['Pulse','fire'],['Load','KeyR'],['1','Digit1'],['2','Digit2'],['3','Digit3'],...(mode==='mission-combat'?[['Focus','KeyF'],['Radio','KeyH']]:[])]:
      [['Use','KeyE'],['Duck','KeyC'],...(mode==='tour'?[['Book','KeyJ']]:[['Radio','KeyH'],['Vale','KeyV']])]
    row([...actions,['Pause','Escape']])
+   if(mode==='mission')escortButton(escort)
  }
 }

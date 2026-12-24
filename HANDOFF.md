@@ -1,5 +1,9 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
+## Latest session: Stage 19 bounded landscape touch checkpoint
+
+Parent `b400b312054b6a6844a8e08470d89b37d9617306`. Fixed unavailable Vale touch action; mission combat now exposes existing Focus and Radio while preserving training controls and held movement across escort eligibility changes. Real touch module regression and actual mobile-emulated `CREW_LOGIC_ONLY=1 CREW_TOUCH=1 node tests/crew-browser.js combat|echo|escort` pass (separate commands; actual touch/CDP, legitimate save placements and draw suppression after load). Ten regressions, build, package and rendered nested production smoke pass. Real devices/graphics still pending. Stage 20 GPU profiling deferred; Stage 21 functional public campaign run is next, then release preparation without deployment. See PROJECT_STATUS.md.
+
 ## Latest session: Stage 18 public-input functional challenge verification
 
 At parent `08f7d0df3ce2efddf8e6f3a19a68380a645514e3`, `CHROME_PATH=/tmp/chromium PROFILE_SW=1 node tests/challenge-run-browser.js survival` PASS: actual three-wave Easy one-drone survival clear, 1,335 points, 145 HP, 3.1111 simulated seconds, persisted category after reload. Real combat and records; synthetic public mouse-button/relative view events avoid a diagnosed headless recentering issue, no forced victory or state changes. Continuous `relay` attempt achieved 3/5 inspections and atrium arrival, external cap before finish. Adjusted next route to far side of atrium rings; acceptance still open. Test-only checkpoint, no new production changes. Stage 19 touch mode and multitouch controls next; real hardware/mobile/visual/portal/release acceptance deferred. See PROJECT_STATUS.md.

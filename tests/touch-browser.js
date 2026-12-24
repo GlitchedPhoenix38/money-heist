@@ -47,8 +47,44 @@ try{
  await page.evaluate(()=>changeTouch('tour'))
  await page.getByRole('button',{name:'Book',exact:true}).tap()
  assert.deepEqual(await read(),[['keydown','KeyJ'],['keyup','KeyJ']])
+ // The mission radio remains available, but Vale must only appear for
+ // the explicit Dawn escort objective (not Echo or later Dawn objectives).
+ await page.evaluate(()=>changeTouch('mission',false))
+ assert.equal(await page.getByRole('button',{name:'Vale',exact:true}).count(),0,'Unavailable escort action shown')
+ await page.getByRole('button',{name:'Radio',exact:true}).tap()
+ assert.deepEqual(await read(),[['keydown','KeyH'],['keyup','KeyH']])
+ await page.evaluate(()=>changeTouch('mission',true))
+ const vale=page.getByRole('button',{name:'Vale',exact:true})
+ await vale.tap()
+ assert.deepEqual(await read(),[['keydown','KeyV'],['keyup','KeyV']])
+ // A held movement pointer must survive the escort objective ending.
+ const move=await page.getByRole('button',{name:'↑',exact:true}).boundingBox()
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:move.x+move.width/2,y:move.y+move.height/2,id:1}]})
+ await page.evaluate(()=>changeTouch('mission',false))
+ assert.deepEqual(await read(),[['keydown','KeyW']])
+ assert(!(await vale.isVisible()))
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+ assert.deepEqual(await read(),[['keyup','KeyW']])
+ await page.evaluate(()=>changeTouch('mission-combat'))
+ await page.getByRole('button',{name:'Focus',exact:true}).tap()
+ assert.deepEqual(await read(),[['keydown','KeyF'],['keyup','KeyF']])
+ await page.getByRole('button',{name:'Radio',exact:true}).tap()
+ assert.deepEqual(await read(),[['keydown','KeyH'],['keyup','KeyH']])
+ const aimBox=await page.getByRole('button',{name:'Aim',exact:true}).boundingBox()
+ const fireBox=await page.getByRole('button',{name:'Pulse',exact:true}).boundingBox()
+ const touches=[{x:aimBox.x+aimBox.width/2,y:aimBox.y+aimBox.height/2,id:1},{x:fireBox.x+fireBox.width/2,y:fireBox.y+fireBox.height/2,id:2}]
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:touches})
+ assert.deepEqual((await read()).map(e=>JSON.stringify(e)).sort(),[['aim',true],['fire',true]].map(e=>JSON.stringify(e)).sort())
+ // Changing mode while two contacts are held releases both exactly once.
+ await page.evaluate(()=>changeTouch(''))
+ assert.deepEqual((await read()).map(e=>JSON.stringify(e)).sort(),[['aim',false],['fire',false]].map(e=>JSON.stringify(e)).sort())
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]})
+ assert.deepEqual(await read(),[])
+ await page.setViewportSize({width:360,height:640})
+ await page.evaluate(()=>changeTouch('mission',true))
+ assert(await page.locator('#touchPad').isHidden())
  assert.deepEqual(errors,[])
- console.log('Touch view tap/drag, physical mouse, Pulse, Aim, cancellation and Book passed')
+ console.log('Touch look/mouse, cancellation, mission-specific controls, held movement, multitouch aim/pulse and orientation passed')
 }finally{
  try{await browser?.close()}finally{await server.close()}
 }

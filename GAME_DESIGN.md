@@ -77,6 +77,10 @@ The approved bounded campaign extension continues the sunrise story, not a new f
 
 Keep the original Dawn runtime values, story and save namespace. The catalog selects the definition, per-operation record, staging, cinematic cues, menu, HUD, puzzles and encounter. Local selection is separate from the v1 checkpoint and best keys. Replay or cancel affects only that operation. The existing six presentation phases, actor roster and gallery are the current reusable scope; location-specific encounter/camera contracts can be expanded when a new environment is authorized.
 
+## Stage 19 — Landscape input parity
+
+Retain the existing landscape movement/action pad and touch look. Vale is available only during Crimson Dawn's authored escort objective; hiding it does not interrupt an existing movement contact. Operation combat offers the existing held Focus and Radio alongside Aim/Pulse/Load and equipment; Foundry controls stay unchanged. Multi-contact behavior is verified in Chromium emulation, not on target mobile hardware. No new mechanics, balance, save or audio changes.
+
 ## Design questions to confirm before major expansion
 - Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
 - What is the desired campaign length, level of freedom, and intended audience?

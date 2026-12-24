@@ -59,7 +59,7 @@ The owner authorized autonomous continuation on master; historical results and c
 | 16 | Menu rebuild focus, mission puzzle keyboard/modal/labels and short-screen caption/puzzle sizing fixed; desktop/landscape DOM, dossier/records and actual input fixture pass | Full rendered/UI accessibility and real-device acceptance |
 | 17 | Native WebAudio master/channel mute and levels, pause/resume, blur fixture, settings and standalone events verified through real game controls (muted functional browser) | Listening quality and real hardware/OS lifecycle; confirm audio policy before redesign |
 | 18 | Category records; genuine functional-browser Easy three-wave one-drone survival clear (1,335 pts) and replay record; continuous relay 3/5 inspections and atrium arrival before cap | Full relay completion, normal/hard and larger encounters, real rendered/hardware controls and balance |
-| 19 | Experimental landscape touch controls; focused touch regression passes | Actual multitouch, safe area, phone/tablet and hybrid device testing |
+| 19 | Mission touch parity; unavailable Vale hidden, held movement retained, Focus/Radio/Aim/Pulse multitouch/cancellation and actual emulated game controls pass | Real phone/tablet, safe area, performance and hybrid device acceptance |
 | 20 | Reduced repeated HUD/marker work | Comparable measured GPU/load/frame pacing, weaker hardware; no speedup claim |
 | 21 | Regression and corrupted-settings recovery work verified | Full alpha matrix, reproduce unresolved failures and perform end-to-end acceptance |
 | 22 | Scroll/pointer recovery and short-screen fixes; partial cloud checks | Full beta, user feedback, real cross-browser/device acceptance |

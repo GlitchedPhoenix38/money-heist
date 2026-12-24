@@ -10,7 +10,9 @@ import {dawnDefinition,echoDefinition} from '../src/missions/definitions.js'
 import {kits} from '../src/training/config.js'
 
 const mode=process.argv[2]||'escort'
-assert(['escort','echo','puzzle'].includes(mode))
+assert(['escort','echo','puzzle','combat'].includes(mode))
+const mobile=process.env.CREW_TOUCH==='1'
+assert(mode!=='combat'||mobile,'combat requires CREW_TOUCH=1')
 const storage=new Map()
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
 const initial={hp:145,slot:0,ammo:kits.map(k=>k.capacity)}
@@ -22,7 +24,8 @@ dawn.finish() // legitimate unlock fixture, not a gameplay victory
 dawn.begin(0,initial)
 assert(dawn.emit('speak','vale'))
 if(mode==='puzzle')assert(dawn.emit('reach','atrium'))
-dawn.save(mode==='puzzle'?[1.47,.032,-8]:[0,.032,3.0],crew)
+if(mode==='combat')while(dawn.current().id!=='echo'){const o=dawn.current();assert(dawn.emit(o.type,o.id))}
+dawn.save(mode==='combat'?[0,-4.468,-40.25]:mode==='puzzle'?[1.47,.032,-8]:[0,.032,3.0],crew)
 const echo=campaign(echoDefinition)
 echo.begin(0,initial);assert(echo.emit('speak','witness'));echo.save([0,.032,3.0],crew)
 const prefix='meridian.mission.v1.'
@@ -36,7 +39,7 @@ try{
  await server.listen()
  const args=['--mute-audio',...(process.env.PROFILE_SW==='1'?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-zygote']:[])]
  browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args}:{channel:'chrome',args})
- page=await browser.newPage({viewport:{width:480,height:320}})
+ page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:480,height:320},hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1})
  page.setDefaultTimeout(60000)
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('requestfailed',r=>errors.push(r.url()))
  await page.addInitScript(entries=>{
@@ -46,8 +49,14 @@ try{
    localStorage.setItem('meridian-settings',JSON.stringify({quality:0,shadow:0,scale:.5,density:0,volume:0,fx:0,shake:0,subtitles:true}))
  },[...storage])
  const until=(fn,arg,timeout=60000)=>page.waitForFunction(fn,arg,{polling:100,timeout})
- const click=name=>page.getByRole('button',{name,exact:true}).click()
- const key=k=>page.keyboard.press(k)
+ const click=name=>mobile?page.getByRole('button',{name,exact:true}).tap():page.getByRole('button',{name,exact:true}).click()
+ const key=async k=>{
+   if(mobile&&['h','v'].includes(k)){
+     const b=page.getByRole('button',{name:k==='h'?'Radio':'Vale',exact:true})
+     if(await b.isVisible()){await b.tap();return}
+   }
+   await page.keyboard.press(k)
+ }
  const current=id=>until(id=>qa.operation.run.current()?.id===id&&!qa.operation.modal,id)
  const snapshot=()=>page.evaluate(()=>({z:qa.cast.active.get('vale').p.z,x:qa.cast.active.get('vale').p.x,hero:qa.hero.p.toArray(),elapsed:qa.operation.run.data.elapsed}))
  const advance=async seconds=>{const {elapsed}=await snapshot();await until(t=>qa.operation.run.data.elapsed>=t,elapsed+seconds)}
@@ -68,10 +77,27 @@ try{
  }
  await click('Mission selection')
  if(mode==='echo')await click('02 · LANTERN ECHO')
- await click('Resume checkpoint');await current(mode==='echo'?'proof':mode==='puzzle'?'prism':'atrium')
+ await click('Resume checkpoint');await current(mode==='combat'?'echo':mode==='echo'?'proof':mode==='puzzle'?'prism':'atrium')
  console.log('Resumed',mode,browser.version(),await snapshot())
  const saved=storage.get(ownKey)
- if(mode==='echo'){
+ if(mobile)await until(()=>!document.querySelector('#touchPad').hidden)
+ if(mode==='combat'){
+   const focus=page.getByRole('button',{name:'Focus',exact:true})
+   const radioButton=page.getByRole('button',{name:'Radio',exact:true})
+   assert(await focus.isVisible()&&await radioButton.isVisible())
+   assert.equal(await page.getByRole('button',{name:'Vale',exact:true}).count(),0)
+   await key('h');await radio().waitFor({state:'visible'});assert.match(await radio().innerText(),/Hold F/)
+   const cdp=await page.context().newCDPSession(page)
+   const center=async(name,id)=>{const r=await page.getByRole('button',{name,exact:true}).boundingBox();return {x:r.x+r.width/2,y:r.y+r.height/2,id}}
+   const points=await Promise.all([center('Focus',1),center('Aim',2),center('Pulse',3)])
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points})
+   await until(()=>qa.sim.ammo[0]<12&&qa.camera.aim>.2)
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+   await until(()=>!qa.sim.aim&&!qa.sim.trigger&&qa.camera.aim<.1)
+   await checkIsolation(saved)
+   console.log('Mission combat three-contact Focus/Aim/Pulse and Radio verified')
+ }else if(mode==='echo'){
+   if(mobile)assert.equal(await page.getByRole('button',{name:'Vale',exact:true}).count(),0)
    await advance(.3)
    const first=await snapshot();assert(Math.abs(first.x-1.36)<.001,'Non-escort Echo moved Vale on resume: '+JSON.stringify(first))
    await key('v');await key('h');await radio().waitFor({state:'visible'})
@@ -107,6 +133,7 @@ try{
    assert.deepEqual(await page.evaluate(()=>qa.operation.run.data.done),['vale','atrium','prism'])
    await checkIsolation()
  }else{
+   if(mobile)await page.getByRole('button',{name:'Vale',exact:true}).waitFor()
    await key('v');await notice('Holding here')
    const held=await snapshot();await north()
    await hold('w',()=>qa.hero.p.z<1.9);await advance(.5)
@@ -133,6 +160,7 @@ try{
    await hold('w',()=>qa.operation.run.current()?.id==='prism')
    assert((await snapshot()).z>=.86-1e-6)
    assert.deepEqual(await page.evaluate(()=>qa.operation.run.data.done),['vale','atrium'])
+   if(mobile)await page.getByRole('button',{name:'Vale',exact:true}).waitFor({state:'hidden'})
    await checkIsolation()
    await key('Escape');await click('Restart mission')
    await page.locator('#film[data-film="briefing"]').waitFor()
