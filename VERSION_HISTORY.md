@@ -32,6 +32,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-33 | [c3530c5470a8a886af1dd456e00b8d399586c024](https://github.com/GlitchedPhoenix38/money-heist/commit/c3530c5470a8a886af1dd456e00b8d399586c024) | Two unique constellation clues, playable Lantern lattice and reusable future mission panel. 23 regression suites, build and 12 archive cases passed. | Rendered puzzle and future authored mission acceptance pending; Stage 34 next. |
 
+| stage-34 | [0c78e8946d4da6f31bf19fb1349258da7130da35](https://github.com/GlitchedPhoenix38/money-heist/commit/0c78e8946d4da6f31bf19fb1349258da7130da35) | Optional Foundry Echo remix, three phase counts and optional resonance goals, isolated session summary. 24 regressions, build and 12 archive cases passed. | Rendered three-phase gameplay and balance pending; Stage 35 next. |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
