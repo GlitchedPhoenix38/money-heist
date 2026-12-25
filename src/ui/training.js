@@ -25,14 +25,15 @@ export function dashboard(s,physics){
  const hurt=$('#vignette'),point=new Vector3(),dir=new Vector3(),place=$('#place'),goal=$('#goal')
  function toggle(on){
    overlay.hidden=!on;health.value=1
-   mode.textContent=on?'FOUNDRY   /   '+s.level.name:'EXPLORATION'
+   mode.textContent=on?'FOUNDRY   /   '+(s.remix?'REMIX · ':'')+s.level.name:'EXPLORATION'
    $('#prompt').hidden=$('#crewHint').hidden=true
  }
  const xs=new Float32Array(8),ys=new Float32Array(8)
  function update(camera){
    let used=0
    health.value=s.hp/s.max
-   label(goal,(s.survivalWave?'Wave '+s.survivalWave+'/3   /   ':'Clear the drones   /   ')+s.remaining+' left')
+   const remix=s.remix?.view()
+   label(goal,(s.survivalWave?'Wave '+s.survivalWave+'/3   /   ':'Clear the drones   /   ')+s.remaining+' left'+(remix?' · '+remix.label+(remix.goal?' ✓':' (optional)'):''))
    label(place,clock(s.time)+'    •    '+String(s.score).padStart(5,'0')+' PTS')
    const k=s.kit,n=s.ammo[s.slot]
    panel.style.setProperty('--tone','#'+k.color.toString(16).padStart(6,'0'))

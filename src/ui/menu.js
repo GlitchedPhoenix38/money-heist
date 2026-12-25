@@ -158,18 +158,20 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      briefing(nav,cfg,apply,records)
      button('Start training',()=>{change('Train');show('Game')},true)
      button('Survival · 3 waves',()=>{change('Survival');show('Game')})
+     button('Echo remix · 3 phases',()=>{change('Remix');show('Game')})
    }
    if(page===sim.ending&&!mission.active){
      nav.innerHTML='<small>FOUNDRY &nbsp; / &nbsp; '+sim.level.name+(sim.survivalWave?' · Wave '+sim.survivalWave+'/3':'')+'</small><p>'+sim.score+' PTS &nbsp; / &nbsp; '+clock(sim.time)+' &nbsp; / &nbsp; '+sim.remaining+' drones left</p>'
-     const record=records.result
-     if(record&&page==='Training complete'){
+     const remix=sim.remix?.view(),record=records.result
+     if(remix){const summary=document.createElement('p');summary.textContent='Echo remix · '+remix.completed+'/3 phases cleared · '+remix.goals+'/3 optional resonance goals · no standard record changes';nav.append(summary)}
+     if(!remix&&record&&page==='Training complete'){
        const personal=document.createElement('section');personal.className='foundryRecords';personal.setAttribute('aria-label','Personal records')
        for(const [title,value] of [[record.newScore?'New best score':'Best score',record.bestScore.toLocaleString('en-US')+' pts'],[record.newTime?'New fastest time':'Fastest time',recordTime(record.fastest)]]){
          const row=document.createElement('p'),label=document.createElement('span'),best=document.createElement('b');label.textContent=title;best.textContent=value;row.append(label,best);personal.append(row)
        }
        nav.append(personal)
      }
-     button('Restart',()=>{change(sim.survivalWave?'Survival':'Train');show('Game')},true)
+     button('Restart',()=>{change(sim.remix?'Remix':sim.survivalWave?'Survival':'Train');show('Game')},true)
      button('Main menu',()=>show('Home'))
      return
    }

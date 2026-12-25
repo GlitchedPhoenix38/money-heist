@@ -124,3 +124,7 @@ One-time fictional seals are earned by distinct successful operations; valid pri
 ## Stage 33 — Archive lattice
 
 An original fictional Art Deco-inspired constellation mosaic with two unique authored 3×3 clue sets. Each row and column contains Sun, Moon and Star once; fixed clues, optional Sable hints, explicit check and reset make it understandable and accessible by keyboard and touch. Play at the Lantern; future authored operations can opt into the reusable `lattice` challenge. No real-world lock, security procedure, points or new save fields. Existing Prism, rings and Sunrise Study are unchanged.
+
+## Stage 34 — Echo remix
+
+An optional original Foundry playlist varies three phase counts within the established simulation bounds and asks for distinct optional resonance events (existing color change, charge restore, both). Health/score/time carry as in survival. It has a separate session summary and never changes standard records, damage, targeting, enemy behavior, campaigns or reward ledger. Missed optional goals do not block success. Rendered balance and complete public gameplay remain open.

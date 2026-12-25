@@ -13,6 +13,7 @@ import {facility} from './training/facility.js'
 import {center} from './training/config.js'
 import {combat} from './training/combat.js'
 import {foundryRecords} from './training/records.js'
+import {foundryRemix} from './training/remix.js'
 import {effects} from './training/effects.js'
 import {gear,drones} from './training/models.js'
 import {dashboard} from './ui/training.js'
@@ -72,18 +73,24 @@ async function init(){
  await progress(88,'Calibrating the Foundry')
  const battle=new Group()
  v.scene.add(battle);battle.visible=false
- const kit=await gear(actor.root,cfg),fx=effects(battle,cfg)
- const sim=combat(phys,foundry.blocks,(type,a,b,visual)=>{fx.event(type,a,b,sim,visual);audio.event(type,sim)})
+ const kit=await gear(actor.root,cfg),fx=effects(battle,cfg),remixRun=foundryRemix()
+ let remix=false
+ const sim=combat(phys,foundry.blocks,(type,a,b,visual)=>{fx.event(type,a,b,sim,visual);audio.event(type,sim);if(remix)remixRun.note(type)})
  const drawBots=drones(battle,sim,b.m,cfg),board=dashboard(sim,phys)
  let survival=false,wave=1
  const records=foundryRecords()
- function beginTraining(){records.begin(survival?'survival':'training',cfg.difficulty,cfg.count)}
+ function beginTraining(){
+   if(remix){records.cancel();remixRun.begin(cfg.difficulty,cfg.count)}
+   else{remixRun.reset();records.begin(survival?'survival':'training',cfg.difficulty,cfg.count)}
+ }
  function train(on){
    crewControl.reset()
    sim.survivalWave=survival&&on?wave:0
    fx.reset();battle.visible=on
-   if(on){sim.start(cfg);fx.spawn(sim.bots)}
-   else sim.stop()
+   if(on){
+     if(remix)remixRun.startWave(wave)
+     sim.start(remix?{...cfg,count:remixRun.count}:cfg);sim.remix=remix?remixRun:null;fx.spawn(sim.bots)
+   }else{sim.stop();sim.remix=null}
    hero.reset(on?center:0);camera.reset(on);sim.pitch=camera.pitch;sim.sideSign=camera.side
    board.toggle(on);hall.visible=on;kit.update(sim)
    v.renderer.shadowMap.needsUpdate=true;acc=0
@@ -102,12 +109,12 @@ async function init(){
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection'){crewControl.reset();cast.direct(true)}
   if(page==='Training')v.prepareHall(hall)
-  if(page==='Train'||page==='Survival'){
-    survival=page==='Survival';wave=1;beginTraining();train(true);return
+  if(page==='Train'||page==='Survival'||page==='Remix'){
+    remix=page==='Remix';survival=page!=='Train';wave=1;beginTraining();train(true);return
   }
   if(page==='Home'||page==='Reset'){
     switchNotice=0;wave=1
-    if(page==='Home'){hub.reset();survival=false;records.cancel();operation.reset()}
+    if(page==='Home'){hub.reset();survival=false;remix=false;remixRun.reset();records.cancel();operation.reset()}
     else if(sim.active)beginTraining()
     train(page==='Reset'&&sim.active)
     if(!sim.active){explore.reset();cast.reset();chat.reset()}
@@ -248,10 +255,11 @@ async function init(){
      fx.update(dt,sim);drawBots(dt,hero);board.update(v.camera)
      if(!missionOn&&sim.ending&&sim.fade>1.1){
        if(survival&&sim.hp>0&&wave<3){
+         if(remix)remixRun.finish(sim,wave)
          const {hp,score,time}=sim
          wave++;keys.clear();train(true)
          Object.assign(sim,{hp,score,time})
-       }else{records.finish(sim,wave);ui.show(sim.ending)}
+       }else{if(remix)remixRun.finish(sim,wave);else records.finish(sim,wave);ui.show(sim.ending)}
      }
      if(!missionOn&&survival)sim.survivalWave=wave
    }else{
