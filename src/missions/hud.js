@@ -68,7 +68,7 @@ export function missionHUD(cfg,cast,audio,getRun){
    label(place,def.tension[data.phase]+'    /    '+formatted+' PTS')
    health.value=sim.active?sim.hp/sim.max:data.hp/def.levels[data.level].tolerance
    reserve.hidden=sim.active
-   label(reserve,'WREN    /    '+(Object.keys(def.runtime.encounters??{}).length?['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]:'No combat')+(cfg.guides?'    [H] Crew'+(linkAvailable?'    [T] Link':''):''))
+   label(reserve,(objectiveOverride?.crewName??'WREN')+'    /    '+(Object.keys(def.runtime.encounters??{}).length?['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]:'No combat')+(cfg.guides?'    [H] Crew'+(linkAvailable?'    [T] Link':''):''))
    optional.hidden=!opt
    if(opt){const lines=[];if(opt!==timed)lines.push('☆  '+opt.text);if(timed)lines.push(data.remaining===0?'Bonus expired   /   No time limit':'☆  '+timed.text+'    '+clock(Math.ceil(data.remaining)));label(optional,lines.join('   ·   '))}
    prompt.hidden=!near

@@ -10,6 +10,7 @@ import {follow} from '../src/camera/follow.js'
 import {glassEmpireDefinition} from '../src/missions/definitions.js'
 import {missionCrewPlan} from '../src/missions/crew-scope.js'
 import {crewSwitch} from '../src/player/crew-switch.js'
+import {observatoryLink} from '../src/interactions/observatory-link.js'
 import {createCrowd} from '../src/cast/crowd.js'
 import {roster} from '../src/cast/roster.js'
 const noOp=()=>{},audio={step:noOp,click:noOp,door:noOp}
@@ -67,6 +68,13 @@ try{
    assert(control.toggle(true,scope),'safe upper-floor crew handoff')
    assert.equal(control.id,'lumen');assert(Math.abs(hero.p.y-2.912)<.05);assert(control.toggle(true,scope),'safe return to Wren')
    assert.equal(hero.actor,wren);assert.equal(control.id,'wren')
+   const cooperative=missionCrewPlan(glassEmpireDefinition,glassEmpireDefinition.objectives.filter(o=>!o.optional)).forObjective('constellation')
+   const link=observatoryLink('sky')
+   place(52.6,2.88,-14.8);assert(cooperative.contains(hero.p));assert(link.activate(control.id,hero.p,hero.ground))
+   walk('KeyW',0,()=>hero.p.z<-19.95)
+   assert.equal(control.target(true,cooperative)?.d.id,'lumen');assert(control.toggle(true,cooperative))
+   assert(link.activate(control.id,hero.p,hero.ground));assert(link.state().done);control.reset()
+   assert.equal(hero.actor,wren);assert.equal(control.id,'wren');assert(cooperative.contains(hero.p))
  }finally{cast.dispose()}
  const exploration=tour([],audio),hud={place:{},goal:{},prompt:{}}
  for(const landmark of glassEmpireLandmarks){

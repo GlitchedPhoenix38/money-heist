@@ -7,9 +7,9 @@ export function glassEmpireOperation(){
   [5,[37,17,-7],[32,19,-2],[51.5,6,-18],'vale','Each district has its own color. Together, they make a city.']]
  return {
   id:'glass-empire',after:'masquerade',title:'Operation: Glass Empire',
-  description:'Climb Meridian’s original civic observatory with Lumen and Sable. Restore the upper gallery’s impossible constellation and return a shared memory to the court.',
+  description:'Climb Meridian’s original civic observatory with Lumen and Sable. Link the upper gallery’s two optical stations and return a shared memory to the court.',
   menu:{number:'06',name:'GLASS EMPIRE',location:'Lantern / Glass Empire Court / Upper Gallery',plan:[
-   'Meet Vale and visit the observatory court','Climb to the upper gallery, consult Lumen and choose a memory','Solve the constellation and descend to restore the court']},
+   'Meet Vale and visit the observatory court','Climb to the upper gallery, consult Lumen and choose a memory','Link Wren’s viewpoint to Lumen’s orrery and descend to restore the court']},
   phaseIds:['briefing','court','ascent','constellation','descent','return'],
   phases:['Briefing','Court','Ascent','Constellation','Descent','Return'],
   tension:['Calm','Wonder','Reflection','Wonder','Reflection','Finale'],
@@ -28,14 +28,14 @@ export function glassEmpireOperation(){
    {id:'star-clue',optional:true,type:'collect',requires:['memory-choice'],until:'panorama',when:{choice:'memory-choice',value:'sky'},text:'Preserve the star illustration',at:[52.6,2.88,-21.1],model:'Notes',value:700},
    {id:'panorama',phase:3,type:'reach',text:'Inspect the city panorama',at:panorama,line:['sable','Each district contributes a color. Return those colors to the constellation.']},
    {id:'city-clue',optional:true,type:'collect',requires:['panorama'],until:'constellation',when:{choice:'memory-choice',value:'city'},text:'Preserve the painted panorama',at:[52.6,2.88,-14.2],model:'Letter',value:700},
-   {id:'constellation',phase:3,type:'puzzle',text:'Restore the upper constellation',at:[52.35,2.88,-20.0],model:'Prism',line:['lumen','The constellation is restored. Carry its memory back down to the court.']},
+   {id:'constellation',phase:3,type:'interact',text:'Link the two observatory stations',prompt:'Begin the optical link',at:[52.35,2.88,-20.0],line:['lumen','The viewpoint and orrery agree. Carry the linked memory down to the court.']},
    {id:'descend',phase:4,type:'reach',text:'Return down the stairs to the court',at:base,line:['vale','The observatory remembers the city again.']},
    {id:'restore',phase:5,type:'interact',text:'Restore the observatory model',at:[41.4,0,-18.1],model:'Orbit',value:1700,line:['sable','The colors are back. We will share them with every visitor.']},
    {id:'debrief',phase:5,type:'finish',text:'Finish at the court entrance',at:[40.25,0,-18],model:'Sun',value:500}
   ],
-  crewSwitches:[{objective:'consult',members:['lumen'],bounds:[51.8,53.4,-22.3,-18.5,2.88]}],
+  crewSwitches:[{objective:'consult',members:['lumen'],bounds:[51.8,53.4,-22.3,-18.5,2.88]},{objective:'constellation',members:['lumen'],bounds:[51.7,53.55,-23.1,-13.1,2.88]}],
   runtime:{spawn:[12.9,.032,12.85],lead:'vale',doorAfter:'brief',
-   cast:[['sable',41.4,0,-16.9,Math.PI],['lumen',53.0,2.88,-21.6,-Math.PI/2]],puzzles:{constellation:'lattice'},
+   cast:[['sable',41.4,0,-16.9,Math.PI],['lumen',53.0,2.88,-21.6,-Math.PI/2]],puzzles:{},observatoryLink:'constellation',
    encounters:{},phaseEntryFilms:{},actionPhase:-1,finalPhase:5,finalObject:'debrief',beaconAt:base,skyline:[0,0,10],skylineShot:1,
    choiceFinale:{objective:'memory-choice',films:{sky:'finale-sky',city:'finale-city'}}},
   captions:{briefing:'The Lantern / A missing constellation',arrival:'Glass Empire / The civic observatory',finale:'Glass Empire / A city of colors','finale-sky':'Glass Empire / Star memory','finale-city':'Glass Empire / City memory'},
@@ -46,6 +46,6 @@ export function glassEmpireOperation(){
    'finale-sky':finale('lumen','The stars have their old names and their colors again.'),
    'finale-city':finale('sable','The city remembers every district and everyone who calls it home.')
   },
-  radio:{brief:['vale','Meet me at the Lantern.'],court:['sable','Find the open east observatory entrance.'],model:['sable','Meet me near the observatory model.'],upper:['lumen','Climb the public stairs to the upper gallery.'],consult:['lumen','Meet me by the upper orrery. You can try a temporary crew perspective here.'],'memory-choice':['lumen','Choose which memory will guide the new constellation.'],panorama:['sable','The panorama is at the far end of the upper deck.'],constellation:['lumen','Match Sun, Moon and Star, once per row and column.'],descend:['vale','Return through the same stairs to the courtyard.'],restore:['sable','Restore the observatory model.'],debrief:['vale','Return to the marked court entrance.']}
+  radio:{brief:['vale','Meet me at the Lantern.'],court:['sable','Find the open east observatory entrance.'],model:['sable','Meet me near the observatory model.'],upper:['lumen','Climb the public stairs to the upper gallery.'],consult:['lumen','Meet me by the upper orrery. You can try a temporary crew perspective here.'],'memory-choice':['lumen','Choose which memory will guide the new constellation.'],panorama:['sable','The panorama is at the far end of the upper deck.'],constellation:['lumen','Wren links the city viewpoint. Return to me and switch crew perspective to align the upper orrery.'],descend:['vale','Return through the same stairs to the courtyard.'],restore:['sable','Restore the observatory model.'],debrief:['vale','Return to the marked court entrance.']}
  }
 }

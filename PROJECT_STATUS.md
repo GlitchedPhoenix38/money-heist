@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 58 Chapter 6 role-specific observatory link
+
+- Replaced upper-gallery lattice with two physical optical stations inside the existing elevated observatory. Wren activates the city viewpoint, walks to Lumen, uses the actual crew switch, and Lumen activates the complementary orrery lens. Both roles, grounded presence and correct elevated position are checked; wrong role/location/floor cannot complete. A visible world-space linked beam, color, HUD guidance and correct crew label distinguish the task. Leaving the deck resets only unfinished transient work; optional city clue still available to Wren. On completion Wren is restored before saving at the same existing objective boundary. Original vertical stairs, later descent, initial story choice and finale remain.
+- PASS 55 deterministic suites, two link variants, role/floor rejection, four legacy saves, actual Rapier upper deck traversal and safe transfer; seeded actual game software-browser test verified public movement, Wren station, switch to Lumen, Lumen-specific station, and valid Wren checkpoint. Final HUD hint/label refinement passed existing HUD regression. Final Vite build and package verification; candidate 4,196,005 bytes, SHA256 `8a19d60372ea16b7a23eb787d78d88318f4109a1bf94a58226420500451ff197`. Full rendered PC/phone campaign acceptance still open.
+- NEXT Stage 59: guide two original lost memory entities together through the annex with dynamic following and reunion, trim repeated prism/rings; retain existing IDs/rewards and legacy saves. No manual deployment/publishing.
+
 ## 2026-12-25 — Stage 57 Chapter 5 original Rose Salon branching conversation
 
 - Replaced another shared constellation with a distinct fictional artists' council. Talk to the illustrator, letter author and curator in any order, hear conflicting wishes, make consent-respecting arrangements with multiple valid outcomes. The curator cannot finalize before both contributors agree; changing an agreed term invalidates the curator's previous confirmation. Earlier record and clarification choice change dialogue context/order, optional donated record adds context. No combat or pressure tactics; refusal and cancellation remain recoverable.

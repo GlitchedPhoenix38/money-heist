@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 57 Rose Salon social dialogue
+## CURRENT RESUME POINT — Stage 58 upper observatory cooperative link
+
+Chapter 6 now uses the real elevated deck, Wren-specific viewpoint and Lumen-specific lens; actual public player movement and real crew switch were tested, Wren restored before original checkpoint. Optional clues and earlier choice preserved. NEXT Stage 59 dynamic dual-memory rescue per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). Full rendered device testing pending; no manual deploy.
+
+## Historical resume point — Stage 57 Rose Salon social dialogue
 
 Chapter 5's repeated constellation is now an original, branching, consent-respecting artists' council. Actual seeded game and real desktop/landscape/portrait panel fixtures passed; earlier story choices, legacy save IDs and later finale retained. NEXT Stage 58 upper observatory complementary crew roles and environmental interaction per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual deployment.
 

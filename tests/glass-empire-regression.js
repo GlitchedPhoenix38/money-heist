@@ -28,7 +28,7 @@ for(let difficulty=0;difficulty<def.levels.length;difficulty++)for(const choice 
  let optionals=0,upper=0
  while(run.current()){
    const o=run.current(),scope=run.crewScope
-   if(o.id==='consult'){
+   if(o.id==='consult'||o.id==='constellation'){
      assert(scope?.allows('lumen')&&!scope.allows('sable'))
      assert(scope.contains({x:52.5,y:2.912,z:-20.2}));assert(!scope.contains({x:52.5,y:0,z:-20.2}))
    }else assert(!scope)

@@ -20,6 +20,8 @@ import {clockField} from '../rendering/clock-field.js'
 import {memoryRide} from '../interactions/memory-ride.js'
 import {rideMemory} from '../rendering/ride-memory.js'
 import {ridePanel} from '../ui/memory-ride.js'
+import {observatoryLink} from '../interactions/observatory-link.js'
+import {observatoryView} from '../rendering/observatory-link.js'
 import './mission.css'
 
 export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show}){
@@ -30,7 +32,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  const props=await collection(v.scene,run.def,cfg)
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
- let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null,ride=null,rideView=null,rideUI=null,rideStatus=null,rideArrival=false
+ let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null,ride=null,rideView=null,rideUI=null,rideStatus=null,rideArrival=false,observatoryTask=null,observatoryScene=null
  const puzzle=challenge(audio,solved=>{
    if(solved)complete(run.current())
    keys.clear();lock()
@@ -66,8 +68,9 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    rideUI.update(rideStatus)
    if(rideStatus.done){const obj=run.current();closeRide();camera.update(.25,hero,null,cfg);rideArrival=true;complete(obj);rideArrival=false;lock()}
  }
+ function clearObservatory(){observatoryTask=null;observatoryScene?.hide()}
  function reset(){
-   closeRide();rideArrival=false;resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
+   clearObservatory();closeRide();rideArrival=false;resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
    active=false;continuous=false;linked=false;cinema='';near=focus=viewpoint=null
@@ -210,6 +213,16 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return e.code!=='Escape'
    }
    if(puzzle.open){puzzle.key(e);return true}
+   if(observatoryTask&&e.code==='KeyE'){
+     if(near?.optional&&crewControl?.id==='wren'){complete(near);return true}
+     if(observatoryTask.activate(crewControl?.id??'wren',hero.p,hero.ground)){
+       const s=observatoryTask.state()
+       if(s.done){clearObservatory();crewControl?.reset();complete(run.current())}
+       else hud.notify('Viewpoint linked. Approach Lumen and switch crew.')
+       return true
+     }
+     hud.notify('Use the indicated station as the correct crew member.');return true
+   }
    if(crewControl&&crewControl.id!=='wren')return ['KeyE','KeyV','KeyH','KeyT'].includes(e.code)
    const escort=run.def.runtime.escort
    if(escort&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&run.current()?.id===escort.objective){
@@ -231,6 +244,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return true
    }
    if(e.code==='KeyE'&&near){
+     if(run.def.runtime.observatoryLink===near.id){hud.notify('Step onto the upper deck to link the stations.');return true}
      if(run.transit?.boarding===near.id){startRide(near);return true}
      if(near.type==='choice'){
        const obj=near;keys.clear()
@@ -265,6 +279,19 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      film.frame(dt)
    }else{
      film.release(dt)
+     const linkedObjective=run.current()
+     if(linkedObjective?.id===run.def.runtime.observatoryLink&&run.crewScope?.contains(hero.p)){
+       if(!observatoryTask){observatoryTask=observatoryLink(run.choices['memory-choice']);observatoryScene??=observatoryView(v.scene)}
+       const s=observatoryTask.state(),role=crewControl?.id??'wren'
+       observatoryScene.update(s)
+       data.elapsed+=dt;near=null
+       if(observatoryTask.nearby(hero.p,hero.ground)&&role===s.role)near={...linkedObjective,at:s.at,prompt:'Link '+s.name}
+       if(role==='wren')for(const a of run.def.objectives){if(a.optional&&a.at&&run.available(a)&&target.fromArray(a.at).distanceTo(hero.p)<1.95&&hero.ground)near=a}
+       const prompt=role===s.role?'Activate '+s.name:s.role==='lumen'?'Approach Lumen and switch crew (X).':'Return to Wren (X).'
+       hud.update(dt,cam,hero.p,sim,near,false,{...linkedObjective,crewName:role.toUpperCase(),at:s.at,text:'Optical link '+(s.index+1)+' / '+s.count+' · '+prompt})
+       props.update(dt,time,run,false);time+=dt;return
+     }
+     if(observatoryTask){clearObservatory();crewControl?.reset();hud.notify('Return to the upper gallery to restart the link.')}
      if(crewControl&&crewControl.id!=='wren'){
        const scope=run.crewScope
        if(!scope?.contains(hero.p)||sim.active||puzzle.open){crewControl.reset();hud.notify('Returned to Wren')}
@@ -324,7 +351,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false)}},
-   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
+   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!ride&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!ride&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open||!!ride},
