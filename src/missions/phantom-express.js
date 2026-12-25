@@ -11,7 +11,7 @@ export function phantomExpress(gallery){
   id:'phantom-express',after:'silent-vault',title:'Operation: Phantom Express',
   description:'Follow an impossible memory carriage from Meridian Square to Dawnwater Walk, collect the garden’s memories and return its lost colors to the dream archive.',
   menu:{number:'04',name:'PHANTOM EXPRESS',location:'Meridian / Dawnwater Walk / Dream Archive',plan:[
-   'Choose a memory and board the phantom carriage','Follow the garden’s river mosaic and glassleaf sculpture','Restore the river colors in the archive and settle its imaginary echoes']},
+   'Choose a memory and stabilize three images during the moving carriage ride','Follow the garden’s river mosaic and glassleaf sculpture','Restore the river colors in the archive and settle its imaginary echoes']},
   phaseIds:['briefing','boarding','memory-ride','archive','echo-swarm','return'],
   phases:['Briefing','Boarding','Dawnwater','Archive','Echo swarm','Return'],
   tension:['Calm','Wonder','Reflection','Reflection','Echoes','Finale'],
@@ -23,19 +23,19 @@ export function phantomExpress(gallery){
     choicePrompt:'The carriage can carry a memory of the river mosaic or a memory of the garden sculpture. Which one should return with us?',
     choiceLabels:{river:'Remember the river',garden:'Remember the garden'},
     choiceLines:{river:['sable','Look for a blue tile when we reach Dawnwater.'],garden:['rook','Look for a little bronze leaf near the pavilion.']}},
-   {id:'board-memory',phase:1,type:'interact',text:'Board the phantom memory carriage',prompt:'Follow the memory',at:[22,0,-8.55],radius:1.45,model:'Letter',line:['vale','Close your eyes. The city is a memory and the carriage is a dream.']},
+   {id:'board-memory',phase:1,type:'interact',text:'Ride the phantom memory carriage',prompt:'Begin the memory ride',at:[22,0,-8.55],radius:1.45,model:'Letter',line:['vale','The images held together. Dawnwater is waiting.']},
    {id:'mosaic',phase:2,type:'reach',text:'Find the Dawnwater river mosaic',at:mosaic,line:['sable','Every tile recalls a different stretch of our river.']},
    {id:'river-tile',optional:true,type:'collect',requires:['mosaic'],until:'pavilion',when:{choice:'memory-choice',value:'river'},text:'Preserve the blue river tile',at:mosaic,model:'Notes',value:650,line:['sable','One little tile can hold an entire river.']},
    {id:'pavilion',phase:2,type:'reach',text:'Visit the Glassleaf Pavilion',at:pavilion,line:['rook','The bronze leaves still remember the summer.']},
    {id:'garden-leaf',optional:true,type:'collect',requires:['pavilion'],until:'colors',when:{choice:'memory-choice',value:'garden'},text:'Preserve a garden illustration',at:pavilion,model:'Letter',value:650,line:['rook','The garden has its memory back.']},
-   {id:'colors',phase:2,type:'puzzle',text:'Restore the pavilion constellation',at:[48.3,0,13.95],model:'Prism',line:['lumen','The colors are ready to return to the archive.']},
+   {id:'colors',phase:2,type:'interact',text:'Reunite the two colors at the pavilion',at:[48.3,0,13.95],model:'Orbit',line:['lumen','The colors are ready to return to the archive.']},
    {id:'atrium',phase:3,type:'reach',text:'Return to the Grand Atrium',at:[0,0,-3],line:['vale','The city will remember what we found.']},
    {id:'gallery',phase:3,type:'reach',text:'Descend to the dream archive',at:[0,-4.5,-27.5],line:['sable','The last color is waiting in the gallery.']},
    {id:'restore',phase:3,type:'interact',text:'Restore the archive’s river colors',at:[0,-4.5,-40.8],model:'Orbit',value:1900,line:['lumen','The colors are returning, with a few restless echoes.']},
    {id:'echo',phase:4,type:'encounter',text:'Quiet the imaginary river echoes',line:['rook','The colors are holding. Return the memory to the seal.']},
    {id:'return',phase:5,type:'finish',text:'Return the memory at the seal',at:[0,-4.5,-41.65],model:'Sun'}
   ],
-  runtime:{spawn:[12.9,.032,12.85],lead:'vale',doorAfter:'lantern-brief',puzzles:{colors:'lattice'},
+  runtime:{spawn:[12.9,.032,12.85],lead:'vale',doorAfter:'lantern-brief',puzzles:{},
    encounters:{echo:{stage:gallery,angle:Math.PI,afterAngle:0}},phaseEntryFilms:{'memory-ride':'transit','echo-swarm':'complication'},
    transit:{boarding:'board-memory',film:'transit',start:[18,0,5],end:[32,0,5],arrival:[39.5,.032,7.5],yaw:-Math.PI/2},
    actionPhase:4,finalPhase:5,finalObject:'return',beaconAt:[0,-4.5,-38],skyline:[0,0,10],skylineShot:1,
@@ -50,6 +50,6 @@ export function phantomExpress(gallery){
    'finale-river':finale('sable','We remember the river, tile by tile.'),
    'finale-garden':finale('rook','We remember the garden, leaf by leaf.')
   },
-  radio:{'lantern-brief':['vale','Meet me at the Lantern.'],'memory-choice':['rook','Choose a memory to carry.'],'board-memory':['sable','Look for the marked dream carriage memory at the East Tram Shelter.'],mosaic:['sable','The river mosaic is in Dawnwater Walk.'],pavilion:['rook','Follow the garden around the basin to the pavilion.'],colors:['lumen','Arrange Sun, Moon and Star once per row and column.'],atrium:['vale','Return to the public exhibition.'],gallery:['sable','The dream archive holds the missing colors.'],restore:['lumen','Restore the river colors.'],return:['rook','Return the memory at the seal.']}
+  radio:{'lantern-brief':['vale','Meet me at the Lantern.'],'memory-choice':['rook','Choose a memory to carry.'],'board-memory':['sable','Look for the marked dream carriage memory at the East Tram Shelter.'],mosaic:['sable','The river mosaic is in Dawnwater Walk.'],pavilion:['rook','Follow the garden around the basin to the pavilion.'],colors:['lumen','Bring the remembered colors together at the pavilion.'],atrium:['vale','Return to the public exhibition.'],gallery:['sable','The dream archive holds the missing colors.'],restore:['lumen','Restore the river colors.'],return:['rook','Return the memory at the seal.']}
  }
 }

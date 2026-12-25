@@ -11,7 +11,7 @@ const [dawn,echo,vault]=definitions,storage=new Map();globalThis.localStorage={g
 const key=(d,s='.checkpoint')=>'meridian.mission.v1.'+d.id+s
 const begin=(r,i)=>r.begin(i,{hp:r.def.levels[i].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
 const complete=(r,choice)=>{const o=r.current();return o.type==='choice'?r.choose(o.id,choice):r.emit(o.type,o.id)}
-assert.equal(def.after,vault.id);assert.equal(def.runtime.puzzles.colors,'lattice');assert.deepEqual(def.objectives.find(o=>o.id==='pavilion').at,dawnwaterLandmarks.find(x=>x.id==='glassleaf').point)
+assert.equal(def.after,vault.id);assert.equal(def.objectives.find(o=>o.id==='colors').type,'interact');assert.deepEqual(def.objectives.find(o=>o.id==='pavilion').at,dawnwaterLandmarks.find(x=>x.id==='glassleaf').point)
 const bytes=await readFile(new URL('../public/assets/models/dawn.glb',import.meta.url));const chunk=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());const names=new Set(chunk.nodes.map(n=>n.name))
 for(const o of def.objectives)if(o.model)assert(names.has(o.model),'real model '+o.model)
 const catalog=missionCatalog(definitions)

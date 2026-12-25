@@ -1,6 +1,6 @@
 import * as T from 'three'
-// A fictional memory carriage is a cinematic prop, not a vehicle simulator.
-// Its checked arrival is an ordinary on-foot checkpoint before the film;
+// A fictional memory carriage is a visual prop, not a vehicle simulator.
+// Its checked arrival is an ordinary on-foot checkpoint after the interactive ride;
 // no player rides a moving physics collider or interacts with real rail controls.
 export function transitPlan(def,route){
  const raw=def.runtime?.transit
@@ -35,6 +35,7 @@ export function memoryTram(scene){
  function stop(){root.visible=false;elapsed=0}
  function start(plan,reduced=false){a.fromArray(plan.start);b.fromArray(plan.end);duration=plan.duration;elapsed=0;still=!!reduced;root.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x);root.visible=true;root.position.copy(a).lerp(b,still?.5:0)}
  function tick(dt){if(!root.visible||!Number.isFinite(dt)||dt<=0)return;elapsed=Math.min(duration,elapsed+dt);const u=still?.5:elapsed/duration;root.position.copy(a).lerp(b,u*u*(3-2*u))}
+ function seek(progress,reduced=still){if(!root.visible||!Number.isFinite(progress))return;still=!!reduced;const u=still?.5:Math.max(0,Math.min(1,progress));root.position.copy(a).lerp(b,u*u*(3-2*u))}
  function dispose(){stop();root.removeFromParent();geometry.dispose();wheel.dispose();Object.values(materials).forEach(m=>m.dispose())}
- return {start,tick,stop,dispose,get active(){return root.visible},root,subject:{p:root.position,rig:{visible:true}}}
+ return {start,tick,seek,stop,dispose,get active(){return root.visible},root,subject:{p:root.position,rig:{visible:true}}}
 }

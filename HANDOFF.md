@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 55 Chapter 3 world-space time shift
+## CURRENT RESUME POINT — Stage 56 moving Phantom Express
+
+Interactive fantasy carriage replaces boarding's passive ride; authentic input, exact arrival checkpoint, exit/retry and no duplicate film tested. Pavilion lattice trimmed. Continuous Story Mode and old checkpoint history remain. NEXT Stage 57 Rose Salon social conversation/attribution, no static constellation. See [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual deployment.
+
+## Historical resume point — Stage 55 Chapter 3 world-space time shift
 
 Continuous Story Mode stays primary. Stage 54 introduces evidence casebook; Stage 55 introduces actual grounded, moving/stationary light fields inside House of Hours, and eliminates that chapter's repeated Echo encounter in favor of original noncombat reunion. Keep v1 objective IDs, checkpoint and history. NEXT Stage 56 interactive fictional memory carriage per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No deployment/publishing.
 

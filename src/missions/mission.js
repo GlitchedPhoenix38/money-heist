@@ -17,6 +17,9 @@ import {missionHUD} from './hud.js'
 import {challenge} from './challenge.js'
 import {clockShift,clockRoom} from '../interactions/clock-shift.js'
 import {clockField} from '../rendering/clock-field.js'
+import {memoryRide} from '../interactions/memory-ride.js'
+import {rideMemory} from '../rendering/ride-memory.js'
+import {ridePanel} from '../ui/memory-ride.js'
 import './mission.css'
 
 export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show}){
@@ -27,15 +30,44 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  const props=await collection(v.scene,run.def,cfg)
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
- let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null
+ let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null,ride=null,rideView=null,rideUI=null,rideStatus=null,rideArrival=false
  const puzzle=challenge(audio,solved=>{
    if(solved)complete(run.current())
    keys.clear();lock()
  })
  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
  function resetClock(){if(clockTask&&active)props.root.visible=true;clockTask=null;clockStatus=null;clockView?.hide()}
+ function closeRide(restoreCamera=false){
+   if(ride&&active){props.root.visible=true;hero.rig.visible=true}
+   ride=null;rideStatus=null;rideUI?.hide();rideView?.hide();tram?.stop();viewpoint=null
+   keys.clear()
+   if(restoreCamera&&active){camera.update(.25,hero,null,cfg);hud.notify('Returned to the carriage entrance.');lock()}
+ }
+ function startRide(obj){
+   const plan=run.transit
+   if(!phys.standingAt(new Vector3(...plan.arrival))){hud.notify('The memory arrival is not clear yet. Try again.');return}
+   ride=memoryRide(run.choices['memory-choice'],run.data.level);rideStatus=ride.state()
+   tram??=memoryTram(v.scene);rideView??=rideMemory(v.scene)
+   rideUI??=ridePanel(side=>ride?.focus(side),()=>closeRide(true))
+   tram.start(plan,motionPreference.matches);viewpoint=tram.subject
+   props.root.visible=false;hero.rig.visible=false;near=null;keys.clear()
+   if(document.pointerLockElement)document.exitPointerLock()
+   rideUI.show();rideUI.update(rideStatus)
+ }
+ function updateRide(dt){
+   run.data.elapsed+=dt
+   const plan=run.transit,still=motionPreference.matches
+   rideStatus=ride.tick(dt)
+   tram.seek(rideStatus.progress,still);rideView.update(tram,plan,rideStatus,still)
+   // A carriage-relative camera shows the memory windows and the moving city.
+   const p=tram.root.position,axis=new Vector3(...plan.end).sub(new Vector3(...plan.start)).normalize(),right=new Vector3(axis.z,0,-axis.x)
+   cam.position.copy(p).addScaledVector(axis,-6.8).addScaledVector(right,still?4.5:5.2);cam.position.y+=4.2
+   cam.lookAt(p.x,p.y+1.25,p.z);cam.fov=58;cam.updateProjectionMatrix()
+   rideUI.update(rideStatus)
+   if(rideStatus.done){const obj=run.current();closeRide();camera.update(.25,hero,null,cfg);rideArrival=true;complete(obj);rideArrival=false;lock()}
+ }
  function reset(){
-   resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
+   closeRide();rideArrival=false;resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
    active=false;continuous=false;linked=false;cinema='';near=focus=viewpoint=null
@@ -167,10 +199,12 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      if(to.objectiveType==='encounter')encounter()
      lock()
    }
-   if(entryFilm)movie(entryFilm,captions[entryFilm],ready)
+   if(entryFilm&&!(rideArrival&&entryFilm===run.transit?.film))movie(entryFilm,captions[entryFilm],ready)
+   else if(rideArrival)ready()
    else if(to.objectiveType==='encounter')ready()
  }
  function key(e){
+   if(ride)return rideUI.key(e)
    if(film.active){
      if(e.code==='Space'||e.code==='Enter'){e.preventDefault();film.skip();return true}
      return e.code!=='Escape'
@@ -197,6 +231,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return true
    }
    if(e.code==='KeyE'&&near){
+     if(run.transit?.boarding===near.id){startRide(near);return true}
      if(near.type==='choice'){
        const obj=near;keys.clear()
        puzzle.showChoice(obj,lifecycle.once(value=>{if(active&&run.current()===obj&&value!==null)complete(obj,value);keys.clear();lock()}))
@@ -222,6 +257,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function update(dt){
    const data=run.data
    hud.tick(dt)
+   if(ride){updateRide(dt);return}
    if(film.active){
      if(tram?.active)tram.tick(dt)
      viewpoint=tram?.active?tram.subject:cinema==='finale'&&film.index===run.def.runtime.skylineShot?square:null
@@ -284,14 +320,14 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  function renderMode(){
    document.body.classList.toggle('rolling',film.active)
-   document.body.classList.toggle('solving',puzzle.open)
+   document.body.classList.toggle('solving',puzzle.open||!!ride)
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false)}},
-   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
-   get coordinatorAvailable(){return !!outsideReport(run,active&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
-   get switchScope(){return active&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
-   get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},
+   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
+   get coordinatorAvailable(){return !!outsideReport(run,active&&!ride&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
+   get switchScope(){return active&&!ride&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
+   get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open||!!ride},
    get escorting(){const e=run.def.runtime.escort;return !!(active&&e&&run.data&&run.current()?.id===e.objective)},
    get phase(){return cinema==='briefing'?0:run.data?.phase??0},
    get subject(){return viewpoint||hero},
