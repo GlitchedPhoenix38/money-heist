@@ -57,7 +57,7 @@ try{
  // Both old side boundaries and new perimeter still block walking, and
  // attempting the hall facade away from its entrance does not pass through.
  place(-36.8,-6);push('KeyW',Math.PI/2);assert(hero.p.x>-38)
- place(36.8,-18);push('KeyS',Math.PI/2);assert(hero.p.x<38)
+ place(36.8,-28);push('KeyS',Math.PI/2);assert(hero.p.x<38)
  place(-40.4,-24.9);push('KeyW',0);assert(hero.p.z>aster.far)
  place(-40.4,-11);push('KeyS',0);assert(hero.p.z<aster.near)
  place(-43.35,-15.2);push('KeyW',Math.PI/2);assert(hero.p.x>aster.hall.east)

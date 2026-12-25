@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 38a Glass Empire upper civic gallery
+
+- Base `22d8179caa49e9aeb0f0e3c13a7307aa1d1ce258`. Added original east civic observatory court and glass tower silhouette with 24 shallow collision-backed steps, connected 2.88m elevated gallery and railings, original art, three floor-aware inspection landmarks and new public entrance. Old boundaries remain apart from explicit new gate; distant towers moved. No sixth mission yet, no simulated elevator.
+- PASS 31 regression suites incl. actual Rapier/player stair ascent and descent, elevated railing, camera clearance at four orientations, floor-aware inspections and save isolation; 115-module build and 12 package cases. Candidate SHA256 `3ba7a871877b93289ae71bd2bb1641a12b9670cf102285e43d68634bf4e86c39`. Expanded full-world browser fixture remains unrun, rendered/hardware acceptance pending. No manual deploy.
+- NEXT Stage 38b: author Glass Empire operation, use upper-floor role scope and checkpointed puzzle, unique route and choices; validate real floor and static cast positions. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 37b Masquerade fifth story operation
 
 - Base `f43a8e22e08c927fd4495cd68ff05f7b45497ef7`. Fifth original operation unlocked after Phantom Express, in new Rose Court/Salon. Nine required objectives, select public catalogue or personal letter, distinct optional clue, consent-based clarification choice with two recoverable responses, lattice and noncombat restoration/debrief. Authored validated static crew placements persisted in ordinary v1 snapshot; dossier and HUD show no combat, no encounter initiated. Choice variants share finishable route and distinct finale. Existing operation saves and training preserved.

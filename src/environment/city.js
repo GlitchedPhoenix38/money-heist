@@ -20,7 +20,7 @@ export function city(b){
    tower(i*11,z,w,h,13,i+11*a)
    // Move only the distant towers behind the two new districts. Keep all random draws.
    const sideX=a*(49+rand()*8)
-   tower(a===-1&&(i===-2||i===-1||i===0||i===1)?sideX-17:a===1&&(i===0||i===1)?sideX+17:sideX,i*12,16,h*.9,12,i+9*a)
+   tower(a===-1&&(i===-2||i===-1||i===0||i===1)?sideX-17:a===1&&(i===-2||i===-1||i===0||i===1)?sideX+17:sideX,i*12,16,h*.9,12,i+9*a)
    tower(16*i,a*73,14,h*1.64,17,i+7*a,false)
   }
  }

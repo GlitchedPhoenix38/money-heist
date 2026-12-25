@@ -31,10 +31,12 @@ try{
    const {asterCourt}=await import('/src/environment/aster.js')
    const {dawnwaterWalk}=await import('/src/environment/dawnwater.js')
    const {roseCourt}=await import('/src/environment/masquerade.js')
+   const {glassEmpireTower}=await import('/src/environment/glass-empire.js')
    const {player}=await import('/src/player/controller.js')
    const {tour}=await import('/src/interactions/tour.js')
    const {asterArea}=await import('/src/environment/aster-layout.js')
    const {dawnwaterArea}=await import('/src/environment/dawnwater-layout.js')
+   const {glassEmpireArea}=await import('/src/environment/glass-empire-layout.js')
    const phys=await physics(),scene=new Scene(),b=builder(scene,phys)
    const audio={step(){},door(){},click(){}}
    const log=[]
@@ -42,7 +44,7 @@ try{
      // Match the actual game static initialization order. No cast/controller
      // fixtures are added to the static world and no physics reset after spawn.
      vegetation(b.m);city(b)
-     const panels=bank(b);lantern(b);facility(b);meridian(b);asterCourt(b);dawnwaterWalk(b);roseCourt(b)
+     const panels=bank(b);lantern(b);facility(b);meridian(b);asterCourt(b);dawnwaterWalk(b);roseCourt(b);glassEmpireTower(b)
      b.finish()
      const hero=player(scene,{root:new Group(),animate(){}},phys,b.m)
      const exploration=tour(panels,audio),hud={place:{},goal:{},prompt:{}}
@@ -54,7 +56,7 @@ try{
        exploration.update(dt,hero.p,hud)
        ticks++
        walked+=hero.p.distanceTo(before)
-       if(hero.p.y<-.2||hero.p.y>.25)throw Error('unexpected floor at '+hero.p.toArray())
+       if(hero.p.y<-.2||hero.p.y>(glassEmpireArea(hero.p)?3.1:.25))throw Error('unexpected floor at '+hero.p.toArray())
      }
      function go(x,z,label){
        const target=[x,z]
@@ -114,6 +116,17 @@ try{
      inspect('Read tram ledger','Plate 07','East Tram Shelter')
      go(22,-5.4,'leave tram room')
      go(30,-5.4,'east avenue return')
+     go(30,-18,'Glass Empire approach')
+     go(41.4,-18,'observatory model')
+     inspect('Inspect the observatory model','GLASS EMPIRE','Glass Empire · Court')
+     go(52.6,-18,'climb observatory stairs')
+     if(hero.p.y<2.7)throw Error('upper gallery not reached')
+     go(52.6,-21.6,'upper orrery')
+     inspect('Inspect the upper orrery','GLASS EMPIRE','Glass Empire · Upper Gallery')
+     go(52.6,-14.15,'upper panorama')
+     inspect('Inspect the city panorama','GLASS EMPIRE','Glass Empire · Upper Gallery')
+     go(52.6,-18,'return to stairs')
+     go(30,-18,'descend observatory stairs')
      go(30,7.75,'dawnwater approach')
      go(41.15,7.75,'dawnwater gate')
      if(dawnwaterArea(hero.p)!=='Dawnwater Walk')throw Error('missing Dawnwater district')
@@ -136,5 +149,5 @@ try{
  assert(result.walked>180)
  assert(result.log.every(p=>p.ground))
  assert.deepEqual(errors,[])
- console.log('PASS world connectivity — original spawn, existing print/tram rooms, three new districts, seven new inspections and return',JSON.stringify(result))
+ console.log('PASS world connectivity — original spawn, existing print/tram rooms, four new districts, ten new inspections and return',JSON.stringify(result))
 }finally{try{await browser?.close()}finally{await server.close()}}

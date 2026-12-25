@@ -5,6 +5,7 @@ import {meridian} from './environment/meridian.js'
 import {asterCourt} from './environment/aster.js'
 import {dawnwaterWalk} from './environment/dawnwater.js'
 import {roseCourt} from './environment/masquerade.js'
+import {glassEmpireTower} from './environment/glass-empire.js'
 import './ui/social.css'
 import {Group,Vector3} from 'three'
 import {mission} from './missions/mission.js'
@@ -64,6 +65,7 @@ async function init(){
  asterCourt(b)
  dawnwaterWalk(b)
  roseCourt(b)
+ glassEmpireTower(b)
  const groups=b.finish(),hall=groups.hall
  v.setGroups(groups);v.scene.add(hall);hall.visible=false
  hall.traverse(o=>{if(o.isInstancedMesh)o.castShadow=o.material.name==='Barrier'})
