@@ -67,7 +67,7 @@ console.log('Mission framework: v1 save compatibility, unlocks, selection, indep
 // and both optional goals survive reloads independently at every boundary.
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
 storage.clear()
-assert.equal(definitions.length,6)
+assert.equal(definitions.length,7)
 const echo=echoDefinition
 assert.equal(echo.after,dawn.id)
 assert.deepEqual(echo.objectives.filter(o=>o.type==='puzzle').map(o=>echo.runtime.puzzles[o.id]),['prism','rings'])

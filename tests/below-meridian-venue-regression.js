@@ -6,6 +6,7 @@ import {belowMeridianAnnex} from '../src/environment/below-meridian.js'
 import {belowMeridian as d,belowMeridianArea,belowMeridianLandmarks,belowMeridianInspection,gallerySideWall} from '../src/environment/below-meridian-layout.js'
 import {tour} from '../src/interactions/tour.js'
 import {follow} from '../src/camera/follow.js'
+import {belowMeridianDefinition} from '../src/missions/definitions.js'
 const noOp=()=>{},audio={step:noOp,click:noOp,door:noOp}
 const storage=new Map([['meridian.mission.v1.crimson-dawn.best','5678']]),before=[...storage]
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
@@ -58,6 +59,8 @@ try{
  place(8.5,-4.5,-37.5);push('KeyW',-Math.PI/2);assert(hero.p.x<10)
  place(-8.5,-4.5,-32.5);push('KeyW',Math.PI/2);assert(hero.p.x>-10)
  place(21.0,-4.5,-32.5);push('KeyW',-Math.PI/2);assert(hero.p.x<23)
+ for(const [id,x,y,z] of belowMeridianDefinition.runtime.cast){assert(!phys.blocked(x,y,z),'clear cast placement '+id);place(x,y,z)}
+ for(const o of belowMeridianDefinition.objectives.filter(o=>o.at?.[0]>10&&o.at?.[1]<-4)){const [x,y,z]=o.at;assert(!phys.blocked(x,y,z),'clear objective '+o.id);place(x,y,z)}
  const exploration=tour([],audio),hud={place:{},goal:{},prompt:{}}
  for(const landmark of belowMeridianLandmarks){
    const [x,y,z]=landmark.point;place(x,y,z)

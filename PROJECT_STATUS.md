@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 39b Below Meridian seventh story operation
+
+- Base `d89eade5acfaf153ebcb859c766a71c9a83c9cd5`. Seventh original operation unlocked after Glass Empire; thirteen required objectives through the existing dream exhibition and new annex, two original fantasy puzzle types, traveler/artist choice, distinct optional clue, two fictional memory fragments restored in order, one-shot restoration film and return/debrief. Fully noncombat; no real security or transit simulation. Validated static underground cast and objective points.
+- PASS 34 regression suites incl. six difficulty/choice routes, exact landmark/model references, real Rapier underground route and clear objective/cast positions, ordered memory rescue, v1 checkpoint restore and one-shot film, unique reward and prior six isolated. 74 natural/148 skip director cases, 119-module build and 12 package cases. Candidate SHA256 `22c0368ef2a980ed84e3c96946e65b918153a751aacc51e3ff8959a994bd63b0`. Continuous rendered and hardware acceptance pending; no manual deploy.
+- NEXT Stage 40: Broken Allegiance, first implement a separate validated first-completion choice/relationship ledger with safe unknown legacy state, then author original crew conflict action and consequence route. GPT-6.2 High for persistence and story continuity.
+
 ## 2026-12-25 — Stage 39a Below Meridian dream-memory annex
 
 - Base `783f96114417553cc582f210e70c03c0479841a0`. Added original fantasy public gallery passage and forgotten archive adjoining existing underground dream exhibition: continuous matching floor and ceiling, bounded public opening, warm path inlays, original carriage relief and illuminated archive cases, three floor-aware inspections. Kept other gallery walls and combat stage geometry intact; no real transit or security simulation. No seventh operation yet.
