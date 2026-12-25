@@ -6,6 +6,7 @@ import {tideTerminal} from '../src/environment/black-tide.js'
 import {citySideBoundary} from '../src/environment/city-limits.js'
 import {blackTide as d,blackTideArea,blackTideLandmarks,blackTideInspection} from '../src/environment/black-tide-layout.js'
 import {tour} from '../src/interactions/tour.js'
+import {blackTideDefinition} from '../src/missions/definitions.js'
 const noOp=()=>{},audio={step:noOp,click:noOp,door:noOp}
 const storage=new Map([['meridian.mission.v1.crimson-dawn.best','5678']]),before=[...storage]
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
@@ -43,6 +44,8 @@ try{
  assert.equal(blackTideArea(hero.p),'')
  place(36.8,-6);push('KeyW',-Math.PI/2);assert(hero.p.x<38)
  place(36.8,2);push('KeyW',-Math.PI/2);assert(hero.p.x<38)
+ for(const [id,x,y,z] of blackTideDefinition.runtime.cast){assert(!phys.blocked(x,y,z),'clear cast placement '+id);place(x,z)}
+ for(const o of blackTideDefinition.objectives.filter(o=>o.at?.[0]>38)){const [x,y,z]=o.at;assert(!phys.blocked(x,y,z),'clear objective '+o.id);place(x,z)}
  const exploration=tour([],audio),hud={place:{},goal:{},prompt:{}}
  for(const landmark of blackTideLandmarks){
    const [x,y,z]=landmark.point

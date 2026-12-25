@@ -60,7 +60,7 @@ for(const def of definitions){
      assert.equal(storage.get(key(def)),before,'presentation does not modify save')
    }
  }
- assert.equal(optionals,def.runtime.choiceFinale?1:2)
+ assert.equal(optionals,run.stats().optional)
  assert.equal(enterFilms,Object.keys(def.runtime.phaseEntryFilms).length)
  assert.equal(exitPhases,def.phaseIds.length-1)
  assert.equal(events.at(-1).kind,'complete')

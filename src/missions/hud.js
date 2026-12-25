@@ -56,7 +56,8 @@ export function missionHUD(cfg,cast,audio,getRun){
  function update(dt,cam,p,sim,near,linkAvailable=false){
    const campaign=getRun(),def=campaign.def
    const data=campaign.data,obj=campaign.current(),stats=campaign.stats()
-   const opt=def.objectives.find(o=>o.optional&&campaign.available(o))
+   const availableOptional=def.objectives.filter(o=>o.optional&&campaign.available(o))
+   const opt=availableOptional.find(o=>o.at)??availableOptional[0],timed=availableOptional.find(o=>o.id===def.runtime.timer?.bonus)
    label(title,'0'+(data.phase+1)+'  /  '+def.phases[data.phase]+'    •    '+stats.count+' / '+stats.required)
    label(goal,obj.text+(sim.active?'   /   '+sim.remaining+' left':''))
    if(lastLoot!==stats.loot){lastLoot=stats.loot;formatted=lastLoot.toLocaleString('en-US')}
@@ -65,7 +66,7 @@ export function missionHUD(cfg,cast,audio,getRun){
    reserve.hidden=sim.active
    label(reserve,'WREN    /    '+(Object.keys(def.runtime.encounters??{}).length?['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]:'No combat')+(cfg.guides?'    [H] Crew'+(linkAvailable?'    [T] Link':''):''))
    optional.hidden=!opt
-   if(opt)label(optional,opt.id===def.runtime.timer?.bonus&&data.remaining===0?'Bonus expired   /   No time limit':'☆  '+opt.text+(opt.id===def.runtime.timer?.bonus?'    '+clock(Math.ceil(data.remaining)):''))
+   if(opt){const lines=[];if(opt!==timed)lines.push('☆  '+opt.text);if(timed)lines.push(data.remaining===0?'Bonus expired   /   No time limit':'☆  '+timed.text+'    '+clock(Math.ceil(data.remaining)));label(optional,lines.join('   ·   '))}
    prompt.hidden=!near
    if(near)label(prompt,'[ E ]    '+(near.prompt||near.text)+(near.value?'   +'+near.value+' PTS':''))
    if(cfg.guides&&(obj.at||opt?.at))cam.updateMatrixWorld()

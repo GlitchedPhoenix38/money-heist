@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 41b Black Tide ninth story operation
+
+- Base `9df9cef70e1c0bbc5df762175947407ea2ba03c8`. Ninth original operation unlocked after Broken Allegiance, ten required objectives at Tide Terminal, visitor-support choice, choice-specific clue and alternate finale, two fantasy puzzles and optional 45/36/28-second memory tide pressure. Missed timer never blocks story; timer helper only claims bonus at actual end with time. HUD presents simultaneous clue and countdown, preserves physical clue marker, no combat. No real environmental hazards or rescue instructions.
+- PASS 39 regression suites incl. 12 difficulty/choice/timer paths, actual Rapier venue and clear cast/objectives, missed bonus nonblocking, simultaneous countdown/clue HUD DOM fixture, v1 reload, unique reward and prior eight isolated; 96 natural/192 skip director cases, 127-module build and 12 package cases. Candidate SHA256 `fb44058b24d10ebae21f275f5931343e1c3a9b6be0b176ce9060883aa6b13060`. Rendered/physical acceptance pending; no manual deploy.
+- NEXT Stage 42: Architect, original research-art complex and multi-character logic. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 41a Tide Terminal waterfront venue
 
 - Base `9189889bcb8285247ad20b130157a9da8e09947a`. Added original east waterfront memory terminal, enclosed decorative basin with real collision perimeter, clear quay path, original beacon and sea mosaic, three floor-aware inspections and new public gate. Old district routes unchanged. No real tide, swimming or vehicle mechanics; ninth operation not authored yet.

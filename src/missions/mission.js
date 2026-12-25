@@ -6,6 +6,7 @@ import {finishAndReward} from './rewards.js'
 import {decisionLine,missionFilmFrames} from './choice-presentation.js'
 import {memoryTram} from './transit.js'
 import {operationHistory,consequenceLine} from './operation-history.js'
+import {claimTimedBonus} from './timing.js'
 import {kits} from '../training/config.js'
 import {collection} from './collection.js'
 import {director} from './director.js'
@@ -101,7 +102,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    if(!run.available(obj))return
    const transit=run.transit?.boarding===obj.id?run.transit:null
    if(transit&&!phys.standingAt(new Vector3(...transit.arrival))){hud.notify('The memory arrival is not clear yet. Try again.');return}
-   const bonus=timer&&obj.id===timer.end&&run.data.remaining>0&&run.emit('bonus',timer.bonus)
+   const bonus=claimTimedBonus(run,obj)
    if(!(obj.type==='choice'?run.choose(obj.id,value):run.emit(obj.type,obj.id)))return
    near=null
    props.take(obj.id)

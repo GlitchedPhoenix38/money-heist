@@ -2,6 +2,10 @@
 // This is a fixture, not a public-input, WebGL or hardware acceptance test.
 import assert from 'node:assert/strict'
 import {missionHUD} from '../src/missions/hud.js'
+import {campaign} from '../src/missions/campaign.js'
+import {blackTideDefinition} from '../src/missions/definitions.js'
+import {kits} from '../src/training/config.js'
+import {PerspectiveCamera,Vector3} from 'three'
 
 const nodes=new Map()
 const element=()=>({hidden:false,textContent:'',style:{},children:[],insertAdjacentHTML(){},querySelector(){return null}})
@@ -86,3 +90,17 @@ assert(hud.sayRemote(remote));hud.toggle(false);assert(!hud.speaking);assert(!ra
 hud.say('rook','Original radio');assert(!radio.firstChild.hidden);assert(radio.hidden);hud.toggle(false)
 
 console.log('Crew radio HUD: cooldown, missing actor, entrance cue, mute subtitles, run/reset isolation PASS (DOM fixture only)')
+
+// Simultaneous physical clue and optional timed bonus: preserve both text
+// signals and use the physical clue for the second world marker.
+globalThis.localStorage={getItem:()=>null,setItem(){}}
+run=campaign(blackTideDefinition);run.begin(0,{hp:145,slot:0,ammo:kits.map(k=>k.capacity)})
+while(run.current().id!=='rings'){const o=run.current();assert(o.type==='choice'?run.choose(o.id,'welcome'):run.emit(o.type,o.id))}
+run.data.remaining=20;cfg.guides=true
+const cam=new PerspectiveCamera(60,16/9),position=new Vector3(49,0,-1.2);cam.position.set(48,2,1);cam.lookAt(position)
+hud.update(.1,cam,position,{active:false},null)
+assert.match(nodes.get('#bonus').textContent,/waterfront welcome art/);assert.match(nodes.get('#bonus').textContent,/Settle the tide/)
+assert(!nodes.get('#markers').children[1].hidden)
+run.data.remaining=0;hud.update(.1,cam,position,{active:false},null)
+assert.match(nodes.get('#bonus').textContent,/waterfront welcome art/);assert.match(nodes.get('#bonus').textContent,/Bonus expired/)
+console.log('HUD simultaneous optional countdown and world clue passed')
