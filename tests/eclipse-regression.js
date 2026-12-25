@@ -28,7 +28,7 @@ for(let difficulty=0;difficulty<def.levels.length;difficulty++)for(const promise
  let run=campaign(def);begin(run,difficulty);assert(!run.choose('choice',promise))
  let optionals=0
  while(run.current()){
-   const o=run.current();if(o.type==='encounter'){assert(run.save([-30,-4.468,-37.5],[]));const checkpoint=store.get(key(def));run.data.hp=0;assert(!run.save([-30,-4.468,-37.5],[]));assert.equal(store.get(key(def)),checkpoint);run.restore();assert.equal(run.current().id,'echo')}if(o.type==='choice')assert(!run.choose(o.id,'bad'))
+   const o=run.current();if(o.id==='echo'){assert(run.save([-30,-4.468,-37.5],[]));const checkpoint=store.get(key(def));run.data.hp=0;assert(!run.save([-30,-4.468,-37.5],[]));assert.equal(store.get(key(def)),checkpoint);run.restore();assert.equal(run.current().id,'echo')}if(o.type==='choice')assert(!run.choose(o.id,'bad'))
    assert(complete(run,promise))
    for(const c of def.objectives.filter(x=>x.optional&&run.available(x))){assert.equal(c.when.value,promise);assert(run.emit(c.type,c.id));optionals++}
    if(run.current()){
@@ -43,4 +43,4 @@ for(let difficulty=0;difficulty<def.levels.length;difficulty++)for(const promise
  assert.deepEqual([...store].filter(([k])=>prior.some(d=>k.includes(d.id))),legacy)
 }
 assert.equal(ledger.tokens,33)
-console.log('Eclipse: eleventh operation, six difficulty/choice routes, previous known/unknown consequences, failed encounter retry, alternate ending and prior saves passed')
+console.log('Eclipse: eleventh operation, six difficulty/choice routes, previous known/unknown consequences, restoration retry, alternate ending and prior saves passed')

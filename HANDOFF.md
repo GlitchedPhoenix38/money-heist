@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 62 cooperative research-art assembly
+## CURRENT RESUME POINT — Stage 63 changing eclipse ribbons
+
+Actual world-space alternative light/shadow routes and last-corner retry replace paired grid and repeated Echo encounter. Real Rapier/player paths, actual seeded browser input and legacy saves passed. NEXT Stage 64 compact causal finale, then 65 integration/pacing per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). Use browser animation-frame input release method in tests/eclipse-path-browser.js to avoid software polling overshoot in earlier full repeats. No manual release/deployment.
+
+## Historical resume point — Stage 62 cooperative research-art assembly
 
 Actual role-specific carrying and shared installation replaces paired and lattice grids; preserve original v1 saves. 59 deterministic suites including real role carrying, installation and Wren join pass; final build/package pass. First browser run reset role on traversal; movement-zone tolerance fix preserves grounded activation, rerun saw actual Lumen switch/pickup; full browser result pending. Recheck tests/research-assembly-browser.js in Stage 65. NEXT Stage 63 light/shadow chamber, then 64–65 per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual release/deployment.
 

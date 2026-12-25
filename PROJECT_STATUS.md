@@ -1,5 +1,12 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 63 Chapter 11 changing light/shadow ribbons
+
+- Removed repeated paired symbol grid and Echo arena. Two actual illuminated ribbons with alternate paths through the authored chamber: press E at the ribbon start to reveal an alternate light/shadow route, walk both complete turns, and reunite the last memory without combat. Prior promise sets initial ribbon. No deadline or unsafe floor; leaving the lit path asks the player to return to the last reached corner, not repeat the whole route. Grounded waypoint checks prevent shortcut completion. Reduced-motion view is static, color and written guidance identify each ribbon.
+- Stable v1 IDs, original phase indices, optional rewards, prior memory choice and finale remain. Eight legacy checkpoint boundaries validated; old Echo checkpoint now resumes a nearby narrative reunion.
+- PASS 60 deterministic suites, six complete real Rapier/player paths, wrong route recovery, two ribbon geometries and visual resource disposal. Actual seeded browser public E changed the ribbon; browser keyboard events moved through four actual segments, exact checkpoint verified. Final Vite build and 14 archive cases pass; candidate 4,201,497 bytes SHA256 `0c7ebe48a587af26c573517fa972ae24b67c52492fe44fc41246f0e786e91e92`. Software render suppression after real asset load; rendered hardware/device playthrough acceptance remains open.
+- NEXT Stage 64 compact causal final chapter, then Stage 65 story polish and integration.
+
 ## 2026-12-25 — Stage 62 Chapter 10 cooperative research-art assembly
 
 - Replaced the paired-symbol and lattice grids with an original physical installation. Switch to Lumen to carry the optical prism, walk it to the display, then switch to Sable and carry the story frame. Wren joins the assembled artwork; both crew are restored before their original checkpoint. Carrying is visible in the world and requires grounded proximity and the correct role. Switching away before installation returns the uninstalled piece; no failure or deadline. Restored artwork remains visible through later dedication. Original memory choice, reward and stable IDs retained.
