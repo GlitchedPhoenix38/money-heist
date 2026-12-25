@@ -16,7 +16,9 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-26.3a | [650d88dbaf889f7efac8902d03b9dd8aa343d61e](https://github.com/GlitchedPhoenix38/money-heist/commit/650d88dbaf889f7efac8902d03b9dd8aa343d61e) | Four distinct read-only field assignment insights; 15 regression suites, build and 12 package cases passed. | Authored mission switch scope and rendered acceptance pending. |
 
-Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 is in progress; 26.1, 26.2 and 26.3a are partial implementation checkpoints. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
+| stage-26 / stage-26.3b | [5ed2dd946a6653e5dcf04e9456394d320d0b830a](https://github.com/GlitchedPhoenix38/money-heist/commit/5ed2dd946a6653e5dcf04e9456394d320d0b830a) | Bounded crew switching, field insights and explicitly authored temporary noncombat scope. 16 regressions before final refinement; targeted final fixtures, build and 12 archive cases passed. | No existing mission opts in; rendered/public input and hardware remain pending. Stage 27 next. |
+
+Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
 
