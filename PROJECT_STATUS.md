@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 43b Eclipse eleventh story operation
+
+- Base `702ff89a9040981dae9beade23ce1abfae642dd2`. Eleventh original operation unlocked after Architect, ten required objectives, previous Architect design/people/unknown consequence, current light/memory choice, unique optional clue/finale, paired constellation, distinctive chamber-based fictional echo encounter with 3/4/6 units and return. Original prior ten routes and v1 saves preserved.
+- PASS 44 regression suites incl. six route/difficulty variants, prior known/unknown lines, actual Rapier chamber/objective clearances, representative simulation instantiation and synthetic victory/defeat at all three difficulties, failed state cannot overwrite retry, unique reward and prior ten isolated; 118 natural/236 skip director cases, 135-module build and 12 package cases. Candidate SHA256 `6e424462e5c45e944e1f1f52f48d3721f4f608078bffcdccc9b7a74ca1cd679e`. Synthetic combat outcomes are not continuous rendered action or human balance acceptance. Rendered/hardware pending; no manual deploy.
+- NEXT Stage 44: Final Heist, twelfth original multi-district story finale, prior choices and crew arcs, reachable conclusion even with unknown legacy history. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 43a Eclipse original light chamber
 
 - Base `664054792f7f7b5d79a47957b61f16c3ea582b49`. Added original large eclipse light-art chamber connected to public research lab; matching floor, ceiling, perimeter, portal, original eclipse sculpture, light inlays and two floor-aware inspection points. Distinct fictional echo encounter stage with eight bounded spawn points and clear floor. No eleventh mission yet.
