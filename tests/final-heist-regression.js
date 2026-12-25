@@ -4,7 +4,7 @@ import {definitions,finalHeistDefinition as def} from '../src/missions/definitio
 import {campaign} from '../src/missions/campaign.js'
 import {missionCatalog} from '../src/missions/catalog.js'
 import {operationHistory,consequenceLine} from '../src/missions/operation-history.js'
-import {missionFilmFrames} from '../src/missions/choice-presentation.js'
+import {missionFilmFrames,missionFilmName,missionFilmCaption} from '../src/missions/choice-presentation.js'
 import {rewardLedger,finishAndReward} from '../src/missions/rewards.js'
 import {kits} from '../src/training/config.js'
 const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}
@@ -45,7 +45,7 @@ for(const era of ['known','unknown','alternate'])for(let difficulty=0;difficulty
    }
  }
  assert(upper>=2&&lower>=5);assert.equal(consequences,9);assert.equal(optionals,1);assert.equal(run.stats().count,18);assert.equal(run.choices['final-promise'],promise)
- assert.equal(missionFilmFrames(run,'finale'),def.films['finale-'+promise])
+ assert.equal(missionFilmFrames(run,'finale'),def.films['finale-'+promise]);assert.equal(missionFilmName(run,'finale'),'finale-'+promise);assert.equal(missionFilmCaption(run,'finale'),def.captions['finale-'+promise])
  assert.equal(finishAndReward(run,ledger,history),era==='known'&&difficulty===0&&promise==='shared'?3:0)
  assert.equal(history.choice(def.id,'final-promise'),'shared')
  assert.equal(finishAndReward(run,ledger,history),0);assert.deepEqual([...store].filter(([k])=>prior.some(d=>k.includes(d.id))),legacy)

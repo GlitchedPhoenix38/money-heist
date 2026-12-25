@@ -133,7 +133,7 @@ for(reduced of [false,true]){
        film.frame(duration/2+.001)
      }
      assert.equal(finished,1);assert(panel.hidden&&!film.active)
-     assert.deepEqual(lines,path.map(s=>s.slice(4)))
+     assert.deepEqual(lines,path.map(s=>[s[4],s[5],s[0]]))
      film.skip();assert.equal(finished,1);natural++
      for(const framed of [false,true]){
        play()
@@ -163,5 +163,7 @@ assert.equal(panel.dataset.film,'arrival');assert(film.active)
 film.skip();film.skip()
 assert.deepEqual(chained,['briefing','arrival'])
 const filmCount=definitions.reduce((n,d)=>n+Object.keys(d.films).length,0);assert.equal(natural,filmCount*2);assert.equal(skipped,filmCount*4)
+assert.throws(()=>film.play('bad','Invalid',[[NaN,[0,0,0],[0,0,0],[0,0,0],'vale','test']],()=>{}),/Invalid authored cinematic path/)
+assert.throws(()=>film.play('bad','Invalid',[],()=>{}),/Invalid authored cinematic path/)
 console.log('Phase lifecycle: all missions, optional/phase boundaries, restore, restart/reset and stale callback isolation passed')
 console.log('Director fixture:',natural,'natural and',skipped,'skip sequences, reduced motion, cancellation and briefing/arrival chaining passed')

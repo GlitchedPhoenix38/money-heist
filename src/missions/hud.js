@@ -14,12 +14,12 @@ export function missionHUD(cfg,cast,audio,getRun){
    const run=getRun(),{escort,doorAfter}=run.def.runtime
    return !!(escort&&run.data?.done.includes(doorAfter)&&run.current()?.id===escort.objective)
  }
- function say(id,text){
+ function say(id,text,duration){
    const member=cast.active.get(id)
    if(!member)return
    const d=member.d
    cast.cue(id,follows())
-   audio.line();line=4.7
+   audio.line();line=Number.isFinite(duration)?Math.max(2,Math.min(duration,30)):4.7
    radio.hidden=!cfg.subtitles
    radio.firstChild.hidden=false;radio.classList?.remove('remote')
    if(!radio.hidden){
@@ -74,13 +74,14 @@ export function missionHUD(cfg,cast,audio,getRun){
    mark(markers.children[1],opt?.at?opt:null,cam,p)
    if((toast-=dt)<=0)notice.hidden=true
  }
+ function clearLine(){line=0;radio.hidden=true;cast.cue('',follows())}
  function tick(dt){
-   if((line-=dt)<=0){radio.hidden=true;cast.cue('',follows())}
+   if((line-=dt)<=0)clearLine()
  }
  function toggle(on){
    $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true
    $('#crewHint').hidden=true;line=toast=0;radio.firstChild.hidden=false;radio.classList?.remove('remote')
    cast.cue('',false)
  }
- return {say,sayRemote,notify,update,tick,toggle,get speaking(){return line>0}}
+ return {say,sayRemote,clearLine,notify,update,tick,toggle,get speaking(){return line>0}}
 }

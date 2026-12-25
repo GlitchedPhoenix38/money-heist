@@ -3,7 +3,7 @@ import {Vector3} from 'three'
 import {missionCatalog} from './catalog.js'
 import {definitions} from './definitions.js'
 import {finishAndReward} from './rewards.js'
-import {decisionLine,missionFilmFrames} from './choice-presentation.js'
+import {decisionLine,missionFilmFrames,missionFilmName,missionFilmCaption} from './choice-presentation.js'
 import {memoryTram} from './transit.js'
 import {operationHistory,consequenceLine} from './operation-history.js'
 import {campaignArchive} from './epilogue.js'
@@ -50,8 +50,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    keys.clear();near=null;cinema=name
    if(run.transit?.film===name){tram??=memoryTram(v.scene);tram.start(run.transit,matchMedia('(prefers-reduced-motion: reduce)').matches)}else tram?.stop()
    if(document.pointerLockElement)document.exitPointerLock()
-   film.play(name,caption,missionFilmFrames(run,name),lifecycle.once(()=>{
-     cinema='';viewpoint=null;tram?.stop();keys.clear()
+   film.play(missionFilmName(run,name),missionFilmCaption(run,name)??caption,missionFilmFrames(run,name),lifecycle.once(()=>{
+     cinema='';viewpoint=null;tram?.stop();hud.clearLine();keys.clear()
      done()
    }))
  }

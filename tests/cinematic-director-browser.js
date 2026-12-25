@@ -59,7 +59,7 @@ try{
            movie.frame(duration*.5+.001)
          }
          check(!movie.active&&panel.hidden&&completions===before+1,label+' natural completion')
-         check(exact(lines,path.map(s=>s.slice(4))),label+' all lines in order')
+         check(exact(lines,path.map(s=>[s[4],s[5],s[0]])),label+' all lines in order')
          movie.skip()
          check(completions===before+1,label+' no duplicate natural completion')
          natural++

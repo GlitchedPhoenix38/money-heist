@@ -104,3 +104,7 @@ assert(!nodes.get('#markers').children[1].hidden)
 run.data.remaining=0;hud.update(.1,cam,position,{active:false},null)
 assert.match(nodes.get('#bonus').textContent,/waterfront welcome art/);assert.match(nodes.get('#bonus').textContent,/Bonus expired/)
 console.log('HUD simultaneous optional countdown and world clue passed')
+
+// Authored cinematic duration owns captions; skip clears immediately.
+cfg.subtitles=true;hud.say('vale','Long cinematic caption',8);hud.tick(5);assert(hud.speaking&&!radio.hidden);hud.clearLine();assert(!hud.speaking&&radio.hidden);hud.say('vale','Short cinematic caption',3);hud.tick(3.1);assert(!hud.speaking&&radio.hidden)
+console.log('Cinematic subtitle shot duration and immediate skip cleanup passed')

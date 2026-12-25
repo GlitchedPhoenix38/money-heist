@@ -1,5 +1,12 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 46 bounded cinematic/subtitle polish and browser attempt
+
+- Base `5c1d36844292a51e8396190d6a13161ea0237249`. Cinematic director validates finite authored shot paths, uses branch-specific title/caption, keeps dialogue visible for authored shot duration, clears stale radio on skip or completion, provides Space/Enter skip label and accessible title. Existing reduced-motion fixed midpoint, lifecycle and touch skip retained.
+- PASS 46 regression suites incl. all 130 natural/260 skip director sequences, invalid shot rejection, exact alternate title/caption, subtitle length and immediate skip cleanup (real director and HUD DOM fixture). 137-module build and 12 package cases. Candidate SHA256 `ab4f47f0f505663feea0eabed7dfc9e5fa5a2026c6c4f1e6e6f7c9cee560daf3`.
+- Real cloud-browser attempt on existing public Vercel playtest returned HTTP 200, game loading screen reported “Unable to load. Error creating WebGL context. — Reload in a WebGL 2 browser.” Same result on one reload. No manual deploy; version in the rendered browser could not be established. Continuous visual/gameplay/hardware acceptance remains open; need WebGL-capable browser rather than fixture substitution.
+- NEXT Stage 47: measurable structural lifetime and loading optimizations, compare bounded property-pool/storage read counts; defer live FPS/memory profiles until suitable hardware. GPT-6.2 Medium for focused implementation/test, High for complex rendering issues.
+
 ## 2026-12-25 — Stage 45 campaign archive, epilogues and observed replay outcomes
 
 - Base `4c851f81dda1a8d3f525e223ab2a155e21f3bae2`. Added independent validated observed replay outcome ledger, canonical choice-map deduplication and legitimate finish-only recording. Preserves immutable first completion; old unknown first choices stay unknown even after replay. Campaign Archive UI lists twelve operation statuses, best scores, original choice/unknown and observed alternate outcomes; final epilogue reflects actual original promise. Existing checkpoint, first history and reward formats unchanged.
