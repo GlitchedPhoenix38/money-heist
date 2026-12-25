@@ -223,7 +223,7 @@ async function init(){
  addEventListener('pagehide',e=>{
   platform.playing(false)
   if(e.persisted)return
-  studyCue.dispose();cast.dispose();phys.dispose();audio.dispose();v.dispose()
+  operation.dispose();studyCue.dispose();cast.dispose();phys.dispose();audio.dispose();v.dispose()
  },{once:true})
  await progress(91,'Preparing shaders')
  ui.show('Home')

@@ -4,6 +4,7 @@ import {missionCatalog} from './catalog.js'
 import {definitions} from './definitions.js'
 import {finishAndReward} from './rewards.js'
 import {decisionLine,missionFilmFrames} from './choice-presentation.js'
+import {memoryTram} from './transit.js'
 import {kits} from '../training/config.js'
 import {collection} from './collection.js'
 import {director} from './director.js'
@@ -15,7 +16,7 @@ import './mission.css'
 export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show}){
  const catalog=missionCatalog(definitions)
  rewards?.recover(catalog.entries)
- let run=catalog.selected,lastAward=0
+ let run=catalog.selected,lastAward=0,tram=null
  const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
  const props=await collection(v.scene,run.def,cfg)
  const film=director(cam,hud.say),lifecycle=phaseLifecycle(transition)
@@ -26,7 +27,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    keys.clear();lock()
  })
  function reset(){
-   crewControl?.reset();lifecycle.reset();lastAward=0
+   crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
    active=false;cinema='';near=focus=viewpoint=null
@@ -44,9 +45,10 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  function movie(name,caption,done){
    keys.clear();near=null;cinema=name
+   if(run.transit?.film===name){tram??=memoryTram(v.scene);tram.start(run.transit,matchMedia('(prefers-reduced-motion: reduce)').matches)}else tram?.stop()
    if(document.pointerLockElement)document.exitPointerLock()
    film.play(name,caption,missionFilmFrames(run,name),lifecycle.once(()=>{
-     cinema='';viewpoint=null;keys.clear()
+     cinema='';viewpoint=null;tram?.stop();keys.clear()
      done()
    }))
  }
@@ -96,6 +98,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    if(crewControl&&crewControl.id!=='wren')return
    const timer=run.def.runtime.timer
    if(!run.available(obj))return
+   const transit=run.transit?.boarding===obj.id?run.transit:null
+   if(transit&&!phys.standingAt(new Vector3(...transit.arrival))){hud.notify('The memory arrival is not clear yet. Try again.');return}
    const bonus=timer&&obj.id===timer.end&&run.data.remaining>0&&run.emit('bonus',timer.bonus)
    if(!(obj.type==='choice'?run.choose(obj.id,value):run.emit(obj.type,obj.id)))return
    near=null
@@ -104,6 +108,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(bonus?'    +'+run.def.bonus+' PTS':''))
    const line=decisionLine(obj,value);if(line)hud.say(...line)
    if(obj.id===timer?.start)run.data.remaining=level.seconds
+   if(transit)place(transit.arrival,transit.yaw)
    if(run.current())save()
    lifecycle.advance(run)
  }
@@ -182,7 +187,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    const data=run.data
    hud.tick(dt)
    if(film.active){
-     viewpoint=cinema==='finale'&&film.index===run.def.runtime.skylineShot?square:null
+     if(tram?.active)tram.tick(dt)
+     viewpoint=tram?.active?tram.subject:cinema==='finale'&&film.index===run.def.runtime.skylineShot?square:null
      actor.animate(dt,0,false,true,0,0,false,cinema==='finale'?'talk':'')
      film.frame(dt)
    }else{
@@ -233,7 +239,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true)}},
-   select,reset,begin,update,key,aim,renderMode,
+   select,reset,begin,update,key,aim,renderMode,dispose(){tram?.dispose();tram=null},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},

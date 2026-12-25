@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 36a bounded fictional transit foundation
+
+- Base `6d011b719376cc96660097125d42a4336ae23556`. Validated opt-in cinematic boarding contract; original procedural fantasy memory tram, reduced-motion midpoint, camera tracking, lifecycle cleanup and safe standing destination before arrival checkpoint. Retry restores arrival rather than replaying transit. Existing three operations do not enable it yet. No physical moving collider or real vehicle controls.
+- PASS 27 regression suites including actual campaign/lifecycle arrival restore and Three.js geometry/motion fixture; 109-module build and 12 package cases. Candidate SHA256 `23b100b8951dfd4266c6977ebe5e10af2c5e13f1b7c4696ab749b76447625408`. Continuous rendered and hardware acceptance pending; no manual deploy.
+- NEXT 36b: fourth original Phantom Express operation unlocked after Silent Vault; authored transit and route, choices, optional clues and finale. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 35b Silent Vault third story operation (bounded vertical slice)
 
 - Base `efaa5a4944b87ba4310a164902753c8879113e40`. Added third original fictional archive operation Silent Vault, unlock after Lantern Echo. Ten required objectives: Lantern briefing with opt-in safe temporary crew perspective, explicit public-art vs personal-remembrance decision, Aster Court and House of Hours constellation lattice, return to existing Meridian galleries, memory recovery, existing fictional echo encounter and two choice-specific finale variants. Each decision unlocks one distinct optional clue with different location/cutoff. Original authored Aster landmarks and owned fantasy GLB models reused; no new 3D environment, realistic crime instruction, voiceover or assets. Existing two missions, saves, training and reward rules preserved; third operation earns one distinct token claim when completed.
