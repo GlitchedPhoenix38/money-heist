@@ -1,3 +1,4 @@
+import {architect} from './architect-layout.js'
 // Public dream-memory exhibition annex, not a real tunnel or secure facility.
 export const belowMeridian={floor:-4.5,entry:10,passageEnd:14,gateFar:-33.8,gateNear:-31.2,
  chamber:{west:14,east:23,far:-38,near:-28}}
@@ -19,5 +20,5 @@ export function belowMeridianInspection(p){
 
 export function gallerySideWall(side,add){
  const d=belowMeridian
- for(const [a,b] of side<0?[[-44,-26]]:[[-44,d.gateFar],[d.gateNear,-26]])add(side*10,-2.25,(a+b)/2,.32,4.5,b-a)
+ for(const [a,b] of side<0?[[-44,architect.gateFar],[architect.gateNear,-26]]:[[-44,d.gateFar],[d.gateNear,-26]])add(side*10,-2.25,(a+b)/2,.32,4.5,b-a)
 }

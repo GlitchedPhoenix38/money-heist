@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 42a Architect research-art annex
+
+- Base `f2b3d1a9e24d0ea8fa2bb40887a1dcc795c31736`. Original public dream laboratory and research passage west of the existing gallery, static fictional prism sculpture, constellation art and three floor-aware inspections, matching floor/ceiling and collision; new marked public opening with other walls intact. No real science or security apparatus, no tenth operation yet.
+- PASS 40 regression suites incl. real Rapier gallery-to-lab route, return, camera clearance, closed perimeter and save isolation; 129-module build and 12 package cases. Candidate SHA256 `cf9bb740060871341667f9b3eb84a3acb9b1aa3d16fef4200c32ea8ae56c016c`. Full-world rendered/hardware acceptance pending; no manual deploy.
+- NEXT 42b: authored Architect with distinct two-crew complementary clues puzzle, recoverable logic and choice outcome, then Stage 43. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 41b Black Tide ninth story operation
 
 - Base `9df9cef70e1c0bbc5df762175947407ea2ba03c8`. Ninth original operation unlocked after Broken Allegiance, ten required objectives at Tide Terminal, visitor-support choice, choice-specific clue and alternate finale, two fantasy puzzles and optional 45/36/28-second memory tide pressure. Missed timer never blocks story; timer helper only claims bonus at actual end with time. HUD presents simultaneous clue and countdown, preserves physical clue marker, no combat. No real environmental hazards or rescue instructions.

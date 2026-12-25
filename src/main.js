@@ -9,6 +9,7 @@ import {glassEmpireTower} from './environment/glass-empire.js'
 import {belowMeridianAnnex} from './environment/below-meridian.js'
 import {copperWorks} from './environment/workshop.js'
 import {tideTerminal} from './environment/black-tide.js'
+import {architectAnnex} from './environment/architect.js'
 import './ui/social.css'
 import {Group,Vector3} from 'three'
 import {mission} from './missions/mission.js'
@@ -72,6 +73,7 @@ async function init(){
  belowMeridianAnnex(b)
  copperWorks(b)
  tideTerminal(b)
+ architectAnnex(b)
  const groups=b.finish(),hall=groups.hall
  v.setGroups(groups);v.scene.add(hall);hall.visible=false
  hall.traverse(o=>{if(o.isInstancedMesh)o.castShadow=o.material.name==='Barrier'})
