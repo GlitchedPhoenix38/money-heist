@@ -19,6 +19,7 @@ export const dawnDefinition={
    escort:{crew:'vale',objective:'atrium'},
    puzzles:{prism:'prism',tide:'rings'},timer:{start:'prism',end:'tide',bonus:'tempo'},
    encounters:{echo:{stage:gallery,angle:Math.PI,afterAngle:0}},
+   phaseEntryFilms:{'echo-swarm':'complication'},
    actionPhase:4,finalPhase:5,finalObject:'seal',beaconAt:[0,-4.5,-38],
    skyline:[0,0,10],skylineShot:1
  }

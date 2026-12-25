@@ -33,6 +33,7 @@ export function lanternEcho(gallery){
    spawn:[0,.032,10],lead:'vale',doorAfter:'witness',
    puzzles:{tram:'prism','register-rings':'rings'},
    encounters:{'night-echo':{stage:gallery,angle:Math.PI,afterAngle:0}},
+   phaseEntryFilms:{'echo-swarm':'complication'},
    actionPhase:4,finalPhase:5,finalObject:'remembrance',beaconAt:[0,-4.5,-38],
    skyline:[0,0,10],skylineShot:1
   },

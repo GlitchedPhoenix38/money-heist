@@ -5,6 +5,7 @@ import {definitions} from './definitions.js'
 import {kits} from '../training/config.js'
 import {collection} from './collection.js'
 import {director} from './director.js'
+import {phaseLifecycle} from './lifecycle.js'
 import {missionHUD} from './hud.js'
 import {challenge} from './challenge.js'
 import './mission.css'
@@ -14,7 +15,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  let run=catalog.selected
  const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
  const props=await collection(v.scene,run.def,cfg)
- const film=director(cam,hud.say)
+ const film=director(cam,hud.say),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
  let time=0,active=false,near=null,cinema='',level,focus,viewpoint
  const puzzle=challenge(audio,solved=>{
@@ -22,6 +23,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    keys.clear();lock()
  })
  function reset(){
+   lifecycle.reset()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
    active=false;cinema='';near=focus=viewpoint=null
@@ -38,10 +40,10 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function movie(name,caption,done){
    keys.clear();near=null;cinema=name
    if(document.pointerLockElement)document.exitPointerLock()
-   film.play(name,caption,run.def.films[name],()=>{
+   film.play(name,caption,run.def.films[name],lifecycle.once(()=>{
      cinema='';viewpoint=null;keys.clear()
      done()
-   })
+   }))
  }
  function arrive(){
    const {runtime,captions,title}=run.def
@@ -72,8 +74,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      cast.direct(true,data.crew)
      if(data.done.includes(run.def.runtime.doorAfter))explore.open()
      place(data.position)
-     if(run.current().type==='encounter')encounter()
-     hud.notify('Checkpoint restored')
+     lifecycle.start(run,true)
    }else{
      index??=run.data?.level??1
      level=run.def.levels[index]
@@ -82,12 +83,12 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      cast.direct(true,[[run.def.runtime.lead,...first.at,0]]);save()
      cast.direct(true);hero.rig.rotation.y=Math.PI
      hero.rig.visible=true
-     movie('briefing',run.def.captions.briefing,arrive)
+     lifecycle.start(run)
    }
    show('Game')
  }
  function complete(obj){
-   const {runtime,captions,films}=run.def,timer=runtime.timer
+   const timer=run.def.runtime.timer
    if(!run.available(obj))return
    const bonus=timer&&obj.id===timer.end&&run.data.remaining>0&&run.emit('bonus',timer.bonus)
    if(!run.emit(obj.type,obj.id))return
@@ -97,7 +98,21 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(bonus?'    +'+run.def.bonus+' PTS':''))
    if(obj.line)hud.say(...obj.line)
    if(obj.id===timer?.start)run.data.remaining=level.seconds
-   if(!run.current()){
+   if(run.current())save()
+   lifecycle.advance(run)
+ }
+ function transition({kind,to,entryFilm}){
+   const {captions,films}=run.def
+   if(kind==='begin'){
+     movie('briefing',captions.briefing,arrive)
+     return
+   }
+   if(kind==='restore'){
+     if(to.objectiveType==='encounter')encounter()
+     hud.notify('Checkpoint restored')
+     return
+   }
+   if(kind==='complete'){
      run.finish()
      movie('finale',captions.finale,()=>{
        const [, ,end,look]=films.finale.at(-1)
@@ -106,10 +121,12 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      })
      return
    }
-   save()
-   if(run.current().type==='encounter'){
-     movie('complication',captions.complication,()=>{encounter();lock()})
+   const ready=()=>{
+     if(to.objectiveType==='encounter')encounter()
+     lock()
    }
+   if(entryFilm)movie(entryFilm,captions[entryFilm],ready)
+   else if(to.objectiveType==='encounter')ready()
  }
  function key(e){
    if(film.active){
@@ -175,6 +192,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      }
      const o=run.current()
      near=null
+     if(!o||film.active)return
      if(o.at){
        const d=target.fromArray(o.at).distanceTo(hero.p)
        if(o.type==='reach'||o.type==='finish'){

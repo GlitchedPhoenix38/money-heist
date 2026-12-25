@@ -15,13 +15,14 @@ export function director(camera,onLine){
    onLine(shots[i][4],shots[i][5])
  }
  function stop(){
-   shots=null;film.hidden=true;blend=0
+   shots=null;complete=null;film.hidden=true;blend=0
  }
  function skip(){
    if(!shots)return
+   const done=complete
    stop();blend=still||!framed?0:.73
    position.copy(camera.position);rotation.copy(camera.quaternion);lens=camera.fov
-   complete()
+   done()
  }
  return {
    play(name,title,path,done){

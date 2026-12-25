@@ -1,6 +1,6 @@
 # The Grand Heist — story campaign expansion workflow (Stages 25–50)
 
-**Direction approved: 2026-12-25.** Stage 25.1 ordered phase contract now implemented and deterministically verified; Stage 25.2 is next. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
+**Direction approved: 2026-12-25.** Stages 25.1–25.2 ordered phase contract and cinematic lifecycle are implemented and deterministically verified; Stage 25.3 is next. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
 
 ## Target experience
 
@@ -14,7 +14,7 @@ Each major operation should have an authored setup, preparation choice, distinct
 
 ## Implementation sequence
 
-Stage 25 is in progress (25.1 bounded implementation delivered); all other rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
+Stage 25 is in progress (25.1–25.2 bounded implementation delivered); all other rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
 
 | Stage | Scope and deliverable | Depends on | Acceptance gate |
 | --- | --- | --- | --- |
@@ -67,6 +67,10 @@ Suggested selection: **GPT-6.2 High** (or equivalent capable high-reasoning codi
 - Verify existing operation selection/unlock, old and new checkpoints, retry/restart/replay and cross-mode save isolation; invalid transitions/malformed data recover. Follow test/build gates for relevant runtime changes. Log exact results and next slice before the next stage.
 - Retain separately deferred Stage 1–24 real GPU/visual/human playthrough, mobile/browser, audio-policy, portal and release acceptance. Review the prior Vercel dependency audit finding (one critical, one moderate reported) using locked package evidence and targeted compatibility testing; do not assume exploitability or use forced auto-upgrades. Address reproducible material security issues before expanding or release.
 
-## Next checkpoint — 25.2
+## Completed bounded checkpoint — 25.2
 
-Build the phase entry/exit lifecycle adapter described in the current HANDOFF.md. Reuse the stable IDs from 25.1, preserve numeric render indices and make restore/retry/cancel behavior explicit and tested. Do not claim branching or new operations yet. Run focused regressions and public-control browser smoke when Chromium is available; defer unavailable hardware acceptance.
+The phase entry/exit lifecycle adapter uses 25.1 stable IDs, preserves numeric render indices and explicitly handles restore/retry/cancel; see PROJECT_STATUS.md for fixture, regression, build and package evidence. No branching or new operations yet. Real browser smoke remains blocked.
+
+## Next checkpoint — 25.3
+
+Implement the bounded opt-in choice-state foundation, with stable authored IDs/allowed values and explicit checkpoint lifetime and isolation. Prove alternate outcomes on a synthetic non-shipped definition, keeping legacy no-choice v1 records and both existing missions intact. No dialogue UI or story additions until their planned stages. Test recovery, retry/replay/cancel, completion and operation isolation; run actual browser smoke when a usable Chromium exists.
