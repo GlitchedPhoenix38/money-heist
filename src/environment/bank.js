@@ -1,3 +1,4 @@
+import {belowMeridian,gallerySideWall} from './below-meridian-layout.js'
 import {interiors,stackHeight} from './interiors.js'
 import * as T from 'three'
 export function bank(b){
@@ -178,8 +179,8 @@ export function bank(b){
  // Inlaid ribs and suspended gallery luminaires
  for(const z of [-27.6,-32.5,-37.5,-42.3]){
    for(const s of [-1,1]){
-     box(m.bronze,s*9.67,-2.33,z,.24,4.33,.16)
-     box(m.warm,s*9.53,-2.33,z,.03,3.96,.066)
+     if(s<0||z<belowMeridian.gateFar||z>belowMeridian.gateNear){box(m.bronze,s*9.67,-2.33,z,.24,4.33,.16)
+     box(m.warm,s*9.53,-2.33,z,.03,3.96,.066)}
      box(m.bronze,s*5,-.42,z,9.87,.084,.09)
      box(m.warm,s*4.8,-.497,z,3.7,.041,.042)
      for(let i=0;i<5;i++)box(m.bronze,s*(2.25-i*.1),-4.484,z,.037,.009,.49,Math.PI/4*s)
@@ -196,9 +197,9 @@ export function bank(b){
  }
  for(let s of [-1,1]){
   solid(m.wood,s*2.17,-2.25,-20.97,.32,4.5,10.06)
-  solid(m.onyx,s*10,-2.25,-35,.32,4.5,18)
+  gallerySideWall(s,(...args)=>solid(m.onyx,...args))
   solid(m.onyx,s*6,-2.25,-26,8,.32+4.2,.25)
-  for(let i=0;i<30;i++)box(m.bronze,s*9.81,-2.25,-26.6-i*.58,.2,4.48,.066)
+  for(let i=0;i<30;i++){const z=-26.6-i*.58;if(s<0||z<belowMeridian.gateFar||z>belowMeridian.gateNear)box(m.bronze,s*9.81,-2.25,z,.2,4.48,.066)}
   for(let z of [-30,-35,-40]){
    let x=s*5
    solid(m.onyx,x,-3.94,z,3.69,1.12,2.18)

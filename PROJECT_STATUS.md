@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 39a Below Meridian dream-memory annex
+
+- Base `783f96114417553cc582f210e70c03c0479841a0`. Added original fantasy public gallery passage and forgotten archive adjoining existing underground dream exhibition: continuous matching floor and ceiling, bounded public opening, warm path inlays, original carriage relief and illuminated archive cases, three floor-aware inspections. Kept other gallery walls and combat stage geometry intact; no real transit or security simulation. No seventh operation yet.
+- PASS 33 regression suites incl. actual Rapier gallery-to-annex route, return, closed perimeter, camera clearance and save isolation; 118-module build and 12 package cases. Candidate SHA256 `f9436740edc850c6044fb69db7167f2a727586e0795442c4a10c98e5878d6f9d`. Rendered/physical acceptance pending; full-world browser fixture updated to instantiate the annex but not run. No manual deploy.
+- NEXT 39b: author seventh original Below Meridian operation, fictional memory rescue with choice-dependent clues and multiple devices, verify underground checkpoints and all prior saves. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 38b Glass Empire sixth story operation
 
 - Base `b39a844fa96cf1a1570ed15e98925ebbff849f5d`. Sixth original operation unlocked after Masquerade: eleven required objectives, court and true stair ascent, upper Lumen consultation and safe temporary crew perspective, sky/city choice with distinct clue and finale, untimed lattice and return down stairs. Noncombat; preserve all five prior operations and original v1 checkpoint format, including exact elevated positions and cast snapshot.
