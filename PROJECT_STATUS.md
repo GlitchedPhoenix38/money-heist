@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 36b Phantom Express fourth story operation (bounded vertical slice)
+
+- Base `a549fb104c6a6aaa3f09b965b39a8cfe7ec0c40c`. Fourth original operation unlocked after Silent Vault. Eleven required objectives: Lantern briefing and river/garden memory choice, board abstract fantasy carriage at existing tram shelter, cinematic transit to Dawnwater Walk, mosaic/pavilion, constellation, return to archive and fictional echo conclusion. Distinct optional clue windows and alternate endings; prior three operations and saves preserved. No real moving vehicle physics, realistic criminal tactics or voiceover.
+- PASS 28 regression suites incl. six difficulty/choice routes, exact GLB and landmark references, validated Dawnwater arrival and reachable puzzle using real Rapier fixture, v1 retry at boundaries, single earned reward, all prior operations isolated. 42 natural/84 skip director cases; production 110-module build and 12 package checks. Candidate SHA256 `d9291aea2914fb3874a3bbf5ac4607e3c9554a6295b61bee22d6a412ca66a8d2`. Continuous rendered/cinematic/physical acceptance pending; no manual deployment.
+- NEXT Stage 37: Masquerade, original social mystery with consent-based dialogue, recoverable choices and a fully nonviolent resolution. GPT-6.2 High for authored story and noncombat lifecycle.
+
 ## 2026-12-25 — Stage 36a bounded fictional transit foundation
 
 - Base `6d011b719376cc96660097125d42a4336ae23556`. Validated opt-in cinematic boarding contract; original procedural fantasy memory tram, reduced-motion midpoint, camera tracking, lifecycle cleanup and safe standing destination before arrival checkpoint. Retry restores arrival rather than replaying transit. Existing three operations do not enable it yet. No physical moving collider or real vehicle controls.

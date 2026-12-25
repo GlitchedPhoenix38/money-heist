@@ -10,6 +10,7 @@ import {citySideBoundary} from '../src/environment/city-limits.js'
 import {dawnwater,dawnwaterArea,dawnwaterLandmarks,dawnwaterInspection} from '../src/environment/dawnwater-layout.js'
 import {tour} from '../src/interactions/tour.js'
 import {routes} from '../src/missions/assignments.js'
+import {phantomExpressDefinition} from '../src/missions/definitions.js'
 const noOp=()=>{},audio={step:noOp,click:noOp,door:noOp}
 const storage=new Map([
  ['meridian.field.v1',JSON.stringify({print:1,tram:0,issue:0,completed:[],relayBest:31})],
@@ -43,6 +44,9 @@ try{
  }
  // Real movement from original eastern street, east through gate, south
  // around the basin, east into the glass pavilion, and back out.
+ assert(phys.standingAt(new T.Vector3(...phantomExpressDefinition.runtime.transit.arrival)),'authored transit arrival clearance')
+ place(39.5,7.5)
+ assert.equal(dawnwaterArea(hero.p),'Dawnwater Walk')
  place(36.6,7.75)
  walk('KeyW',-Math.PI/2,()=>hero.p.x>41.4)
  assert.equal(dawnwaterArea(hero.p),'Dawnwater Walk')
@@ -50,6 +54,7 @@ try{
  walk('KeyW',-Math.PI/2,()=>hero.p.x>50.05)
  assert.equal(dawnwaterArea(hero.p),'Glassleaf Pavilion')
  assert.equal(dawnwaterInspection(hero.p)?.id,'glassleaf')
+ assert(hero.p.distanceTo(new T.Vector3(...phantomExpressDefinition.objectives.find(o=>o.id==='colors').at))<2.26,'pavilion puzzle reachable on foot')
  walk('KeyS',-Math.PI/2,()=>hero.p.x<41.8)
  walk('KeyW',0,()=>hero.p.z<7.95)
  walk('KeyS',-Math.PI/2,()=>hero.p.x<37)

@@ -37,9 +37,8 @@ for(const def of definitions){
    assert.equal(event.enteredPhase,oldPhase===run.phaseId?null:run.phaseId)
    if(event.entryFilm){
      enterFilms++
-     assert.equal(event.entryFilm,'complication')
-     assert.equal(event.to.phaseId,'echo-swarm')
-     assert.equal(event.to.objectiveType,'encounter')
+     assert.equal(event.entryFilm,def.runtime.phaseEntryFilms[event.to.phaseId])
+     if(event.entryFilm==='complication')assert.equal(event.to.objectiveType,'encounter')
    }
    assert.equal(lifecycle.advance(run),false)
    for(const opt of def.objectives.filter(o=>o.optional&&run.available(o))){
@@ -61,8 +60,8 @@ for(const def of definitions){
      assert.equal(storage.get(key(def)),before,'presentation does not modify save')
    }
  }
- assert.equal(optionals,def.id==='silent-vault'?1:2)
- assert.equal(enterFilms,1)
+ assert.equal(optionals,def.runtime.choiceFinale?1:2)
+ assert.equal(enterFilms,Object.keys(def.runtime.phaseEntryFilms).length)
  assert.equal(exitPhases,def.phaseIds.length-1)
  assert.equal(events.at(-1).kind,'complete')
  assert.equal(events.at(-1).to.objectiveId,null)
@@ -70,7 +69,7 @@ for(const def of definitions){
  run.finish()
  assert(run.best>0&&!run.saved)
  assert.throws(()=>lifecycle.start(run),/completed mission/)
- const invalid=begin({...def,runtime:{...def.runtime,phaseEntryFilms:{missing:'complication'}}})
+ const invalid=begin({...def,runtime:{...def.runtime,transit:undefined,phaseEntryFilms:{missing:'complication'}}})
  assert.throws(()=>lifecycle.start(invalid),/phase entry film/)
 }
 
@@ -164,5 +163,5 @@ assert.equal(panel.dataset.film,'arrival');assert(film.active)
 film.skip();film.skip()
 assert.deepEqual(chained,['briefing','arrival'])
 const filmCount=definitions.reduce((n,d)=>n+Object.keys(d.films).length,0);assert.equal(natural,filmCount*2);assert.equal(skipped,filmCount*4)
-console.log('Phase lifecycle: both missions, optional/phase boundaries, restore, restart/reset and stale callback isolation passed')
+console.log('Phase lifecycle: all missions, optional/phase boundaries, restore, restart/reset and stale callback isolation passed')
 console.log('Director fixture:',natural,'natural and',skipped,'skip sequences, reduced motion, cancellation and briefing/arrival chaining passed')

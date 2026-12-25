@@ -26,7 +26,7 @@ try{
      window.ui=menu(cfg,()=>{},audio,()=>{},{ending:''},mission)
      window.finishDawn=()=>{
        const r=catalog.selected;r.begin(0,{hp:145,slot:0,ammo:kits.map(k=>k.capacity)})
-       while(r.current()){const o=r.current();r.emit(o.type,o.id)}r.finish()
+       while(r.current()){const o=r.current();o.type==='choice'?r.choose(o.id,o.options[0]):r.emit(o.type,o.id)}r.finish()
        ui.show('Mission selection')
      }
      ui.show('Mission selection')
@@ -34,6 +34,7 @@ try{
    const choice=name=>page.getByRole('button',{name,exact:true})
    assert(await choice('02 · LANTERN ECHO · Locked').isDisabled())
    assert(await choice('03 · SILENT VAULT · Locked').isDisabled())
+   assert(await choice('04 · PHANTOM EXPRESS · Locked').isDisabled())
    assert.match(await page.locator('.missionChoices small').first().innerText(),/unlock LANTERN ECHO/)
    assert.match(await page.locator('nav>small').first().textContent(),/Unfinished.*Best 0/)
    const capture=async name=>{
@@ -45,6 +46,7 @@ try{
    await page.evaluate(()=>finishDawn())
    assert(await choice('02 · LANTERN ECHO').isEnabled())
    assert(await choice('03 · SILENT VAULT · Locked').isDisabled())
+   assert(await choice('04 · PHANTOM EXPRESS · Locked').isDisabled())
    if(mobile)await choice('02 · LANTERN ECHO').tap();else await choice('02 · LANTERN ECHO').click()
    assert.equal(await choice('02 · LANTERN ECHO').getAttribute('aria-pressed'),'true')
    assert.match(await page.locator('h1').innerText(),/LANTERN ECHO/)
@@ -60,6 +62,10 @@ try{
    assert(await choice('03 · SILENT VAULT').isEnabled())
    await choice('03 · SILENT VAULT').click()
    assert.match(await page.locator('h1').innerText(),/SILENT VAULT/)
+   await page.evaluate(()=>finishDawn())
+   assert(await choice('04 · PHANTOM EXPRESS').isEnabled())
+   await choice('04 · PHANTOM EXPRESS').click()
+   assert.match(await page.locator('h1').innerText(),/PHANTOM EXPRESS/)
    await choice('01 · CRIMSON DAWN').click()
    assert.match(await page.locator('nav>small').first().textContent(),/Completed.*Best [1-9]/)
    assert.match(await page.locator('#brief').innerText(),/24s tuning bonus/)

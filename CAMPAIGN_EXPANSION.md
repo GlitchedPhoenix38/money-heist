@@ -1,6 +1,6 @@
 # The Grand Heist — story campaign expansion workflow (Stages 25–50)
 
-**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stages 26.1–26.2 original roster exploration handoff implemented and functionally verified; Stage 26.3a role insights and 26.3b temporary authored scope delivered; Stage 27 bounded safehouse and Stage 28 branching dialogue and Stage 29 civilian dialogue and Stage 30 coordinator link and Stage 31 echo trails and Stage 32 rewards/loadouts and Stage 33 lattice puzzle and Stage 34 action remix and Stage 35a choice UI and Stage 35b third operation delivered; Stage 36a transit foundation delivered; Stage 36b next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
+**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stages 26.1–26.2 original roster exploration handoff implemented and functionally verified; Stage 26.3a role insights and 26.3b temporary authored scope delivered; Stage 27 bounded safehouse and Stage 28 branching dialogue and Stage 29 civilian dialogue and Stage 30 coordinator link and Stage 31 echo trails and Stage 32 rewards/loadouts and Stage 33 lattice puzzle and Stage 34 action remix and Stage 35a choice UI and Stage 35b third operation delivered; Stage 36 bounded fourth operation delivered; Stage 37 next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
 
 ## Target experience
 
@@ -14,7 +14,7 @@ Each major operation should have an authored setup, preparation choice, distinct
 
 ## Implementation sequence
 
-Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 bounded implementation is delivered (26.1–26.3b); Stage 27 bounded implementation delivered; Stages 28–34 bounded implementation delivered; Stage 35 bounded third-operation implementation delivered; Stage 36a transit foundation delivered; Stage 36b next. Later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
+Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 bounded implementation is delivered (26.1–26.3b); Stage 27 bounded implementation delivered; Stages 28–34 bounded implementation delivered; Stage 35 bounded third-operation implementation delivered; Stage 36 bounded fourth operation delivered; Stage 37 next. Later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
 
 | Stage | Scope and deliverable | Depends on | Acceptance gate |
 | --- | --- | --- | --- |
@@ -138,3 +138,7 @@ Fourth original Phantom Express operation with bounded moving tram-memory experi
 ## Completed bounded checkpoint — 36a
 
 Opt-in authored fictional memory tram with safe arrival checkpoint, cinematic motion, reduced-motion midpoint and disposal; 27 regression suites, production build and 12 package cases passed. No mission uses the contract yet. Rendered acceptance pending. Next: author Phantom Express in 36b.
+
+## Completed bounded checkpoint — 36b
+
+Fourth original operation Phantom Express: eleven required objectives, choice-specific clue and finale, fantasy tram film and safe on-foot arrival at existing Dawnwater Walk. 28 regression suites, six route branches, 42 natural/84 skip director cases, build and package pass; continuously rendered motion/route acceptance pending. Next Stage 37 Masquerade.
