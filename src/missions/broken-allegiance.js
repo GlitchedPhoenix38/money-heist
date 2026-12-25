@@ -1,13 +1,15 @@
 import {levels} from '../training/config.js'
+import {workshopLandmarks} from '../environment/workshop-layout.js'
 // A disagreement about how the crew restores shared art, not a real crime.
 export function brokenAllegiance(gallery){
+ const print=workshopLandmarks.find(x=>x.id==='print').point,study=workshopLandmarks.find(x=>x.id==='study').point
  const finale=(speaker,line)=>[
   [4,[2.8,-2.88,-37.4],[1.8,-2.31,-38.5],[0,-2.68,-42.2],speaker,line],
   [5,[-22,51,-14],[-19,57,-11],[28,63,43],'vale','A crew is more than one decision. We can disagree and still create a story together.']]
  return {
   id:'broken-allegiance',after:'below-meridian',title:'Operation: Broken Allegiance',
   description:'A disagreement has divided the crew over an old print workshop memory. Listen to Rook and Sable, choose a restoration promise and reunite the crew in the dream archive.',
-  menu:{number:'08',name:'BROKEN ALLEGIANCE',location:'Lantern / West Print Room / Dream Gallery',plan:[
+  menu:{number:'08',name:'BROKEN ALLEGIANCE',location:'Lantern / Copper Works / Dream Gallery',plan:[
    'Hear both crew perspectives and revisit the old workshop','Choose a promise, tune the shared memory and return to the archive','Settle the fictional echoes and resolve the disagreement']},
   phaseIds:['briefing','disagreement','workshop','archive','echo-swarm','return'],
   phases:['Briefing','Disagreement','Workshop','Archive','Echo swarm','Return'],
@@ -22,10 +24,10 @@ export function brokenAllegiance(gallery){
     choicePrompt:'Rook and Sable both care about preserving the workshop memory. How should the crew move forward?',
     choiceLabels:{collaborate:'Restore the public art together',reflect:'Pause and honor each personal story'},
     choiceLines:{collaborate:['sable','We will work together, with the artists’ permission.'],reflect:['rook','We will listen to the personal stories before restoring the exhibit.']}},
-   {id:'workshop',phase:2,type:'reach',text:'Visit the old print workshop',at:[-22,0,-8.55],line:['vale','The workshop’s dream memory is waiting.']},
-   {id:'print',optional:true,type:'collect',requires:['workshop'],until:'symbols',when:{choice:'promise',value:'collaborate'},text:'Read the shared print study',at:[-22,0,-6.75],model:'Notes',value:750},
+   {id:'workshop',phase:2,type:'reach',text:'Visit the old print workshop',at:print,line:['vale','The workshop’s dream memory is waiting.']},
+   {id:'print',optional:true,type:'collect',requires:['workshop'],until:'symbols',when:{choice:'promise',value:'collaborate'},text:'Read the shared print study',at:study,model:'Notes',value:750},
    {id:'reflection',optional:true,type:'collect',requires:['promise'],until:'workshop',when:{choice:'promise',value:'reflect'},text:'Keep the crew remembrance note',at:[13.92,0,9.36],model:'Letter',value:750},
-   {id:'symbols',phase:2,type:'puzzle',text:'Restore the workshop’s fantasy constellation',at:[-22,0,-8.55],radius:1.45,model:'Prism',line:['lumen','The constellation is ready to return to the archive.']},
+   {id:'symbols',phase:2,type:'puzzle',text:'Restore the workshop’s fantasy constellation',at:print,radius:1.45,model:'Prism',line:['lumen','The constellation is ready to return to the archive.']},
    {id:'atrium',phase:3,type:'reach',text:'Return to the Grand Atrium',at:[0,0,-3],line:['vale','Let’s finish what we started together.']},
    {id:'gallery',phase:3,type:'reach',text:'Descend to the dream gallery',at:[0,-4.5,-27.5],line:['sable','The workshop memory belongs in the shared exhibition.']},
    {id:'restore',phase:3,type:'interact',text:'Restore the workshop memory',at:[0,-4.5,-40.8],model:'Orbit',value:1900,line:['lumen','The memory is returning, but the last fictional echoes remain.']},
@@ -48,6 +50,6 @@ export function brokenAllegiance(gallery){
    'finale-collaborate':finale('sable','The art is ready for everyone who agreed to share it.'),
    'finale-reflect':finale('rook','The personal stories have been returned to the people who shared them.')
   },
-  radio:{brief:['vale','Meet me at the Lantern.'],rook:['rook','Listen to my perspective before choosing.'],sable:['sable','I am here at the Lantern.'],promise:['vale','Choose the promise you want to keep.'],workshop:['sable','Visit the west print room.'],symbols:['lumen','Restore Sun, Moon and Star once per row and column.'],atrium:['vale','Return to the public exhibition.'],gallery:['sable','Descend to the dream gallery.'],restore:['lumen','Restore the workshop memory.'],return:['rook','Bring the memory to the seal.']}
+  radio:{brief:['vale','Meet me at the Lantern.'],rook:['rook','Listen to my perspective before choosing.'],sable:['sable','I am here at the Lantern.'],promise:['vale','Choose the promise you want to keep.'],workshop:['sable','Visit the Copper Works public print studio on the west avenue.'],symbols:['lumen','Restore Sun, Moon and Star once per row and column.'],atrium:['vale','Return to the public exhibition.'],gallery:['sable','Descend to the dream gallery.'],restore:['lumen','Restore the workshop memory.'],return:['rook','Bring the memory to the seal.']}
  }
 }

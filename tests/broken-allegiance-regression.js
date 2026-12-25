@@ -43,4 +43,13 @@ for(let difficulty=0;difficulty<def.levels.length;difficulty++)for(const promise
  assert.deepEqual([...store].filter(([k])=>prior.some(d=>k.includes(d.id))),legacy)
 }
 assert.equal(ledger.tokens,24)
+// Stage 40b legacy checkpoint at the original print room: stable objective
+// IDs preserve progression and exact old position; the new marked workshop
+// remains reachable on foot. No silent relocation or save rewriting.
+const old={...def,objectives:def.objectives.map(o=>['workshop','symbols'].includes(o.id)?{...o,at:[-22,0,-8.55]}:o.id==='print'?{...o,at:[-22,0,-6.75]}:o)}
+const oldRun=campaign(old);begin(oldRun,0);while(oldRun.current().id!=='symbols')assert(complete(oldRun,'collaborate'))
+assert(oldRun.save([-22,.032,-8.55],[]));const oldBytes=store.get(key(def))
+const updated=campaign(def);assert.deepEqual(updated.restore().position,[-22,.032,-8.55])
+assert.equal(updated.current().id,'symbols');assert(updated.current().at[0]<-38);assert.equal(store.get(key(def)),oldBytes)
+updated.cancel()
 console.log('Broken Allegiance: previous known and unknown consequences, six routed choice/difficulty variants, first-completion history, v1 reload, alternate finale and legacy isolation passed')

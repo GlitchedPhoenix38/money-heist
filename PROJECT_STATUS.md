@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 40c Copper Works distinct industrial art district
+
+- Base `827150494881b7a07b177c8ec28a03fe36118a61`. Original Copper Works public courtyard and industrial-inspired print studio, matching collision, workshop sculptures/frames/roof monitors, three floor-aware inspections and new west gate. Integrated Broken Allegiance workshop, clue and puzzle at the new venue without changing IDs, preserving existing v1 checkpoint positions and progression; legacy markers redirect on foot. No functional machinery or realistic criminal instructions.
+- PASS 37 regressions incl. real Rapier entrance, studio and return, objective clearance, legacy Stage 40b exact checkpoint restore and save isolation; 123-module build and 12 package cases. Candidate SHA256 `2f96c398fc5942eac74f28504543e1f4536e1874081e4be788ea8d237724faeb`. Extended full-world browser fixture unrun; rendered/hardware acceptance pending. No manual deploy.
+- NEXT Stage 41: Black Tide, original waterfront memory terminal, readable fantasy environmental pressure and protection-centered rescue choices. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 40b Broken Allegiance eighth story operation (bounded existing workshop)
 
 - Base `6b4d38dfa24f8cae5fb337bef730d35660c21574`. Eighth original operation unlocked after Below Meridian. Eleven required objectives, crew disagreement, Rook dialogue reflects Masquerade catalogue/letter or explicitly unknown legacy, collaboration/reflection choice with distinct optional clue and finale, existing west print room constellation, dream archive and fictional echo encounter. First completion records current promise, replay retains original. Bounded existing workshop route; distinct new industrial district not built yet.
