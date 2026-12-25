@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 49 bounded publishing readiness and dependency security
+
+- Base `6986be4a51b28db9139eaa94a65cf345e4506177`. Reviewed current official itch.io, CrazyGames, Poki and GameDistribution guidance, created PUBLISHING_READINESS.md and read-only package metric preflight; updated original asset provenance. No portal selected, SDK, upload, ad integration, commercial release or manual deploy. Runtime audit initially found zero known advisories; full audit flagged moderate esbuild and critical Vite (development tools). Updated pinned Vite 5.4.21→6.4.6, esbuild 0.21.5→0.25.12. Fresh full npm audit returned zero known advisories; local server stays loopback.
+- PASS 48 regression suites with patched tooling, Vite 6.4.6 build and 12 package checks, publisher preflight: 12 files, 2,749,271 compressed bytes, 9,999,917 extracted bytes, 2,163,088 largest, 25-character longest path; passes stated itch.io/CrazyGames numeric thresholds only. Candidate SHA256 `75694f055e7a68729843b7dc553fe949008f597aefdbc4430aca788f9c62ad60`. Rendered/iframe/physical acceptance, audio policy, distribution rights and portal approval all open; do not treat numeric pass as release.
+- NEXT Stage 50: consolidate exact candidate and rollback checkpoint, repeat release-relevant verification, document outstanding physical/rights/audio/portal gates and hand back for acceptance. GPT-6.2 Medium for verification, Low for docs.
+
 ## 2026-12-25 — Stage 48 bounded fresh campaign integration and accessible menu
 
 - Base `f227c2322d95fb34c14469a3b5d34312d8e5bc48`. Added fresh unseeded deterministic campaign integration across each difficulty: all 12 sequential unlocks, 372 exact checkpoint reloads and lifecycle restores, optional/timed/missed outcomes, first choices, rewards, epilogues and no saved-run leakage. Compact dossier locked summary, group semantics, focused control scroll recovery, visible keyboard focus and scrollable home navigation for short screens.

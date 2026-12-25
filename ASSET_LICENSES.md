@@ -4,6 +4,8 @@
 
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
+| Stages 35–44 original operations, district scenes and logic UI | src/missions, src/environment, src/interactions/paired-logic.js, src/ui | Original text, geometry, layout, props, cinematic paths and fictional logic using the existing project models/materials. No external art, recordings, SDKs or new music. |
+| Rose Court/Salon, Glass Empire, Copper Works, Tide Terminal, memory/research/Eclipse annexes and memory carriage | src/environment/{masquerade*,glass-empire*,workshop*,black-tide*,below-meridian*,architect*,eclipse*}.js, src/missions/transit.js | Original code-authored 3D geometry, collision, inlays, sculpture, story and procedural carriage. |
 | Aster Court, House of Hours, Dawnwater Walk and Glassleaf Pavilion | src/environment/aster.js, aster-layout.js, dawnwater.js and dawnwater-layout.js | Project-authored district geometry, materials, layouts and lore; existing project resources only. |
 | Operation: Lantern Echo | src/missions/lantern-echo.js and shared mission framework | Project-authored story, objective definitions and cinematic paths using existing project models, puzzles and effects. |
 | Field archive, street rooms, touch interface and relay | src/environment/arcades.js, src/missions/assignments.js, src/ui/touch.js | Project-authored geometry, text and controls using existing materials. No additional third-party assets. |
@@ -43,4 +45,4 @@ No external game art, audio, stock model or city plan is bundled. No additional 
 - Three.js 0.180.0 including add-ons, MIT. See [THREE-LICENSE.txt](public/THREE-LICENSE.txt).
 - @dimforge/rapier3d-compat 0.12.0 including its WebAssembly payload, Apache-2.0. See [RAPIER-LICENSE.txt](public/RAPIER-LICENSE.txt).
 
-Both notices are included in the web build. Development tools include Vite 5.4.21 (MIT), Playwright Core 1.62.1 (Apache-2.0) and Blender 5.3. They are excluded from the public archive. Package versions are tracked in package-lock.json.
+Both notices are included in the web build. Development tools include Vite 6.4.6 (MIT), Playwright Core 1.62.1 (Apache-2.0) and Blender 5.3. They are excluded from the public archive. Package versions are tracked in package-lock.json.
