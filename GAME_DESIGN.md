@@ -96,3 +96,7 @@ Wren and Lumen can exchange playable control in free exploration at a close, uno
 - Tune the approved expanded campaign rewards and unlocks after testing; preserve existing scores/checkpoints.
 
 The expansion direction above is approved; individual mission concepts remain proposed until implemented and verified. Monetization, multiplayer, new audio, publisher SDKs and release are not authorized by this document.
+
+## Stage 27 — Lantern safehouse
+
+The existing Lantern is the original crew hub. Three reversible briefing focuses give distinct advice, with no score/difficulty/save changes; existing optional conversations and Prism remain accessible. Reuse the original field-book UI, gold accent and clear keyboard/touch controls. The operation board preserves unlocks and returns to the hub on cancel; return after a mission uses an existing safe reset and validated standing point. Later story choices and durable consequences belong to Stage 28. Rendered navigation remains unverified.

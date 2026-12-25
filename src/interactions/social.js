@@ -1,5 +1,6 @@
 import {tiles,prismGame} from './prism.js'
 import {prism} from '../cast/roster.js'
+import {preparations} from './safehouse.js'
 import {studyPanel} from '../ui/study.js'
 
 export function social(crowd,audio,onMode,study){
@@ -119,6 +120,24 @@ export function social(crowd,audio,onMode,study){
    control(list,'Close',()=>close())
    list.firstChild.focus()
  }
+ function openSafehouse(model,launch){
+   if(opened)return false
+   target='safehouse';opened=true;onMode(true);audio.click()
+   document.body.classList.add('conversation');panel.hidden=false
+   panel.setAttribute('aria-label','Lantern safehouse');panel.setAttribute('aria-modal','true')
+   function render(){
+     panel.innerHTML='<article class="fieldBook"><small>MERIDIAN CITY / THE LANTERN</small><h2>Safehouse</h2><p role="status" aria-live="polite"></p><div class="answers"></div></article>'
+     const message=panel.querySelector('p'),list=panel.querySelector('.answers')
+     message.textContent=model.choice?.text||'Choose a briefing focus, talk to the crew, or review an available operation.'
+     for(const item of preparations){
+       const b=control(list,item.title,()=>{model.choose(item.id);render();panel.querySelector('[data-prep="'+item.id+'"]').focus()})
+       b.dataset.prep=item.id;b.setAttribute('aria-pressed',String(model.choice?.id===item.id))
+     }
+     control(list,'Review operations',()=>{close();launch()},'selected')
+     control(list,'Return to Lantern',()=>close(),'leave')
+   }
+   render();panel.querySelector('button').focus();return true
+ }
  function openStudy(){
    if(!studyUI||!study.available||opened)return false
    target='study';opened=true;onMode(true);audio.click()
@@ -139,5 +158,5 @@ export function social(crowd,audio,onMode,study){
    const dir=['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k)||k==='Tab'&&e.shiftKey?-1:1
    if(k.startsWith('Arrow')||['Tab','KeyW','KeyS','KeyA','KeyD'].includes(k))buttons[(i+dir+buttons.length)%buttons.length].focus()
  }
- return {journal,scan,open,openStudy,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},invalidate(){if(!opened)target=null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
+ return {journal,scan,open,openStudy,openSafehouse,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},invalidate(){if(!opened)target=null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
 }

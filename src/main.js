@@ -4,7 +4,7 @@ import {meridian} from './environment/meridian.js'
 import {asterCourt} from './environment/aster.js'
 import {dawnwaterWalk} from './environment/dawnwater.js'
 import './ui/social.css'
-import {Group} from 'three'
+import {Group,Vector3} from 'three'
 import {mission} from './missions/mission.js'
 import {facility} from './training/facility.js'
 import {center} from './training/config.js'
@@ -16,6 +16,7 @@ import {dashboard} from './ui/training.js'
 import {crowd} from './cast/crowd.js'
 import {lantern} from './environment/lantern.js'
 import {social} from './interactions/social.js'
+import {safehouse,lanternNear,lanternSpawns} from './interactions/safehouse.js'
 import {view} from './rendering/view.js'
 import {player} from './player/controller.js'
 import {crew} from './player/crew.js'
@@ -84,7 +85,7 @@ async function init(){
    v.renderer.shadowMap.needsUpdate=true;acc=0
  }
  const explore=tour(panels,audio),keys=new Set(),hud={place:$('#place'),goal:$('#goal'),prompt:$('#prompt')}
- const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight()
+ const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight(),hub=safehouse()
  const insightOption=enabled=>insight.resolve(crewControl.id,explore.roleContext(hero.p),enabled)
  const crewLabel=$('#crewLabel'),crewDistance=$('#distance'),crewHint=$('#crewHint')
  let switchNotice=0
@@ -102,7 +103,7 @@ async function init(){
   }
   if(page==='Home'||page==='Reset'){
     switchNotice=0;wave=1
-    if(page==='Home'){survival=false;records.cancel();operation.reset()}
+    if(page==='Home'){hub.reset();survival=false;records.cancel();operation.reset()}
     else if(sim.active)beginTraining()
     train(page==='Reset'&&sim.active)
     if(!sim.active){explore.reset();cast.reset();chat.reset()}
@@ -112,6 +113,7 @@ async function init(){
   if(page!=='Game')platform.playing(false)
   if(page==='Game'){
    if(back==='Home'&&!operation.active)hero.rig.rotation.y=Math.PI
+   if(operation.active)hub.reset()
    audio.start();lock()
   }else{
    if(document.pointerLockElement)document.exitPointerLock()
@@ -133,7 +135,18 @@ async function init(){
   if(!['quality','scale','shadow','density'].includes(k))return
   v.configure(cfg);cast.configure()
   hero.actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
- },sim,operation,records)
+ },sim,operation,records,{choice:()=>hub.choice,visit:visitLantern,back:backLantern})
+ function openLantern(){
+   if(!lanternNear(hero,state==='Game'&&!operation.active&&!sim.active&&!explore.journal.racing))return false
+   return chat.openSafehouse(hub,()=>ui.fromSafehouse())
+ }
+ function visitLantern(){
+   // Reset via the same ordinary home path; never overwrite a mission save.
+   ui.show('Home');const point=lanternSpawns.map(p=>new Vector3(...p)).find(p=>phys.standingAt(p))
+   if(point){hero.p.copy(point);phys.reset(hero.p);camera.reset();camera.update(.25,hero,null,cfg)}
+   ui.show('Game');if(point)openLantern()
+ }
+ function backLantern(){cast.direct(false);cast.configure();ui.show('Game');openLantern()}
  const pause=()=>{keys.clear();chat.blur();if(state==='Game')ui.show('Paused')}
  addEventListener('keydown',e=>{
    if(chat.opened){chat.key(e);return}
@@ -152,6 +165,7 @@ async function init(){
       }else switchNotice=2.3
       return
     }
+    if(!sim.active&&!operation.active&&e.code==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){openLantern();return}
     if(!sim.active&&!operation.active&&e.code==='KeyG'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
       insight.activate(insightOption(true));return
     }
@@ -257,18 +271,20 @@ async function init(){
   const authoredScope=state==='Game'?operation.switchScope:null
   const switchTarget=authoredScope?crewControl.target(true,authoredScope):freeExplore?crewControl.target(!explore.journal.racing):null
   const switchReady=!!switchTarget
+  const hubReady=lanternNear(hero,freeExplore&&!explore.journal.racing)
   const roleOption=insightOption(freeExplore);insight.tick(freeExplore?dt:0,roleOption)
-  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption)
+  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption,hubReady)
   if(freeExplore||authoredScope){
     switchNotice=Math.max(0,switchNotice-dt)
     const swapped=crewControl.id!=='wren'
-    crewHint.hidden=!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
+    crewHint.hidden=!hubReady&&!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
     const label=switchReady||swapped||switchNotice?'PLAYING AS '+crewControl.name.toUpperCase():'CREW   /   THE LANTERN'
     const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+(switchTarget?.d.name||(swapped?'Wren':'a crew member'))):
       insight.message||(switchReady?'[ X ]  Switch to '+switchTarget.d.name:roleOption?'[ G ] '+roleOption.label:swapped?(authoredScope?'Return to Wren to continue':'Return to Wren at the Lantern'):
       Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m')
     if(crewLabel.textContent!==label)crewLabel.textContent=label
-    if(crewDistance.textContent!==hint)crewDistance.textContent=hint
+    const display=hint+(hubReady?' · [ B ] Safehouse':'')
+    if(crewDistance.textContent!==display)crewDistance.textContent=display
   }else crewHint.hidden=true
   attentionHUD.update(freeExplore?cast.attention():null)
   notebookHUD.update(freeExplore?explore.notes:null,explore.study)

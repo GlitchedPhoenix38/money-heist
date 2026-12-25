@@ -2,6 +2,10 @@
 
 The Grand Heist is a single-player Three.js and Rapier game for desktop WebGL 2 browsers. **Play mission** and **Mission selection** open the operation dossier. Complete Crimson Dawn to unlock Lantern Echo. **Free exploration** opens Meridian City. **Training facility** opens the Foundry.
 
+## Lantern safehouse (Stage 27)
+
+Select **Lantern safehouse** from Home or visit the terrace in Free exploration and press **B** (contextual **Hub** touch button). Choose a briefing focus, review operations, or leave for ordinary crew conversations and Prism. The focus is session-only guidance and does not change difficulty, rewards or checkpoint data. The existing operation selector preserves unlock/continue behavior and can return to the Lantern; mission results also offer safe return. Rendered and hardware checks remain pending.
+
 ## AI development handoff
 
 To continue this project in any AI coding session, provide this repository and the [shared AI Project Playbook](https://github.com/GlitchedPhoenix38/ai-project-playbook), then ask to continue from the latest project status.

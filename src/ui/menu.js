@@ -8,7 +8,8 @@ const icons={
  Controls:'M2 5H22V19H2ZM5 9H7M9 9H11M13 9H15M17 9H19M5 12H7M9 12H11M13 12H15M17 12H19M7 15H17',
  Credits:'M5 3H19V21H5ZM8 8H16M8 12H16M8 16H13'}
 export const $=q=>document.querySelector(q)
-export function menu(cfg,change,audio,apply,sim,mission,records){
+export function menu(cfg,change,audio,apply,sim,mission,records,hub){
+ let fromSafehouse=false
  let back='Home'
  const nav=$('nav')
  // Fullscreen can change outside the setting (browser controls, host frame,
@@ -48,13 +49,13 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
    drawMenu(page)
    // Recreated controls must keep keyboard users on the same setting/dossier.
    // On transitions, start at the first enabled control; never focus hidden UI.
-   if(page==='Game')return
+   if(page==='Game'){if(mission.active)fromSafehouse=false;return}
    const target=focusSelector&&nav.querySelector(focusSelector)
    ;(target||nav.querySelector('button:not(:disabled),select:not(:disabled),input:not(:disabled)'))?.focus({preventScroll:true})
  }
  function drawMenu(page){
    const home=page==='Home',paused=page==='Paused',play=page==='Game'
-   if(home||paused)back=page
+   if(home||paused)back=page; if(home)fromSafehouse=false
    if(page===sim.ending||page.startsWith('Mission '))back='Home'
    change(page,back)
    document.body.className=play?'play':home?'home':page==='Mission selection'?'panel dossier':'panel'
@@ -70,6 +71,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
      button('Play mission',()=>show('Mission selection'),!saved)
      button('Mission selection',()=>show('Mission selection'))
      button('Free exploration',()=>show('Game'))
+     if(hub)button('Lantern safehouse',()=>hub.visit())
      button('Training facility',()=>show('Training'))
     }else{
      button('Resume',()=>show('Game'),true)
@@ -123,7 +125,10 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
      const hint=document.createElement('small')
      hint.textContent='Field assignments · Choose Free exploration from Home and press J.'
      nav.append(hint)
-     button('Cancel',()=>show('Home'))
+     if(fromSafehouse&&hub){
+       const prep=hub.choice();if(prep){const note=document.createElement('small');note.textContent='Preparation: '+prep.title;nav.append(note)}
+       button('Return to Lantern',()=>{fromSafehouse=false;hub.back()})
+     }else button('Cancel',()=>show('Home'))
      return
    }
    if(page==='Mission completed'||page==='Mission failed'){
@@ -141,6 +146,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
        button('Retry checkpoint',()=>mission.begin(null,true),true)
      }
      button(win?'Replay mission':'Restart mission',()=>mission.begin(run.data.level),win)
+     if(hub)button('Return to Lantern',()=>hub.visit())
      button('Main menu',()=>show('Home'))
      return
    }
@@ -166,9 +172,9 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
    }
    if(page==='Settings'){nav.classList.add('settings');options()}
    if(page==='Controls')nav.classList.add('bindings')
-   if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Talk / interact','E'],['Field journal','J'],['Switch crew at Lantern','X'],['Crew field insight','G'],['Crew radio','H'],['Vale hold / follow','V'],['Choose / leave','ARROWS · ENTER · ESC'],['Prism reset','R'],['Aim','RIGHT MOUSE'],['Arcade attack','LEFT MOUSE'],['Recharge','R'],['Shoulder','Q'],['Equipment','1 · 2 · 3'],['Pause','ESC'],['Skip scene','SPACE'],['Focus on echo','HOLD F']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
+   if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Talk / interact','E'],['Field journal','J'],['Lantern safehouse','B'],['Switch crew at Lantern','X'],['Crew field insight','G'],['Crew radio','H'],['Vale hold / follow','V'],['Choose / leave','ARROWS · ENTER · ESC'],['Prism reset','R'],['Aim','RIGHT MOUSE'],['Arcade attack','LEFT MOUSE'],['Recharge','R'],['Shoulder','Q'],['Equipment','1 · 2 · 3'],['Pause','ESC'],['Skip scene','SPACE'],['Focus on echo','HOLD F']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
    if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Meridian Archive</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
    button('Back',()=>show(back))
  }
- return {show,back:()=>show(back)}
+ return {show,fromSafehouse(){fromSafehouse=true;show('Mission selection')},back:()=>{if(fromSafehouse&&hub){fromSafehouse=false;hub.back()}else show(back)}}
 }
