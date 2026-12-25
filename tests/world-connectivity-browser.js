@@ -36,6 +36,7 @@ try{
    const {copperWorks}=await import('/src/environment/workshop.js')
    const {tideTerminal}=await import('/src/environment/black-tide.js')
    const {architectAnnex}=await import('/src/environment/architect.js')
+   const {eclipseAnnex}=await import('/src/environment/eclipse.js')
    const {player}=await import('/src/player/controller.js')
    const {tour}=await import('/src/interactions/tour.js')
    const {asterArea}=await import('/src/environment/aster-layout.js')
@@ -48,7 +49,7 @@ try{
      // Match the actual game static initialization order. No cast/controller
      // fixtures are added to the static world and no physics reset after spawn.
      vegetation(b.m);city(b)
-     const panels=bank(b);lantern(b);facility(b);meridian(b);asterCourt(b);dawnwaterWalk(b);roseCourt(b);glassEmpireTower(b);belowMeridianAnnex(b);copperWorks(b);tideTerminal(b);architectAnnex(b)
+     const panels=bank(b);lantern(b);facility(b);meridian(b);asterCourt(b);dawnwaterWalk(b);roseCourt(b);glassEmpireTower(b);belowMeridianAnnex(b);copperWorks(b);tideTerminal(b);architectAnnex(b);eclipseAnnex(b)
      b.finish()
      const hero=player(scene,{root:new Group(),animate(){}},phys,b.m)
      const exploration=tour(panels,audio),hud={place:{},goal:{},prompt:{}}

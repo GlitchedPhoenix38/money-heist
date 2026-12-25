@@ -1,3 +1,4 @@
+import {eclipseChamber} from './eclipse-layout.js'
 import {architect as d} from './architect-layout.js'
 // Original fictional research art: static prism, constellation relief and
 // scholarly panels. All physical geometry is an ordinary public exhibit.
@@ -10,7 +11,7 @@ export function architectAnnex(b){
  floor(mid(d.entry,l.east),mid(d.gateFar,d.gateNear),d.entry-l.east+.12,d.gateNear-d.gateFar)
  for(const z of [d.gateFar,d.gateNear])wall(mid(d.entry,l.east),z,d.entry-l.east+.12,.19)
  floor(mid(l.west,l.east),mid(l.far,l.near),l.east-l.west,l.near-l.far)
- wall(l.west+.1,mid(l.far,l.near),.2,l.near-l.far)
+ for(const [a,b] of [[l.far,eclipseChamber.gateFar],[eclipseChamber.gateNear,l.near]])wall(l.west+.1,mid(a,b),.2,b-a)
  for(const z of [l.far+.1,l.near-.1])wall(mid(l.west,l.east),z,l.east-l.west,.2)
  for(const [a,c] of [[l.far,d.gateFar],[d.gateNear,l.near]])wall(l.east-.1,mid(a,c),.2,c-a)
  for(let x=-10.4;x>-22.7;x-=.75){
@@ -28,11 +29,11 @@ export function architectAnnex(b){
    box(brass,x,-3.14,-40.25,.38,.1,.38)
  }
  // Constellation relief: original symbols arranged in an abstract pattern.
- box(brass,-22.8,-2.16,-35.3,.12,2.9,3.8)
- box(indigo,-22.68,-2.16,-35.3,.06,2.72,3.62)
+ box(brass,-22.8,-2.16,-34.45,.12,2.9,2.6)
+ box(indigo,-22.68,-2.16,-34.45,.06,2.72,2.42)
  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
-   const z=-36.45+j*1.13,y=-3.12+i*.94
-   box(blue,-22.62,y,z,.04,.72,.94)
+   const z=-35.28+j*.83,y=-3.12+i*.94
+   box(blue,-22.62,y,z,.04,.72,.70)
    if((i+j)%3===0)put(cyl,m.warm,-22.56,y,z,.48,.045,.48,0,0,Math.PI/2)
    else if((i+j)%3===1)put(ball,aqua,-22.56,y,z,.11,.42,.3)
    else box(white,-22.55,y,z,.035,.38,.38,0,0,Math.PI/4)

@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 43a Eclipse original light chamber
+
+- Base `664054792f7f7b5d79a47957b61f16c3ea582b49`. Added original large eclipse light-art chamber connected to public research lab; matching floor, ceiling, perimeter, portal, original eclipse sculpture, light inlays and two floor-aware inspection points. Distinct fictional echo encounter stage with eight bounded spawn points and clear floor. No eleventh mission yet.
+- PASS 43 regression suites incl. real Rapier gallery-to-chamber route/return, camera, perimeter, all authored fictional stage point clearance and actual simulation instantiation across count variants; 134-module build and 12 package cases. Candidate SHA256 `a4d69cfa9d1633e2a6060e3b7223d3568056f5afcea9067b3fc247e258f523d6`. Rendered/physical acceptance pending; no manual deploy.
+- NEXT Stage 43b: author Eclipse eleventh operation with previous choice consequences, staged cinematic and actual fictional chamber encounter, check retry and finale. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 42b Architect tenth story operation and paired logic
 
 - Base `2b9d67f97b375197bffd81709dffdf32afd5deeb`. Tenth original operation unlocked after Black Tide: eleven required objectives, actual temporary Lumen/Sable perspectives in research lab, new three-symbol complementary clue puzzle (both hints required, three unique variants, keyboard/touch UI and recoverable retry), design/artist choice and distinct clue/ending, lattice restoration and return. No combat.
