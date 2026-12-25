@@ -62,6 +62,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-41a | [fda63141d3303451872cf692db9a2811eadc7ea3](https://github.com/GlitchedPhoenix38/money-heist/commit/fda63141d3303451872cf692db9a2811eadc7ea3) | Tide Terminal waterfront venue | 38 suites, Rapier quay/basin guard, build/package; rendered acceptance pending |
 
+| stage-41b | [86c420974e7bf42fd1ea1f35aa538ae4eb83130f](https://github.com/GlitchedPhoenix38/money-heist/commit/86c420974e7bf42fd1ea1f35aa538ae4eb83130f) | Black Tide ninth operation | 39 suites, 12 difficulty/choice/timer paths, build/package; rendered acceptance pending |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
