@@ -44,6 +44,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-37a | [51425dbec5b21ba32f6d4430251290a273bb536f](https://github.com/GlitchedPhoenix38/money-heist/commit/51425dbec5b21ba32f6d4430251290a273bb536f) | Original Rose Court and Salon venue | 29 regression suites, real Rapier route, build/package; rendered acceptance pending |
 
+| stage-37b | [0a2c6d24e6247ace34be0357e260766901312f7d](https://github.com/GlitchedPhoenix38/money-heist/commit/0a2c6d24e6247ace34be0357e260766901312f7d) | Masquerade fifth, nonviolent operation | 30 regression suites, twelve route variants, build/package; rendered acceptance pending |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
