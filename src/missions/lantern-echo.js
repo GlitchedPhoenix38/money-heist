@@ -7,7 +7,7 @@ export function lanternEcho(gallery){
   id:'lantern-echo',after:'crimson-dawn',title:'Operation: Lantern Echo',
   description:'The sunrise is back, but the night shift has vanished from the city’s memory. Follow their last tram home and restore the names erased from the archive.',
   menu:{number:'02',name:'LANTERN ECHO',location:'Meridian',plan:[
-    'Trace the missing names through the street rooms','Restore the night shift register in the archive','Quiet the echoes and return the names to Meridian'
+    'Investigate the printer’s last journey from contrasting records','Draw a supported conclusion and open the night register','Quiet the echoes and return the names to Meridian'
   ]},
   phaseIds:['briefing','street-trail','resonance','register','echo-swarm','remembrance'],
   phases:['Briefing','Street trail','Resonance','Register','Echo swarm','Remembrance'],
@@ -17,11 +17,11 @@ export function lanternEcho(gallery){
   rate:(run,n)=>n===2&&run.elapsed<210?'S  /  Exceptional':n===2?'A  /  Excellent':n?'B  /  Good':'C  /  Completed',
   objectives:[
    {id:'witness',phase:1,type:'speak',text:'Meet Vale in Meridian Square',prompt:'Speak with Vale',at:[1.36,0,4.6],line:['vale','The sky remembers us again. But the printers and tram crews have lost their names. Start with the west print room.']},
-   {id:'proof',phase:1,type:'interact',text:'Read the west print proof',prompt:'Read the print proof',at:[-22,0,-8.55],radius:1.45,line:['sable','A line of names was left blank. These marks match the east tram’s ticket symbols.']},
+   {id:'proof',phase:1,type:'interact',text:'Read the west print proof',prompt:'Read the print proof',at:[-22,0,-8.55],radius:1.45,line:['sable','The proof names Iona, the printer of the final edition. The east tram ledger might tell us where she went.']},
    {id:'ticket',optional:true,type:'collect',requires:['proof'],until:'tram',text:'Keep the printer’s ticket',at:[-22,0,-6.75],model:'Letter',value:500,line:['rook','A return ticket. Someone was expecting to come home.']},
-   {id:'tram',phase:2,type:'puzzle',text:'Match the east tram symbols',prompt:'Read the ticket symbols',at:[22,0,-8.55],radius:1.45,model:'Prism',line:['lumen','The missing names are in the archive’s night register. The light engine can remember them.']},
+   {id:'tram',phase:2,type:'puzzle',text:'Reconstruct Iona’s missing night journey',prompt:'Open the investigation casebook',at:[22,0,-8.55],radius:1.45,model:'Notes',line:['lumen','The proof and tram record agree: Iona took the last tram. Her missing name is in the night register.']},
    {id:'entrance',phase:2,type:'reach',text:'Return to the Grand Atrium',at:[0,0,-3],line:['vale','The doors are open. Take your time with the register.']},
-   {id:'register-rings',phase:2,type:'puzzle',text:'Restore the register’s rings',prompt:'Align the register rings',at:[-1.38,0,-14],model:'Orbit',line:['lumen','All aligned. Follow the register to the gallery below.']},
+   {id:'register-rings',phase:2,type:'interact',text:'Open the night register using the conclusion',prompt:'Open the restored register',at:[-1.38,0,-14],model:'Orbit',line:['lumen','Iona’s record points to a name plate in the gallery below. We know where to look.']},
    {id:'descent',phase:3,type:'reach',text:'Descend to the Gold Gallery',at:[0,-4.5,-27.5],line:['sable','The typesetter kept a plate of everything that mattered. Find it in the display.']},
    {id:'dedication',optional:true,type:'collect',requires:['descent'],until:'register',text:'Recover the conductor’s postcard',at:[2.22,-4.5,-29.25],model:'Letter',value:800,line:['rook','He wrote, “See you when the city wakes.” Let’s make good on that.']},
    {id:'plate',phase:3,type:'collect',text:'Recover the name plate',at:[-1.62,-4.5,-31],model:'Notes',value:1800,line:['sable','The names are still there. Carry them to the register.']},
@@ -31,7 +31,7 @@ export function lanternEcho(gallery){
   ],
   runtime:{
    spawn:[0,.032,10],lead:'vale',doorAfter:'witness',
-   puzzles:{tram:'prism','register-rings':'rings'},
+   puzzles:{tram:'investigation'},
    encounters:{'night-echo':{stage:gallery,angle:Math.PI,afterAngle:0}},
    phaseEntryFilms:{'echo-swarm':'complication'},
    actionPhase:4,finalPhase:5,finalObject:'remembrance',beaconAt:[0,-4.5,-38],
@@ -56,10 +56,10 @@ export function lanternEcho(gallery){
   },
   radio:{
    proof:['sable','The west print room is beneath the WEST / PRINT ROOM sign. Read the proof inside.'],
-   tram:['lumen','Find EAST / TRAM 07. Read the row from the left and match the ticket symbols.'],
+   tram:['lumen','Find EAST / TRAM 07. Examine the records, choose a conclusion and pin two pieces of supporting evidence.'],
    entrance:['vale','Back to the square and through the glass doors.'],
-   'register-rings':['lumen','Turn each arrow until it points up. No timer this time.'],
-   descent:['rook','Go one floor down beyond the rings.'],
+   'register-rings':['lumen','Open the register with the conclusion you already established. No second puzzle.'],
+   descent:['rook','Follow the restored register one floor down.'],
    plate:['sable','The name plate is on the left side of the gallery.'],
    register:['lumen','Carry the plate to the register at the far end.'],
    remembrance:['rook','Stand on the seal and let the names return.']

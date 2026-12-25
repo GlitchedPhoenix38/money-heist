@@ -70,7 +70,7 @@ storage.clear()
 assert.equal(definitions.length,12)
 const echo=echoDefinition
 assert.equal(echo.after,dawn.id)
-assert.deepEqual(echo.objectives.filter(o=>o.type==='puzzle').map(o=>echo.runtime.puzzles[o.id]),['prism','rings'])
+assert.deepEqual(echo.objectives.filter(o=>o.type==='puzzle').map(o=>echo.runtime.puzzles[o.id]),['investigation'])
 assert(!echo.runtime.timer)
 for(let i=0;i<echo.levels.length;i++){
  let operation=campaign(echo)

@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 53 continuous original story
+## CURRENT RESUME POINT — Stage 54 Chapter 2 investigation
+
+Continuous Story Mode (Stage 53) remains the primary campaign path. Stage 54 replaces the Lantern Echo tram prism with a real evidence casebook and reduces the second rings puzzle to an authored register opening. Original IDs and v1 checkpoint compatibility retained; passing actual seeded gameplay and actual DOM fixtures recorded in PROJECT_STATUS.md. Next Stage 55 time-shift interaction in House of Hours according to [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual deploy.
+
+## Historical resume point — Stage 53 continuous original story
 
 Play Story/Continue Story launches and automatically advances eligible incomplete chapters after their finale, with causal bridge narration. Prior saves/rewards/history are the authority; existing chapter replay remains optional. [Campaign redesign](CAMPAIGN_REDESIGN.md) contains the owner's revised goal, audit and distinct chapter mechanic plan. NEXT is Stage 54 (Lantern Echo investigation). Do not add more near-identical operations. Real device acceptance remains open; no manual deploy.
 

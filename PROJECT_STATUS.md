@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 54 Lantern Echo investigation and reduced repetition
+
+- Chapter 2's tram scene is now a new original casebook: inspect records, select a supported theory about Iona's lost night journey and pin two relevant records. Incorrect conclusion or evidence cannot complete the objective. Optional collected ticket creates a legitimate alternate supporting record, but is never mandatory. Difficulty adds relevant/unrelated clue variety (3–5 base records and 2–4 hypotheses); keyboard/touch, readable scrollable panel and non-destructive exit/retry. The second rings puzzle is trimmed to one narrative register-opening interaction, preserving both existing objective IDs, score, history and complete route order. It is now an investigative story beat, not two more pattern puzzles.
+- PASS 51 deterministic suites including six variants, bad-claim rejection and 12 genuine old v1 objective-boundary save reconstructions. Actual game seeded tram interaction, correct conclusion, exit without save change, retry from resulting checkpoint, and unrelated Dawn records passed with world draws/portraits suppressed after actual asset load. Real DOM casebook test passed desktop/landscape/portrait, wrong evidence/theory, alternative ticket, keyboard/touch, no errors; visually inspected and refined centered layout and clear selected/focus states. Production build and 14 package cases; candidate 4,189,361 bytes, SHA256 `ed20eb31d9490d294f21839ea3adc6ad80bf64a55a68d89cc68d77c83954df06`. Full rendered/hardware acceptance open.
+- NEXT Stage 55: make the House of Hours an actual spatial time-shift interaction rather than another static lattice; keep continuous Story Mode and old checkpoint boundaries. See CAMPAIGN_REDESIGN.md. No manual deploy/publication.
+
 ## 2026-12-25 — Stage 53 continuous Story Mode and mission diversity audit
 
 - Owner clarified one ongoing serialized original plot, not repeated standalone missions. Stage 52 audit: 136 required objectives; 41 reaches, 18 puzzles (4 prism, 4 rings, 7 lattice, 3 paired), seven Echo encounters, twelve finish markers. See [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md) for evidence, official design reference links, twelve chapter-specific identity and planned Stages 54–65. No claim that the new chapter mechanics are implemented yet.

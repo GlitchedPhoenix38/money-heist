@@ -5,12 +5,14 @@ import {latticePanel} from '../ui/lattice.js'
 import {missionChoicePanel} from '../ui/mission-choice.js'
 import {pairedLogicGame} from '../interactions/paired-logic.js'
 import {pairedLogicPanel} from '../ui/paired-logic.js'
+import {investigationGame} from '../interactions/investigation.js'
+import {investigationPanel} from '../ui/investigation.js'
 
 export function challenge(audio,done){
  const panel=document.createElement('section')
  panel.id='challenge';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');document.body.append(panel)
- let rings,game,energy,cursor,timed,latticeUI=null,choiceUI=null,pairUI=null
- function close(){pairUI?.invalidate();pairUI=null;choiceUI?.invalidate();choiceUI=null;latticeUI=null;panel.hidden=true;panel.replaceChildren()}
+ let rings,game,energy,cursor,timed,latticeUI=null,choiceUI=null,pairUI=null,caseUI=null
+ function close(){caseUI?.invalidate();caseUI=null;pairUI?.invalidate();pairUI=null;choiceUI?.invalidate();choiceUI=null;latticeUI=null;panel.hidden=true;panel.replaceChildren()}
  function pick(i){
    if(energy){
      if(i>=rings.length)return
@@ -57,8 +59,11 @@ export function challenge(audio,done){
    draw()
  }
  return {close,get open(){return !panel.hidden},
-   show(kind,level,ringCount,hasTimer){
-     pairUI?.invalidate();pairUI=null;choiceUI?.invalidate();choiceUI=null;latticeUI=null
+   show(kind,level,ringCount,hasTimer,context={}){
+     caseUI?.invalidate();caseUI=null;pairUI?.invalidate();pairUI=null;choiceUI?.invalidate();choiceUI=null;latticeUI=null
+     if(kind==='investigation'){
+       panel.hidden=false;caseUI=investigationPanel(panel,investigationGame(level,!!context.hasTicket),audio,{exit:()=>{close();done(false)},done:()=>{close();done(true)}});caseUI.show();return
+     }
      if(kind==='paired'){
        panel.hidden=false;pairUI=pairedLogicPanel(panel,pairedLogicGame(level),audio,{exit:()=>{close();done(false)},done:()=>{close();done(true)}});pairUI.show();return
      }
@@ -72,12 +77,13 @@ export function challenge(audio,done){
      close();panel.hidden=false;choiceUI=missionChoicePanel(panel,objective,audio,value=>{close();finish(value)});choiceUI.show()
    },
    time(n){
-     if(!choiceUI&&!latticeUI&&!pairUI&&energy&&timed)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
+     if(!choiceUI&&!latticeUI&&!pairUI&&!caseUI&&energy&&timed)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
    },
    key(e){
      if(choiceUI){choiceUI.key(e);return}
      if(latticeUI){latticeUI.key(e);return}
      if(pairUI){pairUI.key(e);return}
+     if(caseUI){caseUI.key(e);return}
      const k=e.code
      e.preventDefault()
      if(k==='Escape'){close();done(false);return}

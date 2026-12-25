@@ -59,7 +59,7 @@ try{
  const click=name=>page.getByRole('button',{name,exact:true}).click()
  const current=id=>wait(id=>qa.operation.run.current()?.id===id,id)
  const prompt=text=>wait(text=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes(text),text)
- const ready=async()=>{await wait(()=>window.qa&&document.querySelector('#load').hidden);if(mode==='story'&&process.env.STORY_LOGIC_ONLY==='1')await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})}
+ const ready=async()=>{await wait(()=>window.qa&&document.querySelector('#load').hidden);if((mode==='story'&&process.env.STORY_LOGIC_ONLY==='1'||mode==='tram'&&process.env.CHAPTER_LOGIC_ONLY==='1'))await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})}
  const capture=async name=>{
    if(!process.env.QA_CAPTURE_DIR)return
    await mkdir(process.env.QA_CAPTURE_DIR,{recursive:true})
@@ -116,27 +116,15 @@ try{
      assert.equal(await page.evaluate(()=>qa.operation.run.def.id),'lantern-echo')
      assert.deepEqual(await readCheckpoint(page),saved)
    }else if(mode==='tram'){
-     await current('tram');await prompt('Read the ticket symbols')
-     const openPrism=async()=>{await prompt('Read the ticket symbols');await page.keyboard.press('e');await page.locator('#challenge .tiles button').first().waitFor()}
-     const sequence=()=>page.locator('#challenge .sequence span').allTextContents()
-     const buttons=()=>page.locator('#challenge .tiles button').allTextContents()
-     await openPrism();assert.equal((await sequence()).length,3)
-     await capture('lantern-echo-tram-prism')
-     const wrong=((await buttons()).indexOf((await sequence())[0])+1)%4
-     await page.keyboard.press(String(wrong+1))
-     assert.equal(await page.locator('#challenge .tiles button:disabled').count(),4)
-     await page.keyboard.press('r')
-     assert.equal(await page.locator('#challenge .tiles button:disabled').count(),0)
-     await page.keyboard.press('Escape')
-     await page.locator('#challenge').waitFor({state:'hidden'})
-     await current('tram')
-     assert.deepEqual(await readCheckpoint(page),JSON.parse(initialEchoSave))
-     await openPrism()
-     const keys=await buttons()
-     for(const symbol of await sequence()){
-       assert(keys.includes(symbol))
-       await page.keyboard.press(String(keys.indexOf(symbol)+1))
-     }
+     await current('tram');await prompt('Open the investigation casebook')
+     const open=async()=>{await prompt('Open the investigation casebook');await page.keyboard.press('e');await page.locator('#challenge [data-action="read-proof"]').waitFor()}
+     const act=id=>page.locator('#challenge [data-action="'+id+'"]').click()
+     await open();await act('conclusion-day');await act('check')
+     assert.match(await page.locator('.investigationMessage').innerText(),/two supporting/)
+     await page.keyboard.press('Escape');await page.locator('#challenge').waitFor({state:'hidden'})
+     await current('tram');assert.deepEqual(await readCheckpoint(page),JSON.parse(initialEchoSave))
+     await open();for(const id of ['proof','ledger']){await act('read-'+id);await act('pin-'+id)}
+     await act('conclusion-printer');await act('check')
      await current('entrance')
      const saved=await readCheckpoint(page)
      assert.deepEqual(saved.done,['witness','proof','ticket','tram'])
@@ -177,12 +165,8 @@ try{
      await wait(()=>qa.sim.active&&qa.sim.time>.1)
      assert.deepEqual(await snapshot(),expected)
    }else if(mode==='rings'){
-     await current('register-rings')
-     await wait(()=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes('Align the register rings'))
-     await page.keyboard.press('e');await page.locator('#challenge .dial').first().waitFor()
-     assert.equal(await page.locator('#challenge strong').textContent(),'')
-     await capture('lantern-echo-rings')
-     for(const [i,s] of (await page.locator('#challenge .dial').allTextContents()).entries())for(let j='↑→↓←'.indexOf(s);j<4;j++)await page.keyboard.press(String(i+1))
+     await current('register-rings');await prompt('Open the restored register')
+     await page.keyboard.press('e')
      await current('descent')
      await page.keyboard.press('Escape');await click('Retry checkpoint');await current('descent')
      assert.equal(await page.evaluate(()=>qa.operation.run.data.remaining),null)

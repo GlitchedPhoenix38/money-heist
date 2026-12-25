@@ -198,7 +198,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
        puzzle.showChoice(obj,lifecycle.once(value=>{if(active&&run.current()===obj&&value!==null)complete(obj,value);keys.clear();lock()}))
        if(document.pointerLockElement)document.exitPointerLock()
      }else if(near.type==='puzzle'){
-       keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end)
+       keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end,{hasTicket:run.data.done.includes('ticket')})
        if(document.pointerLockElement)document.exitPointerLock()
      }else complete(near)
      return true
