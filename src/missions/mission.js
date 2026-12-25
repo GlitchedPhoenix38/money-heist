@@ -24,6 +24,7 @@ import {observatoryLink} from '../interactions/observatory-link.js'
 import {observatoryView} from '../rendering/observatory-link.js'
 import {memoryRescue} from '../interactions/memory-rescue.js'
 import {rescueMemories} from '../rendering/rescue-memories.js'
+import {perspectiveScene,perspectiveReady,workshopBranch} from '../interactions/crew-perspectives.js'
 import './mission.css'
 
 export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show}){
@@ -216,6 +217,19 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return e.code!=='Escape'
    }
    if(puzzle.open){puzzle.key(e);return true}
+   if(run.def.runtime.perspectiveScenes?.includes(run.current()?.id)&&e.code==='KeyE'){
+     const obj=run.current(),spec=perspectiveScene(obj.id)
+     if(!perspectiveReady(obj.id,crewControl?.id,hero.p,hero.ground)){
+       hud.notify('Switch to '+spec.role+' and approach the marked memory.');return true
+     }
+     keys.clear()
+     puzzle.showChoice(spec,lifecycle.once(value=>{
+       if(active&&run.current()===obj&&value!==null){crewControl.reset();complete(obj);hud.notify(spec.responses[value])}
+       keys.clear();lock()
+     }))
+     if(document.pointerLockElement)document.exitPointerLock()
+     return true
+   }
    if(observatoryTask&&e.code==='KeyE'){
      if(near?.optional&&crewControl?.id==='wren'){complete(near);return true}
      if(observatoryTask.activate(crewControl?.id??'wren',hero.p,hero.ground)){
@@ -247,6 +261,11 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return true
    }
    if(e.code==='KeyE'&&near){
+     if(run.def.runtime.workshopBranch===near.id){
+       const obj=run.current(),branch=workshopBranch(run.choices.promise)
+       if(branch&&hero.ground&&target.fromArray(branch.at).distanceTo(hero.p)<1.45){complete(obj);hud.say(...branch.line)}
+       return true
+     }
      if(run.def.runtime.memoryRescue&&near.id==='unite'){
        if(rescueTask?.start(hero.p,hero.ground))hud.notify('Stay beside the mural until both memories settle.')
        else if(!rescueStatus?.reunion)hud.notify('Wait for both memories to catch up at the mural.')
@@ -288,6 +307,13 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    }else{
      film.release(dt)
      const linkedObjective=run.current()
+     if(run.def.runtime.perspectiveScenes?.includes(linkedObjective?.id)&&run.crewScope?.contains(hero.p)){
+       const spec=perspectiveScene(linkedObjective.id),role=crewControl?.id??'wren',rightRole=role===spec.role
+       const display=rightRole?{...linkedObjective,at:spec.at,text:spec.prompt}:{...linkedObjective,text:'Switch to '+spec.role+' (X) to experience their point of view'}
+       data.elapsed+=dt;near=rightRole&&perspectiveReady(linkedObjective.id,role,hero.p,hero.ground)?{...linkedObjective,prompt:spec.prompt}:null
+       hud.update(dt,cam,hero.p,sim,near,false,{...display,crewName:role.toUpperCase()})
+       props.update(dt,time,run,false);time+=dt;return
+     }
      if(linkedObjective?.id===run.def.runtime.observatoryLink&&run.crewScope?.contains(hero.p)){
        if(!observatoryTask){observatoryTask=observatoryLink(run.choices['memory-choice']);observatoryScene??=observatoryView(v.scene)}
        const s=observatoryTask.state(),role=crewControl?.id??'wren'
@@ -344,17 +370,19 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
          time+=dt;return
        }
      }
-     if(o.at){
-       const d=target.fromArray(o.at).distanceTo(hero.p)
+     const chosenBranch=run.def.runtime.workshopBranch===o.id?workshopBranch(run.choices.promise):null
+     const effective=chosenBranch?{...o,at:chosenBranch.at,text:chosenBranch.text,prompt:chosenBranch.prompt}:o
+     if(effective.at){
+       const d=target.fromArray(effective.at).distanceTo(hero.p)
        if(o.type==='reach'||o.type==='finish'){
          if(d<(o.type==='finish'?.94:2)&&hero.ground){complete(o);return}
-       }else if(d<(o.radius??2.26)&&hero.ground)near=o
+       }else if(d<(effective.radius??2.26)&&hero.ground)near=effective
        for(const a of run.def.objectives){
          if(a.optional&&a.at&&run.available(a)&&target.fromArray(a.at).distanceTo(hero.p)<1.95&&hero.ground)near=a
        }
      }
      const rescueHint=rescueStatus&&o.id==='unite'?{...o,text:rescueStatus.reunion?'Memories settling · '+Math.floor(rescueStatus.charge*20)*5+'%':'Guide both to the mural · '+rescueStatus.memories.filter(Boolean).map(m=>m.name+' '+Math.ceil(m.distance)+'m').join(' / ')}:null
-     hud.update(dt,cam,hero.p,sim,near,!!outsideReport(run,!sim.active),rescueHint)
+     hud.update(dt,cam,hero.p,sim,near,!!outsideReport(run,!sim.active),rescueHint??(chosenBranch?effective:null))
    }
    time+=dt
    props.update(dt,time,run,cinema==='finale')
@@ -365,7 +393,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false)}},
-   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
+   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!ride&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!ride&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open||!!ride},

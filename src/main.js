@@ -309,7 +309,7 @@ async function init(){
     crewHint.hidden=!hubReady&&!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
     const label=switchReady||swapped||switchNotice?'PLAYING AS '+crewControl.name.toUpperCase():'CREW   /   THE LANTERN'
     const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+(switchTarget?.d.name||(swapped?'Wren':'a crew member'))):
-      insight.message||(switchReady?'[ X ]  Switch to '+switchTarget.d.name:roleOption?'[ G ] '+roleOption.label:swapped?(operation.observatoryLink?'Align the orrery as Lumen':authoredScope?'Return to Wren to continue':'Return to Wren at the Lantern'):
+      insight.message||(switchReady?'[ X ]  Switch to '+switchTarget.d.name:roleOption?'[ G ] '+roleOption.label:swapped?(operation.perspectiveActive?'Approach the marked perspective memory':operation.observatoryLink?'Align the orrery as Lumen':authoredScope?'Return to Wren to continue':'Return to Wren at the Lantern'):
       Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m')
     if(crewLabel.textContent!==label)crewLabel.textContent=label
     const display=hint+(hubReady?' · [ B ] Safehouse':'')

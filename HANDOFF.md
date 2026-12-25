@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 59 dynamic memory rescue
+## CURRENT RESUME POINT — Stage 60 playable crew perspectives and restoration branch
+
+Chapter 8 now requires actual Rook/Sable perspective scenes, role-specific memory/response, Wren restored before checkpoints, persistent promise selects two distinct physical workshop restoration locations. Repeated lattice and Echo arena reduced. Prior Stage 59 actual underground rescue test also passed. NEXT Stage 61 waterfront environmental rescue per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md), then 62–65. Preserve original story, v1 saves, first-choice history and safe fictional mechanics. No manual deployment/release.
+
+## Historical resume point — Stage 59 dynamic memory rescue
 
 Chapter 7 uses two distinct following memory entities, reunion at the original mural, trimmed prism/rings, grounded/proximity validation and legacy checkpoint recovery. NEXT Stage 60 intercut playable Rook and Sable perspectives with meaningful branch restoration per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). Preserve continuous story, original IDs and prior choices. No deployment.
 
