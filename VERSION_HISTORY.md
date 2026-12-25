@@ -111,7 +111,9 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-67 | [c37917b59f1cdf3b0a774708927c4aad3a691680](https://github.com/GlitchedPhoenix38/money-heist/commit/c37917b59f1cdf3b0a774708927c4aad3a691680) | Original generated limestone and 304 real 3D architectural ornaments | 64 suites, Medium real software WebGL plaza capture, 16 package cases, hardware performance open |
 
-Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
+| stage-68 | [89c1bada661b390b56a04b9066768c6ad5fe16e5](https://github.com/GlitchedPhoenix38/money-heist/commit/89c1bada661b390b56a04b9066768c6ad5fe16e5) | Original crew 3D crest/cuffs, motion polish, final candidate | 65 suites, rendered software WebGL inspection, final actual tutorial checkpoint, 16 archive cases |
+
+Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Later bounded development checkpoints through Stage 68 are indexed above; physical device and final release acceptance remain open. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
 
