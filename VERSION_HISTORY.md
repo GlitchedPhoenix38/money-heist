@@ -26,6 +26,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-30 | [da62c54081df406fc7450192f975975931673399](https://github.com/GlitchedPhoenix38/money-heist/commit/da62c54081df406fc7450192f975975931673399) | Neri outside text-only link, noncombat context and separate crew/escort lifecycle; 20 regressions, build and 12 archive cases passed. | Rendered/touch acceptance pending; Stage 31 next. |
 
+| stage-31 | [3726de937666611bc25fa53d4cec797d5b622dd0](https://github.com/GlitchedPhoenix38/money-heist/commit/3726de937666611bc25fa53d4cec797d5b622dd0) | Two optional fictional art trails, recoverable resonance and distinct clues; 21 regressions, build and 12 archive cases passed. | Rendered traversal and wider fictional stealth acceptance pending; Stage 32 next. |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
