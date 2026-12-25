@@ -6,6 +6,10 @@ The [P1 plan](HEIST_MASTER_PLAN.md) is documentation only. Audited master [b266d
 
 Owner-approved delivery policy (2026-12-25). Every coherent verified change must be committed to GitHub on existing `master` without routine push approval. This index is the durable stage-to-version map and fallback when tag/release tools are unavailable. Git commits are immutable recovery points; GitHub releases are not necessary for rollback.
 
+| Planning version | Exact recovery commit | Evidence | Scope boundary |
+| --- | --- | --- | --- |
+| [heist-plan-p1](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-plan-p1) | [6152dcb8f5b618c9d537ae10321a60baeaa211b0](https://github.com/GlitchedPhoenix38/money-heist/commit/6152dcb8f5b618c9d537ae10321a60baeaa211b0) | Verified master push and matching remote tag. 15 Markdown files, 44 stage contracts, 16 phases, nine chapters, 340 target minutes, 147 relative links and historical status/handoff text checked. [Runtime evidence](HEIST_QA_MATRIX.md). | Planning only. No H stage implemented, no new game release. |
+
 ## Version index
 
 | Version | Exact recovery commit | Scope and verification | Outstanding acceptance |

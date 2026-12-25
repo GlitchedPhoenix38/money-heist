@@ -2,6 +2,8 @@
 
 **Stop point** — P1 documentation on existing master, no PR or active implementation. Owner requested planning only. [Status](PROJECT_STATUS.md) identifies the runtime and [version history](VERSION_HISTORY.md) the verified recovery points. Resolve current tip with `git fetch origin master`, `git status -sb`, `git rev-parse HEAD` and `git ls-remote origin refs/heads/master`. A later index commit may follow the last named milestone.
 
+**Last verified plan** — [6152dcb8f5b618c9d537ae10321a60baeaa211b0](https://github.com/GlitchedPhoenix38/money-heist/commit/6152dcb8f5b618c9d537ae10321a60baeaa211b0), tag `heist-plan-p1`. The 15-file diff contains only Markdown. The stage, chapter, link and archival checks passed. This follow-up indexes the plan and leaves the runtime unchanged.
+
 ## First action after scope approval
 
 Read [H01](HEIST_STAGE_ROADMAP.md), [architecture](HEIST_TECHNICAL_ARCHITECTURE.md) and [QA](HEIST_QA_MATRIX.md). Recommend GPT-6 / High for H01 because it isolates ownership of the running world and save access. Inventory all storage keys and write a regression recording legacy boot and disposal before extracting the smallest possible mode factory from `src/main.js` into proposed `src/game/modes.js` and `src/game/legacy.js`. Add `tests/modes.js`. Keep the new route disabled. Prove one active world, no new menu item and unchanged saves. Defer result changes to H03–05 and follow the roadmap for subsequent scope.
