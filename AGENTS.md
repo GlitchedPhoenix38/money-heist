@@ -1,5 +1,10 @@
 # AI development instructions — The Grand Heist
 
+## Campaign planning and scope
+- Read the current [status](PROJECT_STATUS.md) and [handoff](HANDOFF.md) before resuming. [P1](HEIST_MASTER_PLAN.md) is the new planning reference. [H01–H44](HEIST_STAGE_ROADMAP.md) are proposals until explicitly authorized. The latest implemented runtime at planning time was Stage 72. Never infer a gameplay rewrite from the planning request.
+- Keep the legacy Meridian route, original records, exploration and training accessible. New story content must follow the [original campaign and rights gate](HEIST_CAMPAIGN_BIBLE.md). Historical expansion and redesign files describe legacy work only.
+- Use the [QA matrix](HEIST_QA_MATRIX.md) for evidence and [continuation prompt](UNIVERSAL_CONTINUE_PROMPT.md) for a future session. Log verified implementation and pending acceptance separately. Use heist-hNN IDs for the new track and preserve old checkpoints.
+
 ## Start here
 - Read the shared [Universal Instructions](https://github.com/GlitchedPhoenix38/ai-project-playbook/blob/main/UNIVERSAL_INSTRUCTIONS.md) and [Project Status](PROJECT_STATUS.md), then relevant sections of [README](README.md). Use the playbook's [continue](https://github.com/GlitchedPhoenix38/ai-project-playbook/blob/main/prompts/02-continue-project.md) and [handoff](https://github.com/GlitchedPhoenix38/ai-project-playbook/blob/main/prompts/03-handoff.md) prompts as needed.
 - The playbook is read-only while working on this game. Keep game-specific work in GlitchedPhoenix38/money-heist.

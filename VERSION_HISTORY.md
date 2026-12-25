@@ -1,5 +1,9 @@
 # Version checkpoints and rollback
 
+## Planning track
+
+The [P1 plan](HEIST_MASTER_PLAN.md) is documentation only. Audited master [b266df70dc831e2f77c43c833d7e9e130f4c1477](https://github.com/GlitchedPhoenix38/money-heist/commit/b266df70dc831e2f77c43c833d7e9e130f4c1477) indexes Stage 72. Runtime remains [6d6e558d922fc9e930120c79cd05cbf770ac90d7](https://github.com/GlitchedPhoenix38/money-heist/commit/6d6e558d922fc9e930120c79cd05cbf770ac90d7). Future implementation markers use heist-hNN. No such implementation is claimed here.
+
 Owner-approved delivery policy (2026-12-25). Every coherent verified change must be committed to GitHub on existing `master` without routine push approval. This index is the durable stage-to-version map and fallback when tag/release tools are unavailable. Git commits are immutable recovery points; GitHub releases are not necessary for rollback.
 
 ## Version index

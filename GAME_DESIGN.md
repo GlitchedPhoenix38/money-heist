@@ -1,5 +1,15 @@
 # The Grand Heist — design baseline
 
+## Proposed primary campaign · The Flood Dividend
+
+[Campaign bible](HEIST_CAMPAIGN_BIBLE.md) and [master plan](HEIST_MASTER_PLAN.md) govern the new design proposal. The player follows four original protagonists through a single night at a flooded reserve bank. Nine linked chapters take the crew from recruitment through a playable departure and a union-hall epilogue. The pressure comes from promises, a finite power supply and the people still waiting for the lift.
+
+The visual direction uses working civic architecture, oxidized copper, warm paper and river light. Crew roles, room occupancy, choices and access persist. Full text dialogue, non-lethal completion and touch parity are design requirements. Target pacing, presentation and performance await validation. Franchise elements need clearance. See the bible's rights gate.
+
+## Implemented legacy game and historical proposals
+
+Stage 72 remains the current build. The notes below concern Meridian and earlier plans. Preserve that content as a separate legacy experience during any approved migration.
+
 ## Established identity (Stage 4)
 Original stylized, third-person, single-player sci-fi/fantasy heist adventure set in Meridian City. The playable character Wren and the crew (Vale, Lumen, Rook and Sable) recover a lost sunrise from the city's dream archive. The title in the game is The Grand Heist; money-heist is the repository name. The actual game's artwork, story, characters and locations govern the identity; do not import unrelated franchise material.
 

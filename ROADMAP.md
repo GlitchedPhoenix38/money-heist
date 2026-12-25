@@ -1,6 +1,18 @@
 # The Grand Heist — development roadmap
 
-## Active direction — Stages 25–50
+## Current planning reference · P1
+
+[Master plan and audit](HEIST_MASTER_PLAN.md) · [Ordered stages](HEIST_STAGE_ROADMAP.md) · [Live status](PROJECT_STATUS.md)
+
+Stage 72 is the latest implemented milestone. The last approved Meridian work covered the continuous overhaul and subsequent tutorial, visual and mobile refinements through Stage 72. The owner requested a planning-only replacement direction. P1 proposes 44 stages in 16 phases. No H stage has started. After owner acceptance begin H01, campaign boundary and save inventory. H26 is the playable proof before chapter production. H44 is a private release review.
+
+---
+
+## Legacy development record
+
+All earlier "active" and "next" wording below is historical. See [archived status](docs/history/PROJECT_STATUS_STAGE72.md) for later stages.
+
+## Historical direction — Stages 25–50
 
 The owner approved the expanded original story campaign on 2026-12-25. The canonical [campaign expansion workflow](CAMPAIGN_EXPANSION.md) defines the 26 planned stages, twelve-operation target, dependencies, acceptance gates and Stage 25.1 entry point. **Stages 51–52 owner-requested PixelFX cinematic, objective and results visual polish delivered; campaign variety redesign requested next.** then earlier campaign history: **Stage 25 bounded implementation and Stage 26 bounded playable crew, role insights and opt-in mission perspective foundation delivered; Stage 27 bounded Lantern safehouse and Stage 28 branching dialogue and Stage 29 civilian dialogue and Stage 30 coordinator link and Stage 31 bounded alternate echo trails and Stage 32 earned rewards/loadouts and Stage 33 original lattice and Stage 34 bounded action remix and Stage 35 third operation Silent Vault delivered; Stage 36 fourth operation Phantom Express delivered; Stage 37 fifth operation Masquerade delivered; Stage 38 sixth operation Glass Empire delivered; Stage 39 seventh operation Below Meridian delivered; Stage 40 eighth operation Broken Allegiance and Copper Works delivered; Stage 41 ninth operation Black Tide delivered; Stage 42 tenth operation Architect delivered; Stage 43 eleventh operation Eclipse delivered; Stage 44 twelfth operation Final Heist delivered; Stage 45 archive and replay outcomes delivered; Stage 46 bounded cinematic polish delivered; Stage 47 bounded structural performance delivered; Stage 48 bounded campaign integration delivered; Stage 49 bounded publishing readiness and security patch delivered; Stage 50 development candidate consolidated; release acceptance open.** Stable phase IDs, checkpoint validation, entry/exit cinematic lifecycle and opt-in choice state passed deterministic/build/package checks; rendered smoke blocked by missing Chromium. Stages 25–26 acceptance is partial; Stages 27–50 have bounded implementation/consolidation evidence; actual release acceptance remains pending. Earlier Stage 1–24 implementation and acceptance evidence below remains valid. Hardware, mobile, human playtesting, audio-policy and publisher/release gates remain open. The existing Vercel non-commercial playtest is live; this is not release acceptance.
 
