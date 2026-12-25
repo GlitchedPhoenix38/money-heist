@@ -1,6 +1,6 @@
 # The Grand Heist — story campaign expansion workflow (Stages 25–50)
 
-**Direction approved: 2026-12-25.** Stages 25.1–25.2 ordered phase contract and cinematic lifecycle are implemented and deterministically verified; Stage 25.3 is next. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
+**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stage 26.1 is next. Stage 25 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
 
 ## Target experience
 
@@ -14,7 +14,7 @@ Each major operation should have an authored setup, preparation choice, distinct
 
 ## Implementation sequence
 
-Stage 25 is in progress (25.1–25.2 bounded implementation delivered); all other rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
+Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26.1 is next; all other rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
 
 | Stage | Scope and deliverable | Depends on | Acceptance gate |
 | --- | --- | --- | --- |
@@ -71,6 +71,10 @@ Suggested selection: **GPT-6.2 High** (or equivalent capable high-reasoning codi
 
 The phase entry/exit lifecycle adapter uses 25.1 stable IDs, preserves numeric render indices and explicitly handles restore/retry/cancel; see PROJECT_STATUS.md for fixture, regression, build and package evidence. No branching or new operations yet. Real browser smoke remains blocked.
 
-## Next checkpoint — 25.3
+## Completed bounded checkpoint — 25.3
 
-Implement the bounded opt-in choice-state foundation, with stable authored IDs/allowed values and explicit checkpoint lifetime and isolation. Prove alternate outcomes on a synthetic non-shipped definition, keeping legacy no-choice v1 records and both existing missions intact. No dialogue UI or story additions until their planned stages. Test recovery, retry/replay/cancel, completion and operation isolation; run actual browser smoke when a usable Chromium exists.
+Implemented the opt-in required choice objective and conditional optional goals, with stable authored IDs/values and checkpoint/retry/replay/cancel lifetime. Synthetic non-shipped alternate outcomes scored 2,025 vs 900; both existing no-choice v1 missions stay intact. Cross-mission consequence persistence and dialogue UI remain Stage 28 work. Refer to PROJECT_STATUS.md for 13 regressions/build/package evidence; actual browser smoke remains blocked.
+
+## Next checkpoint — 26.1
+
+Start the first safe-context playable crew switch and return using existing original assets and one controlled player body. Inspect player rig/controller, cast/roster/factory, crowd physics, camera, gear and main lifecycle. Keep Wren as existing campaign/training default, gate unsafe modes, test ownership transfer, reset and save isolation. No broad rewrite. Future abilities and safehouse content follow their planned slices. Use actual rendered browser testing when available; retain the Stage 25 and older acceptance gaps rather than claiming them complete.

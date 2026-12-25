@@ -76,7 +76,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records){
      if(mission.active){
        button('Retry checkpoint',()=>mission.begin(null,true)).disabled=!mission.run.saved
        button('Restart mission',()=>mission.begin(mission.run.data.level))
-       button('Cancel mission',()=>{mission.run.clear();show('Home')})
+       button('Cancel mission',()=>{mission.run.cancel();show('Home')})
      }else button('Restart',()=>{change('Reset');show('Game')})
     }
     button('Settings',()=>show('Settings'))
