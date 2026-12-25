@@ -2,6 +2,7 @@ import './training.css'
 import {briefing,clock} from './training.js'
 import {platform} from '../platform/index.js'
 import {recordTime} from '../training/records.js'
+import {effectSettings,resultFX} from '../rendering/film-effects.js'
 const icons={
  Training:'M12 1V6M12 18V23M1 12H6M18 12H23M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12ZM10 12H14',
  Play:'M5 3L20 12L5 21Z',Settings:'M3 6H9M13 6H21M3 12H14M18 12H21M3 18H6M10 18H21M9 4H13V8H9ZM14 10H18V14H14ZM6 16H10V20H6Z',
@@ -9,7 +10,8 @@ const icons={
  Credits:'M5 3H19V21H5ZM8 8H16M8 12H16M8 16H13'}
 export const $=q=>document.querySelector(q)
 export function menu(cfg,change,audio,apply,sim,mission,records,hub){
- let fromSafehouse=false
+ let fromSafehouse=false,resultAnimation=null
+ const motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false}
  let back='Home'
  const nav=$('nav')
  // Fullscreen can change outside the setting (browser controls, host frame,
@@ -55,11 +57,12 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
    focus?.focus({preventScroll:true});if(target)target.scrollIntoView?.({block:'nearest',inline:'nearest'})
  }
  function drawMenu(page){
+   resultAnimation?.clear();resultAnimation=null
    const home=page==='Home',paused=page==='Paused',play=page==='Game'
    if(home||paused)back=page; if(home)fromSafehouse=false
    if(page===sim.ending||page.startsWith('Mission '))back='Home'
    change(page,back)
-   document.body.className=play?'play':home?'home':page==='Mission selection'||page==='Campaign archive'?'panel dossier':'panel'
+   document.body.className=play?'play':home?'home':page==='Mission selection'||page==='Campaign archive'?'panel dossier':page==='Mission completed'||page==='Mission failed'?'panel result-page':'panel'
    $('main').hidden=play;$('#hud').hidden=!play
    $('#logo').hidden=!home;$('footer').hidden=!home
    $('h1').hidden=home;$('h1').textContent=page.toUpperCase()
@@ -168,6 +171,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      button(win?'Replay mission':'Restart mission',()=>mission.begin(run.data.level),win)
      if(hub)button('Return to Lantern',()=>hub.visit())
      button('Main menu',()=>show('Home'))
+     if(win&&effectSettings(cfg,motion.matches))resultAnimation=resultFX(nav.querySelector('strong'))
      return
    }
    if(page==='Training'){
@@ -198,5 +202,5 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
    if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Meridian Archive</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
    button('Back',()=>show(back))
  }
- return {show,fromSafehouse(){fromSafehouse=true;show('Mission selection')},back:()=>{if(fromSafehouse&&hub){fromSafehouse=false;hub.back()}else show(back)}}
+ return {show,tick(dt){if(!resultAnimation)return;if(!effectSettings(cfg,motion.matches)){resultAnimation.clear();resultAnimation=null}else{resultAnimation.tick(dt);if(!resultAnimation.active)resultAnimation=null}},fromSafehouse(){fromSafehouse=true;show('Mission selection')},back:()=>{if(fromSafehouse&&hub){fromSafehouse=false;hub.back()}else show(back)}}
 }

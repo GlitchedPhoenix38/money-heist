@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 52 themed, baked visual and mission-results polish
+
+- Four pinned and reproducible PixelFX atlases (gold lattice, teal memory dissolve, objective reward, animated operation-complete medal). Transit/restoration/complication use the memory transition, other films gold. Normal loaded rendering uses clipped atlas drawImage rather than live effect computation; fallback remains the prior procedural transition/reward when assets unavailable. Existing Effects and OS reduced-motion preferences respected. Completion badge uses the actual results grade row, expires and clears on navigation; short displays have readable, scrollable results and 44px buttons. No game progression, audio or save changes.
+- PASS deterministic bake comparison for all four PNGs and manifest; 49 regression suites, production build, 14 package cases, real Canvas2D browser fixture for all four effects and mission results at desktop/landscape/portrait. Stage 51 packaged WebGL smoke reached the mission-selection menu but timed out during Start mission click with zero console/network errors; full rendered game acceptance remains open. Stage 52 development candidate 4,186,033 bytes, 17 files, SHA256 `1b744e63aed7a9dabd468773e7199e606e3f0099226a38040a374287410c2874`. See [Stage 52 verification](docs/stage52/README.md).
+- NEXT owner-requested campaign variety redesign: audit actual repeated objective and interaction patterns, research high-level design lessons from established story games, plan distinct played mechanics per operation, implement a bounded first vertical slice without invalidating v1 saves. No manual deployment or publishing.
+
 ## 2026-12-25 — Stage 51 PixelFX cinematic and objective visual polish
 
 - Owner-approved reference: [PixelFX](https://github.com/patch-gg/pixelfx) at `5294518ce7c72e48b6100a744596e0acf57f2826`; selective unchanged MIT core and diamond wipe / collect burst modules, with original dark gold palette and full public notices. No new dependency, external requests, font, audio, game mechanics or publisher integration.

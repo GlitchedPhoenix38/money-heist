@@ -1,5 +1,5 @@
 import {Vector3,MathUtils} from 'three'
-import {cinematicFX,effectSettings,filmSample} from '../rendering/film-effects.js'
+import {cinematicFX,effectSettings,filmSample,filmTheme} from '../rendering/film-effects.js'
 
 export function director(camera,onLine,cfg){
  let shots,index,t,complete,blend=0
@@ -36,7 +36,7 @@ export function director(camera,onLine,cfg){
      shots=path;complete=done;film.hidden=false;blend=0;clearVisual()
      film.dataset.film=name;film.firstChild.textContent=title
      if(!still){
-       const showing=effectSettings(cfg,still)&&visual?.sample(1)
+       const showing=effectSettings(cfg,still)&&visual?.sample(1,filmTheme(name))
        fade.style.background=showing?'transparent':''
        fade.style.opacity='1'
      }
@@ -57,7 +57,7 @@ export function director(camera,onLine,cfg){
      camera.updateProjectionMatrix()
      const reduced=still||motion.matches
      const sample=visual&&effectSettings(cfg,reduced)?filmSample(t,duration):null
-     const showing=visual?.sample(sample)??false
+     const showing=visual?.sample(sample,filmTheme(film.dataset.film))??false
      fade.style.background=showing?'transparent':''
      fade.style.opacity=reduced?'0':showing?'1':String(1-Math.min(1,t*4,Math.max(0,(duration-t)*4)))
      if(visual&&effectSettings(cfg,reduced)&&sample===null)fade.style.opacity='0'

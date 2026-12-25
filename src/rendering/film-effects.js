@@ -2,10 +2,30 @@
 import {createFrame,clearFrame,painterFor,resolveOptions,createFx,composite} from '../vendor/pixelfx/src/core/index.js'
 import * as diamond from '../vendor/pixelfx/src/fx/transitions/diamond-wipe.js'
 import * as collect from '../vendor/pixelfx/src/fx/pickups/collect-burst.js'
+import {atlases} from './pixelfx-atlas.js'
 
 const gold=['#100d14','#211724','#442a32','#77423e','#996347','#bd8b54','#d9b17d','#e7c79b']
 const ink='#090b12'
 export const effectSettings=(cfg,reduced)=>!reduced&&Number(cfg?.fx)>=1
+const loaded=new Map()
+function atlas(name){
+ if(typeof Image==='undefined')return null
+ if(!loaded.has(name)){
+   const img=new Image(),meta=atlases[name]
+   img.decoding='async';img.src=new URL('assets/visuals/'+meta.filename,document.baseURI).href
+   loaded.set(name,img)
+ }
+ const picture=loaded.get(name),meta=atlases[name]
+ return picture.complete&&picture.naturalWidth===meta.w*meta.cols&&picture.naturalHeight===meta.h*meta.rows?{picture,meta}:null
+}
+export function preloadVisuals(cfg){
+ if(!effectSettings(cfg,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches))return Promise.resolve([])
+ for(const name of Object.keys(atlases))atlas(name)
+ return Promise.allSettled([...loaded.values()].map(img=>img.decode?.()))
+}
+export const filmTheme=name=>['transit','restoration','complication'].includes(name)?'memory':'diamond'
+export function atlasIndex(meta,t){return Math.min(meta.n-1,Math.max(0,Math.round(t*meta.fps)))}
+
 
 // 15 samples/s for the overlay; world still renders at its own frame rate.
 export function filmSample(elapsed,duration){
@@ -26,7 +46,16 @@ function surface(parent,kind,w,h){
  return {
    draw(paint,light=.22){
      clearFrame(frame);paint(frame);composite(frame,image.data,null,light)
-     ctx.putImageData(image,0,0);canvas.hidden=false;shown=true
+     ctx.putImageData(image,0,0);canvas.hidden=false;shown=true;delete canvas.dataset.atlas;delete canvas.dataset.atlasName
+   },
+   drawAtlas(asset,t){
+     if(!asset||typeof ctx.drawImage!=='function')return false
+     const {picture,meta}=asset,i=atlasIndex(meta,t)
+     try{
+       ctx.clearRect(0,0,w,h)
+       ctx.drawImage(picture,(i%meta.cols)*meta.w,Math.floor(i/meta.cols)*meta.h,meta.w,meta.h,0,0,w,h)
+       canvas.hidden=false;shown=true;canvas.dataset.atlas='true';canvas.dataset.atlasName=meta.filename;return true
+     }catch{return false}
    },
    clear(){if(shown){ctx.clearRect(0,0,w,h);canvas.hidden=true;shown=false}}
  }
@@ -37,9 +66,13 @@ export function cinematicFX(parent){
  const options=resolveOptions(diamond.meta,{palette:gold,color:ink,seed:11})
  let last=null
  return {
-   sample(t){
+   sample(t,theme='diamond'){
      if(t===null){this.clear();return false}
-     if(last!==t){s.draw(frame=>diamond.draw(painterFor(frame),t,options),.18);last=t}
+     const baked=atlas(theme),key=baked?theme+':'+atlasIndex(baked.meta,t):'fallback:'+t
+     if(last!==key){
+       if(!s.drawAtlas(baked,t))s.draw(frame=>diamond.draw(painterFor(frame),t,options),.18)
+       last=key
+     }
      return true
    },
    clear(){s.clear();last=null}
@@ -58,9 +91,32 @@ export function rewardFX(parent){
      if(time>=collect.meta.duration){this.clear();return}
      const next=Math.floor(time*15)
      if(next===drawn)return
-     instance.update(Math.max(0,next/15-instance.t))
-     s.draw(frame=>instance.draw(frame),.22);drawn=next
+     const baked=atlas('reward')
+     if(!s.drawAtlas(baked,time)){
+       instance.update(Math.max(0,next/15-instance.t))
+       s.draw(frame=>instance.draw(frame),.22)
+     }
+     drawn=next
    },
    clear(){instance=null;s.clear();drawn=-1}
+ }
+}
+
+
+// A results-only decorative badge: no playback loop once expired or removed.
+export function resultFX(parent){
+ const m=atlases.achievement,s=surface(parent,'pixel-achievement',m.w,m.h)
+ if(!s)return null
+ let time=0,drawn=-1,active=true
+ return {
+   get active(){return active},
+   tick(dt){
+     if(!active)return
+     time+=Math.max(0,dt)
+     if(time>=m.duration){this.clear();return}
+     const a=atlas('achievement'),index=atlasIndex(m,time)
+     if(a&&index!==drawn){s.drawAtlas(a,time);drawn=index}
+   },
+   clear(){active=false;s.clear()}
  }
 }

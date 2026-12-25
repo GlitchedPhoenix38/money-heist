@@ -45,6 +45,6 @@ No external audio, stock model or city plan is bundled. Stage 51 selectively inc
 - Three.js 0.180.0 including add-ons, MIT. See [THREE-LICENSE.txt](public/THREE-LICENSE.txt).
 - @dimforge/rapier3d-compat 0.12.0 including its WebAssembly payload, Apache-2.0. See [RAPIER-LICENSE.txt](public/RAPIER-LICENSE.txt).
 
-- PixelFX (Patch and Hugo Duprez), selected diamond-wipe and collect-burst plus core at [5294518](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826), MIT; [license and upstream notices](public/PIXELFX-LICENSE.txt). No Patch font, gallery, CLI, account or external service.
+- PixelFX (Patch and Hugo Duprez), selected diamond-wipe, pixel-dissolve, collect-burst and achievement plus core/PNG encoder at [5294518](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826), MIT; [license and upstream notices](public/PIXELFX-LICENSE.txt). No Patch font, gallery, CLI, account or external service. Four transparent atlases under public/assets/visuals are generated reproducibly by tools/bake-pixelfx.mjs using the included licensed source.
 
 All notices are included in the web build. Development tools include Vite 6.4.6 (MIT), Playwright Core 1.62.1 (Apache-2.0) and Blender 5.3. They are excluded from the public archive. Package versions are tracked in package-lock.json.

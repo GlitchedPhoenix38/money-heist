@@ -30,6 +30,7 @@ import {social} from './interactions/social.js'
 import {safehouse,lanternNear,lanternSpawns} from './interactions/safehouse.js'
 import {storyLedger} from './interactions/story-ledger.js'
 import {view} from './rendering/view.js'
+import {preloadVisuals} from './rendering/film-effects.js'
 import {player} from './player/controller.js'
 import {crew} from './player/crew.js'
 import {crewSwitch} from './player/crew-switch.js'
@@ -58,6 +59,7 @@ async function init(){
  await progress(12,'Lighting Meridian Square')
  const v=view(),canvas=v.renderer.domElement
  const cfg=loadSettings(v.quality)
+ preloadVisuals(cfg)
  v.configure(cfg)
  await progress(27,'Loading crew and physics')
  const [actor,phys]=await Promise.all([crew(),import('./physics/world.js').then(mod=>mod.physics())])
@@ -243,6 +245,7 @@ async function init(){
  ui.show('Home')
  function frame(now){
   const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now
+  ui.tick(dt)
   const missionOn=operation.active
   if(front){
    t+=dt;hero.rig.rotation.y=-.55;hero.rig.visible=true

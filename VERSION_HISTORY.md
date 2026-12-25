@@ -85,6 +85,7 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 | stage-49 | [27f49c8795076c1e0631fb455d4a9a8fdf5fbb04](https://github.com/GlitchedPhoenix38/money-heist/commit/27f49c8795076c1e0631fb455d4a9a8fdf5fbb04) | Publishing preflight and patched build tooling | 48 suites, zero known audit findings, numeric package pass; actual publishing acceptance pending |
 
 | stage-50 | [c4c63e43a7d0b0cc04679b0c467f2424bcf9d7c5](https://github.com/GlitchedPhoenix38/money-heist/commit/c4c63e43a7d0b0cc04679b0c467f2424bcf9d7c5) | Consolidated reproducible development candidate | Clean install, 48 suites, audit and deterministic package passed; release acceptance open |
+| stage-51 | [7dcd6c5422615d6d347839dc2dbf6f3c7c5cb139](https://github.com/GlitchedPhoenix38/money-heist/commit/7dcd6c5422615d6d347839dc2dbf6f3c7c5cb139) | Licensed PixelFX film and reward visuals | 49 regressions/built candidate/13 package cases, actual Canvas2D fixtures; rendered game smoke incomplete |
 
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 

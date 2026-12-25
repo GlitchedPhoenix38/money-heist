@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 51 PixelFX visual polish (physical and release acceptance open)
+## CURRENT RESUME POINT — Stage 52 visual upgrade; owner requested campaign variety overhaul
+
+Stage 52 adds offline-baked themed transitions, reward burst and result medal; all four atlases have reproducible generation, actual Canvas2D fixture and build/package evidence. See [Stage 52 verification](docs/stage52/README.md). Preserve all current operations and save compatibility; NEXT is the owner's requested mission diversity audit and staged redesign, not adding more near-identical missions. No manual deployment/publication.
+
+## Historical resume point — Stage 51 PixelFX visual polish (physical and release acceptance open)
 
 Use actual latest remote master. Stage 51 adds two selected licensed PixelFX effects (cinematic close/reveal and objective reward), compact readable typography, low-effects/reduced-motion fallback and Canvas2D tests. Prior twelve-operation campaign, story, saves and audio unchanged. Read the current [PROJECT_STATUS.md](PROJECT_STATUS.md), [Stage 51 verification and design](docs/stage51/README.md) and rollback index. Stage 50's private candidate is historical. No manually deployed or approved release.
 

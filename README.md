@@ -169,3 +169,5 @@ Each field chapter earns a stamp and unlocks crew guidance for assignments. Rook
 ### Stage 51 cinematic effects
 
 Medium/High Effects enable selected MIT PixelFX diamond transition overlays in story cutscenes and gold objective-completion particles. Low and OS reduced-motion retain accessible static/fade presentation. No extra installation or external services. See [Stage 51 design and verification](docs/stage51/README.md). Run `node tests/pixelfx-regression.js` for deterministic checks and `node tests/pixelfx-browser.js` for real Canvas2D desktop/mobile presentation checks (set `CHROME_PATH` if needed).
+
+Stage 52 adds themed memory dissolve, a mission-completion badge, scrollable short-display results, and four offline-baked atlases. Regenerate using `node tools/bake-pixelfx.mjs`. See [Stage 52 notes](docs/stage52/README.md).

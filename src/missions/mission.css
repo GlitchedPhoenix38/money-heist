@@ -112,3 +112,20 @@ body:not(.play) :is(#radio,#film,#challenge),.rolling #hud,.solving :is(#hud,#ra
 #notice{font-size:clamp(12px,1.9vh,17px);padding:.55em .9em}
 #operation>.pixel-reward{top:calc(16vh + .7rem);width:clamp(106px,18vh,160px);opacity:.85}
 @media(max-aspect-ratio:1/1){#operation>.pixel-reward{top:calc(21vh + .7rem)}}
+
+/* Decorative archive medal on a completed operation's existing grade row. */
+.results strong{position:relative;display:block;min-height:clamp(32px,5.6vh,52px)}
+.results strong>.pixel-achievement{position:absolute;inset:auto 0 auto auto;top:50%;transform:translateY(-50%);width:min(70%,260px);height:auto;aspect-ratio:220/72;filter:none;pointer-events:none}
+
+/* Results remain usable on short mobile displays; content scrolls rather than shrinking to unreadable text. */
+body.result-page main{overflow-y:auto;justify-content:safe center;padding-block:clamp(12px,3vh,28px);overscroll-behavior:contain}
+body.result-page nav.results{flex-shrink:0;width:min(84vw,34rem)}
+.results strong{font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:700}
+@media(max-height:550px){
+ body.result-page h1{font-size:clamp(24px,8vh,40px);margin:0 0 12px}
+ body.result-page nav.results{gap:4px}
+ .results .row{height:auto;min-height:28px;font-size:13px}
+ .results small{font-size:11px}
+ .results p{font-size:13px}
+ .results button{min-height:44px;font-size:13px;max-width:100%;white-space:normal}
+}

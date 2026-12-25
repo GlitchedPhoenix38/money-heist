@@ -67,3 +67,5 @@ scenario('missing model',lambda d:(d/'assets/models/wren.glb').unlink(),'Missing
 scenario('development reference',lambda d:(d/'index.html').write_text('localhost'),'Development reference')
 
 scenario('missing PixelFX license',lambda d:(d/'PIXELFX-LICENSE.txt').unlink(),'Missing or empty archive entry')
+
+scenario('missing PixelFX atlas',lambda d:(d/'assets/visuals/memory.png').unlink(),'Missing or empty archive entry')

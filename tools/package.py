@@ -66,6 +66,7 @@ archive=root/'The Grand Heist - Web Candidate.zip'
 if not (dist/'index.html').is_file():
     raise SystemExit('Run Build Game.bat first.')
 required=['index.html','THREE-LICENSE.txt','RAPIER-LICENSE.txt','PIXELFX-LICENSE.txt']
+required.extend('assets/visuals/'+name+'.png' for name in ('diamond','memory','reward','achievement'))
 required.extend('assets/models/'+model+'.glb' for model in ('citizen','dawn','eclipse','halo','ripple','wren'))
 # Validate before replacing any previously packaged candidate.
 with TemporaryDirectory(dir=root) as folder:
@@ -76,7 +77,7 @@ with TemporaryDirectory(dir=root) as folder:
                 raise SystemExit('Linked file in build: '+str(file))
             if file.is_file():
                 rel=file.relative_to(dist).as_posix()
-                if file.suffix.lower() not in {'.html','.js','.css','.glb','.txt'}:
+                if file.suffix.lower() not in {'.html','.js','.css','.glb','.txt','.png'}:
                     raise SystemExit('Unexpected public file '+rel)
                 # Normalize archive metadata so identical static builds produce the same recovery ZIP.
                 info=ZipInfo(rel,date_time=(1980,1,1,0,0,0))
