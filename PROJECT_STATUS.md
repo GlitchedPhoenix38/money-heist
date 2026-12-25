@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 47 measured structural lifetime and archive optimization
+
+- Base `2938a29976659c79b0fad1d5a73411f0ed66faf4`. Measured actual Three.js loaded GLB collection across all twelve dossiers before change: 78 retained root children; archive read storage 37 times. Bounded LRU to two recent prop pools, evict clones without disposing shared assets, disposed unique resources at actual page teardown; snapshot archive metadata in two storage reads. Same fixture after change: 18 retained root children (77% fewer), 2 storage reads (95% fewer), one asset load, all shared geometry disposed only at final teardown. This is structural measurement, not FPS/heap/browser hardware profile.
+- PASS 47 regression suites incl. original GLB loaded and all twelve dossier switches, eviction, no stale visible props, teardown and exact read count; 137-module build and 12 package cases. Candidate SHA256 `0a313694329598fef98eb348f06d0dbdba0901d0f97a94739d68c09cc112b168`. Rendered FPS/memory/physical baselines remain pending due WebGL blocker. No manual deploy.
+- NEXT Stage 48: fresh all-twelve campaign integration fixture across difficulties, actual save/reload transitions and compact keyboard/touch dossier improvements; real-device acceptance explicitly pending. GPT-6.2 Medium for test/accessibility work, High for integration bugs.
+
 ## 2026-12-25 — Stage 46 bounded cinematic/subtitle polish and browser attempt
 
 - Base `5c1d36844292a51e8396190d6a13161ea0237249`. Cinematic director validates finite authored shot paths, uses branch-specific title/caption, keeps dialogue visible for authored shot duration, clears stale radio on skip or completion, provides Space/Enter skip label and accessible title. Existing reduced-motion fixed midpoint, lifecycle and touch skip retained.

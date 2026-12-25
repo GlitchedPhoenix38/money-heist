@@ -242,7 +242,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true)}},
-   select,reset,begin,update,key,aim,renderMode,dispose(){tram?.dispose();tram=null},
+   select,reset,begin,update,key,aim,renderMode,dispose(){tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},

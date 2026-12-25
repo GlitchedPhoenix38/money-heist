@@ -50,13 +50,14 @@ export function operationHistory(definitions,storage=()=>globalThis.localStorage
  let replay=readOutcomes()
  function refreshOutcomes(){if(replay.mode==='persistent'){const next=readOutcomes();if(next.mode==='persistent')replay=next;else replay.mode=next.mode}}
  function saveOutcomes(){if(replay.mode==='persistent')try{storage().setItem(outcomeKey,JSON.stringify(replay.data))}catch{replay.mode='session'}}
- function outcomes(id){
-   refresh();refreshOutcomes()
+ function outcomesFromState(id){
    if(!options.has(id))return []
    const list=[...(Object.hasOwn(data.operations,id)?[data.operations[id]]:[]),...(Object.hasOwn(replay.data.operations,id)?replay.data.operations[id]:[])]
    const unique=new Map(list.map(ch=>[signature(id,ch),canonical(id,ch)]))
    return [...unique.values()]
  }
+ function outcomes(id){refresh();refreshOutcomes();return outcomesFromState(id)}
+ function snapshot(){refresh();refreshOutcomes();return Object.fromEntries([...options.keys()].map(id=>[id,{first:Object.hasOwn(data.operations,id)?canonical(id,data.operations[id]):null,outcomes:outcomesFromState(id)}]))}
  function recordOutcome(run){
    const id=run?.def?.id,ch=run?.choices
    if(!run?.finished||run.current()||defs.get(id)!==run.def||!validChoices(id,ch))return false
@@ -65,7 +66,7 @@ export function operationHistory(definitions,storage=()=>globalThis.localStorage
    Object.defineProperty(replay.data.operations,id,{value:[...list,canonical(id,ch)],enumerable:true,writable:true,configurable:true});saveOutcomes();return true
  }
  return {
-   completed,recordOutcome,outcomes,
+   completed,recordOutcome,outcomes,snapshot,
    get outcomeMode(){return replay.mode},
    get mode(){return mode},
    choice(id,objective){refresh();const choices=Object.hasOwn(data.operations,id)?data.operations[id]:null;return choices&&Object.hasOwn(choices,objective)?choices[objective]:null},

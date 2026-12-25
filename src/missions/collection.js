@@ -1,7 +1,8 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 
-// Shared miniatures stay resident for retries. Disable the whole subtree outside missions.
+// Retain only two recent miniature pools: enough for fast retries and switching
+// adjacent dossiers without accumulating clones across the whole campaign.
 export async function collection(scene,def,cfg){
  const models=(await new GLTFLoader().loadAsync('./assets/models/dawn.glb')).scene
  const root=new T.Group(),pools=new Map()
@@ -16,7 +17,8 @@ export async function collection(scene,def,cfg){
  sparks.frustumCulled=false;root.add(sparks)
  function select(def){
    reset()
-   if(pools.has(def.id)){pool=pools.get(def.id);return}
+   if(pools.has(def.id)){pool=pools.get(def.id);pools.delete(def.id);pools.set(def.id,pool);return}
+   if(pools.size>=2){const [old,evicted]=pools.entries().next().value;for(const a of evicted.values())a.anchor.removeFromParent();pools.delete(old)}
    pool=new Map();pools.set(def.id,pool)
    for(const o of def.objectives.filter(o=>o.model)){
    const anchor=new T.Group(),model=models.getObjectByName(o.model).clone()
@@ -66,6 +68,14 @@ export async function collection(scene,def,cfg){
    beacon.color.setHex(phase===actionPhase?0xff133a:phase===finalPhase?0xff9a32:0xff513b)
    beacon.intensity=(phase===actionPhase?68:phase===finalPhase?90:12)*(1+(cfg.fx?.15:0)*Math.sin(t*4))
  }
+ function dispose(){
+   reset();root.removeFromParent();root.clear();pools.clear();pool.clear();sparks.dispose()
+   const geometries=new Set([halo,sparks.geometry]),materials=new Set([brass,ice]),textures=new Set()
+   models.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [].concat(o.material??[]))materials.add(m)})
+   for(const m of materials){for(const value of Object.values(m))if(value?.isTexture)textures.add(value);m.dispose()}
+   for(const g of geometries)g.dispose()
+   for(const t of textures)t.dispose()
+ }
  select(def)
- return {root,reset,select,update,take(id){const a=pool.get(id);if(a)a.life=.68}}
+ return {root,reset,select,update,dispose,take(id){const a=pool.get(id);if(a)a.life=.68}}
 }
