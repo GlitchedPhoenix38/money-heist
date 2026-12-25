@@ -249,15 +249,16 @@ async function init(){
   if(sim.active)visible=0
   platform.playing(state==='Game'&&!operation.modal&&(!sim.active||!sim.ending))
   const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
-  const switchReady=freeExplore&&!!crewControl.target(!explore.journal.racing)
+  const switchTarget=freeExplore?crewControl.target(!explore.journal.racing):null
+  const switchReady=!!switchTarget
   touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady)
   if(freeExplore){
     switchNotice=Math.max(0,switchNotice-dt)
     const swapped=crewControl.id!=='wren'
     crewHint.hidden=!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
     const label=switchReady||swapped||switchNotice?'PLAYING AS '+crewControl.name.toUpperCase():'CREW   /   THE LANTERN'
-    const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+crewControl.nextName):
-      switchReady?'[ X ]  Switch to '+crewControl.nextName:swapped?'Return to Wren at the Lantern':
+    const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+(switchTarget?.d.name||(swapped?'Wren':'a crew member'))):
+      switchReady?'[ X ]  Switch to '+switchTarget.d.name:swapped?'Return to Wren at the Lantern':
       Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m'
     if(crewLabel.textContent!==label)crewLabel.textContent=label
     if(crewDistance.textContent!==hint)crewDistance.textContent=hint

@@ -1,15 +1,22 @@
 // The first authored switch opportunity is the Lantern terrace, in free
 // exploration only. Control moves between existing actor bodies, never clones.
+const crewIds=new Set(['vale','lumen','rook','sable'])
 const inLantern=p=>Math.abs(p.y)<.25&&p.x>8.2&&p.x<15.6&&p.z>8.0&&p.z<13.45
 
 export function crewSwitch(hero,cast,physics,camera,keys,cfg){
  const wren=hero.actor
- let id='wren'
- const targetId=()=>id==='wren'?'lumen':'wren'
+ let id='wren',name='Wren'
  function target(enabled){
    if(!enabled||!hero.ground||hero.crouch||!inLantern(hero.p))return null
-   const a=cast.active.get(targetId())
-   return a&&inLantern(a.p)&&a.p.distanceTo(hero.p)<=2.45&&a.p.distanceTo(hero.p)>=.75?a:null
+   let best=null,distance=Infinity
+   for(const a of cast.active.values()){
+     if(id==='wren'?(!crewIds.has(a.d.id)||!a.d.crew||a.borrowed):a.d.id!=='wren'||!a.borrowed)continue
+     if(!inLantern(a.p))continue
+     const r=a.p.distanceTo(hero.p)
+     if(r<.75||r>2.45)continue
+     if(r<distance||(r===distance&&a.d.id<best?.d.id)){best=a;distance=r}
+   }
+   return best
  }
  function view(yaw){
    keys.clear();hero.actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
@@ -26,15 +33,15 @@ export function crewSwitch(hero,cast,physics,camera,keys,cfg){
    if(!physics.standingAt(point,a.c)||!physics.standingAt(previous)||
       !physics.line(previous,point))return false
    if(id==='wren'){
-     const next=cast.takeCrew('lumen')
+     const next=cast.takeCrew(a.d.id)
      if(!next)return false
      hero.transfer(next,point,nextYaw)
-     cast.parkWren(wren,previous,yaw);id='lumen'
+     cast.parkWren(wren,previous,yaw);id=a.d.id;name=a.d.name
    }else{
      const parked=cast.unparkWren()
      if(!parked)return false
      hero.transfer(parked.actor,point,nextYaw)
-     cast.releaseCrew(previous,yaw);id='wren'
+     cast.releaseCrew(previous,yaw);id='wren';name='Wren'
    }
    view(nextYaw)
    return true
@@ -45,9 +52,8 @@ export function crewSwitch(hero,cast,physics,camera,keys,cfg){
    if(id==='wren')return
    const parked=cast.unparkWren()
    const point=parked?.p.clone()??hero.p.clone(),yaw=parked?.group.rotation.y??Math.PI
-   hero.transfer(wren,point,yaw);cast.releaseCrew();id='wren'
+   hero.transfer(wren,point,yaw);cast.releaseCrew();id='wren';name='Wren'
    view(yaw)
  }
- return {target,toggle,reset,get id(){return id},get name(){return id==='wren'?'Wren':'Lumen'},
-   get nextName(){return id==='wren'?'Lumen':'Wren'}}
+ return {target,toggle,reset,get id(){return id},get name(){return name}}
 }

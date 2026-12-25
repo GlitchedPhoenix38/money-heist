@@ -62,9 +62,9 @@ try{
  assert.deepEqual(rosterIds,['lumen','rook','sable','vale'])
  assert(!control.toggle(false))
  assert(!control.toggle(true),'outside terrace')
- place(10.32,12.45)
+ place(12.9,12.85)
  assert(hero.ground)
- assert(control.target(true))
+ assert.equal(control.target(true)?.d.id,'lumen')
  // Block target with an overhead obstacle intersecting player but not floor.
  const ceiling=phys.box(destination.x,1.68,destination.z,.5,.22,.5)
  assert(!control.toggle(true),'blocked standing capsule')
@@ -129,6 +129,33 @@ try{
  hero.reset();phys.reset(hero.p);cast.reset();cast.direct(true)
  assert.equal(hero.actor,wren);assert(!cast.active.has('wren'))
  assert.equal(cast.snapshot().filter(([id])=>id==='lumen').length,1)
+ // Each remaining original actor is selectable by proximity; parked Wren is
+ // the only return candidate until the next transfer from Wren.
+ cast.direct(false);cast.reset()
+ for(const [id,x,z] of [['vale',9.02,11.42],['rook',14.95,11.52],['sable',14.86,9.36]]){
+   const a=cast.active.get(id),start=a.p.clone(),actor=a.actor
+   place(x,z)
+   assert.equal(control.target(true)?.d.id,id,'nearest crew '+id)
+   assert(!control.toggle(false),'disabled selection '+id)
+   const before=hero.p.clone(),count=made.length
+   assert(control.toggle(true),'transfer '+id)
+   assert.equal(control.name,a.d.name);assert.equal(control.id,id);assert.equal(hero.actor,actor)
+   assert.equal(cast.controlled,id);assert(!cast.active.has(id));assert(cast.active.has('wren'))
+   cfg.density=0;cast.configure();cfg.density=2;cast.configure()
+   assert(!cast.active.has(id));assert.equal(made.length,count)
+   place(start.x,start.z)
+   assert.equal(control.target(true)?.d.id,'wren','only Wren return '+id)
+   assert(control.toggle(true),'return '+id)
+   assert.equal(hero.actor,wren);assert.equal(control.name,'Wren');assert.equal(cast.active.get(id).actor,actor)
+   assert.equal(cast.controlled,null);assert.deepEqual(actors(),rosterIds)
+   // Repeat transfers and restore at the mode boundary.
+   place(before.x,before.z)
+   assert.equal(control.target(true)?.d.id,id)
+   assert(control.toggle(true),'repeated transfer '+id)
+   place(1,10);assert(!control.toggle(true));control.reset()
+   assert.equal(hero.actor,wren);assert.equal(control.id,'wren');assert(!cast.active.has('wren'))
+   assert.equal(cast.active.get(id).actor,actor);assert.equal(cast.controlled,null)
+ }
  assert.deepEqual([...store],original)
  console.log('Crew switch: original roster, real capsule/parked collision, single actor ownership, movement/camera, gating, density, return/reset, save isolation passed (original GLB rig/geometry fixture)')
 }finally{control.reset();cast.dispose();phys.dispose();shadow.dispose()}
