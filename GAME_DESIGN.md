@@ -8,7 +8,7 @@ The visual direction uses working civic architecture, oxidized copper, warm pape
 
 ## Implemented legacy game and historical proposals
 
-Stage 72 remains the current build. The notes below concern Meridian and earlier plans. Preserve that content as a separate legacy experience during any approved migration.
+H01 preserves the Stage 72 experience behind a new startup boundary. The notes below concern Meridian and earlier plans. Preserve that content as a separate legacy experience during any approved migration.
 
 ## Established identity (Stage 4)
 Original stylized, third-person, single-player sci-fi/fantasy heist adventure set in Meridian City. The playable character Wren and the crew (Vale, Lumen, Rook and Sable) recover a lost sunrise from the city's dream archive. The title in the game is The Grand Heist; money-heist is the repository name. The actual game's artwork, story, characters and locations govern the identity; do not import unrelated franchise material.

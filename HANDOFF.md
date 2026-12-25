@@ -1,18 +1,17 @@
 # Session handoff | The Grand Heist
 
-**Stop point** — P1 documentation on existing master, no PR or active implementation. Owner requested planning only. [Status](PROJECT_STATUS.md) identifies the runtime and [version history](VERSION_HISTORY.md) the verified recovery points. Resolve current tip with `git fetch origin master`, `git status -sb`, `git rev-parse HEAD` and `git ls-remote origin refs/heads/master`. A later index commit may follow the last named milestone.
+**Stop point** — H01 on existing master. The owner asked to continue development from P1. Work was bounded to the first stage. See [status](PROJECT_STATUS.md), [stage evidence](docs/H01.md) and [version history](VERSION_HISTORY.md). Verify current master and any local work before editing. A documentation-only index can follow a named implementation checkpoint.
 
-**Last verified plan** — [6152dcb8f5b618c9d537ae10321a60baeaa211b0](https://github.com/GlitchedPhoenix38/money-heist/commit/6152dcb8f5b618c9d537ae10321a60baeaa211b0), tag `heist-plan-p1`. The 15-file diff contains only Markdown. The stage, chapter, link and archival checks passed. This follow-up indexes the plan and leaves the runtime unchanged.
+## What changed
 
-## First action after scope approval
+The document shell in `src/main.js` registers the existing Meridian game with `src/game/modes.js`. `src/game/legacy.js` now owns legacy initialization and simulation. Menu transitions remain within this world. `story` is disabled, while the original Play story action still leads into Meridian. The stage includes teardown and cancellation guards, `tests/modes.js` in the regression chain and a standalone public-route check in `tests/modes-browser.js`. No live campaign replacement, bank assets or migrations. Preserve the [33-key inventory](docs/H01.md).
 
-Read [H01](HEIST_STAGE_ROADMAP.md), [architecture](HEIST_TECHNICAL_ARCHITECTURE.md) and [QA](HEIST_QA_MATRIX.md). Recommend GPT-6 / High for H01 because it isolates ownership of the running world and save access. Inventory all storage keys and write a regression recording legacy boot and disposal before extracting the smallest possible mode factory from `src/main.js` into proposed `src/game/modes.js` and `src/game/legacy.js`. Add `tests/modes.js`. Keep the new route disabled. Prove one active world, no new menu item and unchanged saves. Defer result changes to H03–05 and follow the roadmap for subsequent scope.
+## Exact next proposal
 
-## Findings to carry forward
+H02 · Baseline traces. Recommend GPT-6 / Medium for bounded instrumentation and test work. Start at `src/game/legacy.js` for the real frame body, `src/main.js` for boot milestones and `src/rendering/performance-report.js` for opt-in counters. Extend `tests/browser-performance.js` with an ordinary route through first control, mission, pause and return. Separate active and wall time, input delay, simulation debt, rendering, long tasks and memory. Keep diagnostics bounded and local. Recheck the benchmark overlay at 680×410, where it obscured tutorial text in H01. Save traces and the hardware log template under `docs/perf/`. Record missing devices, including the reported RTX laptop, instead of estimating their FPS from software rendering.
 
-- At b266df7 the regression chain, Vite build and package tests passed. Chromium touch and desktop smoke tests used real loading and suppressed subsequent repeated draws. The seeded Home Continue route ended with no forward button, while Continue story advanced. Read `src/ui/menu.js`, `src/missions/mission.js` and `src/missions/story-flow.js` before editing.
-- `src/missions/campaign.js` can clear a checkpoint after a failed best write. Preserve legacy records and reproduce the injected error before H04. No user saves were used.
-- The 75-second tutorial run was real software WebGL and very slow. Physical stalls, touch comfort and fullscreen constraints remain open. Start with `src/rendering/view.js`, `src/ui/touch.js` and [mobile specification](HEIST_MOBILE_REQUIREMENTS.md). Rapier stays in place. Check the 90/60 timing discrepancy in H11 before any backend decision.
-- Confirm the audio constraint before sound redesign. No publication or manual deployment. No gameplay work pending within the completed planning request.
+## Open work
 
-[Reusable next-session prompt](UNIVERSAL_CONTINUE_PROMPT.md) · [Archived handoffs through Stage 72](docs/history/HANDOFF_STAGE72.md)
+The [baseline audit](HEIST_MASTER_PLAN.md) and [QA ledger](HEIST_QA_MATRIX.md) refer to b266df7. Use H03–05 for the Home Continue split, missing result action and unsafe best write. Keep the existing timestep until H11 testing. Physical phones, actual browser cache behavior, sustained GPU work, full playthrough and audio policy remain open. Do not deploy or submit a release.
+
+[Next-session prompt](UNIVERSAL_CONTINUE_PROMPT.md) · [Archived handoffs through Stage 72](docs/history/HANDOFF_STAGE72.md)

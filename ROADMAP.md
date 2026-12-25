@@ -4,7 +4,7 @@
 
 [Master plan and audit](HEIST_MASTER_PLAN.md) · [Ordered stages](HEIST_STAGE_ROADMAP.md) · [Live status](PROJECT_STATUS.md)
 
-Stage 72 is the latest implemented milestone. The last approved Meridian work covered the continuous overhaul and subsequent tutorial, visual and mobile refinements through Stage 72. The owner requested a planning-only replacement direction. P1 proposes 44 stages in 16 phases. No H stage has started. After owner acceptance begin H01, campaign boundary and save inventory. H26 is the playable proof before chapter production. H44 is a private release review.
+P1 covers 44 stages in 16 phases. [H01](docs/H01.md) isolates the existing Stage 72 game behind a mode registry and inventories its save keys. The next proposed stage is H02, opt-in performance traces. The bank campaign remains disabled. H26 is the playable proof before chapter production. H44 is a private release review.
 
 ---
 

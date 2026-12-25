@@ -36,12 +36,13 @@ import {tideBalanceView} from '../rendering/tide-balance.js'
 import {perspectiveScene,perspectiveReady,workshopBranch} from '../interactions/crew-perspectives.js'
 import './mission.css'
 
-export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show}){
+export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show,signal}){
  const catalog=missionCatalog(definitions),history=operationHistory(definitions)
  rewards?.recover(catalog.entries)
  let run=catalog.selected,lastAward=0,tram=null
  const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
  const props=await collection(v.scene,run.def,cfg)
+ if(signal?.aborted){props.dispose();throw signal.reason}
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
  let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null,ride=null,rideView=null,rideUI=null,rideStatus=null,rideArrival=false,observatoryTask=null,observatoryScene=null,rescueTask=null,rescueScene=null,rescueStatus=null,tideTask=null,tideScene=null,tideStatus=null,assemblyTask=null,assemblyScene=null,assemblyStatus=null,eclipseTask=null,eclipseScene=null,eclipseStatus=null,finaleScene=null,finaleArt=null

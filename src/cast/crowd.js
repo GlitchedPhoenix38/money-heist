@@ -3,8 +3,11 @@ import {roster} from './roster.js'
 import {wardrobe,portrait} from './wardrobe.js'
 import {createAwareness} from './awareness.js'
 
-export async function crowd(v,wren,phys,shadow,cfg){
- return createCrowd(v,await wardrobe(wren),roster(),phys,shadow,cfg)
+export async function crowd(v,wren,phys,shadow,cfg,signal){
+ const factory=await wardrobe(wren)
+ // Never attach late NPC colliders to an already released world.
+ if(signal?.aborted){factory.dispose();throw signal.reason}
+ return createCrowd(v,factory,roster(),phys,shadow,cfg)
 }
 // Reusable cast ownership boundary; the same implementation is used with
 // the original asset factory in production and lightweight actors in tests.

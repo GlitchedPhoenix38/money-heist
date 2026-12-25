@@ -1,6 +1,6 @@
 # The Flood Dividend | Campaign master plan P1
 
-**Planning checkpoint only · master · 25 December 2026.** Stage 72 is the running game. The owner commissioned a new direction and a plan. The working title, production stages and creative details below await acceptance. No H stage is underway.
+**Planning baseline · master · 25 December 2026.** The audit below describes Stage 72 at planning time. For subsequent implementation, scope and acceptance see [live status](PROJECT_STATUS.md).
 
 **Player promise.** One night in a coastal reserve bank. You meant to steal a payroll. Keeping the press running might pay an entire district, but the people trapped beside it need the same power for the flood lift. Every return to the lobby should show who got out, who kept their word and what your last decision cost.
 

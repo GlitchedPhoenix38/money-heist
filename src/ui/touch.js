@@ -2,7 +2,7 @@ import './touch.css'
 import {landscapeQuery} from './device-profile.js'
 import {joystickVector} from './joystick.js'
 
-export function touchControls(canvas,look,fire,aim){
+export function touchControls(canvas,look,fire,aim,signal){
  const media=matchMedia(landscapeQuery)
  const panel=document.createElement('div')
  panel.id='touchPad';panel.hidden=true
@@ -76,17 +76,17 @@ export function touchControls(canvas,look,fire,aim){
      canvas.setPointerCapture(e.pointerId)
      drag=e
    }
- })
+ },{signal})
  canvas.addEventListener('pointermove',e=>{
    if(drag?.pointerId===e.pointerId){
      look(e.clientX-drag.clientX,e.clientY-drag.clientY)
      drag=e
    }
- })
+ },{signal})
  for(const event of ['pointerup','pointercancel','lostpointercapture']){
-   canvas.addEventListener(event,e=>{if(e.pointerId===drag?.pointerId)drag=null})
+   canvas.addEventListener(event,e=>{if(e.pointerId===drag?.pointerId)drag=null},{signal})
  }
- window.addEventListener('blur',clear)
+ window.addEventListener('blur',clear,{signal})
  function availableButton(code,available){
    const button=panel.querySelector('[data-control='+code+']')
    if(!button||button.hidden===!available)return

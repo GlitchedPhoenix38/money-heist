@@ -4,11 +4,17 @@ function subscribe(query,handler){
  if(query.addEventListener){query.addEventListener('change',handler);return ()=>query.removeEventListener('change',handler)}
  query.addListener?.(handler);return ()=>query.removeListener?.(handler)
 }
-export function waitForLandscape(query){
- if(!query.matches)return Promise.resolve()
+export function waitForLandscape(query,signal){
+ if(!query.matches||signal?.aborted)return Promise.resolve()
  return new Promise(resolve=>{
-   const check=()=>{if(!query.matches){unsubscribe();resolve()}}
+   const check=()=>{
+     if(query.matches&&!signal?.aborted)return
+     unsubscribe()
+     signal?.removeEventListener('abort',check)
+     resolve()
+   }
    const unsubscribe=subscribe(query,check)
+   signal?.addEventListener('abort',check,{once:true})
    check()
  })
 }
@@ -28,5 +34,5 @@ export function orientationGate(query=matchMedia(portraitQuery)){
  content.append(emblem,title,body,hint);notice.append(content);document.body.append(notice)
  const sync=()=>{notice.hidden=!query.matches}
  const unsubscribe=subscribe(query,sync);sync()
- return {get portrait(){return query.matches},ready:()=>waitForLandscape(query),dispose(){unsubscribe();notice.remove()}}
+ return {get portrait(){return query.matches},ready:signal=>waitForLandscape(query,signal),dispose(){unsubscribe();notice.remove()}}
 }

@@ -9,7 +9,7 @@ const icons={
  Controls:'M2 5H22V19H2ZM5 9H7M9 9H11M13 9H15M17 9H19M5 12H7M9 12H11M13 12H15M17 12H19M7 15H17',
  Credits:'M5 3H19V21H5ZM8 8H16M8 12H16M8 16H13'}
 export const $=q=>document.querySelector(q)
-export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial){
+export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,signal){
  let fromSafehouse=false,resultAnimation=null
  const motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false}
  let back='Home'
@@ -19,7 +19,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial){
  document.addEventListener('fullscreenchange',()=>{
    const control=nav.querySelector('[data-setting=full]')
    if(control)control.checked=!!document.fullscreenElement
- })
+ },{signal})
  function button(title,fn,primary=false){
    const el=document.createElement('button')
    el.className=primary?'primary':''

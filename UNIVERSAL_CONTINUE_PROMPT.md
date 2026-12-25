@@ -14,4 +14,4 @@ Follow the stage deliverables, tests, manual checks, rights and recovery rules. 
 Before ending or approaching usage limits, update PROJECT_STATUS.md and HANDOFF.md with completed work, work in progress, tests, known defects, blockers, files, exact next action and last verified SHA. Commit and push coherent verified checkpoints to master under the standing owner authorization. Check remote before and after. Record the exact implementation SHA in VERSION_HISTORY.md in a subsequent documentation commit when needed. Preserve immutable checkpoints. Never force-push, rewrite history, create branches or PRs, edit the playbook, deploy publicly or submit to a publisher. Report any failed write honestly, plus final GitHub links and SHA.
 ```
 
-For an owner who chooses to start the proposed first stage, an example additional instruction is “I accept P1 for H01. Implement only H01, validate the legacy boundary, update the handoff and stop after the verified checkpoint.”
+Example instruction for the next proposed stage after H01 — “Implement H02. Add opt-in baseline traces, record measured results and hardware gaps, then update the handoff and checkpoint on master.”

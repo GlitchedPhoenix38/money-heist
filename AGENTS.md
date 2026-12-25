@@ -1,7 +1,7 @@
 # AI development instructions — The Grand Heist
 
 ## Campaign planning and scope
-- Read the current [status](PROJECT_STATUS.md) and [handoff](HANDOFF.md) before resuming. [P1](HEIST_MASTER_PLAN.md) is the new planning reference. [H01–H44](HEIST_STAGE_ROADMAP.md) are proposals until explicitly authorized. The latest implemented runtime at planning time was Stage 72. Never infer a gameplay rewrite from the planning request.
+- Read the current [status](PROJECT_STATUS.md) and [handoff](HANDOFF.md) before resuming. [P1](HEIST_MASTER_PLAN.md) is the new planning reference. Use the [stage list](HEIST_STAGE_ROADMAP.md) with current status to distinguish completed work from future proposals. H01 extracted [the legacy adapter](src/game/legacy.js) from the application shell. Never infer a gameplay rewrite from the planning request.
 - Keep the legacy Meridian route, original records, exploration and training accessible. New story content must follow the [original campaign and rights gate](HEIST_CAMPAIGN_BIBLE.md). Historical expansion and redesign files describe legacy work only.
 - Use the [QA matrix](HEIST_QA_MATRIX.md) for evidence and [continuation prompt](UNIVERSAL_CONTINUE_PROMPT.md) for a future session. Log verified implementation and pending acceptance separately. Use heist-hNN IDs for the new track and preserve old checkpoints.
 
@@ -28,7 +28,7 @@
 
 ## Technical orientation
 - Three.js + Rapier; vanilla JS ES modules, Vite, desktop WebGL 2. Blender Python tools export original GLB assets.
-- src/main.js coordinates lifecycle and simulation; src/missions contains mission state, definition, puzzles, HUD and cinematic director; src/training owns reusable drone combat; src/environment, src/rendering, src/physics, src/player, src/camera, src/cast, src/interactions, src/ui and src/audio contain the corresponding systems.
+- src/main.js owns startup and page lifecycle, src/game/modes.js owns mode registration, frame scheduling and disposal, src/game/legacy.js coordinates the Meridian simulation; src/missions contains mission state, definition, puzzles, HUD and cinematic director; src/training owns reusable drone combat; src/environment, src/rendering, src/physics, src/player, src/camera, src/cast, src/interactions, src/ui and src/audio contain the corresponding systems.
 - src/platform/index.js is a standalone lifecycle boundary, not an implemented publisher SDK. Keep production assets self-contained and relative-path hosting working.
 - Preserve versioned local checkpoints and best scores; any intentional schema change needs compatibility/fallback tests. Maintain clear separation between test-only QA hooks and production.
 

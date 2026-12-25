@@ -1,6 +1,6 @@
 # Production roadmap P1 | 44 proposed stages
 
-**No implementation authorized by this planning checkpoint.** Stage 72 remains the runtime. H numbers and C chapter IDs are separate from the historical stage index. Follow the order below, even where dependencies would allow earlier work. A dependency is the minimum verified input. All stages require the current owner-approved scope, a clean understanding of master and the common checks below.
+**P1 baseline** — Stage 72 was the runtime at planning time. [Live status](PROJECT_STATUS.md) tracks implementation and authorization. H numbers and C chapter IDs are separate from the historical stage index. Follow the order below, even where dependencies would allow earlier work. A dependency is the minimum verified input. All stages require the current owner-approved scope, a clean understanding of master and the common checks below.
 
 | Phase | Stages | Exit decision |
 | --- | --- | --- |
@@ -33,7 +33,7 @@
 
 ### H01 · Campaign boundary
 
-**Requires** owner acceptance of P1 and authorization to begin · **Risk** High · **ChatGPT** GPT-6 / High
+**Implemented** [H01 evidence and save inventory](docs/H01.md) · **Requires** owner direction to begin · **Risk** High · **ChatGPT** GPT-6 / High
 
 Isolate the existing boot path behind a mode registry. Add one legacy adapter, a disabled story descriptor, lifecycle tests and a map of every existing save key. No new menu choice yet.
 
