@@ -1,8 +1,9 @@
 import './touch.css'
+import {landscapeQuery} from './device-profile.js'
 import {joystickVector} from './joystick.js'
 
 export function touchControls(canvas,look,fire,aim){
- const media=matchMedia('(pointer: coarse) and (orientation: landscape)')
+ const media=matchMedia(landscapeQuery)
  const panel=document.createElement('div')
  panel.id='touchPad';panel.hidden=true
  document.body.append(panel)

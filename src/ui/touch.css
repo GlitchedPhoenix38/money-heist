@@ -30,7 +30,20 @@ main nav.wide{max-height:72vh;overflow-y:auto;overscroll-behavior:contain}
  body>canvas{filter:none}
  body.panel #shade{backdrop-filter:none}
 }
-#rotationNotice{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:2rem;background:#101622;color:#fff4da;text-align:center;font:600 1rem system-ui;line-height:1.5}
+#rotationNotice{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:max(1.5rem,env(safe-area-inset-top)) max(1.5rem,env(safe-area-inset-right)) max(1.5rem,env(safe-area-inset-bottom)) max(1.5rem,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 35%,#282c39,#101622 65%,#090d15);color:#fff4da;text-align:center;font:500 1rem/1.5 system-ui;overflow:hidden}
+.rotationContent{max-width:24rem;display:grid;justify-items:center;gap:12px}
+.rotationContent h2{font:700 clamp(1.45rem,5.5vw,2rem)/1.15 system-ui;margin:0;color:#ffe0a2;letter-spacing:.02em}
+.rotationContent p{font:500 1rem/1.45 system-ui;margin:0;color:#e9e4d9}
+.rotationContent small{font:400 .8rem/1.4 system-ui;color:#b9b8bf}
+.rotationEmblem{position:relative;width:150px;height:150px;display:grid;place-items:center;margin-bottom:6px}
+.rotationOrbit{position:absolute;inset:3px;border:2px dashed #d7bd8b70;border-radius:50%}
+.rotationOrbit::after{content:'';position:absolute;top:13px;right:4px;width:14px;height:14px;border-top:3px solid #e6bc69;border-right:3px solid #e6bc69;transform:rotate(71deg)}
+.rotationPhone{position:relative;width:60px;height:103px;border-radius:11px;border:3px solid #e6bc69;background:#191f30;box-shadow:0 4px 22px #0009;animation:rotatePhone 2.8s ease-in-out infinite}
+.rotationPhoneScreen{position:absolute;inset:8px 5px;border-radius:5px;border:1px solid #ad946875;background:linear-gradient(145deg,#2d394d,#161e28)}
+.rotationPhoneScreen::after{content:'';position:absolute;width:22px;height:22px;left:50%;top:50%;border:1px solid #e6bc69;transform:translate(-50%,-50%) rotate(45deg);background:#c18a3433}
+.rotationPhoneCamera{position:absolute;width:9px;height:3px;border-radius:3px;left:50%;top:3px;transform:translateX(-50%);background:#e6bc69}
+@keyframes rotatePhone{0%,18%{transform:rotate(0deg)}55%,85%{transform:rotate(90deg)}100%{transform:rotate(0deg)}}
+@media(prefers-reduced-motion:reduce){.rotationPhone{animation:none;transform:rotate(90deg)}}
 
 #performanceStats{position:fixed;right:8px;top:8px;z-index:9500;max-width:min(75vw,37rem);white-space:pre-wrap;background:#000b;color:#fff;font:11px/1.35 monospace;padding:6px;pointer-events:none}
 #performanceStats:empty{display:none}

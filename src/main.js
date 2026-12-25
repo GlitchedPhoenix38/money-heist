@@ -1,3 +1,5 @@
+import {orientationGate} from './ui/orientation-gate.js'
+import {touchFirst} from './ui/device-profile.js'
 import {performanceReport} from './rendering/performance-report.js'
 import {architectureDetails} from './environment/architecture-detail.js'
 import {firstTutorial} from './ui/first-tutorial.js'
@@ -59,6 +61,8 @@ async function progress(v,s){
  await new Promise(resolve=>setTimeout(resolve,28))
 }
 async function init(){
+ const orientation=orientationGate()
+ await orientation.ready()
  await progress(12,'Lighting Meridian Square')
  const v=view(),canvas=v.renderer.domElement
  const benchmark=new URLSearchParams(location.search).has('benchmark')
@@ -127,7 +131,7 @@ async function init(){
  const attentionHUD=awarenessHUD($('#awareness')),notebookHUD=discoveryHUD($('#fieldNotes')),studyCue=studyMarker(v.scene)
  let elapsed=0,visible=0
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
- function lock(){if(operation.modal||matchMedia('(pointer: coarse)').matches)return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
+ function lock(){if(operation.modal||touchFirst())return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function change(page,back){
   keys.clear();touch('');insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
@@ -223,11 +227,6 @@ async function init(){
    }
  })
  addEventListener('keyup',e=>{if(e.code!=='Space')keys.delete(e.code)})
- const portrait=matchMedia('(pointer: coarse) and (orientation: portrait)')
- const rotationNotice=document.createElement('div')
- rotationNotice.id='rotationNotice';rotationNotice.hidden=true;rotationNotice.setAttribute('role','status')
- rotationNotice.textContent='Rotate your phone to landscape to continue playing.'
- document.body.append(rotationNotice)
  let rotationPaused=false
  const touch=touchControls(canvas,
    (dx,dy)=>{if(state==='Game'&&!operation.modal)camera.look(dx,dy,cfg.mouse*(sim.aim?cfg.aimSpeed:1))},
@@ -258,7 +257,7 @@ async function init(){
  addEventListener('pagehide',e=>{
   platform.playing(false)
   if(e.persisted)return
-  tutorial.dispose();operation.dispose();studyCue.dispose();cast.dispose();phys.dispose();audio.dispose();v.dispose()
+  orientation.dispose();tutorial.dispose();operation.dispose();studyCue.dispose();cast.dispose();phys.dispose();audio.dispose();v.dispose()
  },{once:true})
  await progress(91,'Preparing shaders')
  ui.show('Home')
@@ -266,9 +265,9 @@ async function init(){
   const frameStart=perf?performance.now():0
   const gap=now-last;last=now
   const dt=Math.min(.1,Math.max(0,gap/1000))
-  const rotate=state==='Game'&&portrait.matches
+  const rotate=orientation.portrait
   if(rotate!==rotationPaused){
-    rotationPaused=rotate;rotationNotice.hidden=!rotate
+    rotationPaused=rotate
     if(rotate){keys.clear();touch('');sim.trigger=sim.tap=sim.aim=false;acc=0;audio.pause();platform.playing(false)}
     else if(state==='Game'&&!document.hidden)audio.start()
   }

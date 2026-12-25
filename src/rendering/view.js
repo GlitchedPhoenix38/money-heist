@@ -4,11 +4,12 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
 import {FXAAPass} from 'three/addons/postprocessing/FXAAPass.js'
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
+import {touchFirst} from '../ui/device-profile.js'
 import {setEnvironmentLOD} from './environment-lod.js'
 import {initialQuality,pixelScale,frameBudget} from './frame-budget.js'
 import {sky} from './materials.js'
 export function view(){
- const coarse=globalThis.matchMedia?.('(pointer: coarse)').matches??false
+ const coarse=touchFirst()
  const renderer=new T.WebGLRenderer({antialias:!coarse,powerPreference:'high-performance'})
  document.body.prepend(renderer.domElement)
  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info')

@@ -26,7 +26,7 @@ const server=await createServer({server:{host:'127.0.0.1',port:0,strictPort:true
 let browser,page;const errors=[]
 try{
  await server.listen();browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-zygote','--mute-audio']}:{channel:'chrome'})
- page=await browser.newPage({viewport:{width:640,height:440},reducedMotion:'reduce',...(process.env.STORY_TOUCH==='1'?{hasTouch:true,isMobile:true}:{})})
+ page=await browser.newPage({viewport:process.env.ORIENTATION_DESKTOP==='1'?{width:440,height:640}:{width:640,height:440},reducedMotion:'reduce',...(process.env.STORY_TOUCH==='1'?{hasTouch:true,isMobile:true}:{})})
  page.setDefaultTimeout(90000);page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await page.addInitScript(entries=>{if(sessionStorage.getItem('acceptance-seed'))return;sessionStorage.setItem('acceptance-seed','1');for(const [k,v] of entries)localStorage.setItem(k,v);localStorage.setItem('meridian-settings',JSON.stringify({quality:0,shadow:0,scale:.65,density:0,volume:0,fx:0,missionLevel:0,guides:1}))},[...storage])
  const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:90000,polling:100})
@@ -47,6 +47,10 @@ try{
  }
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?test')
  await wait(()=>window.qa&&document.querySelector('#load').hidden)
+ if(process.env.ORIENTATION_DESKTOP==='1'){
+   assert.equal(await page.locator('#rotationNotice').isHidden(),true,'desktop portrait viewport must not block game')
+   await page.setViewportSize({width:640,height:440});console.log('PASS desktop narrow portrait does not trigger phone gate')
+ }
  if(process.env.STORY_ACCEPTANCE_LOGIC_ONLY==='1')await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})
  if(mode==='replay'){
    const key='meridian.mission.v1.crimson-dawn.checkpoint',before=await page.evaluate(k=>localStorage.getItem(k),key)

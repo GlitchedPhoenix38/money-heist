@@ -1,3 +1,4 @@
+import {landscapeQuery} from './device-profile.js'
 import {tutorialLesson,tutorialPreference,tutorialInstruction,tutorialPoint} from '../interactions/first-tutorial.js'
 import {tutorialLight} from '../rendering/tutorial-light.js'
 import './first-tutorial.css'
@@ -6,7 +7,7 @@ export function firstTutorial({scene,hero,camera,keys,hud,finish}){
  const title=document.querySelector('#objective small'),panel=document.createElement('div')
  panel.id='tutorialInstruction';panel.hidden=true;panel.setAttribute('role','status');panel.setAttribute('aria-live','polite')
  document.querySelector('#objective').append(panel)
- const touch=matchMedia('(pointer: coarse) and (orientation: landscape)')
+ const touch=matchMedia(landscapeQuery)
  let lesson=null,story=false
  const assign=(node,text)=>{if(node.textContent!==text)node.textContent=text}
  function reset(){
