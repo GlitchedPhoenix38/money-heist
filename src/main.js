@@ -1,3 +1,4 @@
+import {firstTutorial} from './ui/first-tutorial.js'
 import {touchControls} from './ui/touch.js'
 import './ui/fieldBook.css'
 import './ui/lattice.css'
@@ -130,7 +131,7 @@ async function init(){
   }
   if(page==='Home'||page==='Reset'){
     switchNotice=0;wave=1
-    if(page==='Home'){hub.reset();survival=false;remix=false;remixRun.reset();records.cancel();operation.reset()}
+    if(page==='Home'){tutorial.reset();hub.reset();survival=false;remix=false;remixRun.reset();records.cancel();operation.reset()}
     else if(sim.active)beginTraining()
     train(page==='Reset'&&sim.active)
     if(!sim.active){explore.reset();cast.reset();chat.reset()}
@@ -156,13 +157,15 @@ async function init(){
  },explore.study,()=>!explore.journal.racing)
  await progress(90,'Opening the dream archive')
  const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show:page=>ui.show(page)})
+ const tutorial=firstTutorial({scene:v.scene,hero,camera,keys,hud,finish:launch=>{if(launch)operation.startStory(cfg.missionLevel);else ui.show('Home')}})
+ function startTutorial(launch){ui.show('Home');tutorial.start(launch);ui.show('Game')}
  const ui=menu(cfg,change,audio,k=>{
   audio.mix()
   saveSettings(cfg)
   if(!['quality','scale','shadow','density'].includes(k))return
   v.configure(cfg);cast.configure()
   hero.actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
- },sim,operation,records,{choice:()=>hub.choice,story:()=>hub.story?.ending,visit:visitLantern,back:backLantern})
+ },sim,operation,records,{choice:()=>hub.choice,story:()=>hub.story?.ending,visit:visitLantern,back:backLantern},{get active(){return tutorial.active},needs:()=>tutorial.shouldStart(operation.storyProgress,operation.hasResume),start:startTutorial,restart:()=>startTutorial(tutorial.story),skip:()=>tutorial.skip()})
  function openLantern(){
    if(!lanternNear(hero,state==='Game'&&!operation.active&&!sim.active&&!explore.journal.racing))return false
    return chat.openSafehouse(hub,()=>ui.fromSafehouse())
@@ -178,6 +181,7 @@ async function init(){
  addEventListener('keydown',e=>{
    if(chat.opened){chat.key(e);return}
    if(e.repeat)return
+   if(state==='Game'&&tutorial.active&&tutorial.key(e))return
    if(state==='Game'&&operation.active&&operation.key(e))return
    if(e.code==='Escape'){
     if(state==='Game')pause()
@@ -239,7 +243,7 @@ async function init(){
  addEventListener('pagehide',e=>{
   platform.playing(false)
   if(e.persisted)return
-  operation.dispose();studyCue.dispose();cast.dispose();phys.dispose();audio.dispose();v.dispose()
+  tutorial.dispose();operation.dispose();studyCue.dispose();cast.dispose();phys.dispose();audio.dispose();v.dispose()
  },{once:true})
  await progress(91,'Preparing shaders')
  ui.show('Home')
@@ -257,7 +261,7 @@ async function init(){
    sim.pitch=camera.pitch;sim.sideSign=camera.side
    while(acc>=1/90){
     if(missionOn)operation.step(1/90)
-    else if(!action)explore.update(1/90,hero.p,hud)
+    else if(!action&&!tutorial.active)explore.update(1/90,hero.p,hud)
     if(action&&sim.ending)keys.clear()
     hero.update(1/90,keys,camera.yaw,audio,action)
     if(action){
@@ -281,10 +285,11 @@ async function init(){
      if(!missionOn&&survival)sim.survivalWave=wave
    }else{
      camera.update(dt,hero,null,cfg)
-     if(!missionOn)chat.scan(hero.p,hud,camera.yaw)
+     if(!missionOn&&!tutorial.active)chat.scan(hero.p,hud,camera.yaw)
    }
    $('#stamina').value=hero.stamina;frames++
   }
+  if(tutorial.active&&state==='Game')tutorial.update()
   if(missionOn&&state==='Game'){operation.update(dt);if(state==='Game')operation.renderMode()}
   if(chat.speaker){
     camera.talk(chat.speaker,hero,dt)
@@ -292,17 +297,17 @@ async function init(){
   }
   if(!sim.active&&(front||state==='Game')){
     elapsed+=dt;atmosphere(elapsed,missionOn?operation.subject.p:hero.p,missionOn)
-    visible=cast.update(dt,hero,front,v.camera,state==='Game'&&!missionOn&&!operation.modal)
+    visible=cast.update(dt,hero,front,v.camera,state==='Game'&&!missionOn&&!operation.modal&&!tutorial.active)
   }
   if(sim.active)visible=0
   platform.playing(state==='Game'&&!operation.modal&&(!sim.active||!sim.ending))
-  const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
+  const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal&&!tutorial.active
   const authoredScope=state==='Game'?operation.switchScope:null
   const switchTarget=authoredScope?crewControl.target(true,authoredScope):freeExplore?crewControl.target(!explore.journal.racing):null
   const switchReady=!!switchTarget
   const hubReady=lanternNear(hero,freeExplore&&!explore.journal.racing)
   const roleOption=insightOption(freeExplore);insight.tick(freeExplore?dt:0,roleOption)
-  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption,hubReady,operation.coordinatorAvailable)
+  touch(state!=='Game'?'':tutorial.active?'tutorial':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption,hubReady,operation.coordinatorAvailable)
   if(freeExplore||authoredScope){
     switchNotice=Math.max(0,switchNotice-dt)
     const swapped=crewControl.id!=='wren'
@@ -328,7 +333,7 @@ async function init(){
   }
   requestAnimationFrame(frame)
  }
- if(import.meta.env.DEV&&location.search==='?test')window.qa={operation,sim,kit,hall,chat,cast,hero,camera,phys,v,panels,actor,cfg,get state(){return state}}
+ if(import.meta.env.DEV&&location.search==='?test')window.qa={operation,tutorial,sim,kit,hall,chat,cast,hero,camera,phys,v,panels,actor,cfg,get state(){return state}}
  frame(performance.now());$('#load').hidden=true;platform.ready()
 }
 init().catch(fail)

@@ -1,0 +1,3 @@
+#tutorialInstruction{font-size:clamp(12px,1.9vh,16px);line-height:1.35;color:#ffddb3;margin-top:.6em;max-width:min(49vw,26rem);letter-spacing:0;text-transform:none}
+#tutorialInstruction[hidden]{display:none}
+@media(any-pointer:coarse) and (orientation:landscape){#tutorialInstruction{font-size:12px}}

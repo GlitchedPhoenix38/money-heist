@@ -1,5 +1,12 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 66 first-play 3D tutorial
+
+- First fresh Play Story enters a dedicated guided introduction in the existing real Meridian Square before any plot/mission begins. Five hands-on steps: look using mouse/touch drag (arrow keys accessibility alternative), walk to an original 3D light, use it, jump and land, return/use to begin Crimson Dawn. Actual grounded position and real camera/jump state are required; no artificial teleport or fixed wait. Opening story retains Stage65 contextual puzzle and fictional combat guidance.
+- Tutorial has a separate v1 completion preference and session-only unfinished state, not a campaign checkpoint or reward. Existing saved/completed campaigns use Continue Story directly. Pause menu restart/skip, Controls and Training replay; replay returns home and leaves campaign bytes unchanged. No deadline, no actual combat or new sound. Desktop and touch controls are tailored.
+- PASS 63 regression suites including real Rapier/player movement and jump, eligibility, storage isolation, denied storage and input gates. PASS actual fresh desktop and emulated landscape-touch browser tutorial (real input/use/jump then story launch and Vale checkpoint); PASS actual replay, page reload, skip and Continue Story preserve active campaign save bytes; fixed Controls menu button escaping its overwritten DOM. Production build and 14 archive cases passed. Candidate 4,205,490 bytes SHA256 `2c8e3cfc3e1bc6168c9797cae3d810524a2ba9bf7518ced09de7ef20b87bd438`. Software draw suppression after actual load; physical device acceptance remains open.
+- NEXT Stage 67 genuine 3D environment/scene art upgrade; Stage 68 targeted original character/animation and visual acceptance. No 2D billboard scenery or paid services, no manual publication/deployment.
+
 ## 2026-12-25 — Stage 65 continuous campaign pacing and integrated acceptance
 
 - New Story Mode opening uses a compact original two-shot briefing; contextual control guidance for keyboard/mouse and landscape touch appears on relevant first-chapter objectives, respects Guides, and explains the optional timer. Linked chapters combine the causal bridge and original first briefing into one shot, and automatically advance the same opening crew speech after arrival in a fresh continuous chapter instead of asking players to repeat it. Existing manual replay and v1 saved checkpoints are not forcibly skipped.

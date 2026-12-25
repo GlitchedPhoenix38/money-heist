@@ -7,9 +7,11 @@ import {campaign} from '../src/missions/campaign.js'
 import {definitions,finalHeistDefinition as def} from '../src/missions/definitions.js'
 import {operationHistory} from '../src/missions/operation-history.js'
 import {kits} from '../src/training/config.js'
-const mode=process.argv[2]??'opening';assert(['opening','shared','personal'].includes(mode))
+const mode=process.argv[2]??'opening';assert(['opening','shared','personal','replay'].includes(mode))
 const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))}
-if(mode!=='opening'){
+if(mode==='replay'){
+ const d=definitions[0],r=campaign(d);r.begin(0,{hp:d.levels[0].tolerance,slot:0,ammo:kits.map(k=>k.capacity)});assert(r.emit('speak','vale'));assert(r.save([1.36,.032,4.6],[['vale',1.36,0,4.6,0]]))
+}else if(mode!=='opening'){
  const history=operationHistory(definitions)
  for(const d of definitions.slice(0,11)){
    const r=campaign(d);r.begin(0,{hp:d.levels[0].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
@@ -46,8 +48,38 @@ try{
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?test')
  await wait(()=>window.qa&&document.querySelector('#load').hidden)
  if(process.env.STORY_ACCEPTANCE_LOGIC_ONLY==='1')await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})
- await page.getByRole('button',{name:mode==='opening'?'Play story':'Continue story',exact:true}).click()
- if(mode==='opening'){
+ if(mode==='replay'){
+   const key='meridian.mission.v1.crimson-dawn.checkpoint',before=await page.evaluate(k=>localStorage.getItem(k),key)
+   await page.getByRole('button',{name:'Controls',exact:true}).click()
+   await page.getByRole('button',{name:'Replay first-play tutorial',exact:true}).click();await wait(()=>qa.tutorial.active&&qa.tutorial.state.step===0)
+   await page.reload();await wait(()=>window.qa&&document.querySelector('#load').hidden)
+   if(process.env.STORY_ACCEPTANCE_LOGIC_ONLY==='1')await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),before)
+   await page.getByRole('button',{name:'Controls',exact:true}).click()
+   await page.getByRole('button',{name:'Replay first-play tutorial',exact:true}).click();await wait(()=>qa.tutorial.active)
+   await page.keyboard.press('Escape');await page.getByRole('button',{name:'Skip tutorial',exact:true}).click();await wait(()=>qa.state==='Home'&&!qa.tutorial.active)
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),before)
+   await page.getByRole('button',{name:'Continue story',exact:true}).click();await wait(()=>qa.operation.run.current()?.id==='atrium'&&!qa.tutorial.active)
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),before)
+   console.log('PASS tutorial replay, reload and skip preserve active campaign and bypass onboarding on Continue Story')
+ }else if(mode==='opening'){
+   await page.getByRole('button',{name:'Play story',exact:true}).click()
+   await wait(()=>qa.tutorial?.active&&qa.tutorial.state.step===0)
+   assert.match(await page.locator('#tutorialInstruction').innerText(),/mouse|Drag/i)
+   // The accessible arrow-key camera action invokes real look movement.
+   await page.keyboard.press('ArrowLeft');await wait(()=>qa.tutorial.state?.step===1)
+   await walk([0,0,7.1],'Activate practice light')
+   if(process.env.STORY_TOUCH==='1')await page.getByRole('button',{name:'Use',exact:true}).tap()
+   else await page.keyboard.press('e')
+   await wait(()=>qa.tutorial.state?.step===3)
+   if(process.env.STORY_TOUCH==='1')await page.getByRole('button',{name:'Jump',exact:true}).tap()
+   else await page.keyboard.press('Space')
+   await wait(()=>qa.tutorial.state?.step===4)
+   await walk([0,0,7.1],'Begin Crimson Dawn')
+   if(process.env.STORY_TOUCH==='1')await page.getByRole('button',{name:'Use',exact:true}).tap()
+   else await page.keyboard.press('e')
+   await wait(()=>!qa.tutorial.active&&qa.operation.active)
+   assert.equal(await page.evaluate(()=>localStorage.getItem('meridian.first-tutorial.v1')),'complete')
    await page.locator('#film[data-film="briefing"]').waitFor();await page.keyboard.press('Space')
    await page.locator('#film[data-film="arrival"]').waitFor();await page.keyboard.press('Space')
    await wait(()=>qa.operation.run.current()?.id==='vale'&&!document.querySelector('#storyHint').hidden)
@@ -56,8 +88,21 @@ try{
    if(process.env.STORY_TOUCH==='1'){assert.match(text,/Arrows/);assert.match(await page.locator('#prompt').innerText(),/USE/);await page.getByRole('button',{name:'Use',exact:true}).tap()}else await page.keyboard.press('e')
    await wait(()=>qa.operation.run.current()?.id==='atrium'&&document.querySelector('#storyHint').textContent.includes('Vale'))
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('meridian.mission.v1.crimson-dawn.checkpoint')))
-   assert(saved.done.includes('vale'));console.log('PASS fresh story opening: Play story, skip compact intro/arrival, contextual input guidance, approach Vale, use, exact checkpoint')
+   assert(saved.done.includes('vale'))
+   if(process.env.TUTORIAL_REPLAY==='1'){
+     const key='meridian.mission.v1.crimson-dawn.checkpoint',before=await page.evaluate(k=>localStorage.getItem(k),key)
+     await page.keyboard.press('Escape');await page.getByRole('button',{name:'Main menu',exact:true}).click()
+     await page.getByRole('button',{name:'Controls',exact:true}).click()
+     await page.getByRole('button',{name:'Replay first-play tutorial',exact:true}).click();await wait(()=>qa.tutorial.active&&qa.tutorial.state.step===0)
+     await page.keyboard.press('Escape');await page.getByRole('button',{name:'Skip tutorial',exact:true}).click();await wait(()=>qa.state==='Home'&&!qa.tutorial.active)
+     assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),before)
+     await page.getByRole('button',{name:'Continue story',exact:true}).click();await wait(()=>qa.operation.run.current()?.id==='atrium'&&!qa.tutorial.active)
+     assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),before)
+     console.log('PASS replay and skip tutorial preserve active campaign and bypass onboarding on Continue Story')
+   }
+   console.log('PASS first-play tutorial: actual look, walk, use, jump, launch narrative, fresh opening guidance and Vale checkpoint')
  }else{
+   await page.getByRole('button',{name:'Continue story',exact:true}).click()
    await wait(()=>qa.operation.run.current()?.id==='echo'&&qa.operation.finaleArtwork&&!document.querySelector('#prompt').hidden)
    const art=await page.evaluate(()=>qa.operation.finaleArtwork)
    assert.equal(art.promise,mode);assert.equal(art.tiles.length,6);assert(art.tiles.every(t=>t.known&&t.shape===(mode==='shared'?'diamond':'frame')))

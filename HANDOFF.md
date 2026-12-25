@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 65 complete; first-play tutorial and real 3D graphics next
+## CURRENT RESUME POINT — Stage 66 first-play tutorial
+
+A fresh Play Story starts actual 3D movement/look/use/jump tutorial before plot; separate preference, existing saves untouched, pause replay/skip. Actual fresh desktop and landscape-emulated mobile inputs passed, 63 regression suites/build/14 package checks. Existing story onboarding remains contextual; actual replay/reload/skip browser passed with unchanged active save and direct Continue Story. NEXT Stage 67 genuine 3D geometry/materials/lighting upgrade, Stage 68 original character/animation and visual checks; use generated original textures mapped to real meshes where useful. No manual release/deployment.
+
+## Historical resume point — Stage 65 complete; first-play tutorial and real 3D graphics next
 
 Continuous story pacing and fresh opening hints implemented; eleven linked greetings automatically advance only after the arrival film, legacy resume unaffected. 62 suites, deterministic complete three-difficulty graphs, actual seeded clock shift and crew assembly reruns, actual fresh opening/transition/personal ending and exact saves pass. Rendered hardware/device acceptance remains open; browser fixture was logic-only after real load. Owner latest instruction: first start with tutorial and improve real 3D graphics, maybe generated images as textures or references. NEXT Stage 66 explicit guided playable tutorial before first story opening, then Stage 67 3D geometry, original textures/materials and lighting; Stage 68 character/animation and visual acceptance if needed. Scope and safeguards in [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual deployment/publication.
 

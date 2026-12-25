@@ -9,7 +9,7 @@ const icons={
  Controls:'M2 5H22V19H2ZM5 9H7M9 9H11M13 9H15M17 9H19M5 12H7M9 12H11M13 12H15M17 12H19M7 15H17',
  Credits:'M5 3H19V21H5ZM8 8H16M8 12H16M8 16H13'}
 export const $=q=>document.querySelector(q)
-export function menu(cfg,change,audio,apply,sim,mission,records,hub){
+export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial){
  let fromSafehouse=false,resultAnimation=null
  const motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false}
  let back='Home'
@@ -72,8 +72,8 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
     if(home){
      const saved=mission.hasResume,story=mission.storyProgress
      if(story&&story.next){
-       button(story.completed||story.next.saved?'Continue story':'Play story',()=>mission.startStory(cfg.missionLevel),true)
-       const note=document.createElement('small');note.className='story-progress';note.textContent=story.completed+' / '+story.total+' story chapters completed · '+story.next.def.menu.name;nav.append(note)
+       button(story.completed||story.next.saved?'Continue story':'Play story',()=>tutorial?.needs()?tutorial.start(true):mission.startStory(cfg.missionLevel),true)
+       const note=document.createElement('small');note.className='story-progress';note.textContent=tutorial?.needs()?'First play · guided tutorial before Crimson Dawn':story.completed+' / '+story.total+' story chapters completed · '+story.next.def.menu.name;nav.append(note)
      }
      button('Continue',()=>mission.resume(),!story?.next&&saved).disabled=!saved
      button('Play mission',()=>show('Mission selection'),!story?.next&&!saved)
@@ -88,7 +88,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
        button('Retry checkpoint',()=>mission.begin(null,true)).disabled=!mission.run.saved
        button('Restart mission',()=>mission.begin(mission.run.data.level))
        button('Cancel mission',()=>{mission.run.cancel();show('Home')})
-     }else button('Restart',()=>{change('Reset');show('Game')})
+     }else if(tutorial?.active){button('Restart tutorial',()=>tutorial.restart());button('Skip tutorial',()=>tutorial.skip())}else button('Restart',()=>{change('Reset');show('Game')})
     }
     button('Settings',()=>show('Settings'))
     if(home){
@@ -182,6 +182,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      nav.classList.add('trainingMenu')
      briefing(nav,cfg,apply,records)
      button('Start training',()=>{change('Train');show('Game')},true)
+     if(tutorial)button('Replay first-play tutorial',()=>tutorial.start(false))
      button('Survival · 3 waves',()=>{change('Survival');show('Game')})
      button('Echo remix · 3 phases',()=>{change('Remix');show('Game')})
    }
@@ -203,6 +204,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
    if(page==='Settings'){nav.classList.add('settings');options()}
    if(page==='Controls')nav.classList.add('bindings')
    if(page==='Controls')for(let [a,k] of [['Move','W A S D'],['Look','MOUSE / DRAG'],['Walk','LEFT ALT'],['Sprint','SHIFT'],['Jump','SPACE'],['Crouch','CTRL / C'],['Talk / interact','E'],['Field journal','J'],['Lantern safehouse','B'],['Switch crew at Lantern','X'],['Crew field insight','G'],['Crew radio','H'],['Outside coordinator link','T'],['Vale hold / follow','V'],['Choose / leave','ARROWS · ENTER · ESC'],['Prism reset','R'],['Aim','RIGHT MOUSE'],['Arcade attack','LEFT MOUSE'],['Recharge','R'],['Shoulder','Q'],['Equipment','1 · 2 · 3'],['Pause','ESC'],['Skip scene','SPACE'],['Focus on echo','HOLD F']])nav.innerHTML+='<div class="row">'+a+'<b>'+k+'</b></div>'
+   if(page==='Controls'&&tutorial)button('Replay first-play tutorial',()=>tutorial.start(false),true)
    if(page==='Credits')nav.innerHTML='<p>THE GRAND HEIST<br>Meridian City &nbsp; / &nbsp; Meridian Archive</p><p>Original environment, Wren character and score created for this project.<br>Built with Three.js, Rapier, Blender and Vite.</p>'
    button('Back',()=>show(back))
  }

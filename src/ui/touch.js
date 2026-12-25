@@ -75,7 +75,7 @@ export function touchControls(canvas,look,fire,aim){
    if(mode==='film'){row([['Skip','Enter']]);return}
    row([['Run','ShiftLeft'],['↑','KeyW'],['Jump','Space'],['←','KeyA'],['↓','KeyS'],['→','KeyD']])
    const combat=mode==='combat'||mode==='mission-combat'
-   const actions=combat?
+   const actions=mode==='tutorial'?[['Use','KeyE'],['Duck','KeyC']]:combat?
      [['Aim','aim'],['Pulse','fire'],['Load','KeyR'],['1','Digit1'],['2','Digit2'],['3','Digit3'],...(mode==='mission-combat'?[['Focus','KeyF'],['Radio','KeyH']]:[])]:
      [['Use','KeyE'],['Duck','KeyC'],...(mode==='tour'?[['Book','KeyJ'],['Crew','KeyX'],['Role','KeyG'],['Hub','KeyB']]:[['Radio','KeyH'],['Vale','KeyV'],['Crew','KeyX'],['Link','KeyT']])]
    row([...actions,['Pause','Escape']])
