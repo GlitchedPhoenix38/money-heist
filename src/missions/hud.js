@@ -8,7 +8,7 @@ export function missionHUD(cfg,cast,audio,getRun){
  $('#hud').insertAdjacentHTML('beforeend','<aside id="operation" hidden><div id="bonus"></div><div id="markers"><div></div><div></div></div><div id="notice"></div><div id="reserve"></div></aside>')
  document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span role="status" aria-live="polite"></span></div></div>')
  $('#objective')?.insertAdjacentHTML('beforeend','<div id="storyHint" hidden role="status" aria-live="polite"></div>')
- const storyHint=$('#storyHint'),coarse=globalThis.window?.matchMedia?.('(any-pointer: coarse) and (orientation: landscape)')??{matches:false}
+ const storyHint=$('#storyHint'),coarse=globalThis.window?.matchMedia?.('(pointer: coarse) and (orientation: landscape)')??{matches:false}
  const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')
  const title=$('#objective small'),goal=$('#goal'),health=$('#bars meter'),place=$('#place'),reserve=$('#reserve'),prompt=$('#prompt')
  let line=0,toast=0,lastLoot=-1,formatted='',reward=null

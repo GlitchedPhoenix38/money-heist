@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 70 browser performance optimization
+## CURRENT RESUME POINT — Stage 71 browser mobile controls
+
+Primary coarse-pointer detection, true proportional radial movement joystick, camera drag and separate mobile actions; actual mobile touch protocol tutorial navigation, Use/Jump, portrait held-stick cancel and landscape recovery pass. 70 regression suites, build and 16 package checks; private candidate SHA256 `4712ecd31f14f58faf54f2e6e28e7c46e66df24bb939c83661dfa7b07c96a8e8`. Stage 70 production desktop 75s actual software-WebGL nested-path test passed (very slow software GPU, not RTX). Desktop opening rerun underway. Owner requested fixes to recurring laptop hangs and browser-first mobile controls. Physical laptop/phone performance still needs real hardware; local ?benchmark overlay captures renderer, FPS, worst stalls and current scale. No further scope beyond user request, no manual deploy or publisher submission.
+
+## Historical resume point — Stage 70 browser performance optimization
 
 Stage 70 low-poly real 3D Low graphics and idle door collider work, local benchmark overlay. 69 deterministic suites, build and 16 package checks pass; actual 75s mobile software WebGL comparison 405,994→327,858 peak triangles, both rotation/controls pass. Real-device RTX freeze cause remains unconfirmed; production desktop software test underway. Owner explicitly requested automatic phone detection and proportional virtual joystick; NEXT Stage 71, retain keyboard/mouse and save behavior.
 

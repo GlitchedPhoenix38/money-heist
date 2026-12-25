@@ -6,7 +6,7 @@ export function firstTutorial({scene,hero,camera,keys,hud,finish}){
  const title=document.querySelector('#objective small'),panel=document.createElement('div')
  panel.id='tutorialInstruction';panel.hidden=true;panel.setAttribute('role','status');panel.setAttribute('aria-live','polite')
  document.querySelector('#objective').append(panel)
- const touch=matchMedia('(any-pointer: coarse) and (orientation: landscape)')
+ const touch=matchMedia('(pointer: coarse) and (orientation: landscape)')
  let lesson=null,story=false
  const assign=(node,text)=>{if(node.textContent!==text)node.textContent=text}
  function reset(){

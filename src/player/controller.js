@@ -10,9 +10,11 @@ export function player(scene,actor,physics,m){
   grace=.1;vy=step=turn=0;ground=true;tired=crouch=false;stamina=1
  }
  reset()
- function update(dt,keys,yaw,audio,action){
+ function update(dt,keys,yaw,audio,action,stick){
    const key=k=>Number(keys.has(k))
-   dir.set(key('KeyD')-key('KeyA'),0,key('KeyS')-key('KeyW')).normalize().applyAxisAngle(T.Object3D.DEFAULT_UP,yaw)
+   dir.set(key('KeyD')-key('KeyA')+(stick?.x||0),0,key('KeyS')-key('KeyW')+(stick?.z||0))
+   if(dir.lengthSq()>1)dir.normalize()
+   dir.applyAxisAngle(T.Object3D.DEFAULT_UP,yaw)
    crouch=physics.posture(p,!!(key('KeyC')||key('ControlLeft')||key('ControlRight')))
    const focus=action&&(action.aim||action.ready||action.trigger||action.tap)
    const sprint=!focus&&!crouch&&dir.lengthSq()&&!tired&&(key('ShiftLeft')||key('ShiftRight'))

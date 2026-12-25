@@ -35,7 +35,7 @@ export function tutorialLesson(yaw,pitch){
 export function tutorialInstruction(step,touch){
  return (touch?[
    'Drag the scene to look around.',
-   'Hold the arrows and approach the gold light.',
+   'Move the joystick toward the gold light.',
    'Tap Use near the light.',
    'Tap Jump, then land safely.',
    'Return to the light and tap Use.'

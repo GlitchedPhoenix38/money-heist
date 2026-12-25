@@ -11,7 +11,7 @@ const desktop={
  seal:'Follow the gold marker to finish this chapter'
 }
 const touch={
- vale:'Arrows to move · Drag to look · Use to speak',
+ vale:'Joystick to move · Drag to look · Use to speak',
  atrium:'Follow Vale to the doors · Vale asks them to wait',
  prism:'Tap Use · Match the shapes in order',
  tide:'Tap Use · The countdown is only a bonus',

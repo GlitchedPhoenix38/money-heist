@@ -129,7 +129,7 @@ async function init(){
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
  function lock(){if(operation.modal||matchMedia('(pointer: coarse)').matches)return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function change(page,back){
-  keys.clear();insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
+  keys.clear();touch('');insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection'){crewControl.reset();cast.direct(true)}
   if(page==='Training')v.prepareHall(hall)
@@ -288,7 +288,7 @@ async function init(){
     if(missionOn)operation.step(1/90)
     else if(!action&&!tutorial.active)explore.update(1/90,hero.p,hud)
     if(action&&sim.ending)keys.clear()
-    hero.update(1/90,keys,camera.yaw,audio,action)
+    hero.update(1/90,keys,camera.yaw,audio,action,touch.movement)
     if(action){
       if(missionOn)operation.aim(1/90)
       camera.update(1/90,hero,sim,cfg)
