@@ -1,6 +1,6 @@
 # The Grand Heist — story campaign expansion workflow (Stages 25–50)
 
-**Direction approved: 2026-12-25.** Planning checkpoint only; none of the new stages or missions below is implemented. Start at Stage 25. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
+**Direction approved: 2026-12-25.** Stage 25.1 ordered phase contract now implemented and deterministically verified; Stage 25.2 is next. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
 
 ## Target experience
 
@@ -14,7 +14,7 @@ Each major operation should have an authored setup, preparation choice, distinct
 
 ## Implementation sequence
 
-All rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
+Stage 25 is in progress (25.1 bounded implementation delivered); all other rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
 
 | Stage | Scope and deliverable | Depends on | Acceptance gate |
 | --- | --- | --- | --- |
@@ -58,11 +58,15 @@ The operation names and locations are working design proposals, not shipped cont
 7. Recheck remote master, commit/push every verified coherent checkpoint without routine approval (direct GitHub commits also permitted). Verify remote commit and clean synchronization. Record exact stage SHAs and immutable recovery tags/checkpoint releases as supported in [VERSION_HISTORY.md](VERSION_HISTORY.md); no force-push or new branch. Respect the existing Vercel master-linked playtest; do not manually deploy, publish to portals, add paid services, SDKs or unattended automation without approval.
 8. Advance to next meaningful unblocked slice according to owner authorization; defer genuine hardware/credential/approval blockers, preserve safe work and document exact continuation. When limits approach, immediately verify/push safe work and update the handoff; checkpoint frequently because hard cutoffs may give no warning. Never mark the whole stage accepted solely because bounded software checks passed.
 
-## Exact next implementation checkpoint — 25.1
+## Completed bounded implementation checkpoint — 25.1
 
-Suggested selection: **GPT-6.2 High** (or equivalent capable high-reasoning coding model), justified by mission lifecycle, compatibility, and cross-system state. Confirm readiness under AGENTS.md before implementing unless the owner expressly overrides that pause. This document itself is only the approved planning checkpoint.
+Suggested selection: **GPT-6.2 High** (or equivalent capable high-reasoning coding model), justified by mission lifecycle, compatibility, and cross-system state. Confirm readiness under AGENTS.md before implementing unless the owner expressly overrides that pause. The completed slice is recorded in PROJECT_STATUS.md; public browser smoke remains blocked.
 
 - Inspect `src/missions/catalog.js`, `definitions.js`, `campaign.js`, `mission.js`, `director.js`, `dawn.js`, `lantern-echo.js`, the save lifecycle in `src/main.js`, and `tests/mission-framework-regression.js` / `tests/crew-radio-regression.js`; identify exact current lifecycle and storage contracts. Do not rewrite working missions or rerun historical checks without cause.
 - Add an independently testable, backward-compatible phase/transition contract with explicit stable phase/objective IDs, transition conditions, checkpoint/debug boundaries, failure/retry/cancel and operation isolation. Keep legacy mission definitions and UI functioning, proving equivalence before adding story content. Start with a focused test and adapter only where needed; no new environment/artwork/voiceover/crew mechanic in 25.1.
 - Verify existing operation selection/unlock, old and new checkpoints, retry/restart/replay and cross-mode save isolation; invalid transitions/malformed data recover. Follow test/build gates for relevant runtime changes. Log exact results and next slice before the next stage.
 - Retain separately deferred Stage 1–24 real GPU/visual/human playthrough, mobile/browser, audio-policy, portal and release acceptance. Review the prior Vercel dependency audit finding (one critical, one moderate reported) using locked package evidence and targeted compatibility testing; do not assume exploitability or use forced auto-upgrades. Address reproducible material security issues before expanding or release.
+
+## Next checkpoint — 25.2
+
+Build the phase entry/exit lifecycle adapter described in the current HANDOFF.md. Reuse the stable IDs from 25.1, preserve numeric render indices and make restore/retry/cancel behavior explicit and tested. Do not claim branching or new operations yet. Run focused regressions and public-control browser smoke when Chromium is available; defer unavailable hardware acceptance.

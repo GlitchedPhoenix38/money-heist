@@ -2,7 +2,7 @@
 
 ## Active direction — Stages 25–50
 
-The owner approved the expanded original story campaign on 2026-12-25. The canonical [campaign expansion workflow](CAMPAIGN_EXPANSION.md) defines the 26 planned stages, twelve-operation target, dependencies, acceptance gates and Stage 25.1 entry point. **Planning only; Stage 25 is next, not implemented.** Earlier Stage 1–24 implementation and acceptance evidence below remains valid. Hardware, mobile, human playtesting, audio-policy and publisher/release gates remain open. The existing Vercel non-commercial playtest is live; this is not release acceptance.
+The owner approved the expanded original story campaign on 2026-12-25. The canonical [campaign expansion workflow](CAMPAIGN_EXPANSION.md) defines the 26 planned stages, twelve-operation target, dependencies, acceptance gates and Stage 25.1 entry point. **Stage 25.1 bounded implementation delivered; Stage 25.2 next.** Stable phase IDs and transition/checkpoint validation passed deterministic/build/package checks; rendered smoke blocked by missing Chromium. Stages 26–50 remain planned. Earlier Stage 1–24 implementation and acceptance evidence below remains valid. Hardware, mobile, human playtesting, audio-policy and publisher/release gates remain open. The existing Vercel non-commercial playtest is live; this is not release acceptance.
 
 | Stages | Planned phase |
 | --- | --- |

@@ -3,6 +3,7 @@ import {levels} from '../training/config.js'
 export const dawn={
  id:'crimson-dawn',title:'Operation: Crimson Dawn',
  description:'Meridian’s dream archive has swallowed the city’s first sunrise. Play as Wren and steal it back before the last witness forgets.',
+ phaseIds:['briefing','arrival','resonance','collection','echo-swarm','extraction'],
  phases:['Briefing','Arrival','Resonance','Collection','Echo swarm','Extraction'],
  tension:['Calm','Calm','Suspense','High tension','Action','Finale'],
  levels:levels.map((l,i)=>({...l,count:[2,3,5][i],seconds:[60,38,24][i],rings:i+2})),

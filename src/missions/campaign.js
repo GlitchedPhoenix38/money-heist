@@ -1,4 +1,5 @@
 import {kits} from '../training/config.js'
+import {missionRoute} from './route.js'
 
 // A run has one required route and any number of parallel bonuses.
 // Save at objective boundaries, so incomplete puzzles and waves always restart cleanly.
@@ -6,20 +7,15 @@ export function campaign(def){
  const key='meridian.mission.v1.'+def.id
  const read=s=>{try{return JSON.parse(localStorage.getItem(key+s))}catch{return null}}
  const write=(s,v)=>{try{localStorage.setItem(key+s,JSON.stringify(v))}catch{}}
- const nodes=def.objectives,route=nodes.filter(o=>!o.optional)
- const known=new Set(nodes.map(o=>o.id))
- const depends=o=>o.requires||[]
- if(known.size!==nodes.length||nodes.some(o=>depends(o).some(id=>!known.has(id))))throw Error('Invalid mission graph')
+ const nodes=def.objectives,plan=missionRoute(def),route=plan.route
  let saved=read('.checkpoint'),best=read('.best'),run
  if(!Number.isSafeInteger(best)||best<0)best=0
  function valid(r){
    if(r?.version!==1||!Number.isInteger(r.level)||!def.levels[r.level]||
      !Array.isArray(r.done)||!Array.isArray(r.position))return false
-   const level=def.levels[r.level],i=route.findIndex(o=>!r.done.includes(o.id))
-   return i>=0&&r.position.length===3&&r.position.every(Number.isFinite)&&
-     new Set(r.done).size===r.done.length&&r.done.every(id=>known.has(id))&&
-     nodes.every(o=>!r.done.includes(o.id)||depends(o).every(id=>r.done.includes(id)))&&
-     route.slice(i).every(o=>!r.done.includes(o.id))&&r.phase===route[i].phase&&
+   const level=def.levels[r.level]
+   return plan.validDone(r.done)&&r.position.length===3&&r.position.every(Number.isFinite)&&
+     r.phase===plan.phase(r.done)&&
      Number.isFinite(r.elapsed)&&r.elapsed>=0&&Number.isSafeInteger(r.arcade)&&r.arcade>=0&&
      Number.isFinite(r.hp)&&r.hp>0&&r.hp<=level.tolerance&&
      Number.isInteger(r.slot)&&r.slot>=0&&r.slot<kits.length&&
@@ -30,16 +26,13 @@ export function campaign(def){
        typeof a[0]==='string'&&a.slice(1).every(Number.isFinite))
  }
  if(!valid(saved))saved=null
- const current=()=>route.find(o=>!run.done.includes(o.id))
- function available(o){
-   return !run.done.includes(o.id)&&depends(o).every(id=>run.done.includes(id))&&
-    (!o.until||!run.done.includes(o.until))&&(o.optional||o===current())
- }
+ const current=()=>run?plan.current(run.done):undefined
+ const available=o=>!!run&&plan.available(run.done,o)
  function emit(type,id){
-   const o=nodes.find(n=>n.id===id&&n.type===type)
+   const o=plan.objective(type,id)
    if(!o||!available(o))return
    run.done.push(id)
-   run.phase=current()?.phase??def.phases.length
+   run.phase=plan.phase(run.done)
    return o
  }
  function stats(){
@@ -52,16 +45,22 @@ export function campaign(def){
  }
  function clear(){saved=null;write('.checkpoint',null)}
  return {def,route,current,available,emit,stats,clear,
-   get data(){return run},get saved(){return !!saved},get best(){return best},
+   get data(){return run},get phaseId(){return run?plan.phaseId(run.done):null},get saved(){return !!saved},get best(){return best},
    begin(level,initial){
-     run={version:1,phase:route[0].phase,level,done:[],elapsed:0,arcade:0,remaining:null,...initial}
+     if(!Number.isInteger(level)||!def.levels[level])throw Error('Invalid mission difficulty')
+     run={version:1,phase:route[0].phase,level,done:[],elapsed:0,arcade:0,remaining:null,
+       hp:initial.hp,slot:initial.slot,ammo:[...initial.ammo]}
    },
    save(position,crew){
-     Object.assign(run,{position,crew});saved=structuredClone(run);write('.checkpoint',saved)
+     if(!run)return false
+     const next={...run,position,crew}
+     if(!valid(next))return false
+     Object.assign(run,{position,crew});saved=structuredClone(next);write('.checkpoint',saved)
+     return true
    },
    restore(){run=structuredClone(saved);return run},
    finish(){
-     if(current())throw Error('Mission unfinished')
+     if(!run||current())throw Error('Mission unfinished')
      best=Math.max(best,stats().total);write('.best',best);clear()
    }
  }

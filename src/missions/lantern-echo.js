@@ -9,6 +9,7 @@ export function lanternEcho(gallery){
   menu:{number:'02',name:'LANTERN ECHO',location:'Meridian',plan:[
     'Trace the missing names through the street rooms','Restore the night shift register in the archive','Quiet the echoes and return the names to Meridian'
   ]},
+  phaseIds:['briefing','street-trail','resonance','register','echo-swarm','remembrance'],
   phases:['Briefing','Street trail','Resonance','Register','Echo swarm','Remembrance'],
   tension:['Calm','Calm','Suspense','High tension','Action','Finale'],
   levels:levels.map((l,i)=>({...l,count:[2,4,5][i],seconds:0,rings:i+2})),

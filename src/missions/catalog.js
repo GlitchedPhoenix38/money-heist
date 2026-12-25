@@ -9,6 +9,15 @@ export function missionCatalog(definitions){
  for(const def of definitions){
    if(def.after&&(!runs.has(def.after)||def.after===def.id))throw Error('Invalid mission prerequisite')
  }
+ // A prerequisite cycle has no legitimate first unlock. Reject it at load.
+ for(const def of definitions){
+   const visited=new Set([def.id])
+   let prerequisite=def.after
+   while(prerequisite){
+     if(visited.has(prerequisite))throw Error('Invalid mission prerequisite cycle')
+     visited.add(prerequisite);prerequisite=runs.get(prerequisite).def.after
+   }
+ }
  const available=run=>!run.def.after||run.saved||run.best>0||runs.get(run.def.after).best>0
  let selected=runs.values().next().value
  try{
