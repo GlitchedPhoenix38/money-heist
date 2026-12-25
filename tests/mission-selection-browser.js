@@ -19,14 +19,15 @@ try{
      const {menu}=await import('/src/ui/menu.js'),{missionCatalog}=await import('/src/missions/catalog.js')
      const {definitions}=await import('/src/missions/definitions.js')
      const {kits}=await import('/src/training/config.js')
+     const {operationHistory}=await import('/src/missions/operation-history.js'),{campaignArchive}=await import('/src/missions/epilogue.js'),{finishAndReward}=await import('/src/missions/rewards.js')
      await import('/src/missions/mission.css');await import('/src/ui/touch.css')
-     const catalog=missionCatalog(definitions)
-     const mission={get run(){return catalog.selected},get entries(){return catalog.entries},select:id=>catalog.select(id),get hasResume(){return !!catalog.resume}}
+     const catalog=missionCatalog(definitions),history=operationHistory(definitions)
+     const mission={get run(){return catalog.selected},get entries(){return catalog.entries},get archive(){return campaignArchive(catalog.entries,history)},select:id=>catalog.select(id),get hasResume(){return !!catalog.resume}}
      const audio={start(){},click(){}},cfg={missionLevel:1}
      window.ui=menu(cfg,()=>{},audio,()=>{},{ending:''},mission)
      window.finishDawn=()=>{
        const r=catalog.selected;r.begin(0,{hp:145,slot:0,ammo:kits.map(k=>k.capacity)})
-       while(r.current()){const o=r.current();o.type==='choice'?r.choose(o.id,o.options[0]):r.emit(o.type,o.id)}r.finish()
+       while(r.current()){const o=r.current();o.type==='choice'?r.choose(o.id,o.options[0]):r.emit(o.type,o.id)}finishAndReward(r,null,history)
        ui.show('Mission selection')
      }
      ui.show('Mission selection')
@@ -114,6 +115,11 @@ try{
    assert(await choice('12 · FINAL HEIST').isEnabled())
    await choice('12 · FINAL HEIST').click()
    assert.match(await page.locator('#brief').innerText(),/7 drones/)
+   await page.evaluate(()=>finishDawn())
+   await page.evaluate(()=>ui.show('Campaign archive'))
+   assert.equal(await page.locator('.campaignArchive article').count(),12)
+   assert.match(await page.locator('.campaignArchive>p').innerText(),/12 \/ 12 operations completed.*A city of art/)
+   await page.evaluate(()=>ui.show('Mission selection'))
    await choice('01 · CRIMSON DAWN').click()
    assert.match(await page.locator('nav>small').first().textContent(),/Completed.*Best [1-9]/)
    assert.match(await page.locator('#brief').innerText(),/24s tuning bonus/)

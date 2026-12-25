@@ -58,7 +58,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
    if(home||paused)back=page; if(home)fromSafehouse=false
    if(page===sim.ending||page.startsWith('Mission '))back='Home'
    change(page,back)
-   document.body.className=play?'play':home?'home':page==='Mission selection'?'panel dossier':'panel'
+   document.body.className=play?'play':home?'home':page==='Mission selection'||page==='Campaign archive'?'panel dossier':'panel'
    $('main').hidden=play;$('#hud').hidden=!play
    $('#logo').hidden=!home;$('footer').hidden=!home
    $('h1').hidden=home;$('h1').textContent=page.toUpperCase()
@@ -70,6 +70,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      button('Continue',()=>mission.resume(),saved).disabled=!saved
      button('Play mission',()=>show('Mission selection'),!saved)
      button('Mission selection',()=>show('Mission selection'))
+     if(mission.archive)button('Campaign archive',()=>show('Campaign archive'))
      button('Free exploration',()=>show('Game'))
      if(hub)button('Lantern safehouse',()=>hub.visit())
      button('Training facility',()=>show('Training'))
@@ -133,6 +134,19 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      }else button('Cancel',()=>show('Home'))
      return
    }
+   if(page==='Campaign archive'){
+     const archive=mission.archive
+     nav.classList.add('campaignArchive')
+     const summary=document.createElement('p');summary.textContent=archive.completed+' / '+archive.rows.length+' operations completed. '+archive.epilogue;nav.append(summary)
+     for(const row of archive.rows){
+       const card=document.createElement('article'),title=document.createElement('h2'),details=document.createElement('p'),outcomes=document.createElement('p')
+       title.textContent=row.title+' · '+row.status
+       details.textContent='Original: '+row.original+' · Best '+row.best+' PTS'
+       outcomes.textContent='Observed outcomes: '+(row.outcomes.length?row.outcomes.join(' • '):'None recorded')
+       card.append(title,details,outcomes);nav.append(card)
+     }
+     button('Main menu',()=>show('Home'),true);return
+   }
    if(page==='Mission completed'||page==='Mission failed'){
      const {run,score:s}=mission
      const win=page==='Mission completed'
@@ -148,6 +162,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
        nav.innerHTML+='<p>The swarm exhausted Wren’s energy. Your fragments are safe at the checkpoint.</p>'
        button('Retry checkpoint',()=>mission.begin(null,true),true)
      }
+     if(win&&mission.archive)button('Campaign archive',()=>show('Campaign archive'))
      button(win?'Replay mission':'Restart mission',()=>mission.begin(run.data.level),win)
      if(hub)button('Return to Lantern',()=>hub.visit())
      button('Main menu',()=>show('Home'))

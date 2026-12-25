@@ -1,7 +1,7 @@
 // First observed completion choices, separate from v1 checkpoint/best and
 // earned-only rewards. Older completed saves have unknown outcomes forever;
 // replay never fabricates or overwrites the original campaign decision.
-const key='meridian.operation-history.v1'
+const key='meridian.operation-history.v1',outcomeKey='meridian.operation-outcomes.v1'
 const blank=()=>({version:1,operations:{}})
 const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.getPrototypeOf(v)===Object.prototype
 export function operationHistory(definitions,storage=()=>globalThis.localStorage){
@@ -33,8 +33,40 @@ export function operationHistory(definitions,storage=()=>globalThis.localStorage
    if(!first||!run?.finished||run.current()||defs.get(id)!==run.def||Object.hasOwn(data.operations,id)||!validChoices(id,choices))return false
    Object.defineProperty(data.operations,id,{value:{...choices},enumerable:true,writable:true,configurable:true});save();return true
  }
+ // Replay outcomes use an independent versioned key; first observed
+ // campaign choices remain immutable and unknown legacy choices stay unknown.
+ const canonical=(id,v)=>Object.fromEntries([...options.get(id).keys()].map(k=>[k,v[k]]))
+ const signature=(id,v)=>JSON.stringify(canonical(id,v))
+ function readOutcomes(){
+   try{
+     const raw=storage().getItem(outcomeKey)
+     if(raw===null)return {data:blank(),mode:'persistent'}
+     let v;try{v=JSON.parse(raw)}catch{return {data:blank(),mode:'protected'}}
+     const valid=record(v)&&v.version===1&&Object.keys(v).length===2&&record(v.operations)&&
+       Object.entries(v.operations).every(([id,list])=>Array.isArray(list)&&list.length>0&&list.every(ch=>validChoices(id,ch))&&new Set(list.map(ch=>signature(id,ch))).size===list.length)
+     return valid?{data:v,mode:'persistent'}:{data:blank(),mode:'protected'}
+   }catch{return {data:blank(),mode:'session'}}
+ }
+ let replay=readOutcomes()
+ function refreshOutcomes(){if(replay.mode==='persistent'){const next=readOutcomes();if(next.mode==='persistent')replay=next;else replay.mode=next.mode}}
+ function saveOutcomes(){if(replay.mode==='persistent')try{storage().setItem(outcomeKey,JSON.stringify(replay.data))}catch{replay.mode='session'}}
+ function outcomes(id){
+   refresh();refreshOutcomes()
+   if(!options.has(id))return []
+   const list=[...(Object.hasOwn(data.operations,id)?[data.operations[id]]:[]),...(Object.hasOwn(replay.data.operations,id)?replay.data.operations[id]:[])]
+   const unique=new Map(list.map(ch=>[signature(id,ch),canonical(id,ch)]))
+   return [...unique.values()]
+ }
+ function recordOutcome(run){
+   const id=run?.def?.id,ch=run?.choices
+   if(!run?.finished||run.current()||defs.get(id)!==run.def||!validChoices(id,ch))return false
+   const list=outcomes(id),sig=signature(id,ch)
+   if(list.some(x=>signature(id,x)===sig))return false
+   Object.defineProperty(replay.data.operations,id,{value:[...list,canonical(id,ch)],enumerable:true,writable:true,configurable:true});saveOutcomes();return true
+ }
  return {
-   completed,
+   completed,recordOutcome,outcomes,
+   get outcomeMode(){return replay.mode},
    get mode(){return mode},
    choice(id,objective){refresh();const choices=Object.hasOwn(data.operations,id)?data.operations[id]:null;return choices&&Object.hasOwn(choices,objective)?choices[objective]:null},
    known(id){refresh();return Object.hasOwn(data.operations,id)}

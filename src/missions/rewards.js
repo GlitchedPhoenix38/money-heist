@@ -47,4 +47,4 @@ export function rewardLedger(operationIds,storage=()=>globalThis.localStorage){
 }
 // Production invokes this only at the campaign's successful final transition.
 // The run contract rejects unfinished runs and returns false on repeated finish.
-export function finishAndReward(run,ledger,history){const first=!run.best;if(!run.finish())return 0;history?.completed(run,first);return ledger?.claimCompleted(run.def.id)??0}
+export function finishAndReward(run,ledger,history){const first=!run.best;if(!run.finish())return 0;history?.completed(run,first);history?.recordOutcome?.(run);return ledger?.claimCompleted(run.def.id)??0}

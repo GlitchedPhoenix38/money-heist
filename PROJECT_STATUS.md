@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 45 campaign archive, epilogues and observed replay outcomes
+
+- Base `4c851f81dda1a8d3f525e223ab2a155e21f3bae2`. Added independent validated observed replay outcome ledger, canonical choice-map deduplication and legitimate finish-only recording. Preserves immutable first completion; old unknown first choices stay unknown even after replay. Campaign Archive UI lists twelve operation statuses, best scores, original choice/unknown and observed alternate outcomes; final epilogue reflects actual original promise. Existing checkpoint, first history and reward formats unchanged.
+- PASS 46 regression suites incl. distinct replay paths, first ending, unknown legacy, malformed/future protection, epilogue and cancel isolation. 137-module build and 12 package cases. Candidate SHA256 `531a8b7eeabd0185662ecf6f85eaafc4773b48b80859eb5da2ba4ef5bf791d2c`. Extended browser dossier/archive fixture not run; all rendered/hardware acceptance remains pending. No manual deploy.
+- NEXT Stage 46: cinematic and narrative polish/visual acceptance. Correctly distinguish fixture from rendered play; pursue real browser if available. GPT-6.2 High for camera and interaction integration, Medium for straightforward QA/docs.
+
 ## 2026-12-25 — Stage 44 twelfth operation Final Heist
 
 - Base `4b2ce7cdb739db546c89f99a9d98020c8ad376f6`. Twelfth original operation unlocked after Eclipse, eighteen required objectives across Lantern, Aster Court, House of Hours, Copper Works, Tide Terminal, upper Glass Empire observatory, dream gallery, Below Meridian, Architect and Eclipse chamber. Nine authored prior-choice consequence lines with explicit unknown legacy neutral fallbacks; current shared/personal choice, distinct clue and ending, lattice/paired logic, final fictional encounter 4/5/7 echoes, reachable conclusion. Original eleven operations and v1 checkpoints preserved.

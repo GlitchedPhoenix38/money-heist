@@ -6,6 +6,7 @@ import {finishAndReward} from './rewards.js'
 import {decisionLine,missionFilmFrames} from './choice-presentation.js'
 import {memoryTram} from './transit.js'
 import {operationHistory,consequenceLine} from './operation-history.js'
+import {campaignArchive} from './epilogue.js'
 import {claimTimedBonus} from './timing.js'
 import {kits} from '../training/config.js'
 import {collection} from './collection.js'
@@ -248,6 +249,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    get escorting(){const e=run.def.runtime.escort;return !!(active&&e&&run.data&&run.current()?.id===e.objective)},
    get phase(){return cinema==='briefing'?0:run.data?.phase??0},
    get subject(){return viewpoint||hero},
+   get archive(){return campaignArchive(catalog.entries,history)},
    get score(){return run.stats()},get lastAward(){return lastAward},rewards,
    get music(){return cinema||run.def.tension[run.data.phase]},
    step(dt){if(run.data.done.includes(run.def.runtime.doorAfter))explore.admit(dt)}
