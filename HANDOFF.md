@@ -2,6 +2,8 @@
 
 **Stop point** — H01 on existing master. The owner asked to continue development from P1. Work was bounded to the first stage. See [status](PROJECT_STATUS.md), [stage evidence](docs/H01.md) and [version history](VERSION_HISTORY.md). Verify current master and any local work before editing. A documentation-only index can follow a named implementation checkpoint.
 
+**Verified H01 checkpoint** — [f059983a38cba3ddd5b927bf9f4ce4af870418e1](https://github.com/GlitchedPhoenix38/money-heist/commit/f059983a38cba3ddd5b927bf9f4ce4af870418e1), tag [heist-h01](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-h01). The subsequent index changes documentation only.
+
 ## What changed
 
 The document shell in `src/main.js` registers the existing Meridian game with `src/game/modes.js`. `src/game/legacy.js` now owns legacy initialization and simulation. Menu transitions remain within this world. `story` is disabled, while the original Play story action still leads into Meridian. The stage includes teardown and cancellation guards, `tests/modes.js` in the regression chain and a standalone public-route check in `tests/modes-browser.js`. No live campaign replacement, bank assets or migrations. Preserve the [33-key inventory](docs/H01.md).

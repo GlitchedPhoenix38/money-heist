@@ -2,13 +2,19 @@
 
 ## Planning track
 
-The [P1 plan](HEIST_MASTER_PLAN.md) is documentation only. Audited master [b266df70dc831e2f77c43c833d7e9e130f4c1477](https://github.com/GlitchedPhoenix38/money-heist/commit/b266df70dc831e2f77c43c833d7e9e130f4c1477) indexes Stage 72. Runtime remains [6d6e558d922fc9e930120c79cd05cbf770ac90d7](https://github.com/GlitchedPhoenix38/money-heist/commit/6d6e558d922fc9e930120c79cd05cbf770ac90d7). Future implementation markers use heist-hNN. No such implementation is claimed here.
+The [P1 plan](HEIST_MASTER_PLAN.md) is documentation only. Audited master [b266df70dc831e2f77c43c833d7e9e130f4c1477](https://github.com/GlitchedPhoenix38/money-heist/commit/b266df70dc831e2f77c43c833d7e9e130f4c1477) indexes Stage 72. The runtime at P1 was [6d6e558d922fc9e930120c79cd05cbf770ac90d7](https://github.com/GlitchedPhoenix38/money-heist/commit/6d6e558d922fc9e930120c79cd05cbf770ac90d7). Subsequent implementation markers use heist-hNN.
 
 Owner-approved delivery policy (2026-12-25). Every coherent verified change must be committed to GitHub on existing `master` without routine push approval. This index is the durable stage-to-version map and fallback when tag/release tools are unavailable. Git commits are immutable recovery points; GitHub releases are not necessary for rollback.
 
 | Planning version | Exact recovery commit | Evidence | Scope boundary |
 | --- | --- | --- | --- |
 | [heist-plan-p1](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-plan-p1) | [6152dcb8f5b618c9d537ae10321a60baeaa211b0](https://github.com/GlitchedPhoenix38/money-heist/commit/6152dcb8f5b618c9d537ae10321a60baeaa211b0) | Verified master push and matching remote tag. 15 Markdown files, 44 stage contracts, 16 phases, nine chapters, 340 target minutes, 147 relative links and historical status/handoff text checked. [Runtime evidence](HEIST_QA_MATRIX.md). | Planning only. No H stage implemented, no new game release. |
+
+## Heist implementation checkpoints
+
+| Version | Verified commit | Acceptance | Remaining |
+| --- | --- | --- | --- |
+| [heist-h01](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-h01) | [f059983a38cba3ddd5b927bf9f4ce4af870418e1](https://github.com/GlitchedPhoenix38/money-heist/commit/f059983a38cba3ddd5b927bf9f4ce4af870418e1) | Single legacy boot and frame loop, protected storage and final cleanup. Verified remote master and matching tag. 72 regression scripts, build, 16 package cases, public route loop, emulated touch and production smoke. [Evidence](docs/H01.md). | Bank route disabled. H02 diagnostics, physical browser checks and reported hardware stalls open. |
 
 ## Version index
 
