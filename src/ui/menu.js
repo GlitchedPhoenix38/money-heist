@@ -127,6 +127,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      nav.append(hint)
      if(fromSafehouse&&hub){
        const prep=hub.choice();if(prep){const note=document.createElement('small');note.textContent='Preparation: '+prep.title;nav.append(note)}
+       const story=hub.story?.();if(story){const note=document.createElement('small');note.textContent=story;nav.append(note)}
        button('Return to Lantern',()=>{fromSafehouse=false;hub.back()})
      }else button('Cancel',()=>show('Home'))
      return

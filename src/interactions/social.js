@@ -129,12 +129,34 @@ export function social(crowd,audio,onMode,study){
      panel.innerHTML='<article class="fieldBook"><small>MERIDIAN CITY / THE LANTERN</small><h2>Safehouse</h2><p role="status" aria-live="polite"></p><div class="answers"></div></article>'
      const message=panel.querySelector('p'),list=panel.querySelector('.answers')
      message.textContent=model.choice?.text||'Choose a briefing focus, talk to the crew, or review an available operation.'
+     if(model.story?.ending){const note=document.createElement('p');note.textContent=model.story.ending;message.after(note)}
      for(const item of preparations){
        const b=control(list,item.title,()=>{model.choose(item.id);render();panel.querySelector('[data-prep="'+item.id+'"]').focus()})
        b.dataset.prep=item.id;b.setAttribute('aria-pressed',String(model.choice?.id===item.id))
      }
+     if(model.story)control(list,'Crew conversation',()=>showStory(false))
      control(list,'Review operations',()=>{close();launch()},'selected')
      control(list,'Return to Lantern',()=>close(),'leave')
+   }
+   function showStory(historyOnly){
+     const story=model.story,current=story.current(),history=story.history()
+     panel.innerHTML='<article class="fieldBook"><small>THE LANTERN / CREW STORIES</small><h2></h2><div class="storyLines" aria-live="polite"></div><div class="answers"></div></article>'
+     panel.querySelector('h2').textContent=historyOnly?'Conversation history':current?.speaker||'Crew promise recorded'
+     const lines=panel.querySelector('.storyLines'),list=panel.querySelector('.answers')
+     const line=text=>{const p=document.createElement('p');p.textContent=text;lines.append(p)}
+     if(historyOnly){
+       if(!history.length)line('No decisions recorded yet.')
+       for(const row of history){line(row.speaker+' · '+row.line);line('You · '+row.text);line(row.speaker+' · '+row.reply)}
+       control(list,'Back to conversation',()=>showStory(false))
+     }else{
+       if(history.length)line(history.at(-1).speaker+' · '+history.at(-1).reply)
+       if(current){line(current.speaker+' · '+current.line);for(const choice of current.choices)control(list,choice.text,()=>{story.choose(current.id,choice.id);showStory(false)})}
+       else if(story.ending)line(story.ending)
+       if(story.mode!=='persistent')line('Story storage is unavailable or protected. Decisions are session-only; existing saved data is untouched.')
+       control(list,'Conversation history',()=>showStory(true))
+     }
+     control(list,'Return to safehouse',()=>{render();panel.querySelector('button').focus()},'leave')
+     list.querySelector('button')?.focus()
    }
    render();panel.querySelector('button').focus();return true
  }

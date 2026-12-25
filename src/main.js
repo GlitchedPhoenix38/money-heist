@@ -17,6 +17,7 @@ import {crowd} from './cast/crowd.js'
 import {lantern} from './environment/lantern.js'
 import {social} from './interactions/social.js'
 import {safehouse,lanternNear,lanternSpawns} from './interactions/safehouse.js'
+import {storyLedger} from './interactions/story-ledger.js'
 import {view} from './rendering/view.js'
 import {player} from './player/controller.js'
 import {crew} from './player/crew.js'
@@ -85,7 +86,7 @@ async function init(){
    v.renderer.shadowMap.needsUpdate=true;acc=0
  }
  const explore=tour(panels,audio),keys=new Set(),hud={place:$('#place'),goal:$('#goal'),prompt:$('#prompt')}
- const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight(),hub=safehouse()
+ const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight(),hub=safehouse(storyLedger())
  const insightOption=enabled=>insight.resolve(crewControl.id,explore.roleContext(hero.p),enabled)
  const crewLabel=$('#crewLabel'),crewDistance=$('#distance'),crewHint=$('#crewHint')
  let switchNotice=0
@@ -135,7 +136,7 @@ async function init(){
   if(!['quality','scale','shadow','density'].includes(k))return
   v.configure(cfg);cast.configure()
   hero.actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
- },sim,operation,records,{choice:()=>hub.choice,visit:visitLantern,back:backLantern})
+ },sim,operation,records,{choice:()=>hub.choice,story:()=>hub.story?.ending,visit:visitLantern,back:backLantern})
  function openLantern(){
    if(!lanternNear(hero,state==='Game'&&!operation.active&&!sim.active&&!explore.journal.racing))return false
    return chat.openSafehouse(hub,()=>ui.fromSafehouse())
