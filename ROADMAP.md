@@ -84,3 +84,7 @@ The owner authorized autonomous continuation on master; historical results and c
 Before changing gameplay: reproduce existing build/tests; inspect actual play; identify high-impact verified issues; agree scope. Acceptance: applicable exploration, training and Crimson Dawn checks pass, save/retry behavior remains compatible, visual changes are inspected, performance claims use comparable measurements, and unresolved gaps are reported. Keep an authorized reversible milestone checkpoint.
 
 For every stage: preserve existing work, choose bounded acceptance criteria, validate relevant changes, document results in PROJECT_STATUS.md and create an authorized checkpoint. Do not claim proposed features, results or publisher approval as completed. No fixed dates or release guarantees.
+
+## Continuous story overhaul (Stages 53–65)
+
+See [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). Stage 53 implements the continuous Story Mode and audits actual repeated patterns; subsequent stages replace them with distinct playable mechanics across the existing chapters. No unrelated new missions.

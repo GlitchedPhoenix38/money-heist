@@ -1,6 +1,7 @@
 import {crewReport,outsideReport} from './coordination.js'
 import {Vector3} from 'three'
 import {missionCatalog} from './catalog.js'
+import {storyChapter,storyProgress,linkedBriefing,chapterCaption} from './story-flow.js'
 import {definitions} from './definitions.js'
 import {finishAndReward} from './rewards.js'
 import {decisionLine,missionFilmFrames,missionFilmName,missionFilmCaption} from './choice-presentation.js'
@@ -24,7 +25,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  const props=await collection(v.scene,run.def,cfg)
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
- let time=0,active=false,near=null,cinema='',level,focus,viewpoint
+ let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false
  const puzzle=challenge(audio,solved=>{
    if(solved)complete(run.current())
    keys.clear();lock()
@@ -33,7 +34,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
-   active=false;cinema='';near=focus=viewpoint=null
+   active=false;continuous=false;linked=false;cinema='';near=focus=viewpoint=null
    props.root.visible=false;cast.direct(false);hud.toggle(false)
  }
  function place(point,angle=0){
@@ -50,7 +51,10 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    keys.clear();near=null;cinema=name
    if(run.transit?.film===name){tram??=memoryTram(v.scene);tram.start(run.transit,matchMedia('(prefers-reduced-motion: reduce)').matches)}else tram?.stop()
    if(document.pointerLockElement)document.exitPointerLock()
-   film.play(missionFilmName(run,name),missionFilmCaption(run,name)??caption,missionFilmFrames(run,name),lifecycle.once(()=>{
+   const actualCaption=missionFilmCaption(run,name)??caption
+   let shots=missionFilmFrames(run,name)
+   if(continuous&&linked&&name==='briefing')shots=linkedBriefing(run.def,shots)
+   film.play(missionFilmName(run,name),continuous?chapterCaption(run.def,name,actualCaption):actualCaption,shots,lifecycle.once(()=>{
      cinema='';viewpoint=null;tram?.stop();hud.clearLine();keys.clear()
      done()
    }))
@@ -75,8 +79,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    run=catalog.selected;props.select(run.def);square.p.fromArray(run.def.runtime.skyline)
    return true
  }
- function begin(index,restore=false){
-   reset();square.p.fromArray(run.def.runtime.skyline);active=true;hero.reset();camera.reset();explore.reset()
+ function begin(index,restore=false,story=continuous,bridge=false){
+   reset();continuous=story;linked=bridge;square.p.fromArray(run.def.runtime.skyline);active=true;hero.reset();camera.reset();explore.reset()
    props.root.visible=true;hud.toggle(true)
    if(restore&&run.saved){
      const data=run.restore()
@@ -96,6 +100,24 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      lifecycle.start(run)
    }
    show('Game')
+ }
+ function startStory(index){
+   const target=storyChapter(catalog.entries)
+   if(!target)return false
+   reset()
+   if(!select(target.def.id))return false
+   begin(index,target.saved,true,!!target.def.after&&!target.saved)
+   return true
+ }
+ function continueStory(finishedId,difficulty){
+   const target=storyChapter(catalog.entries,finishedId)
+   if(!target)return false
+   // Existing chapter saves win over a new run, and the per-chapter best
+   // written before the cinematic makes reload between chapters safe.
+   reset()
+   if(!select(target.def.id))return false
+   begin(difficulty,target.saved,true,!target.saved)
+   return true
  }
  function complete(obj,value){
    if(crewControl&&crewControl.id!=='wren')return
@@ -131,7 +153,9 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      movie('finale',captions.finale,()=>{
        const [, ,end,look]=missionFilmFrames(run,'finale').at(-1)
        viewpoint=square;cam.position.fromArray(end);cam.lookAt(...look)
-       audio.reward('win');show('Mission completed')
+       audio.reward('win')
+       if(continuous&&continueStory(run.def.id,run.data.level))return
+       show('Mission completed')
      })
      return
    }
@@ -241,8 +265,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    document.body.classList.toggle('solving',puzzle.open)
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
-   resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true)}},
-   select,reset,begin,update,key,aim,renderMode,dispose(){tram?.dispose();tram=null;props.dispose()},
+   resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false)}},
+   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},update,key,aim,renderMode,dispose(){tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},

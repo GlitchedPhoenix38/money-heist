@@ -171,3 +171,7 @@ Each field chapter earns a stamp and unlocks crew guidance for assignments. Rook
 Medium/High Effects enable selected MIT PixelFX diamond transition overlays in story cutscenes and gold objective-completion particles. Low and OS reduced-motion retain accessible static/fade presentation. No extra installation or external services. See [Stage 51 design and verification](docs/stage51/README.md). Run `node tests/pixelfx-regression.js` for deterministic checks and `node tests/pixelfx-browser.js` for real Canvas2D desktop/mobile presentation checks (set `CHROME_PATH` if needed).
 
 Stage 52 adds themed memory dissolve, a mission-completion badge, scrollable short-display results, and four offline-baked atlases. Regenerate using `node tools/bake-pixelfx.mjs`. See [Stage 52 notes](docs/stage52/README.md).
+
+### Continuous story mode (Stage 53)
+
+Choose **Play story** or **Continue story** on Home. Chapters continue directly from the previous finale, with original bridge narration and the existing saves/decisions. Use Mission selection for optional chapter-specific replay. The [campaign redesign](CAMPAIGN_REDESIGN.md) records the new staged gameplay variety plan.

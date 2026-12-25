@@ -81,3 +81,5 @@ body.home main{justify-content:safe center;overflow-y:auto;padding-block:1.2vh 5
 body.home nav{max-height:61vh;overflow-y:auto;overscroll-behavior:contain;flex-shrink:0;padding-right:.4em}
 body.home nav button:focus-visible,.dossier button:focus-visible{outline:2px solid #ffd47e;outline-offset:-2px}
 @media(max-height:550px){body.home #logo{font-size:calc(var(--u)*12);margin-bottom:2vh}body.home nav{max-height:68vh}}
+
+.story-progress{display:block;line-height:1.4;font-size:clamp(10px,1.4vh,13px);letter-spacing:.06em;padding:.35em .8em;color:#ddc7a6}

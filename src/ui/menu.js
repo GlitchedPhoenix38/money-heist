@@ -70,9 +70,13 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
    if(play)return
    if(home||paused){
     if(home){
-     const saved=mission.hasResume
-     button('Continue',()=>mission.resume(),saved).disabled=!saved
-     button('Play mission',()=>show('Mission selection'),!saved)
+     const saved=mission.hasResume,story=mission.storyProgress
+     if(story&&story.next){
+       button(story.completed||story.next.saved?'Continue story':'Play story',()=>mission.startStory(cfg.missionLevel),true)
+       const note=document.createElement('small');note.className='story-progress';note.textContent=story.completed+' / '+story.total+' story chapters completed · '+story.next.def.menu.name;nav.append(note)
+     }
+     button('Continue',()=>mission.resume(),!story?.next&&saved).disabled=!saved
+     button('Play mission',()=>show('Mission selection'),!story?.next&&!saved)
      button('Mission selection',()=>show('Mission selection'))
      if(mission.archive)button('Campaign archive',()=>show('Campaign archive'))
      button('Free exploration',()=>show('Game'))
@@ -125,9 +129,9 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
          note.textContent='Complete '+prerequisite.def.menu.name+' to unlock '+entry.def.menu.name+'.'+(locked.length>1?' '+locked.length+' operations locked in sequence.':'')
          choices.append(note)
        }
-       if(mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true))
+       if(mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true,false))
      }
-     button('Start mission',()=>mission.begin(cfg.missionLevel),true)
+     button('Start mission',()=>mission.begin(cfg.missionLevel,false,false),true)
      const hint=document.createElement('small')
      hint.textContent='Field assignments · Choose Free exploration from Home and press J.'
      nav.append(hint)
@@ -156,7 +160,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      const {run,score:s}=mission
      const win=page==='Mission completed'
      nav.classList.add('results')
-     nav.innerHTML='<small>'+run.def.title+'    /    '+run.def.levels[run.data.level].name+'</small>'
+     nav.innerHTML='<small>'+run.def.title+'    /    '+run.def.levels[run.data.level].name+(win&&mission.continuous?'    /    STORY COMPLETE':'')+'</small>'
      if(win){
        for(const [name,value] of [['Loot score',s.loot],['Objectives',s.count+' / '+s.required],['Optional goals',s.opts+' / '+s.optional],['Completion time',clock(run.data.elapsed)],['Arcade score',run.data.arcade],['Bonus points',s.opts*run.def.bonus],['Total points',s.total],['Personal best',run.best]]){
          nav.innerHTML+='<div class="row">'+name+'<b>'+value+'</b></div>'
@@ -168,7 +172,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
        button('Retry checkpoint',()=>mission.begin(null,true),true)
      }
      if(win&&mission.archive)button('Campaign archive',()=>show('Campaign archive'))
-     button(win?'Replay mission':'Restart mission',()=>mission.begin(run.data.level),win)
+     button(win?'Replay mission':'Restart mission',()=>mission.begin(run.data.level,false,win?false:mission.continuous),win)
      if(hub)button('Return to Lantern',()=>hub.visit())
      button('Main menu',()=>show('Home'))
      if(win&&effectSettings(cfg,motion.matches))resultAnimation=resultFX(nav.querySelector('strong'))

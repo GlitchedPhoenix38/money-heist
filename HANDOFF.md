@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 52 visual upgrade; owner requested campaign variety overhaul
+## CURRENT RESUME POINT — Stage 53 continuous original story
+
+Play Story/Continue Story launches and automatically advances eligible incomplete chapters after their finale, with causal bridge narration. Prior saves/rewards/history are the authority; existing chapter replay remains optional. [Campaign redesign](CAMPAIGN_REDESIGN.md) contains the owner's revised goal, audit and distinct chapter mechanic plan. NEXT is Stage 54 (Lantern Echo investigation). Do not add more near-identical operations. Real device acceptance remains open; no manual deploy.
+
+## Historical resume point — Stage 52 visual upgrade; owner requested campaign variety overhaul
 
 Stage 52 adds offline-baked themed transitions, reward burst and result medal; all four atlases have reproducible generation, actual Canvas2D fixture and build/package evidence. See [Stage 52 verification](docs/stage52/README.md). Preserve all current operations and save compatibility; NEXT is the owner's requested mission diversity audit and staged redesign, not adding more near-identical missions. No manual deployment/publication.
 

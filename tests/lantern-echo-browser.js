@@ -8,7 +8,7 @@ import {kits} from '../src/training/config.js'
 import {mkdir} from 'node:fs/promises'
 
 const mode=process.argv[2]||'finish'
-assert(['finish','rings','start','proof','tram','retry'].includes(mode))
+assert(['finish','rings','start','proof','tram','retry','story'].includes(mode))
 const storage=new Map()
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
 const initial={hp:145,slot:0,ammo:kits.map(k=>k.capacity)}
@@ -23,14 +23,14 @@ const dawnBest=storage.get(base+'crimson-dawn.best'),dawnSave=storage.get(base+'
 if(mode!=='start'){
  const echo=campaign(echoDefinition)
  echo.begin(0,initial)
- const targets={finish:'remembrance',rings:'register-rings',proof:'proof',tram:'tram',retry:'register'}
+ const targets={story:'remembrance',finish:'remembrance',rings:'register-rings',proof:'proof',tram:'tram',retry:'register'}
  const target=targets[mode]
  while(echo.current().id!==target){
    const o=echo.current();assert(echo.emit(o.type,o.id))
    if(o.id==='proof')assert(echo.emit('collect','ticket'))
    if(o.id==='descent')assert(echo.emit('collect','dedication'))
  }
- const placements={finish:[0,-4.468,-40.98],rings:[0,.032,-14],proof:[-22,.032,-8.55],tram:[22,.032,-8.55],retry:[0,-4.468,-40.25]}
+ const placements={story:[0,-4.468,-40.98],finish:[0,-4.468,-40.98],rings:[0,.032,-14],proof:[-22,.032,-8.55],tram:[22,.032,-8.55],retry:[0,-4.468,-40.25]}
  if(mode==='retry')Object.assign(echo.data,{hp:123,slot:1,ammo:[9,31,3]})
  echo.save(placements[mode],crew)
  assert(campaign(echoDefinition).saved)
@@ -59,13 +59,30 @@ try{
  const click=name=>page.getByRole('button',{name,exact:true}).click()
  const current=id=>wait(id=>qa.operation.run.current()?.id===id,id)
  const prompt=text=>wait(text=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes(text),text)
- const ready=()=>wait(()=>window.qa&&document.querySelector('#load').hidden)
+ const ready=async()=>{await wait(()=>window.qa&&document.querySelector('#load').hidden);if(mode==='story'&&process.env.STORY_LOGIC_ONLY==='1')await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})}
  const capture=async name=>{
    if(!process.env.QA_CAPTURE_DIR)return
    await mkdir(process.env.QA_CAPTURE_DIR,{recursive:true})
    await page.screenshot({path:process.env.QA_CAPTURE_DIR+'/'+name+'.png'})
  }
  await page.goto(url);await ready()
+ if(mode==='story'){
+   await click('Continue story')
+   await page.locator('#film[data-film="finale"]').waitFor()
+   await page.keyboard.press('Space')
+   await wait(()=>qa.state==='Game'&&qa.operation.run.def.id==='silent-vault'&&qa.operation.continuous&&qa.operation.filming)
+   assert.match(await page.locator('#film strong').innerText(),/Chapter 03/i)
+   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),echoBestKey),4300)
+   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),echoKey),null)
+   assert(await page.evaluate(()=>qa.operation.run.saved))
+   await page.keyboard.press('Space');await page.locator('#film[data-film="arrival"]').waitFor();await page.keyboard.press('Space')
+   await current('lantern-brief')
+   await page.reload();await ready();await click('Continue story');await current('lantern-brief')
+   assert(await page.evaluate(()=>qa.operation.continuous&&!qa.operation.filming))
+   assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('meridian.mission.v1.crimson-dawn.best'),localStorage.getItem('meridian.mission.v1.crimson-dawn.checkpoint')]),[dawnBest,dawnSave])
+   assert.deepEqual(errors,[])
+   console.log('PASS story: actual Echo finale leads directly to Silent Vault, reload resumes, unrelated save intact; seeded boundary fixture')
+ }else{
  await click('Mission selection')
  await click('02 · LANTERN ECHO')
  assert.match(await page.locator('h1').innerText(),/LANTERN ECHO/)
@@ -184,5 +201,6 @@ try{
  if(mode!=='finish')assert.equal(await page.evaluate(key=>localStorage.getItem(key),echoBestKey),null)
  assert.deepEqual(errors,[])
  console.log('Lantern Echo integration passed:',mode,'with unchanged Dawn records')
+ }
 }catch(e){console.error('Last state',await page?.evaluate(()=>({state:window.qa?.state,body:document.body.innerText.slice(0,1800)})).catch(()=>null),errors);throw e}
 finally{try{await browser?.close()}finally{await server.close()}}
