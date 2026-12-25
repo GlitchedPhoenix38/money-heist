@@ -53,8 +53,13 @@ try{
  const crew=page.getByRole('button',{name:'Crew',exact:true})
  await crew.tap()
  assert.deepEqual(await read(),[['keydown','KeyX'],['keyup','KeyX']])
- await page.evaluate(()=>changeTouch('tour',false,false))
+ await page.evaluate(()=>changeTouch('tour',false,false,true))
  assert(!(await crew.isVisible()))
+ const role=page.getByRole('button',{name:'Role',exact:true})
+ await role.tap()
+ assert.deepEqual(await read(),[['keydown','KeyG'],['keyup','KeyG']])
+ await page.evaluate(()=>changeTouch('tour',false,false,false))
+ assert(!(await role.isVisible()))
  // The mission radio remains available, but Vale must only appear for
  // the explicit Dawn escort objective (not Echo or later Dawn objectives).
  await page.evaluate(()=>changeTouch('mission',false))

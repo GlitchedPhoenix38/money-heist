@@ -20,6 +20,7 @@ import {view} from './rendering/view.js'
 import {player} from './player/controller.js'
 import {crew} from './player/crew.js'
 import {crewSwitch} from './player/crew-switch.js'
+import {crewInsight} from './player/crew-insight.js'
 import {builder} from './environment/builder.js'
 import {city,vegetation} from './environment/city.js'
 import {bank} from './environment/bank.js'
@@ -83,7 +84,8 @@ async function init(){
    v.renderer.shadowMap.needsUpdate=true;acc=0
  }
  const explore=tour(panels,audio),keys=new Set(),hud={place:$('#place'),goal:$('#goal'),prompt:$('#prompt')}
- const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg)
+ const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight()
+ const insightOption=enabled=>insight.resolve(crewControl.id,explore.roleContext(hero.p),enabled)
  const crewLabel=$('#crewLabel'),crewDistance=$('#distance'),crewHint=$('#crewHint')
  let switchNotice=0
  const attentionHUD=awarenessHUD($('#awareness')),notebookHUD=discoveryHUD($('#fieldNotes')),studyCue=studyMarker(v.scene)
@@ -91,7 +93,7 @@ async function init(){
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
  function lock(){if(operation.modal||matchMedia('(pointer: coarse)').matches)return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function change(page,back){
-  keys.clear();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
+  keys.clear();insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection'){crewControl.reset();cast.direct(true)}
   if(page==='Training')v.prepareHall(hall)
@@ -146,9 +148,12 @@ async function init(){
     if(!sim.active&&!operation.active&&e.code==='KeyX'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
       const enabled=!explore.journal.racing
       if(crewControl.toggle(enabled)){
-        acc=0;chat.invalidate();switchNotice=0
+        acc=0;chat.invalidate();insight.reset();switchNotice=0
       }else switchNotice=2.3
       return
+    }
+    if(!sim.active&&!operation.active&&e.code==='KeyG'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      insight.activate(insightOption(true));return
     }
     if(!sim.active&&!operation.active&&e.code==='KeyJ'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
       chat.journal(explore.journal);return
@@ -251,15 +256,16 @@ async function init(){
   const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
   const switchTarget=freeExplore?crewControl.target(!explore.journal.racing):null
   const switchReady=!!switchTarget
-  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady)
+  const roleOption=insightOption(freeExplore);insight.tick(freeExplore?dt:0,roleOption)
+  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption)
   if(freeExplore){
     switchNotice=Math.max(0,switchNotice-dt)
     const swapped=crewControl.id!=='wren'
     crewHint.hidden=!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
     const label=switchReady||swapped||switchNotice?'PLAYING AS '+crewControl.name.toUpperCase():'CREW   /   THE LANTERN'
     const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+(switchTarget?.d.name||(swapped?'Wren':'a crew member'))):
-      switchReady?'[ X ]  Switch to '+switchTarget.d.name:swapped?'Return to Wren at the Lantern':
-      Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m'
+      insight.message||(switchReady?'[ X ]  Switch to '+switchTarget.d.name:roleOption?'[ G ] '+roleOption.label:swapped?'Return to Wren at the Lantern':
+      Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m')
     if(crewLabel.textContent!==label)crewLabel.textContent=label
     if(crewDistance.textContent!==hint)crewDistance.textContent=hint
   }else crewHint.hidden=true

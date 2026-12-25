@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 26.3a playable crew field insights (bounded implementation)
+
+- Base `a4d89e88d06bea013f13928b9f39a5f0508a369d`. Playing Vale, Lumen, Rook or Sable in free exploration, select a Field Journal assignment and press G or contextual Role touch button. Vale reports remaining inspections, Lumen the floor, Rook straight-line distance, Sable the following inspection. Contextual four-second read-only message; repeated activation while shown is blocked. Resets on switch, route/step change or leaving free exploration. Honors Journal Crew tools toggle and relay isolation. No automatic goal completion, reward, save field, asset, audio, combat or shipped mission changes. Existing unlocked companion guidance is unchanged.
+- PASS focused role fixture incl. all four roles, invalid/current scope, cooldown, assignment/relay reset, no save/progress side effects; PASS 15 regression suites, 95-module build and 12 package cases. Candidate 2,711,235 bytes SHA256 `b906cea9edd3082ad169beee07e75afa38d8ef8a605e4e106fcc3ffd0e0d4e58`. Touch browser fixture extended but not run (Chromium executable absent). Actual rendered/public input, hardware and mission switching remain unverified.
+- NEXT Stage 26.3b: establish and test opt-in authored mission crew switch scope, then integrate actor/camera/checkpoint transitions only for safe explicitly authored phases; existing Wren-only operations unchanged. Recommended GPT-6.2 High for save/lifecycle integration. Continue automatically; owner wants recommendations, not selection/approval pauses.
+
 ## 2026-12-25 — Stage 26.2 original roster expansion (bounded implementation)
 
 - Base master `240e13cd2264f1f1b0ef8ff827dfe90925635d8d`. Wren can switch to Vale, Lumen, Rook or Sable at the Lantern via X/contextual Crew button. Select the nearest eligible crew member in range; the HUD names the selected target and current identity. While controlling another member, Wren remains the sole return target; approach Wren before choosing a different crew member. Existing standing-space, line-of-sight, mode and relay checks remain. No new actor bodies, gear, audio, save fields or mission changes.

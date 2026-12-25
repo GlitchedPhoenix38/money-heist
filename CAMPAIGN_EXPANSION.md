@@ -1,6 +1,6 @@
 # The Grand Heist — story campaign expansion workflow (Stages 25–50)
 
-**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stages 26.1–26.2 original roster exploration handoff implemented and functionally verified; Stage 26.3 is next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
+**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stages 26.1–26.2 original roster exploration handoff implemented and functionally verified; Stage 26.3a role insights delivered; 26.3b is next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
 
 ## Target experience
 
@@ -14,7 +14,7 @@ Each major operation should have an authored setup, preparation choice, distinct
 
 ## Implementation sequence
 
-Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 is in progress (26.1–26.2 delivered; 26.3 next); later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
+Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 is in progress (26.1–26.3a delivered; 26.3b next); later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
 
 | Stage | Scope and deliverable | Depends on | Acceptance gate |
 | --- | --- | --- | --- |
@@ -83,6 +83,10 @@ First safe-context playable Wren/Lumen handoff at the Lantern delivered: X or co
 
 Expanded the safe transfer to Vale, Rook and Sable; nearest eligible crew receives a named HUD prompt, Wren remains the sole return target. All four original identities, repeated transfers, density and save isolation passed the real GLB/Rapier fixture. Rendered checks pending.
 
-## Next checkpoint — 26.3
+## Completed bounded checkpoint — 26.3a
 
-Implement bounded original role ability hooks and opt-in authored mission switching scope, preserving existing Wren-only campaign/training, escort and radio. Stage 27 safehouse follows.
+Read-only role insights for field assignments via G / Role: Vale plan, Lumen floor, Rook distance, Sable preview. No reward or save mutation; relay and Wren legacy guidance remain unchanged. Fixture/build/package checks pass.
+
+## Next checkpoint — 26.3b
+
+Implement opt-in authored mission switching scope and safe control/persistence transitions, preserving existing Wren-only campaign/training, escort and radio. Stage 27 safehouse follows.

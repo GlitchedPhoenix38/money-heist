@@ -91,8 +91,18 @@ export function assignments(storage=()=>globalThis.localStorage){
    const n=count(selected)
    return selected.title+'   '+n+'/'+selected.steps.length+'   ·   '+(selected.steps[n]?.[1]||selected.ending+' [J]')+guidance(p,location)
  }
+ function roleContext(p,location){
+   if(!tools||relay>=0||!selected||!p||typeof location!=='function')return null
+   const step=count(selected),entry=selected.steps[step]
+   if(!entry)return null
+   const point=location(entry[0])
+   if(!point||point.length!==3)return null
+   const [x,y,z]=point
+   return {route:selected.id,step,total:selected.steps.length,floor:y,
+     distance:Math.hypot(p.x-x,p.y-y,p.z-z),next:selected.steps[step+1]?.[1]}
+ }
  function rewards(){
    return routes.flatMap((r,i)=>finished.has(r)?[stamps[i]]:[])
  }
- return {toggleTools(){tools=!tools},get tools(){return tools},trial,tick,record,get racing(){return relay>=0},rewards,unlocked,choose,count,inspect,goal,routes}
+ return {toggleTools(){tools=!tools},get tools(){return tools},trial,tick,record,get racing(){return relay>=0},rewards,unlocked,choose,count,inspect,goal,roleContext,routes}
 }

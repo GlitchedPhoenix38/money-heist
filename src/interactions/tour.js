@@ -78,5 +78,5 @@ export function tour(panels,audio){
     if(near===spots[2])index=4
   }
  }
- return {journal,update,reset,interact,notes:notes.view,study,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
+ return {journal,update,reset,interact,roleContext:p=>journal.roleContext(p,location),notes:notes.view,study,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
 }
