@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 63 changing eclipse ribbons
+## CURRENT RESUME POINT — Stage 64 compact causal finale
+
+The final chapter now has one history-driven recap, short contiguous path into the chamber and promise/history-dependent 3D artwork. All old IDs/order/choice/optional/rewards retained; old positions of relocated objectives mapped safely on resume, not saved until progress. 61 deterministic suites, build/package pass; actual seeded browser pass: safe old resume, optional clue, recap skip, three grouped IDs and exact checkpoint. NEXT Stage 65 story pacing/tutorial/final integration and honest physical acceptance gaps. No manual release/deployment.
+
+## Historical resume point — Stage 63 changing eclipse ribbons
 
 Actual world-space alternative light/shadow routes and last-corner retry replace paired grid and repeated Echo encounter. Real Rapier/player paths, actual seeded browser input and legacy saves passed. NEXT Stage 64 compact causal finale, then 65 integration/pacing per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). Use browser animation-frame input release method in tests/eclipse-path-browser.js to avoid software polling overshoot in earlier full repeats. No manual release/deployment.
 

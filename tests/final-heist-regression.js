@@ -33,7 +33,7 @@ for(const era of ['known','unknown','alternate'])for(let difficulty=0;difficulty
  while(run.current()){
    const o=run.current(),spec=def.runtime.historyLines[o.id]
    if(spec){const selected=era==='known'?history:era==='unknown'?null:{choice:()=>Object.keys(spec.lines).at(-1)};assert(consequenceLine(selected,def,o.id,null));consequences++}
-   if(o.type==='encounter'){
+   if(o.id==='echo'){
      assert(run.save([-30,-4.468,-37.5],[]));const saved=store.get(key(def));run.data.hp=0;assert(!run.save([-30,-4.468,-37.5],[]));assert.equal(store.get(key(def)),saved);run.restore();assert.equal(run.current().id,'echo')
    }
    assert(complete(run,promise))
@@ -44,11 +44,11 @@ for(const era of ['known','unknown','alternate'])for(let difficulty=0;difficulty
      if(position[1]>2)upper++;if(position[1]<-4)lower++
    }
  }
- assert(upper>=2&&lower>=5);assert.equal(consequences,9);assert.equal(optionals,1);assert.equal(run.stats().count,18);assert.equal(run.choices['final-promise'],promise)
+ assert(upper===0&&lower>=5);assert.equal(consequences,9);assert.equal(optionals,1);assert.equal(run.stats().count,18);assert.equal(run.choices['final-promise'],promise)
  assert.equal(missionFilmFrames(run,'finale'),def.films['finale-'+promise]);assert.equal(missionFilmName(run,'finale'),'finale-'+promise);assert.equal(missionFilmCaption(run,'finale'),def.captions['finale-'+promise])
  assert.equal(finishAndReward(run,ledger,history),era==='known'&&difficulty===0&&promise==='shared'?3:0)
  assert.equal(history.choice(def.id,'final-promise'),'shared')
  assert.equal(finishAndReward(run,ledger,history),0);assert.deepEqual([...store].filter(([k])=>prior.some(d=>k.includes(d.id))),legacy)
 }
 assert.equal(ledger.tokens,36)
-console.log('Final Heist: twelve-operation unlock chain, 18 route variants incl. prior known/unknown/alternate, nine consequence lines, elevated and underground checkpoints, retry, ending and prior saves passed')
+console.log('Final Heist: twelve-operation unlock chain, 18 route variants incl. prior known/unknown/alternate, nine consequence lines, compact surface and underground checkpoints, retry, ending and prior saves passed')
