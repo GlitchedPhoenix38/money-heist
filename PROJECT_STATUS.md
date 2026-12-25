@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 44 twelfth operation Final Heist
+
+- Base `4b2ce7cdb739db546c89f99a9d98020c8ad376f6`. Twelfth original operation unlocked after Eclipse, eighteen required objectives across Lantern, Aster Court, House of Hours, Copper Works, Tide Terminal, upper Glass Empire observatory, dream gallery, Below Meridian, Architect and Eclipse chamber. Nine authored prior-choice consequence lines with explicit unknown legacy neutral fallbacks; current shared/personal choice, distinct clue and ending, lattice/paired logic, final fictional encounter 4/5/7 echoes, reachable conclusion. Original eleven operations and v1 checkpoints preserved.
+- PASS 45 regression suites incl. entire twelve-operation unlock chain, 18 difficulty/final-choice/history variants (known, unknown, alternate), all nine consequent dialogue sets, upper/lower checkpoints and retry, unique reward, previous eleven saves isolated; 130 natural/260 skip director cases, 136-module build and 12 package cases. Candidate SHA256 `e7df81fb8cebd0c9ad9bc64abd1e581e7eb980c816d690d764f533d2306b6d7c`. All twelve authored operations now have bounded implementation, not continuous rendered campaign or human balance acceptance. No manual deploy.
+- NEXT Stage 45: ending/epilogue, distinct alternate replay outcome archive without rewriting first choice, visible campaign records. GPT-6.2 Medium for bounded record/UI integration, High only for complex persistence bugs.
+
 ## 2026-12-25 — Stage 43b Eclipse eleventh story operation
 
 - Base `702ff89a9040981dae9beade23ce1abfae642dd2`. Eleventh original operation unlocked after Architect, ten required objectives, previous Architect design/people/unknown consequence, current light/memory choice, unique optional clue/finale, paired constellation, distinctive chamber-based fictional echo encounter with 3/4/6 units and return. Original prior ten routes and v1 saves preserved.
