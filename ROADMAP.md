@@ -12,7 +12,7 @@ The owner approved the expanded original story campaign on 2026-12-25. The canon
 | 45–46 | Multiple endings, replayability and cinematic polish |
 | 47–50 | Measured optimization, acceptance, portal readiness, release candidate |
 
-No voiceover or audio redesign in this expansion. See the workflow for stage-level details and safeguards.
+No voiceover or audio redesign in this expansion. [VERSION_HISTORY.md](VERSION_HISTORY.md) tracks verified stage recovery commits; push all coherent verified checkpoints without routine permission and preserve progress before usage limits. See the workflow for stage-level details and safeguards.
 
 ## Recorded milestones
 | Stage | Recorded scope | Gameplay commit |

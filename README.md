@@ -7,6 +7,7 @@ The Grand Heist is a single-player Three.js and Rapier game for desktop WebGL 2 
 To continue this project in any AI coding session, provide this repository and the [shared AI Project Playbook](https://github.com/GlitchedPhoenix38/ai-project-playbook), then ask to continue from the latest project status.
 
 - Start with [AGENTS.md](AGENTS.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).
+- See [VERSION_HISTORY.md](VERSION_HISTORY.md) for stage recovery points, standing checkpoint authorization and rollback rules.
 - Follow [CAMPAIGN_EXPANSION.md](CAMPAIGN_EXPANSION.md) for the approved Stage 25–50 story expansion (planning only; Stage 25.1 next).
 - Consult [ROADMAP.md](ROADMAP.md) for proposed milestones and [GAME_DESIGN.md](GAME_DESIGN.md) for the established design and unresolved decisions.
 - Use the playbook's continue and handoff prompts; preserve the existing code and follow the repository's approval rules.

@@ -1,5 +1,10 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Standing GitHub checkpoint and rollback policy (docs only)
+
+- Owner authorized every verified checkpoint push/direct GitHub commit on existing master without routine permission, including stage recovery tags and development checkpoint releases when supported. Added [VERSION_HISTORY.md](VERSION_HISTORY.md) with the exact pre-expansion Stage 24 baseline SHA and procedures for frequent checkpoints, impending usage/context limits and forward-only stage rollback. No tag/release creation capability in current GitHub connector; immutable committed SHA is the verified recovery point. No gameplay code changed and no rollback or manual deployment performed.
+- Updated AGENTS.md, expansion workflow, HANDOFF.md, ROADMAP.md and README.md; older approval statements are historical and superseded for routine checkpoint writes/recovery markers. Keep model/effort checkpoints and separate publication/SDK restrictions. Docs-only validation; prior gameplay test evidence unchanged. **Next:** Stage 25.1 remains unstarted.
+
 ## 2026-12-25 — Approved cinematic campaign expansion (planning checkpoint)
 
 - Baseline master verified: `65afb5567d9f0abfca752a7418beeca377e7cb73`. Owner approved a broader original story campaign with playable crew switching, preparation, branching choices, civilian safety/negotiation, outside coordination, logical puzzles, adventure/action and at least twelve operations. No voiceover for now.
