@@ -48,6 +48,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-38a | [66de7e260aa46644eca9749ac344d92dc590737a](https://github.com/GlitchedPhoenix38/money-heist/commit/66de7e260aa46644eca9749ac344d92dc590737a) | Glass Empire court and elevated gallery | 31 suites, Rapier stair/camera fixture, build/package; rendered acceptance pending |
 
+| stage-38b | [647f04b99306e5e26f747a76b907e08b0eb0b77c](https://github.com/GlitchedPhoenix38/money-heist/commit/647f04b99306e5e26f747a76b907e08b0eb0b77c) | Glass Empire sixth operation | 32 suites, six route variants and upper crew transfer, build/package; rendered acceptance pending |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
