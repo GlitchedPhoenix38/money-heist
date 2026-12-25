@@ -7,6 +7,11 @@ import {citySideBoundary} from '../src/environment/city-limits.js'
 import {glassEmpire as d,glassEmpireArea,glassEmpireLandmarks,glassEmpireInspection} from '../src/environment/glass-empire-layout.js'
 import {tour} from '../src/interactions/tour.js'
 import {follow} from '../src/camera/follow.js'
+import {glassEmpireDefinition} from '../src/missions/definitions.js'
+import {missionCrewPlan} from '../src/missions/crew-scope.js'
+import {crewSwitch} from '../src/player/crew-switch.js'
+import {createCrowd} from '../src/cast/crowd.js'
+import {roster} from '../src/cast/roster.js'
 const noOp=()=>{},audio={step:noOp,click:noOp,door:noOp}
 const storage=new Map([['meridian.mission.v1.crimson-dawn.best','5678']]),before=[...storage]
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
@@ -18,7 +23,7 @@ try{
  const mat=new Proxy({}, {get:(_target,k)=>k==='p'?()=>({}):{}})
  const builder={zone:noOp,m:mat,box:noOp,solid:(_m,...args)=>phys.box(...args),put:noOp,shadow:noOp,sign:noOp,physics:phys}
  glassEmpireTower(builder)
- const hero=player(new T.Scene(),{root:new T.Group(),animate:noOp},phys,{blob:new T.MeshBasicMaterial()})
+ const scene=new T.Scene(),shadow=new T.MeshBasicMaterial(),wren={root:new T.Group(),animate:noOp},hero=player(scene,wren,phys,{blob:shadow})
  const place=(x,y,z)=>{
    hero.reset();hero.p.set(x,y+.09,z);phys.reset(hero.p)
    for(let i=0;i<20;i++)hero.update(1/90,new Set(),0,audio,null)
@@ -51,6 +56,18 @@ try{
  assert.equal(glassEmpireArea(hero.p),'')
  place(36.8,0,-27);push('KeyW',-Math.PI/2);assert(hero.p.x<38)
  place(36.8,0,-6);push('KeyW',-Math.PI/2);assert(hero.p.x<38)
+ for(const o of glassEmpireDefinition.objectives.filter(o=>o.at?.[0]>38)){const [x,y,z]=o.at;assert(!phys.blocked(x,y,z),'clear objective '+o.id);place(x,y,z)}
+ const cfg={density:2,quality:1,fov:65,shake:0},cast=createCrowd({scene},{make:()=>({root:new T.Group(),animate:noOp}),dispose:noOp},roster().filter(d=>d.crew),phys,shadow,cfg)
+ try{
+   cast.direct(true,glassEmpireDefinition.runtime.cast)
+   const scope=missionCrewPlan(glassEmpireDefinition,glassEmpireDefinition.objectives.filter(o=>!o.optional)).forObjective('consult')
+   const control=crewSwitch(hero,cast,phys,camera,new Set(),cfg)
+   place(52.5,2.88,-20.2)
+   assert.equal(control.target(true,scope)?.d.id,'lumen')
+   assert(control.toggle(true,scope),'safe upper-floor crew handoff')
+   assert.equal(control.id,'lumen');assert(Math.abs(hero.p.y-2.912)<.05);assert(control.toggle(true,scope),'safe return to Wren')
+   assert.equal(hero.actor,wren);assert.equal(control.id,'wren')
+ }finally{cast.dispose()}
  const exploration=tour([],audio),hud={place:{},goal:{},prompt:{}}
  for(const landmark of glassEmpireLandmarks){
    const [x,y,z]=landmark.point
@@ -63,5 +80,5 @@ try{
    assert.equal(glassEmpireInspection({...p,y:y>1?0:3}),null)
  }
  exploration.reset();assert.deepEqual([...storage],before)
- console.log('Glass Empire: actual player stair ascent/descent, bounded elevated gallery, camera clearance, floor-aware inspections, original boundary and save isolation passed')
+ console.log('Glass Empire: actual player stair ascent/descent, bounded elevated gallery, camera clearance, upper crew handoff, floor-aware inspections, original boundary and save isolation passed')
 }finally{phys.dispose()}

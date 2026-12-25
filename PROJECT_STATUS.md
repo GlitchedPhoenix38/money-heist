@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 38b Glass Empire sixth story operation
+
+- Base `b39a844fa96cf1a1570ed15e98925ebbff849f5d`. Sixth original operation unlocked after Masquerade: eleven required objectives, court and true stair ascent, upper Lumen consultation and safe temporary crew perspective, sky/city choice with distinct clue and finale, untimed lattice and return down stairs. Noncombat; preserve all five prior operations and original v1 checkpoint format, including exact elevated positions and cast snapshot.
+- PASS 32 regression suites including six difficulty/choice routes, actual Rapier stair/camera/upper-floor crew handoff and return, clear objective positions, upper checkpoint restore, unique reward and prior five isolated. 62 natural/124 skip director cases; 116-module build and 12 package cases. Candidate SHA256 `7b1083546848ca7add65723d356f8403632dccd7fa02b66503541c56a319545d`. Continuous rendered/physical acceptance pending; no manual deploy.
+- NEXT Stage 39: Below Meridian, original dream transit and forgotten archive; author distinct safe underground discovery venue, route and rescue-themed fictional story. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 38a Glass Empire upper civic gallery
 
 - Base `22d8179caa49e9aeb0f0e3c13a7307aa1d1ce258`. Added original east civic observatory court and glass tower silhouette with 24 shallow collision-backed steps, connected 2.88m elevated gallery and railings, original art, three floor-aware inspection landmarks and new public entrance. Old boundaries remain apart from explicit new gate; distant towers moved. No sixth mission yet, no simulated elevator.

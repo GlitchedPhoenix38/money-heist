@@ -8,7 +8,7 @@ import {rewardLedger,finishAndReward} from '../src/missions/rewards.js'
 import {kits} from '../src/training/config.js'
 import {masqueradeLandmarks} from '../src/environment/masquerade-layout.js'
 const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
-const prior=definitions.slice(0,-1),key=d=>'meridian.mission.v1.'+d.id+'.checkpoint'
+const prior=definitions.slice(0,definitions.indexOf(def)),key=d=>'meridian.mission.v1.'+d.id+'.checkpoint'
 const begin=(r,i)=>r.begin(i,{hp:r.def.levels[i].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
 const complete=(r,choices={})=>{const o=r.current();return o.type==='choice'?r.choose(o.id,choices[o.id]??o.options[0]):r.emit(o.type,o.id)}
 assert.equal(def.after,prior.at(-1).id);assert(def.levels.every(l=>l.count===0));assert.equal(Object.keys(def.runtime.encounters).length,0)
