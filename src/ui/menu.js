@@ -98,7 +98,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      el.onchange=()=>{
        cfg.missionLevel=+el.value;apply()
        const level=def.levels[cfg.missionLevel]
-       $('#brief').textContent=level.count+' drones    /    '+(def.runtime.timer?level.seconds+'s tuning bonus':'Untimed puzzles')+'    /    '+level.tolerance+' health'
+       $('#brief').textContent=(level.count?level.count+' drones':'No combat')+'    /    '+(def.runtime.timer?level.seconds+'s tuning bonus':'Untimed puzzles')+'    /    '+level.tolerance+' health'
      }
      el.onchange()
      if(mission.entries.length>1){

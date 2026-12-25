@@ -2,6 +2,7 @@ import {kits} from '../training/config.js'
 import {missionRoute} from './route.js'
 import {missionCrewPlan} from './crew-scope.js'
 import {transitPlan} from './transit.js'
+import {crewData} from '../cast/roster.js'
 
 // A run has one required route and any number of parallel bonuses.
 // Save at objective boundaries, so incomplete puzzles and waves always restart cleanly.
@@ -10,6 +11,9 @@ export function campaign(def){
  const read=s=>{try{return JSON.parse(localStorage.getItem(key+s))}catch{return null}}
  const write=(s,v)=>{try{localStorage.setItem(key+s,JSON.stringify(v))}catch{}}
  const nodes=def.objectives,plan=missionRoute(def),route=plan.route,crewPlan=missionCrewPlan(def,route),transit=transitPlan(def,route)
+ const castPositions=def.runtime?.cast??[],crewIds=new Set(crewData.map(c=>c.id))
+ if(!Array.isArray(castPositions)||castPositions.some(p=>!Array.isArray(p)||p.length!==5||!crewIds.has(p[0])||p[0]===def.runtime.lead||p.slice(1).some(n=>!Number.isFinite(n)))||new Set(castPositions.map(p=>p[0])).size!==castPositions.length)throw Error('Invalid authored cast placement')
+ const castPlan=Object.freeze(castPositions.map(p=>Object.freeze([...p])))
  let saved=read('.checkpoint'),best=read('.best'),run,finished=false
  if(!Number.isSafeInteger(best)||best<0)best=0
  function valid(r){
@@ -56,7 +60,7 @@ export function campaign(def){
      rating:def.rate(run,opts)}
  }
  function clear(){saved=null;write('.checkpoint',null)}
- return {def,route,current,available,emit,choose,stats,clear,transit,
+ return {def,route,current,available,emit,choose,stats,clear,transit,castPositions:castPlan,
    cancel(){clear();run=null;finished=false},
    get crewScope(){return crewPlan.forObjective(current()?.id)},get data(){return run},get choices(){return Object.freeze({...run?.choices})},get phaseId(){return run?plan.phaseId(run.done):null},get saved(){return !!saved},get best(){return best},
    begin(level,initial){

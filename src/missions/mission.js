@@ -54,7 +54,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  function arrive(){
    const {runtime,captions,title}=run.def
-   cast.direct(true,[[runtime.lead,...run.route[0].at,.18]])
+   cast.direct(true,[[runtime.lead,...run.route[0].at,.18],...(run.castPositions??[])])
    place(runtime.spawn);save()
    movie('arrival',captions.arrival,()=>{lock();hud.notify(title)})
  }
@@ -87,7 +87,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      level=run.def.levels[index]
      run.begin(index,{hp:level.tolerance,slot:rewards?.preferredSlot??0,ammo:kits.map(k=>k.capacity)})
      const first=run.route[0]
-     cast.direct(true,[[run.def.runtime.lead,...first.at,0]]);save()
+     cast.direct(true,[[run.def.runtime.lead,...first.at,0],...(run.castPositions??[])]);save()
      cast.direct(true);hero.rig.rotation.y=Math.PI
      hero.rig.visible=true
      lifecycle.start(run)

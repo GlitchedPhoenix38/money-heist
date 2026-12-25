@@ -6,6 +6,7 @@ import {roseCourt} from '../src/environment/masquerade.js'
 import {citySideBoundary} from '../src/environment/city-limits.js'
 import {masquerade as d,masqueradeArea,masqueradeLandmarks,masqueradeInspection} from '../src/environment/masquerade-layout.js'
 import {tour} from '../src/interactions/tour.js'
+import {masqueradeDefinition} from '../src/missions/definitions.js'
 const noOp=()=>{},audio={step:noOp,click:noOp,door:noOp}
 const storage=new Map([['meridian.mission.v1.crimson-dawn.best','5678']]),before=[...storage]
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
@@ -45,6 +46,8 @@ try{
  place(-36.8,14);push('KeyW',Math.PI/2);assert(hero.p.x>-38)
  place(-44.2,13.2);push('KeyW',Math.PI/2);assert(hero.p.x>d.salon.east)
  place(-40.1,3.1);push('KeyW',0);assert(hero.p.z>d.far)
+ for(const [id,x,y,z] of masqueradeDefinition.runtime.cast){assert(!phys.blocked(x,y,z),'clear cast placement '+id);place(x,z)}
+ for(const o of masqueradeDefinition.objectives.filter(o=>o.at?.[0]<-38)){const [x,y,z]=o.at;assert(!phys.blocked(x,y,z),'clear objective '+o.id);place(x,z)}
  const exploration=tour([],audio),hud={place:{},goal:{},prompt:{}}
  for(const landmark of masqueradeLandmarks){
    const [x,y,z]=landmark.point

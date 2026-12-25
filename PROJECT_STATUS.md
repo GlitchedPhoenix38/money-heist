@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 37b Masquerade fifth story operation
+
+- Base `f43a8e22e08c927fd4495cd68ff05f7b45497ef7`. Fifth original operation unlocked after Phantom Express, in new Rose Court/Salon. Nine required objectives, select public catalogue or personal letter, distinct optional clue, consent-based clarification choice with two recoverable responses, lattice and noncombat restoration/debrief. Authored validated static crew placements persisted in ordinary v1 snapshot; dossier and HUD show no combat, no encounter initiated. Choice variants share finishable route and distinct finale. Existing operation saves and training preserved.
+- PASS 30 regression suites: twelve difficulty/choice routes, exact model/landmark references, actual Rapier venue and clear cast/objective placements, recoverable dialogue, save/restore, unique reward and prior four isolated. 52 natural/104 skip director cases, 113-module build and 12 package checks. Candidate SHA256 `ef6e5416d72f29f28118e4a94da1262b1d2f6ff161f0badb1ba682d19b159ef4`. Rendered story/camera/hardware acceptance pending; no manual deploy.
+- NEXT Stage 38: new original Glass Empire civic tower, accessible vertical traversal and distinctive role/puzzle story. GPT-6.2 High for vertical geometry, collision, camera and save safety.
+
 ## 2026-12-25 — Stage 37a original Rose Court and Salon venue
 
 - Base `9a5b2efc641c3471657bdbad02e66f7dbf8c0cd5`. Added new original public residential reception west of Meridian, with Art Deco geometric courtyard, open entrance, rose/brass salon, ceremonial masks, art and lighting geometry. Matching Rapier perimeter, entrance and interior furniture, three free-exploration inspections, separate visible district batch. Existing Aster/Dawnwater entrances and other boundaries remain intact; moved distant skyline towers away. No authored fifth operation yet.
