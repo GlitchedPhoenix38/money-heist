@@ -10,7 +10,7 @@ export function lanternNear(hero,enabled){
  const p=hero?.p
  return !!(enabled&&hero?.ground&&!hero.crouch&&p&&Math.abs(p.y)<.25&&p.x>8.2&&p.x<15.6&&p.z>8&&p.z<13.45)
 }
-export function safehouse(story=null,trail=null){
+export function safehouse(story=null,trail=null,rewards=null){
  let chosen=null
- return {story,trail,get choice(){return chosen},choose(id){const next=preparations.find(p=>p.id===id);if(!next)return false;chosen=next;return true},reset(){chosen=null}}
+ return {story,trail,rewards,get choice(){return chosen},choose(id){const next=preparations.find(p=>p.id===id);if(!next)return false;chosen=next;return true},reset(){chosen=null}}
 }

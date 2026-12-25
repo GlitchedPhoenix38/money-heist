@@ -116,3 +116,7 @@ Neri, an original archive liaison, provides optional contextual text through T/L
 ## Stage 31 — Echo trails
 
 The public exhibits of Meridian host two optional fantastical resonance trails. Each names a different required path through existing art and a distinct optional clue. Out-of-order inspection briefly unsettles the magical light, then recovery happens automatically. No guards, real security evasion, score penalties or persistent rewards. Starting a field assignment or relay ends the trail, preserving original progression. This bounded field layer complements later authored fictional stealth scenes.
+
+## Stage 32 — Archive seals and loadout preferences
+
+One-time fictional seals are earned by distinct successful operations; valid prior bests recover the same entitlement. A separate versioned ledger derives the balance and prevents duplicate claims and spending. In the Lantern, the player may unlock Ripple or Eclipse as a starting-slot preference and select it explicitly. No real payments, extra equipment, changed damage or score; all original equipment stays usable and checkpoint restores retain recorded slots. Fresh-run selection defaults to Halo.

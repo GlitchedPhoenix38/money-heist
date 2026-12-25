@@ -2,6 +2,7 @@ import {crewReport,outsideReport} from './coordination.js'
 import {Vector3} from 'three'
 import {missionCatalog} from './catalog.js'
 import {definitions} from './definitions.js'
+import {finishAndReward} from './rewards.js'
 import {kits} from '../training/config.js'
 import {collection} from './collection.js'
 import {director} from './director.js'
@@ -10,9 +11,10 @@ import {missionHUD} from './hud.js'
 import {challenge} from './challenge.js'
 import './mission.css'
 
-export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,lock,show}){
+export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show}){
  const catalog=missionCatalog(definitions)
- let run=catalog.selected
+ rewards?.recover(catalog.entries)
+ let run=catalog.selected,lastAward=0
  const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
  const props=await collection(v.scene,run.def,cfg)
  const film=director(cam,hud.say),lifecycle=phaseLifecycle(transition)
@@ -23,7 +25,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    keys.clear();lock()
  })
  function reset(){
-   crewControl?.reset();lifecycle.reset()
+   crewControl?.reset();lifecycle.reset();lastAward=0
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
    active=false;cinema='';near=focus=viewpoint=null
@@ -80,7 +82,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    }else{
      index??=run.data?.level??1
      level=run.def.levels[index]
-     run.begin(index,{hp:level.tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
+     run.begin(index,{hp:level.tolerance,slot:rewards?.preferredSlot??0,ammo:kits.map(k=>k.capacity)})
      const first=run.route[0]
      cast.direct(true,[[run.def.runtime.lead,...first.at,0]]);save()
      cast.direct(true);hero.rig.rotation.y=Math.PI
@@ -116,7 +118,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return
    }
    if(kind==='complete'){
-     run.finish()
+     lastAward=finishAndReward(run,rewards)
      movie('finale',captions.finale,()=>{
        const [, ,end,look]=films.finale.at(-1)
        viewpoint=square;cam.position.fromArray(end);cam.lookAt(...look)
@@ -233,7 +235,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    get escorting(){const e=run.def.runtime.escort;return !!(active&&e&&run.data&&run.current()?.id===e.objective)},
    get phase(){return cinema==='briefing'?0:run.data?.phase??0},
    get subject(){return viewpoint||hero},
-   get score(){return run.stats()},
+   get score(){return run.stats()},get lastAward(){return lastAward},rewards,
    get music(){return cinema||run.def.tension[run.data.phase]},
    step(dt){if(run.data.done.includes(run.def.runtime.doorAfter))explore.admit(dt)}
  }

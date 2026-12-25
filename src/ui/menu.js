@@ -125,6 +125,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      const hint=document.createElement('small')
      hint.textContent='Field assignments · Choose Free exploration from Home and press J.'
      nav.append(hint)
+     if(mission.rewards){const note=document.createElement('small');note.textContent='Fresh-run loadout: '+mission.rewards.selected.name+' · Existing checkpoints keep their saved equipment.';nav.append(note)}
      if(fromSafehouse&&hub){
        const prep=hub.choice();if(prep){const note=document.createElement('small');note.textContent='Preparation: '+prep.title;nav.append(note)}
        const story=hub.story?.();if(story){const note=document.createElement('small');note.textContent=story;nav.append(note)}
@@ -142,6 +143,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
          nav.innerHTML+='<div class="row">'+name+'<b>'+value+'</b></div>'
        }
        nav.innerHTML+='<strong>'+s.rating+'</strong>'
+       if(mission.rewards){const reward=document.createElement('p');reward.textContent=(mission.lastAward?'Earned '+mission.lastAward+' archive seals · ':'')+mission.rewards.tokens+' seals available';nav.append(reward)}
      }else{
        nav.innerHTML+='<p>The swarm exhausted Wren’s energy. Your fragments are safe at the checkpoint.</p>'
        button('Retry checkpoint',()=>mission.begin(null,true),true)

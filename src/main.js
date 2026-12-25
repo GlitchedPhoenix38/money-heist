@@ -6,6 +6,8 @@ import {dawnwaterWalk} from './environment/dawnwater.js'
 import './ui/social.css'
 import {Group,Vector3} from 'three'
 import {mission} from './missions/mission.js'
+import {definitions} from './missions/definitions.js'
+import {rewardLedger} from './missions/rewards.js'
 import {facility} from './training/facility.js'
 import {center} from './training/config.js'
 import {combat} from './training/combat.js'
@@ -86,7 +88,7 @@ async function init(){
    v.renderer.shadowMap.needsUpdate=true;acc=0
  }
  const explore=tour(panels,audio),keys=new Set(),hud={place:$('#place'),goal:$('#goal'),prompt:$('#prompt')}
- const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight(),hub=safehouse(storyLedger(),explore.trail)
+ const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight(),rewards=rewardLedger(definitions.map(def=>def.id)),hub=safehouse(storyLedger(),explore.trail,rewards)
  const insightOption=enabled=>insight.resolve(crewControl.id,explore.roleContext(hero.p),enabled)
  const crewLabel=$('#crewLabel'),crewDistance=$('#distance'),crewHint=$('#crewHint')
  let switchNotice=0
@@ -129,7 +131,7 @@ async function init(){
   else{state='Game';lock()}
  },explore.study,()=>!explore.journal.racing)
  await progress(90,'Opening the dream archive')
- const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,lock,show:page=>ui.show(page)})
+ const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show:page=>ui.show(page)})
  const ui=menu(cfg,change,audio,k=>{
   audio.mix()
   saveSettings(cfg)

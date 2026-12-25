@@ -153,8 +153,27 @@ export function social(crowd,audio,onMode,study,canCivilian=()=>true){
      }
      if(model.story)control(list,'Crew conversation',()=>showStory(false))
      if(model.trail)control(list,'Echo trails',showTrails)
+     if(model.rewards)control(list,'Archive rewards',()=>showRewards())
      control(list,'Review operations',()=>{close();launch()},'selected')
      control(list,'Return to Lantern',()=>close(),'leave')
+   }
+   function showRewards(focus=null){
+     const rewards=model.rewards
+     panel.innerHTML='<article class="fieldBook"><small>THE LANTERN / ARCHIVE REWARDS</small><h2>Archive seals</h2><p role="status" aria-live="polite"></p><div class="answers"></div></article>'
+     panel.querySelector('p').textContent=rewards.tokens+' seals · Fresh mission: '+rewards.selected.name+'. First completion of each operation earns 3; replays do not earn more. Existing equipment remains usable.'+(rewards.mode!=='persistent'?' Rewards are session-only; existing saved data is protected.':'')
+     const list=panel.querySelector('.answers')
+     for(const item of rewards.loadouts){
+       const owned=rewards.owned(item.id),selected=rewards.selected.id===item.id
+       const b=control(list,owned?(selected?'Selected · ':'Select · ')+item.name:'Unlock '+item.name+' loadout · '+item.cost+' seals',()=>{
+         if(owned)rewards.select(item.id);else rewards.buy(item.id)
+         showRewards(item.id)
+       })
+       b.dataset.loadout=item.id;b.disabled=!owned&&rewards.tokens<item.cost
+       if(owned)b.setAttribute('aria-pressed',String(selected))
+     }
+     control(list,'Return to safehouse',()=>{render();panel.querySelector('button').focus()},'leave')
+     const target=focus&&list.querySelector('[data-loadout="'+focus+'"]:not(:disabled)')
+     ;(target||list.querySelector('button:not(:disabled)'))?.focus()
    }
    function showTrails(){
      const trail=model.trail
