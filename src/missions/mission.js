@@ -1,4 +1,4 @@
-import {crewReport} from './coordination.js'
+import {crewReport,outsideReport} from './coordination.js'
 import {Vector3} from 'three'
 import {missionCatalog} from './catalog.js'
 import {definitions} from './definitions.js'
@@ -137,13 +137,17 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return e.code!=='Escape'
    }
    if(puzzle.open){puzzle.key(e);return true}
-   if(crewControl&&crewControl.id!=='wren')return ['KeyE','KeyV','KeyH'].includes(e.code)
+   if(crewControl&&crewControl.id!=='wren')return ['KeyE','KeyV','KeyH','KeyT'].includes(e.code)
    const escort=run.def.runtime.escort
    if(escort&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&run.current()?.id===escort.objective){
      const vale=cast.active.get(escort.crew)
      if(vale&&vale.p.z>.9&&hero.p.z>0)
        hud.notify(cast.toggleHold()?'Vale · Holding here':'Vale · Following to the doors')
      else hud.notify('Vale · At the entrance')
+     return true
+   }
+   if(e.code==='KeyT'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+     if(!e.repeat&&!hud.speaking){const report=outsideReport(run,active&&!sim.active);if(report)hud.sayRemote(report)}
      return true
    }
    if(e.code==='KeyH'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
@@ -211,7 +215,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
          if(a.optional&&a.at&&run.available(a)&&target.fromArray(a.at).distanceTo(hero.p)<1.95&&hero.ground)near=a
        }
      }
-     hud.update(dt,cam,hero.p,sim,near)
+     hud.update(dt,cam,hero.p,sim,near,!!outsideReport(run,!sim.active))
    }
    time+=dt
    props.update(dt,time,run,cinema==='finale')
@@ -223,6 +227,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true)}},
    select,reset,begin,update,key,aim,renderMode,
+   get coordinatorAvailable(){return !!outsideReport(run,active&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},
    get escorting(){const e=run.def.runtime.escort;return !!(active&&e&&run.data&&run.current()?.id===e.objective)},

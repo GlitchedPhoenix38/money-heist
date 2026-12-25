@@ -108,3 +108,7 @@ Vale asks whether the crew should focus on Meridian’s people or archive memori
 ## Stage 29 — Civilian stories
 
 Inez and Kit have optional original encounters about Meridian’s fictional archive lights and memories. The player can offer company, listen, respect space or offer trusted help; each path has a distinct narrative outcome. Qualitative emotional labels are story presentation, not a realistic manipulation system. No force, real-world tactics, physical escort, rewards or persistent save changes. The Lantern shows the most recent session outcomes. Existing NPC dialogues remain.
+
+## Stage 30 — Outside coordinator
+
+Neri, an original archive liaison, provides optional contextual text through T/Link during noncombat mission phases. The advice names the current story task and optional bonus without real-world tactical guidance. It is separate from H crew radio/escort and has no new cast actor, voiceover, audio or progression effects.

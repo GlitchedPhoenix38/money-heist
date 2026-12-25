@@ -24,3 +24,22 @@ export function crewReport(run,sim,position){
  }
  return ['vale',objective.text+(at?' · '+Math.ceil(Math.hypot(position.x-at[0],position.z-at[2]))+' m away':'')]
 }
+
+// Neri is an original outside archive liaison, not a cast actor. This is
+// deliberately textual, read-only story context; existing H crew reports
+// and their escort/follow side effects stay separate.
+export function outsideReport(run,enabled=true){
+ if(!enabled||!run?.data)return null
+ const objective=run.current()
+ if(!objective||objective.type==='encounter')return null
+ const text={
+  speak:'Check in with the named crew member. We can take the time to listen.',
+  reach:'The objective marker identifies the next story location. We will wait for you.',
+  puzzle:run.def.runtime.timer&&run.data.remaining>0?'The archive puzzle is your priority. The countdown only affects the optional bonus.':'Work from the symbols in the archive. There is no need to rush.',
+  collect:'Find the marked archive fragment. Optional discoveries are recorded separately.',
+  interact:'The marked interaction carries the story forward. Read its prompt when you are ready.',
+  choice:'Choose the response that fits your intent. Different paths can still reach the story’s conclusion.',
+  finish:'The last archive objective is ready. Bring the story to its conclusion when you are ready.'
+ }[objective.type]
+ return typeof text==='string'?Object.freeze({name:'Neri',role:'Outside coordinator',text}):null
+}

@@ -63,10 +63,10 @@ export function touchControls(canvas,look,fire,aim){
    if(!available)for(const [id,heldCode] of held)if(heldCode===code)release(id)
    button.hidden=!available
  }
- return function update(next,escort=false,crew=false,insight=false,hub=false){
+ return function update(next,escort=false,crew=false,insight=false,hub=false,link=false){
    if(!media.matches)next=''
    if(mode===next){
-     if(mode==='mission'){availableButton('KeyV',escort);availableButton('KeyX',crew)}
+     if(mode==='mission'){availableButton('KeyV',escort);availableButton('KeyX',crew);availableButton('KeyT',link)}
      if(mode==='tour'){availableButton('KeyX',crew);availableButton('KeyG',insight);availableButton('KeyB',hub)}
      return
    }
@@ -77,9 +77,9 @@ export function touchControls(canvas,look,fire,aim){
    const combat=mode==='combat'||mode==='mission-combat'
    const actions=combat?
      [['Aim','aim'],['Pulse','fire'],['Load','KeyR'],['1','Digit1'],['2','Digit2'],['3','Digit3'],...(mode==='mission-combat'?[['Focus','KeyF'],['Radio','KeyH']]:[])]:
-     [['Use','KeyE'],['Duck','KeyC'],...(mode==='tour'?[['Book','KeyJ'],['Crew','KeyX'],['Role','KeyG'],['Hub','KeyB']]:[['Radio','KeyH'],['Vale','KeyV'],['Crew','KeyX']])]
+     [['Use','KeyE'],['Duck','KeyC'],...(mode==='tour'?[['Book','KeyJ'],['Crew','KeyX'],['Role','KeyG'],['Hub','KeyB']]:[['Radio','KeyH'],['Vale','KeyV'],['Crew','KeyX'],['Link','KeyT']])]
    row([...actions,['Pause','Escape']])
-   if(mode==='mission'){availableButton('KeyV',escort);availableButton('KeyX',crew)}
+   if(mode==='mission'){availableButton('KeyV',escort);availableButton('KeyX',crew);availableButton('KeyT',link)}
    if(mode==='tour'){availableButton('KeyX',crew);availableButton('KeyG',insight);availableButton('KeyB',hub)}
  }
 }

@@ -2,6 +2,9 @@
 
 The Grand Heist is a single-player Three.js and Rapier game for desktop WebGL 2 browsers. **Play mission** and **Mission selection** open the operation dossier. Complete Crimson Dawn to unlock Lantern Echo. **Free exploration** opens Meridian City. **Training facility** opens the Foundry.
 
+
+During a noncombat mission phase, press **T** (contextual **Link** on touch) for Neri’s outside coordinator text. It is separate from **H** crew radio, does not alter objectives, score, escort, or saves, and is unavailable in combat/cinematics/puzzles. Explicit text uses the existing radio cooldown.
+
 ## Lantern safehouse (Stage 27)
 
 Select **Lantern safehouse** from Home or visit the terrace in Free exploration and press **B** (contextual **Hub** touch button). Choose a briefing focus, review operations, or leave for ordinary crew conversations and Prism. The focus is session-only guidance and does not change difficulty, rewards or checkpoint data. The existing operation selector preserves unlock/continue behavior and can return to the Lantern; mission results also offer safe return. The **Crew conversation** option opens a two-decision original narrative branch with a distinct follow-up, persistent promise and readable history; the promise appears in the next briefing. The separate story ledger does not affect existing mission scores or checkpoints. In Free exploration, speak to Inez or Kit and choose Ask how they are doing for an optional civilian story; the outcomes are session-only, nonviolent, and visible in the Lantern. Rendered and hardware checks remain pending.

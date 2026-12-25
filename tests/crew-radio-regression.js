@@ -76,4 +76,13 @@ assert.deepEqual(lastCue(),['cue','',false])
 hud.toggle(false)
 assert.deepEqual(lastCue(),['cue','',false])
 
+// Explicitly requested text-only link never plays audio or cues a cast actor.
+const before=calls.length
+const remote={name:'Neri',role:'Outside coordinator',text:'The archive is listening.'}
+assert(hud.sayRemote(remote));assert(hud.speaking);assert(!radio.hidden);assert(radio.firstChild.hidden)
+assert.equal(radioName.textContent,'Neri    /    Outside coordinator');assert.equal(radioText.textContent,remote.text)
+assert.equal(calls.length,before);assert(!hud.sayRemote(remote));hud.tick(5);assert(!hud.speaking);assert(radio.hidden)
+assert(hud.sayRemote(remote));hud.toggle(false);assert(!hud.speaking);assert(!radio.firstChild.hidden);assert(radio.hidden)
+hud.say('rook','Original radio');assert(!radio.firstChild.hidden);assert(radio.hidden);hud.toggle(false)
+
 console.log('Crew radio HUD: cooldown, missing actor, entrance cue, mute subtitles, run/reset isolation PASS (DOM fixture only)')

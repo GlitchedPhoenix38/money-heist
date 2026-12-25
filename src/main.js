@@ -274,7 +274,7 @@ async function init(){
   const switchReady=!!switchTarget
   const hubReady=lanternNear(hero,freeExplore&&!explore.journal.racing)
   const roleOption=insightOption(freeExplore);insight.tick(freeExplore?dt:0,roleOption)
-  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption,hubReady)
+  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption,hubReady,operation.coordinatorAvailable)
   if(freeExplore||authoredScope){
     switchNotice=Math.max(0,switchNotice-dt)
     const swapped=crewControl.id!=='wren'

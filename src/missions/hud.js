@@ -4,7 +4,7 @@ const $=q=>document.querySelector(q)
 function label(el,value){if(el.textContent!==value)el.textContent=value}
 export function missionHUD(cfg,cast,audio,getRun){
  $('#hud').insertAdjacentHTML('beforeend','<aside id="operation" hidden><div id="bonus"></div><div id="markers"><div></div><div></div></div><div id="notice"></div><div id="reserve"></div></aside>')
- document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span></span></div></div>')
+ document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span role="status" aria-live="polite"></span></div></div>')
  const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')
  const title=$('#objective small'),goal=$('#goal'),health=$('#bars meter'),place=$('#place'),reserve=$('#reserve'),prompt=$('#prompt')
  let line=0,toast=0,lastLoot=-1,formatted=''
@@ -21,11 +21,21 @@ export function missionHUD(cfg,cast,audio,getRun){
    cast.cue(id,follows())
    audio.line();line=4.7
    radio.hidden=!cfg.subtitles
+   radio.firstChild.hidden=false;radio.classList?.remove('remote')
    if(!radio.hidden){
      radio.firstChild.src=cast.photo(d)
      label(radio.querySelector('small'),d.name+'    /    '+d.role)
      label(radio.querySelector('span'),text)
    }
+ }
+ function sayRemote(report){
+   if(!report||line>0||typeof report.text!=='string'||typeof report.name!=='string'||typeof report.role!=='string')return false
+   // Explicitly requested written link is not an automatic subtitle; don't
+   // play dialog audio or ask the cast/escort to change behavior.
+   line=4.7;radio.hidden=false;radio.firstChild.hidden=true;radio.classList?.add('remote')
+   label(radio.querySelector('small'),report.name+'    /    '+report.role)
+   label(radio.querySelector('span'),report.text)
+   return true
  }
  function notify(text){
    toast=2.1;label(notice,text);notice.hidden=false
@@ -43,7 +53,7 @@ export function missionHUD(cfg,cast,audio,getRun){
    const icon=behind||Math.abs(side)>.9?side<0?'◀':'▶':obj.optional?'☆':'◆'
    label(el,icon+'  '+d+' m')
  }
- function update(dt,cam,p,sim,near){
+ function update(dt,cam,p,sim,near,linkAvailable=false){
    const campaign=getRun(),def=campaign.def
    const data=campaign.data,obj=campaign.current(),stats=campaign.stats()
    const opt=def.objectives.find(o=>o.optional&&campaign.available(o))
@@ -53,7 +63,7 @@ export function missionHUD(cfg,cast,audio,getRun){
    label(place,def.tension[data.phase]+'    /    '+formatted+' PTS')
    health.value=sim.active?sim.hp/sim.max:data.hp/def.levels[data.level].tolerance
    reserve.hidden=sim.active
-   label(reserve,'WREN    /    '+['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]+(cfg.guides?'    [H] Crew':''))
+   label(reserve,'WREN    /    '+['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]+(cfg.guides?'    [H] Crew'+(linkAvailable?'    [T] Link':''):''))
    optional.hidden=!opt
    if(opt)label(optional,opt.id===def.runtime.timer?.bonus&&data.remaining===0?'Bonus expired   /   No time limit':'☆  '+opt.text+(opt.id===def.runtime.timer?.bonus?'    '+clock(Math.ceil(data.remaining)):''))
    prompt.hidden=!near
@@ -68,8 +78,8 @@ export function missionHUD(cfg,cast,audio,getRun){
  }
  function toggle(on){
    $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true
-   $('#crewHint').hidden=true;line=toast=0
+   $('#crewHint').hidden=true;line=toast=0;radio.firstChild.hidden=false;radio.classList?.remove('remote')
    cast.cue('',false)
  }
- return {say,notify,update,tick,toggle,get speaking(){return line>0}}
+ return {say,sayRemote,notify,update,tick,toggle,get speaking(){return line>0}}
 }
