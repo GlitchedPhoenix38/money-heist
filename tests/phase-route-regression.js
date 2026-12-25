@@ -37,7 +37,7 @@ for(const def of definitions){
      assert.equal(run.save(position,crew),false,'failed state cannot overwrite retry')
      assert.equal(store.get(key(def)),raw)
      assert.deepEqual(run.restore(),state)
-     assert(run.emit(o.type,o.id))
+     assert(o.type==='choice'?run.choose(o.id,o.options[0]):run.emit(o.type,o.id))
      assert.equal(run.emit(o.type,o.id),undefined)
      for(const opt of def.objectives.filter(o=>o.optional&&run.available(o)))assert(run.emit(opt.type,opt.id))
    }
@@ -78,4 +78,4 @@ invalid({objectives:dawn.objectives.map(o=>o.id==='atrium'?{...o,requires:['pris
 invalid({objectives:dawn.objectives.map(o=>o.id==='tempo'?{...o,requires:['tide']}:o)})
 invalid({objectives:dawn.objectives.map(o=>o.id==='tempo'?{...o,requires:['letter']}:o.id==='letter'?{...o,requires:['tempo']}:o)})
 assert.throws(()=>missionCatalog([{...dawn,after:echo.id},echo]),/prerequisite cycle/)
-console.log('Phase contract: both routes/all difficulties, stable phase IDs, v1 reloads, retry/restart, invalid saves, graph validation and cycle rejection passed')
+console.log('Phase contract: all authored routes/all difficulties, stable phase IDs, v1 reloads, retry/restart, invalid saves, graph validation and cycle rejection passed')

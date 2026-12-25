@@ -6,7 +6,7 @@ import {kits} from '../src/training/config.js'
 const saves=new Map();globalThis.localStorage={getItem:k=>saves.get(k)??null,setItem:(k,v)=>saves.set(k,v)}
 const [dawn,echo]=definitions
 const initial=def=>({hp:def.levels[0].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
-for(const def of definitions){const run=campaign(def);run.begin(0,initial(def));assert.equal(run.crewScope,null)}
+for(const def of definitions.slice(0,2)){const run=campaign(def);run.begin(0,initial(def));assert.equal(run.crewScope,null)}
 const entry={objective:'prep',members:['lumen','rook'],bounds:[8.2,15.6,8,13.45,0]}
 const def={...dawn,id:'temporary-crew-scope-fixture',runtime:{},objectives:[
  {id:'prep',phase:1,type:'interact'}, {id:'next',phase:2,type:'reach'}, {id:'finish',phase:5,type:'finish'}],crewSwitches:[entry]}

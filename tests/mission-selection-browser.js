@@ -33,7 +33,8 @@ try{
    })
    const choice=name=>page.getByRole('button',{name,exact:true})
    assert(await choice('02 · LANTERN ECHO · Locked').isDisabled())
-   assert.match(await page.locator('.missionChoices small').innerText(),/unlock LANTERN ECHO/)
+   assert(await choice('03 · SILENT VAULT · Locked').isDisabled())
+   assert.match(await page.locator('.missionChoices small').first().innerText(),/unlock LANTERN ECHO/)
    assert.match(await page.locator('nav>small').first().textContent(),/Unfinished.*Best 0/)
    const capture=async name=>{
      if(!process.env.QA_CAPTURE_DIR)return
@@ -43,6 +44,7 @@ try{
    await capture('locked')
    await page.evaluate(()=>finishDawn())
    assert(await choice('02 · LANTERN ECHO').isEnabled())
+   assert(await choice('03 · SILENT VAULT · Locked').isDisabled())
    if(mobile)await choice('02 · LANTERN ECHO').tap();else await choice('02 · LANTERN ECHO').click()
    assert.equal(await choice('02 · LANTERN ECHO').getAttribute('aria-pressed'),'true')
    assert.match(await page.locator('h1').innerText(),/LANTERN ECHO/)
@@ -54,6 +56,10 @@ try{
    await choice('Start mission').scrollIntoViewIfNeeded()
    assert(await choice('Start mission').isVisible())
    if(mobile)assert((await choice('02 · LANTERN ECHO').boundingBox()).height>=44)
+   await page.evaluate(()=>finishDawn()) // selected Lantern Echo now finishes through its original route
+   assert(await choice('03 · SILENT VAULT').isEnabled())
+   await choice('03 · SILENT VAULT').click()
+   assert.match(await page.locator('h1').innerText(),/SILENT VAULT/)
    await choice('01 · CRIMSON DAWN').click()
    assert.match(await page.locator('nav>small').first().textContent(),/Completed.*Best [1-9]/)
    assert.match(await page.locator('#brief').innerText(),/24s tuning bonus/)

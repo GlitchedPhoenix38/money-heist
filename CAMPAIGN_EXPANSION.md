@@ -1,6 +1,6 @@
 # The Grand Heist — story campaign expansion workflow (Stages 25–50)
 
-**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stages 26.1–26.2 original roster exploration handoff implemented and functionally verified; Stage 26.3a role insights and 26.3b temporary authored scope delivered; Stage 27 bounded safehouse and Stage 28 branching dialogue and Stage 29 civilian dialogue and Stage 30 coordinator link and Stage 31 echo trails and Stage 32 rewards/loadouts and Stage 33 lattice puzzle and Stage 34 action remix and Stage 35a choice UI foundation delivered; Stage 35b next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
+**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stages 26.1–26.2 original roster exploration handoff implemented and functionally verified; Stage 26.3a role insights and 26.3b temporary authored scope delivered; Stage 27 bounded safehouse and Stage 28 branching dialogue and Stage 29 civilian dialogue and Stage 30 coordinator link and Stage 31 echo trails and Stage 32 rewards/loadouts and Stage 33 lattice puzzle and Stage 34 action remix and Stage 35a choice UI and Stage 35b third operation delivered; Stage 36 next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
 
 ## Target experience
 
@@ -14,7 +14,7 @@ Each major operation should have an authored setup, preparation choice, distinct
 
 ## Implementation sequence
 
-Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 bounded implementation is delivered (26.1–26.3b); Stage 27 bounded implementation delivered; Stages 28–34 bounded implementation delivered; Stage 35a foundation delivered; Stage 35b next. Later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
+Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 bounded implementation is delivered (26.1–26.3b); Stage 27 bounded implementation delivered; Stages 28–34 bounded implementation delivered; Stage 35 bounded third-operation implementation delivered; Stage 36 next. Later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
 
 | Stage | Scope and deliverable | Depends on | Acceptance gate |
 | --- | --- | --- | --- |
@@ -127,6 +127,10 @@ Optional fictional Foundry Echo remix, three bounded phases with count variation
 
 Actual authored mission choice modal, explicit labels and response lines, guarded lifecycle callbacks, choice-specific finale film mapping, and isolated validated choice save support. Existing operations unchanged. Controller fixture/build/package pass; rendered input pending.
 
-## Next checkpoint — 35b
+## Completed bounded checkpoint — 35b
 
-Author third original Silent Vault operation, temporary safe crew perspective, lattice, conditional optional clues, fictional archive encounter and alternative original finale. Preserve both earlier campaigns and saves.
+Third original operation Silent Vault: ten required objectives, Lantern crew scope, public/personal promise with distinct conditional clue, House of Hours lattice, fictional archive encounter and alternate finale. Existing locations/art reused, original operations and saves preserved. All difficulty/choice graph fixtures, director, build and archive tests pass; continuous rendered play pending.
+
+## Next checkpoint — 36
+
+Fourth original Phantom Express operation with bounded moving tram-memory experience, safe traversal/retry, fictional story and cinematics.

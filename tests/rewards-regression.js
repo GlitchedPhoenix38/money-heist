@@ -16,8 +16,8 @@ assert(ledger.buy('ripple'));assert.equal(ledger.tokens,1);assert(!ledger.buy('r
 const echo=campaign(definitions[1]);begin(echo);assert.equal(echo.data.slot,1);assert(echo.save([0,.032,10],[]));assert(ledger.select('halo'));assert.equal(ledger.preferredSlot,0)
 const restored=campaign(definitions[1]);assert(restored.restore());assert.equal(restored.data.slot,1,'checkpoint keeps saved slot, not new preference')
 assert.equal(finish(restored),3);assert.equal(ledger.tokens,4);assert(ledger.buy('eclipse'));assert(ledger.select('eclipse'))
-ledger=rewardLedger(ids,s.storage);assert.equal(ledger.preferredSlot,2);assert.equal(ledger.tokens,1);assert.deepEqual(ledger.claims,ids);assert.equal(s.data.get(legacy),'legacy unchanged')
-assert.equal(ledger.recover(definitions.map(def=>({def,best:300}))),0);assert.equal(ledger.claimCompleted('unknown'),0)
+ledger=rewardLedger(ids,s.storage);assert.equal(ledger.preferredSlot,2);assert.equal(ledger.tokens,1);assert.deepEqual(ledger.claims,ids.slice(0,2));assert.equal(s.data.get(legacy),'legacy unchanged')
+assert.equal(ledger.recover(definitions.slice(0,2).map(def=>({def,best:300}))),0);assert.equal(ledger.claimCompleted('unknown'),0)
 const old=make([['meridian.mission.v1.crimson-dawn.best','4200']]);const recovered=rewardLedger(ids,old.storage);assert.equal(recovered.recover([{def:definitions[0],best:4200},{def:definitions[1],best:0}]),3);assert.equal(recovered.tokens,3);assert.equal(recovered.recover([{def:definitions[0],best:4200}]),0);assert.equal(old.data.get('meridian.mission.v1.crimson-dawn.best'),'4200')
 for(const raw of ['broken',JSON.stringify({version:2,claims:[],purchases:[],selected:'halo'}),JSON.stringify({version:1,claims:[],purchases:['eclipse'],selected:'eclipse'}),JSON.stringify({version:1,claims:[ids[0],ids[0]],purchases:[],selected:'halo'}),JSON.stringify({version:1,claims:[ids[0]],purchases:[],selected:'eclipse'})]){
  const t=make([[key,raw]]),l=rewardLedger(ids,t.storage);assert.notEqual(l.mode,'persistent');assert.equal(l.preferredSlot,0);assert.equal(l.recover([{def:definitions[0],best:9}]),3);assert.equal(t.data.get(key),raw);assert.equal(t.writes,0)

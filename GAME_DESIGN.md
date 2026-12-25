@@ -128,3 +128,7 @@ An original fictional Art Deco-inspired constellation mosaic with two unique aut
 ## Stage 34 — Echo remix
 
 An optional original Foundry playlist varies three phase counts within the established simulation bounds and asks for distinct optional resonance events (existing color change, charge restore, both). Health/score/time carry as in survival. It has a separate session summary and never changes standard records, damage, targeting, enemy behavior, campaigns or reward ledger. Missed optional goals do not block success. Rendered balance and complete public gameplay remain open.
+
+## Stage 35 — Silent Vault
+
+The third original operation links the Lantern, public House of Hours in Aster Court, and Meridian’s fictional archive. A promise to preserve public art or personal remembrance selects a distinct optional clue and finale while keeping the required route finishable. The safe Lantern briefing allows temporary crew perspective; the lattice uses original fixed symbol clues. The final fictional echo encounter reuses the established simulation. This bounded vertical slice reuses current geometry/art and contains no real-world crime procedure. Continuous rendered acceptance and additional unique locations remain future work.

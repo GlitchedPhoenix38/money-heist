@@ -13,7 +13,7 @@ globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.
 const position=[0,.032,10],crew=[['vale',1.36,0,4.6,.18]]
 const initial=def=>({hp:def.levels[0].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
 const begin=def=>{const run=campaign(def);run.begin(0,initial(def));return run}
-const step=run=>{const o=run.current();assert(run.emit(o.type,o.id));return o}
+const step=run=>{const o=run.current();assert(o.type==='choice'?run.choose(o.id,o.options[0]):run.emit(o.type,o.id));return o}
 const key=def=>'meridian.mission.v1.'+def.id+'.checkpoint'
 
 for(const def of definitions){
@@ -61,7 +61,7 @@ for(const def of definitions){
      assert.equal(storage.get(key(def)),before,'presentation does not modify save')
    }
  }
- assert.equal(optionals,2)
+ assert.equal(optionals,def.id==='silent-vault'?1:2)
  assert.equal(enterFilms,1)
  assert.equal(exitPhases,def.phaseIds.length-1)
  assert.equal(events.at(-1).kind,'complete')
@@ -163,6 +163,6 @@ film.skip()
 assert.equal(panel.dataset.film,'arrival');assert(film.active)
 film.skip();film.skip()
 assert.deepEqual(chained,['briefing','arrival'])
-assert.equal(natural,16);assert.equal(skipped,32)
+const filmCount=definitions.reduce((n,d)=>n+Object.keys(d.films).length,0);assert.equal(natural,filmCount*2);assert.equal(skipped,filmCount*4)
 console.log('Phase lifecycle: both missions, optional/phase boundaries, restore, restart/reset and stale callback isolation passed')
 console.log('Director fixture:',natural,'natural and',skipped,'skip sequences, reduced motion, cancellation and briefing/arrival chaining passed')
