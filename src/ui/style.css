@@ -75,3 +75,9 @@ progress::-webkit-progress-bar{background:#333}
 #logo b{letter-spacing:.015em}
 #logo:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(178deg,#0107150b 0 1px,transparent 2px 4px)}
 #shade{background:linear-gradient(90deg,#05070afc,#060a12e0 26%,#09111b63 56%,#08111b10),radial-gradient(ellipse at 68% 43%,transparent 24%,#04061094 89%)}
+
+/* Keep the expanded twelve-operation campaign accessible on short viewports. */
+body.home main{justify-content:safe center;overflow-y:auto;padding-block:1.2vh 5vh}
+body.home nav{max-height:61vh;overflow-y:auto;overscroll-behavior:contain;flex-shrink:0;padding-right:.4em}
+body.home nav button:focus-visible,.dossier button:focus-visible{outline:2px solid #ffd47e;outline-offset:-2px}
+@media(max-height:550px){body.home #logo{font-size:calc(var(--u)*12);margin-bottom:2vh}body.home nav{max-height:68vh}}

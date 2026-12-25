@@ -51,7 +51,8 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
    // On transitions, start at the first enabled control; never focus hidden UI.
    if(page==='Game'){if(mission.active)fromSafehouse=false;return}
    const target=focusSelector&&nav.querySelector(focusSelector)
-   ;(target||nav.querySelector('button:not(:disabled),select:not(:disabled),input:not(:disabled)'))?.focus({preventScroll:true})
+   const focus=target||nav.querySelector('button:not(:disabled),select:not(:disabled),input:not(:disabled)')
+   focus?.focus({preventScroll:true});if(target)target.scrollIntoView?.({block:'nearest',inline:'nearest'})
  }
  function drawMenu(page){
    const home=page==='Home',paused=page==='Paused',play=page==='Game'
@@ -103,7 +104,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
      }
      el.onchange()
      if(mission.entries.length>1){
-       const choices=document.createElement('div');choices.className='missionChoices';choices.setAttribute('aria-label','Operations')
+       const choices=document.createElement('div');choices.className='missionChoices';choices.setAttribute('aria-label','Operations');choices.setAttribute('role','group')
        nav.firstElementChild.after(choices)
        for(const entry of mission.entries){
          const choice=document.createElement('button')
@@ -114,10 +115,11 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub){
          choice.onclick=()=>{audio.click();if(mission.select(entry.def.id))show('Mission selection','[data-operation="'+entry.def.id+'"]')}
          choices.append(choice)
        }
-       for(const entry of mission.entries.filter(e=>!e.available)){
-         const note=document.createElement('small')
+       const locked=mission.entries.filter(e=>!e.available)
+       if(locked.length){
+         const entry=locked[0],note=document.createElement('small')
          const prerequisite=mission.entries.find(e=>e.def.id===entry.def.after)
-         note.textContent='Complete '+prerequisite.def.menu.name+' to unlock '+entry.def.menu.name+'.'
+         note.textContent='Complete '+prerequisite.def.menu.name+' to unlock '+entry.def.menu.name+'.'+(locked.length>1?' '+locked.length+' operations locked in sequence.':'')
          choices.append(note)
        }
        if(mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true))

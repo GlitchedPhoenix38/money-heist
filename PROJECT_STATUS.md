@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 48 bounded fresh campaign integration and accessible menu
+
+- Base `f227c2322d95fb34c14469a3b5d34312d8e5bc48`. Added fresh unseeded deterministic campaign integration across each difficulty: all 12 sequential unlocks, 372 exact checkpoint reloads and lifecycle restores, optional/timed/missed outcomes, first choices, rewards, epilogues and no saved-run leakage. Compact dossier locked summary, group semantics, focused control scroll recovery, visible keyboard focus and scrollable home navigation for short screens.
+- PASS 48 regression suites, 3 fresh full campaign graphs/372 reloads, 137-module build and 12 package cases. Candidate SHA256 `a5dc586fdf1923151d4b944ce431d358c27eef981aeaa51081fca81f00160006`. This is deterministic state integration, not actual rendered unseeded gameplay. Only cloud environment is connected and its browser fails WebGL; real desktop/mobile, difficulty balance, beta and rendered accessibility checks remain open. No manual deploy.
+- NEXT Stage 49: bounded standalone publishing readiness and updated official portal reference matrix, dependency/asset/license/package review. No portal selection, SDK, submission or commercial release implied. GPT-6.2 Medium; Low for documentation-only edits.
+
 ## 2026-12-25 — Stage 47 measured structural lifetime and archive optimization
 
 - Base `2938a29976659c79b0fad1d5a73411f0ed66faf4`. Measured actual Three.js loaded GLB collection across all twelve dossiers before change: 78 retained root children; archive read storage 37 times. Bounded LRU to two recent prop pools, evict clones without disposing shared assets, disposed unique resources at actual page teardown; snapshot archive metadata in two storage reads. Same fixture after change: 18 retained root children (77% fewer), 2 storage reads (95% fewer), one asset load, all shared geometry disposed only at final teardown. This is structural measurement, not FPS/heap/browser hardware profile.
