@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 31 alternate fictional echo trails (bounded implementation)
+
+- Base `5b4feeb0ebf875e203ca58539f228a0018de37f4`. Added two optional public-art trails (Sunlight echoes and Ink echoes) from the Lantern safehouse, with different original exhibit observations and optional ending clues. A mismatched magical resonance briefly settles on its own; no timed score, human detection, hidden path, real security evasion or penalty. Existing actual tour interaction records remain intact; route status shown in goal HUD, explicit cancel/replay, selecting a field assignment or relay replaces trail and reset clears it. No rewards, save data, assets or existing campaign change.
+- PASS 21 regression suites including both paths, wrong-order recovery, distinct clues, real field inspection dispatch and journal/relay/save isolation. PASS 100-module build and 12 package cases; candidate 2,717,607 bytes SHA256 `84e9c3d9967dd9da52fc93915bffa27375346ede3017d81e7d73fb40cdd3e`. Rendered public traversal and HUD/physical checks pending due Chromium blocker. This is bounded magical exploration, not full stealth gameplay. No manual deploy.
+- NEXT Stage 32: separate versioned earned-only mission reward tokens and optional existing-equipment starting loadout, no monetization or modified old checkpoints. Validate first-win/duplicate/replay, invalid/malformed saves, spending and migration. Recommended GPT-6.2 High for durable reward state, Medium for bounded UI.
+
 ## 2026-12-25 — Stage 30 outside coordinator text link (bounded implementation)
 
 - Base `fb891fbdb8876ad21316b5c90c5e1c77caddceab`. Original outside archive liaison Neri responds via T/contextual Link touch button in noncombat Wren mission phases. Objective-type read-only story context with optional timer clarification; unavailable during film, puzzles, drone encounters, alternative crew control, training or free exploration. Explicitly requested visible text, existing shared radio cooldown, no voice, new sound, cast actor, portrait, escort cue or progression/save changes. Existing H crew report and automatic dialogue preserved; ordinary cues may supersede the link and reset clears text/cooldown/portrait. Contextual HUD control hint included.

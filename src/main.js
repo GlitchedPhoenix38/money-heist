@@ -86,7 +86,7 @@ async function init(){
    v.renderer.shadowMap.needsUpdate=true;acc=0
  }
  const explore=tour(panels,audio),keys=new Set(),hud={place:$('#place'),goal:$('#goal'),prompt:$('#prompt')}
- const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight(),hub=safehouse(storyLedger())
+ const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg),insight=crewInsight(),hub=safehouse(storyLedger(),explore.trail)
  const insightOption=enabled=>insight.resolve(crewControl.id,explore.roleContext(hero.p),enabled)
  const crewLabel=$('#crewLabel'),crewDistance=$('#distance'),crewHint=$('#crewHint')
  let switchNotice=0

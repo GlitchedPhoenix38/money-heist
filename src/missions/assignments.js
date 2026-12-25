@@ -104,5 +104,5 @@ export function assignments(storage=()=>globalThis.localStorage){
  function rewards(){
    return routes.flatMap((r,i)=>finished.has(r)?[stamps[i]]:[])
  }
- return {toggleTools(){tools=!tools},get tools(){return tools},trial,tick,record,get racing(){return relay>=0},rewards,unlocked,choose,count,inspect,goal,roleContext,routes}
+ return {toggleTools(){tools=!tools},get tools(){return tools},trial,tick,record,get racing(){return relay>=0},get active(){return !!selected||relay>=0},rewards,unlocked,choose,count,inspect,goal,roleContext,routes}
 }

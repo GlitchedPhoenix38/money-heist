@@ -2,6 +2,7 @@ import {assignments} from '../missions/assignments.js'
 import {asterArea,asterInspection} from '../environment/aster-layout.js'
 import {dawnwaterArea,dawnwaterInspection} from '../environment/dawnwater-layout.js'
 import {discoveries} from './discoveries.js'
+import {echoTrail} from './echo-trail.js'
 import {sunriseStudy,studyNear,studyRequirement} from './sunriseStudy.js'
 
 export function tour(panels,audio){
@@ -17,7 +18,7 @@ export function tour(panels,audio){
    {point:[22,0,-8.55],radius:1.45,action:'Read tram ledger',event:'ledger',message:'Plate 07 · Donated to the bank for its first issue.'}
  ]
  const locations=new Map(spots.map(spot=>[spot.event||spot.note,spot.point]))
- const journal=assignments()
+ const journal=assignments(),trail=echoTrail()
  const notes=discoveries(),study=sunriseStudy(()=>notes.view.count)
  // Existing door and exhibit/directory interactions always keep priority.
  function resolve(p){
@@ -31,7 +32,7 @@ export function tour(panels,audio){
      'Sunrise Study · '+studyRequirement+' field notes needed'}
    return asterInspection(p)||dawnwaterInspection(p)
  }
- function reset(){journal.choose(null);open=false;fraction=index=timer=0;near=null;message='';notes.reset();study.reset();move(0)}
+ function reset(){journal.choose(null);trail.cancel();open=false;fraction=index=timer=0;near=null;message='';notes.reset();study.reset();move(0)}
  function move(dt){
   fraction=Math.max(0,Math.min(1,fraction+dt*(open?1.58:-1.58)))
   for(let {s,g,c} of panels){
@@ -46,6 +47,7 @@ export function tour(panels,audio){
  function update(dt,p,hud){
    if(Math.abs(p.z)<.63&&Math.abs(p.x)<2&&!open&&fraction>.05)open=true
    move(dt);timer-=dt;notes.update(dt);journal.tick(dt)
+   if(journal.active&&trail.active)trail.cancel();trail.tick(dt)
    const inside=p.z<0&&Math.abs(p.x)<16&&p.z>-30
    const gallery=p.y< -3.8
    let name=gallery?'Gold Gallery':!inside?'Meridian Square':p.y<-.3?'Gallery Stairs':p.z<-14&&Math.abs(p.x)>7.8?(p.z<-22?(p.x>0?'Storage':'Maintenance'):(p.x>0?'Boardroom':'Private Offices')):'Grand Atrium'
@@ -55,7 +57,7 @@ export function tour(panels,audio){
    near=resolve(p)
    const district=asterArea(p)||dawnwaterArea(p)
    label(hud.place,district||(Math.abs(Math.abs(p.x)-22)<1.7&&p.z<-6&&p.z>-10?(p.x<0?'West Print Room':'East Tram Shelter'):name))
-   label(hud.goal,journal.goal(district?'Explore '+district:route[index],p,location))
+   label(hud.goal,trail.goal()??journal.goal(district?'Explore '+district:route[index],p,location))
    label(hud.prompt,timer>0?message:near?'[ E ]   '+(near==='door'?(open?'Close doors':'Open doors'):near.action):'')
    const hidden=!hud.prompt.textContent
    if(hud.prompt.hidden!==hidden)hud.prompt.hidden=hidden
@@ -73,10 +75,10 @@ export function tour(panels,audio){
     if(near.message){message=near.message;timer=3}
     else{message='';timer=0}
     audio.click()
-    if(near.note){notes.record(near.note);journal.inspect(near.note)}
+    if(near.note){notes.record(near.note);journal.inspect(near.note);if(journal.active)trail.cancel();else trail.inspect(near.note)}
     if(near.event)journal.inspect(near.event)
     if(near===spots[2])index=4
   }
  }
- return {journal,update,reset,interact,roleContext:p=>journal.roleContext(p,location),notes:notes.view,study,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
+ return {journal,update,reset,interact,trail:{routes:trail.routes,start(id){if(journal.racing||!trail.start(id))return false;journal.choose(null);return true},cancel:trail.cancel,goal:trail.goal},roleContext:p=>journal.roleContext(p,location),notes:notes.view,study,admit(dt){open=true;move(dt)},open(){open=true;move(1)}}
 }

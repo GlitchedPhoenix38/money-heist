@@ -152,8 +152,19 @@ export function social(crowd,audio,onMode,study,canCivilian=()=>true){
        b.dataset.prep=item.id;b.setAttribute('aria-pressed',String(model.choice?.id===item.id))
      }
      if(model.story)control(list,'Crew conversation',()=>showStory(false))
+     if(model.trail)control(list,'Echo trails',showTrails)
      control(list,'Review operations',()=>{close();launch()},'selected')
      control(list,'Return to Lantern',()=>close(),'leave')
+   }
+   function showTrails(){
+     const trail=model.trail
+     panel.innerHTML='<article class="fieldBook"><small>MERIDIAN / ARCHIVE LIGHT</small><h2>Echo trails</h2><p></p><div class="answers"></div></article>'
+     panel.querySelector('p').textContent=trail.goal()||'Choose one optional public-art route. An unsettled echo fades on its own; no score or story progress is at risk.'
+     const list=panel.querySelector('.answers')
+     for(const route of trail.routes)control(list,route.title,()=>{if(trail.start(route.id))close()})
+     if(trail.goal())control(list,'Leave current trail',()=>{trail.cancel();showTrails()})
+     control(list,'Return to safehouse',()=>{render();panel.querySelector('button').focus()},'leave')
+     list.querySelector('button')?.focus()
    }
    function showStory(historyOnly){
      const story=model.story,current=story.current(),history=story.history()

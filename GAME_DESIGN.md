@@ -112,3 +112,7 @@ Inez and Kit have optional original encounters about Meridian’s fictional arch
 ## Stage 30 — Outside coordinator
 
 Neri, an original archive liaison, provides optional contextual text through T/Link during noncombat mission phases. The advice names the current story task and optional bonus without real-world tactical guidance. It is separate from H crew radio/escort and has no new cast actor, voiceover, audio or progression effects.
+
+## Stage 31 — Echo trails
+
+The public exhibits of Meridian host two optional fantastical resonance trails. Each names a different required path through existing art and a distinct optional clue. Out-of-order inspection briefly unsettles the magical light, then recovery happens automatically. No guards, real security evasion, score penalties or persistent rewards. Starting a field assignment or relay ends the trail, preserving original progression. This bounded field layer complements later authored fictional stealth scenes.
