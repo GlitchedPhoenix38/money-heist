@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from pathlib import Path, PurePosixPath
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 class BuildEntries(HTMLParser):
     """Collect the executable/style entrypoints used by the generated HTML."""
     def __init__(self):
@@ -78,7 +78,11 @@ with TemporaryDirectory(dir=root) as folder:
                 rel=file.relative_to(dist).as_posix()
                 if file.suffix.lower() not in {'.html','.js','.css','.glb','.txt'}:
                     raise SystemExit('Unexpected public file '+rel)
-                z.write(file,rel)
+                # Normalize archive metadata so identical static builds produce the same recovery ZIP.
+                info=ZipInfo(rel,date_time=(1980,1,1,0,0,0))
+                info.create_system=3
+                info.external_attr=0o100644<<16
+                z.writestr(info,file.read_bytes(),compress_type=ZIP_DEFLATED,compresslevel=9)
     with ZipFile(candidate) as z:
         if z.testzip() is not None:
             raise SystemExit('Archive integrity failure')

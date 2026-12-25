@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 50 consolidated development candidate (release acceptance open)
+
+- Base `22a5d697c184bb468efa64977b154417990fd8bd`. Clean `npm ci`, all 48 regression suites, Vite 6.4.6 production build, fresh full npm audit zero known advisories, 12 package cases and portal numeric preflight pass. Stage 50 normalized ZIP metadata for reproducibility: two consecutive packages of identical production tree match byte-for-byte. Final candidate: 2,749,271 bytes, 12 files, SHA256 `b9f57f2649942042d0d218195917f066831a5bbd2bc41f954a61e15af736a12d`. See [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md) for exact base, checks, limitations and test steps.
+- All twelve bounded story operations and planned stage implementation checkpoints consolidated. Actual full rendered desktop/mobile gameplay, real-device performance/beta, iframe, audio policy, distribution rights and owner/portal approval remain open. Existing Vercel page loaded HTTP 200 but cloud browser failed WebGL; no manual deploy, SDK, portal submission or publication. Do not call this a released game.
+- NEXT: a WebGL-capable physical desktop and phone acceptance pass, then fix concrete issues and obtain explicit release decisions. No additional roadmap stage inferred; current development checkpoint is safe and complete for available evidence.
+
 ## 2026-12-25 — Stage 49 bounded publishing readiness and dependency security
 
 - Base `6986be4a51b28db9139eaa94a65cf345e4506177`. Reviewed current official itch.io, CrazyGames, Poki and GameDistribution guidance, created PUBLISHING_READINESS.md and read-only package metric preflight; updated original asset provenance. No portal selected, SDK, upload, ad integration, commercial release or manual deploy. Runtime audit initially found zero known advisories; full audit flagged moderate esbuild and critical Vite (development tools). Updated pinned Vite 5.4.21→6.4.6, esbuild 0.21.5→0.25.12. Fresh full npm audit returned zero known advisories; local server stays loopback.
