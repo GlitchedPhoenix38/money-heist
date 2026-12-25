@@ -1,6 +1,12 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — final bounded cloud checkpoint
+## CURRENT RESUME POINT — Stage 25.1 (new approved campaign direction; not started)
+
+Start from actual latest remote master. The owner requested the staged story expansion workflow, now recorded in [CAMPAIGN_EXPANSION.md](CAMPAIGN_EXPANSION.md). Twelve operations total targeted (two existing, ten proposed), original crew perspectives, preparation, choices/consequences, fictional civilian safety/negotiation, radio, exploration/puzzles and stylized action. No voiceover or audio redesign. This is a docs-only checkpoint; runtime baseline is unchanged. The non-commercial master-linked Vercel playtest is https://money-heist-nu.vercel.app/; no manual deployment or release is part of this checkpoint.
+
+**Next:** Stage 25.1 only — inspect the current mission definition/catalog, runtime and save contracts, extend a small backward-compatible multi-phase transition foundation with focused regression cases, preserve both existing operations, retry/restart/replay, crew rules and save isolation. Follow exact acceptance steps in the expansion workflow and current owner authorization/AGENTS.md. Recommended model GPT-6.2 High because this is cross-system architecture. Keep subsequent stages planned until verified; do not restart Stage 10 or repeat equivalent historical tests. All hardware/mobile/acceptance gates below remain deferred.
+
+## Historical resume point — final bounded cloud checkpoint (Stages 1–24)
 
 Start from the **actual latest remote master**, not any historical commit below. The last production change is `b781a599253cb20a01b2c5c33c44519a376d8ae7`; parent of the final multi-drone/test/docs checkpoint is `99b239f1c9c598a6807d4180d77fd191eba6ce8e`. Both Normal and Hard three-drone survival runs pass (8,580/8,730, final HP 115/40, 16.7889/23.4667 seconds, category persisted after reload). All previous bounded evidence in this session remains in PROJECT_STATUS.md. No pending unverified production patch.
 
@@ -94,24 +100,13 @@ Previous Stage 11 reusable catalog/runtime and Stage 13 Lantern Echo implementat
 - Outstanding earlier failures: mission-state hit the software process cap; extended exploration fixed-time jump assertion failed; extended training timed out waiting for first opponent clear. Later public-input mission traversal got 2/12 and timed out on walk to Prism; tour timed out approaching closed doors. These are unresolved software runs, not identified production defects or passes. Training input/recharge/restart and checkpoint/combat simulation tests passed separately. Actual full current-story victory with ordinary traversal/combat is not established.
 - Known visual/acceptance limitations: low-resolution aliasing, Wren sometimes obscures plaque, close street camera crops Wren, earlier foot drift/clipping and frame hitches; skyline simplified. Hardware tests (including real frame profiling, high graphics tiers and dynamic world traversal), real mobile/cross-browser, long sessions, alpha/beta acceptance, publisher choice, SDK and final release all pending. Sound policy unconfirmed; no audio redesign approved. There is no knowingly broken new production patch to stash. See [ROADMAP.md](ROADMAP.md) for every stage's remaining scope.
 
-## Recommended next task (not started)
-
-After the owner authorizes continuation, verify Stage 10's existing crew escort and radio with focused public input plus legitimate checkpoint fixtures, rather than adding new abilities. Read the current crew scripts/main input and existing field/late-stage tests first. Use real V/H actions, check Vale hold/follow before entrance, entrance cutoff, reset on restart/retry, radio cooldown/blocked modes, and no unrelated objective/save changes. Start with small targeted scenarios and state-based waits; record any software limitation accurately. Fix only a reproducible narrowly scoped defect; pass relevant regressions and if runtime changes, build/package and production smoke. Preserve all existing artwork, gameplay, settings and backwards-compatible saves. Recommend GPT-6.2 Sol High for the debugging/integration work, subject to actual owner selection.
-
 ## Continuation prompt to copy into the next AI session
 
 ```text
-Continue development of The Grand Heist from the handoff; do not restart.
-
-Game repository: https://github.com/GlitchedPhoenix38/money-heist
-Shared AI Project Playbook: https://github.com/GlitchedPhoenix38/ai-project-playbook
-Branch: master
-Last tested source/test baseline: a1f6bcb70c3e625eb63c6f7d4d73a19145182287
-The following documentation-only handoff commit is on master. Verify the actual latest remote head and read the handoff before editing.
-
-Read AGENTS.md, PROJECT_STATUS.md (especially Resume here), ROADMAP.md, GAME_DESIGN.md, HANDOFF.md, and the shared playbook. Use GPT-6.2 Sol High if selected. Follow my confirmed existing Stage 10–24 cloud-only autonomous authorization and AGENTS.md; no routine approvals within authorized scope. Do not begin unrelated major work.
-
-Stages 11/13 bounded cloud implementation and verification and Stage 12's two-district expansion and static connectivity are finished. Stage 15 director contract verified. Do not reimplement or duplicate completed work. Hardware testing is pending by my decision. Start with the recommended Stage 10 crew verification checkpoint in HANDOFF.md: inspect existing tests, verify hold/follow/cutoff/reset and radio handling, save isolation using real public controls and legitimate fixtures. Fix only reproduced defects and preserve previous behavior. Test and inspect as appropriate; record real failures and limitations. Do not claim full traversal, combat, hardware, mobile, alpha, beta or release acceptance from fixtures.
-
-Preserve all features, original artwork, settings and backward-compatible saves. Never modify the shared playbook. No paid services, unauthorized audio changes, publisher SDK, deployment or release. Recheck master before each checkpoint, commit/push only verified changes using a non-force fast-forward, and never overwrite concurrent changes. Update PROJECT_STATUS.md, ROADMAP.md as appropriate, and relevant handoff notes after each meaningful checkpoint with exact tests and next action. Report meaningful progress. If a blocker or usage limit arises, stop at a safe recoverable checkpoint with a complete handover. Do not claim unperformed tests.
+Continue The Grand Heist from the current handoff, not from scratch.
+Game: https://github.com/GlitchedPhoenix38/money-heist
+Shared AI Project Playbook (read-only): https://github.com/GlitchedPhoenix38/ai-project-playbook
+Branch: master; verify actual latest remote HEAD.
+Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, ROADMAP.md, GAME_DESIGN.md and CAMPAIGN_EXPANSION.md plus relevant shared playbook instructions. Start Stage 25.1 using the exact scope and acceptance gates in CAMPAIGN_EXPANSION.md; use GPT-6.2 High or equivalent for this architecture checkpoint, following current owner authorization/model checkpoints.
+Preserve the existing two operations, artwork, all modes, controls, settings and backward-compatible saves. Build the approved original story expansion in order; do not claim new stages/missions are implemented until verified. No voiceover, audio redesign, paid services, SDKs, new branches, manual deployment, releases or tags without authorization. Master has an existing Vercel playtest integration. Use focused tests and meaningful integration checks; distinguish fixtures, emulation, rendered public gameplay and hardware. Defer genuine blocked acceptance tasks. Maintain exact progress, tests, blockers and next steps in PROJECT_STATUS.md and HANDOFF.md, and verify authorized non-force remote checkpoints. Never overwrite concurrent changes.
 ```

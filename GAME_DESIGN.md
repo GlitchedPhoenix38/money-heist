@@ -81,11 +81,14 @@ Keep the original Dawn runtime values, story and save namespace. The catalog sel
 
 Retain the existing landscape movement/action pad and touch look. Vale is available only during Crimson Dawn's authored escort objective; hiding it does not interrupt an existing movement contact. Operation combat offers the existing held Focus and Radio alongside Aim/Pulse/Load and equipment; Foundry controls stay unchanged. Multi-contact behavior is verified in Chromium emulation, not on target mobile hardware. No new mechanics, balance, save or audio changes.
 
-## Design questions to confirm before major expansion
-- Preserve the fictional sunrise-recovery narrative or evolve the broader original heist-adventure direction?
-- What is the desired campaign length, level of freedom, and intended audience?
+## Approved story expansion direction (Stages 25–50)
+
+The owner now wants a deeper original cinematic campaign with at least twelve substantial interconnected operations, preparation at the Lantern safehouse, playable crew perspectives and contextual switching, consequential text dialogue and outside radio coordination. Author fictional civilian encounters with de-escalation and safety outcomes, abstract tension, logic puzzles, alternative exploration routes, stylized drone combat, meaningful rewards and distinct endings. Preserve the existing sunrise narrative, characters, original assets, operations and saves; extend rather than clone or replace. New institutions, scenarios and dialogue must be fictional and original. Avoid realistic crime or coercion instruction. Voiceover is deferred by the owner; use readable text with speaker cues and accessibility controls, without changing existing audio. [CAMPAIGN_EXPANSION.md](CAMPAIGN_EXPANSION.md) is the approved development path; proposed mission concepts and mechanics remain unimplemented until their checkpoints.
+
+## Remaining design / acceptance questions
+- Confirm campaign pacing, audience rating and balance through playtesting; the twelve-operation target is approved.
 - Which platform comes first: desktop browser, mobile browser, or specific game portal?
 - Should the game have only permitted non-musical effects (halal audio policy)? Current Stage 4 contains synthesized music, so compliance must not be claimed unless addressed.
-- Should progression remain mission scores/checkpoints or introduce a larger campaign and unlocks?
+- Tune the approved expanded campaign rewards and unlocks after testing; preserve existing scores/checkpoints.
 
-No new lore, missions, characters, monetization, multiplayer or release requirements are approved by this document. See [ROADMAP.md](ROADMAP.md) for proposed work only.
+The expansion direction above is approved; individual mission concepts remain proposed until implemented and verified. Monetization, multiplayer, new audio, publisher SDKs and release are not authorized by this document.

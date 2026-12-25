@@ -1,5 +1,19 @@
 # The Grand Heist — development roadmap
 
+## Active direction — Stages 25–50
+
+The owner approved the expanded original story campaign on 2026-12-25. The canonical [campaign expansion workflow](CAMPAIGN_EXPANSION.md) defines the 26 planned stages, twelve-operation target, dependencies, acceptance gates and Stage 25.1 entry point. **Planning only; Stage 25 is next, not implemented.** Earlier Stage 1–24 implementation and acceptance evidence below remains valid. Hardware, mobile, human playtesting, audio-policy and publisher/release gates remain open. The existing Vercel non-commercial playtest is live; this is not release acceptance.
+
+| Stages | Planned phase |
+| --- | --- |
+| 25–30 | Mission architecture, playable crew, safehouse, branching dialogue, civilian safety/negotiation, outside radio coordinator |
+| 31–34 | Stealth, progression/rewards, logical puzzles, stylized action |
+| 35–44 | Ten original additional operations (twelve total including the existing two) |
+| 45–46 | Multiple endings, replayability and cinematic polish |
+| 47–50 | Measured optimization, acceptance, portal readiness, release candidate |
+
+No voiceover or audio redesign in this expansion. See the workflow for stage-level details and safeguards.
+
 ## Recorded milestones
 | Stage | Recorded scope | Gameplay commit |
 | --- | --- | --- |
@@ -14,7 +28,7 @@ Stage 4 is the latest historical numbered milestone in this table, not the curre
 
 The owner resumed testing and development on 2026-12-24. Stage 5 hardware verification is still outstanding in the current software-only environment. Stage 6 environment, Stage 7 character, Stage 8 fictional combat and Stage 9 exploration checkpoints are implemented in source and recorded in [project status](PROJECT_STATUS.md); full in-game and visual acceptance remains outstanding. Stages 10–20 have source checkpoints with partial scope. The original field campaign remains in exploration, separate from the operation dossier. Stage 11 now has a definition-driven catalog/runtime with independent save records; Stage 13 has a second interconnected original operation (Lantern Echo), unlocked by completing Crimson Dawn. Full traversal, combat, story and visual acceptance remain open. Crew support covers radio guidance and Vale escort control. The two street rooms extend Meridian. Stage 12 now also includes Aster Court beyond the old west boundary (House of Hours), and Dawnwater Walk beyond the old east boundary (reflection basin and Glassleaf Pavilion). Both add optional lore interactions distinct from the campaign or journal. Hardware acceptance is deferred by the owner. Archive stamps unlock story material. Audio changes cover mixing only. No claims of complete world expansion, full crew abilities, audio compliance, mobile compatibility or measured speedup.
 
-Stages 14 and 18 now also include persistent local personal records for the Meridian relay and Foundry training/survival, with independent difficulty/count categories. Stages 21–24 have preparation work and partial verification. Ten deterministic regression scripts, focused touch input and progression UI tests, a production build and local candidate archive validation have passed; software Chromium verified production smoke, split field/Study and survival integration, checkpoint fixtures, replay record transitions and corrupted-settings recovery. See [project status](PROJECT_STATUS.md) for exact tested commits and outstanding checks. Alpha and beta completion, hardware profiling, real-device testing, SDK integration and release remain open. No portal selected or deployed. Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
+Stages 14 and 18 now also include persistent local personal records for the Meridian relay and Foundry training/survival, with independent difficulty/count categories. Stages 21–24 have preparation work and partial verification. Ten deterministic regression scripts, focused touch input and progression UI tests, a production build and local candidate archive validation have passed; software Chromium verified production smoke, split field/Study and survival integration, checkpoint fixtures, replay record transitions and corrupted-settings recovery. See [project status](PROJECT_STATUS.md) for exact tested commits and outstanding checks. Alpha and beta completion, hardware profiling, real-device testing, SDK integration and release remain open. No game portal selected or integrated; a later Vercel non-commercial playtest exists (see active direction above). Stage titles, scope and sequencing may change after owner feedback or technical findings. A general request to continue permits routine baseline review and planning; major feature scope and remote writes still follow AGENTS.md.
 
 | Stage | Milestone | Outcome / acceptance direction |
 | --- | --- | --- |
