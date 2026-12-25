@@ -62,7 +62,7 @@ export function campaign(def){
  function clear(){saved=null;write('.checkpoint',null)}
  return {def,route,current,available,emit,choose,stats,clear,transit,castPositions:castPlan,
    cancel(){clear();run=null;finished=false},
-   get crewScope(){return crewPlan.forObjective(current()?.id)},get data(){return run},get choices(){return Object.freeze({...run?.choices})},get phaseId(){return run?plan.phaseId(run.done):null},get saved(){return !!saved},get best(){return best},
+   get crewScope(){return crewPlan.forObjective(current()?.id)},get data(){return run},get choices(){return Object.freeze({...run?.choices})},get phaseId(){return run?plan.phaseId(run.done):null},get saved(){return !!saved},get best(){return best},get finished(){return finished},
    begin(level,initial){
      if(!Number.isInteger(level)||!def.levels[level])throw Error('Invalid mission difficulty')
      run={version:1,phase:route[0].phase,level,done:[],elapsed:0,arcade:0,remaining:null,

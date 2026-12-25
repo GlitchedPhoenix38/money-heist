@@ -5,6 +5,7 @@ import {definitions} from './definitions.js'
 import {finishAndReward} from './rewards.js'
 import {decisionLine,missionFilmFrames} from './choice-presentation.js'
 import {memoryTram} from './transit.js'
+import {operationHistory,consequenceLine} from './operation-history.js'
 import {kits} from '../training/config.js'
 import {collection} from './collection.js'
 import {director} from './director.js'
@@ -14,7 +15,7 @@ import {challenge} from './challenge.js'
 import './mission.css'
 
 export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show}){
- const catalog=missionCatalog(definitions)
+ const catalog=missionCatalog(definitions),history=operationHistory(definitions)
  rewards?.recover(catalog.entries)
  let run=catalog.selected,lastAward=0,tram=null
  const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
@@ -106,7 +107,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    props.take(obj.id)
    audio.reward(obj.value?'loot':'objective')
    hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(bonus?'    +'+run.def.bonus+' PTS':''))
-   const line=decisionLine(obj,value);if(line)hud.say(...line)
+   const line=consequenceLine(history,run.def,obj.id,decisionLine(obj,value));if(line)hud.say(...line)
    if(obj.id===timer?.start)run.data.remaining=level.seconds
    if(transit)place(transit.arrival,transit.yaw)
    if(run.current())save()
@@ -124,7 +125,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return
    }
    if(kind==='complete'){
-     lastAward=finishAndReward(run,rewards)
+     lastAward=finishAndReward(run,rewards,history)
      movie('finale',captions.finale,()=>{
        const [, ,end,look]=missionFilmFrames(run,'finale').at(-1)
        viewpoint=square;cam.position.fromArray(end);cam.lookAt(...look)

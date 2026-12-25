@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 40a first-completion story consequence foundation
+
+- Base `9cef1f87de975fa802710f9ce1e7b1d97998df75`. Added separate validated operation history keyed by stable operation/choice IDs. Successful first completion stores exactly authored choices, replay/cancel cannot overwrite, existing completed best-only records stay unknown (no invented history); protected malformed/future data and session fallback. Integrated legitimate finish path and read-only later dialogue selection with authored neutral fallback. No new eighth operation consumes history yet. Existing mission checkpoint and reward formats unchanged.
+- PASS 35 regression suites including legitimate finish, replay, unknown legacy, conditional lines, corrupt/future protection and denied storage; 120-module build and 12 package cases. Candidate SHA256 `89d70e27735f7a4af1484ab88c28e62ea1a51afb3493be342ab0ba7e9088c966`. Rendered/physical acceptance pending; no manual deploy.
+- NEXT 40b: Broken Allegiance original eighth operation, industrial-themed scene, crew disagreement, meaningful dialogue based on prior known choice or neutral unknown, current choice consequences and fictional action; preserve original seven missions. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 39b Below Meridian seventh story operation
 
 - Base `d89eade5acfaf153ebcb859c766a71c9a83c9cd5`. Seventh original operation unlocked after Glass Empire; thirteen required objectives through the existing dream exhibition and new annex, two original fantasy puzzle types, traveler/artist choice, distinct optional clue, two fictional memory fragments restored in order, one-shot restoration film and return/debrief. Fully noncombat; no real security or transit simulation. Validated static underground cast and objective points.
