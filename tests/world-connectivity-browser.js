@@ -34,6 +34,7 @@ try{
    const {glassEmpireTower}=await import('/src/environment/glass-empire.js')
    const {belowMeridianAnnex}=await import('/src/environment/below-meridian.js')
    const {copperWorks}=await import('/src/environment/workshop.js')
+   const {tideTerminal}=await import('/src/environment/black-tide.js')
    const {player}=await import('/src/player/controller.js')
    const {tour}=await import('/src/interactions/tour.js')
    const {asterArea}=await import('/src/environment/aster-layout.js')
@@ -46,7 +47,7 @@ try{
      // Match the actual game static initialization order. No cast/controller
      // fixtures are added to the static world and no physics reset after spawn.
      vegetation(b.m);city(b)
-     const panels=bank(b);lantern(b);facility(b);meridian(b);asterCourt(b);dawnwaterWalk(b);roseCourt(b);glassEmpireTower(b);belowMeridianAnnex(b);copperWorks(b)
+     const panels=bank(b);lantern(b);facility(b);meridian(b);asterCourt(b);dawnwaterWalk(b);roseCourt(b);glassEmpireTower(b);belowMeridianAnnex(b);copperWorks(b);tideTerminal(b)
      b.finish()
      const hero=player(scene,{root:new Group(),animate(){}},phys,b.m)
      const exploration=tour(panels,audio),hud={place:{},goal:{},prompt:{}}
@@ -137,6 +138,15 @@ try{
      inspect('Inspect the city panorama','GLASS EMPIRE','Glass Empire · Upper Gallery')
      go(52.6,-18,'return to stairs')
      go(30,-18,'descend observatory stairs')
+     go(30,-2,'Tide Terminal approach')
+     go(41.5,-2,'terminal memory board')
+     inspect('Read the terminal memory board','TIDE TERMINAL','Tide Terminal · Court')
+     go(45,-2,'tide beacon')
+     inspect('Inspect the tide beacon','TIDE TERMINAL','Tide Terminal · Court')
+     go(50.6,-1.15,'waterfront mosaic')
+     inspect('Inspect the waterfront mosaic','TIDE TERMINAL','Tide Terminal · Quay')
+     go(45,-2,'return from quay')
+     go(30,-2,'leave Tide Terminal')
      go(30,7.75,'dawnwater approach')
      go(41.15,7.75,'dawnwater gate')
      if(dawnwaterArea(hero.p)!=='Dawnwater Walk')throw Error('missing Dawnwater district')
@@ -159,5 +169,5 @@ try{
  assert(result.walked>180)
  assert(result.log.every(p=>p.ground))
  assert.deepEqual(errors,[])
- console.log('PASS world connectivity — original spawn, existing print/tram rooms, five new surface districts, thirteen new inspections and return',JSON.stringify(result))
+ console.log('PASS world connectivity — original spawn, existing print/tram rooms, six new surface districts, sixteen new inspections and return',JSON.stringify(result))
 }finally{try{await browser?.close()}finally{await server.close()}}

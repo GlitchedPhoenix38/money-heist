@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 41a Tide Terminal waterfront venue
+
+- Base `9189889bcb8285247ad20b130157a9da8e09947a`. Added original east waterfront memory terminal, enclosed decorative basin with real collision perimeter, clear quay path, original beacon and sea mosaic, three floor-aware inspections and new public gate. Old district routes unchanged. No real tide, swimming or vehicle mechanics; ninth operation not authored yet.
+- PASS 38 regression suites including real Rapier entry/quay/return, basin guard, inspection and save isolation; 125-module build and 12 package cases. Candidate SHA256 `18cca90683aa3683008c3d1b9d9152e19d598068ef4a367c8f5579905b36c5c3`. Full-world browser fixture extended but unrun; rendered/hardware acceptance pending. No manual deploy.
+- NEXT Stage 41b: Black Tide, original protection-centered choices, safe readable fictional environmental pressure (optional countdown, never blocks progress), puzzle and rescue story. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 40c Copper Works distinct industrial art district
 
 - Base `827150494881b7a07b177c8ec28a03fe36118a61`. Original Copper Works public courtyard and industrial-inspired print studio, matching collision, workshop sculptures/frames/roof monitors, three floor-aware inspections and new west gate. Integrated Broken Allegiance workshop, clue and puzzle at the new venue without changing IDs, preserving existing v1 checkpoint positions and progression; legacy markers redirect on foot. No functional machinery or realistic criminal instructions.
