@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 67 genuine 3D art upgrade
+## CURRENT RESUME POINT — Stage 68 verified tutorial + original 3D graphics candidate
+
+The owner-requested continuous campaign, first-start playable tutorial, original 3D architecture/material and crew visual upgrade are implemented. 65 deterministic suites, actual final rendered software WebGL frame, actual opening tutorial and specific campaign mechanics pass; 16 archive cases and numeric preflight pass. Candidate SHA256 `4f5c5e60f393dd0842a7679e38fe16d9dde88a8d7b6651650f1fe3c8373cdeb1`, 4,477,785 bytes. Physical device sustained rendering and full human playthrough/release approval remain open. Only continue with new owner scope or explicit device testing; do not invent more stages or publish. Recovery index exact verified SHAs in VERSION_HISTORY.md.
+
+## Historical resume point — Stage 67 genuine 3D art upgrade
 
 Original generated 512px limestone actual material plus 304 mesh ornaments in 16 batched draws across plaza/façade/lobby/gallery, quality fallback preserved, no collisions changed. 64 suites, 16 archive cases, real software-WebGL test and inspected actual tutorial plaza screenshot passed (capture one rendered frame directly, not repeated software screenshot). NEXT Stage 68 original crew mesh/material and animation refinement, final visual checks and private package. Physical real-device performance remains unverified.
 

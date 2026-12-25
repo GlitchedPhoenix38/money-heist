@@ -30,9 +30,9 @@ try{
 
  const data=await page.evaluate(()=>{
    const matches=[];qa.v.district.traverse(o=>{if(o.isInstancedMesh&&o.material?.name==='Meridian limestone')matches.push({count:o.count,ready:o.material.userData.textureReady,map:o.material.map.name,width:o.material.map.image?.width})})
-   return {matches,...window.counts}
+   const details=[];qa.hero.actor.root.traverse(o=>{if(o.userData.crewDetail)details.push({name:o.name,parent:o.parent.name,material:o.material.name,visible:o.visible})});return {matches,details,...window.counts}
  })
- assert(data.matches.length>=3&&data.matches.every(o=>o.ready&&o.width===512&&o.map==='Meridian limestone albedo'));assert(data.calls>0&&data.triangles>0)
+ assert(data.matches.length>=3&&data.matches.every(o=>o.ready&&o.width===512&&o.map==='Meridian limestone albedo'));assert(data.calls>0&&data.triangles>0);assert.equal(data.details.length,4);assert(data.details.every(d=>d.visible&&['spine','foreL','foreR'].includes(d.parent)))
  const folder=process.env.QA_CAPTURE_DIR??'/tmp/grand-heist-visual';await mkdir(folder,{recursive:true})
  const png=await page.evaluate(()=>window.capture);assert(png.startsWith('data:image/png;base64,'));await writeFile(folder+'/tutorial-plaza.png',Buffer.from(png.split(',')[1],'base64'))
  await writeFile(folder+'/visual-smoke.json',JSON.stringify(data,null,2));assert.deepEqual(errors,[])

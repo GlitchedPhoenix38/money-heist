@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {canvas} from '../rendering/materials.js'
+import {attachCrewDetails} from './crew-detail.js'
 import {civilianMotion} from '../cast/motion.js'
 
 export async function crew(){
@@ -31,9 +32,10 @@ export async function crew(){
    for(let i=0;i<p.count;i++)uv.push((p.getX(i)+p.getZ(i)*.48)*3.8,p.getY(i)*3.8)
    o.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
    const cloth=o.material.name==='Cordura'?webbing:fabric
-   Object.assign(o.material,{map:cloth,roughnessMap:cloth,bumpMap:cloth,bumpScale:.0025,roughness:.83})
-  }
+   Object.assign(o.material,{map:cloth,roughnessMap:cloth,bumpMap:cloth,bumpScale:o.material.name==='Cordura' ? .0028 : .0015,roughness:o.material.name==='Cordura' ? .88 : .79})
+  }else if(o.material.name==='Mask'){o.material.roughness=.29;o.material.metalness=.62;o.material.envMapIntensity=.88}
  })
+ attachCrewDetails(root)
  return skeleton(root,0,true)
 }
 
@@ -75,10 +77,11 @@ export function skeleton(root,seed=0,player=false,civilian=null){
    ready=mix(ready,kit&&(action.aim||action.ready||action.trigger||action.tap)?1:0)
    tilt=mix(tilt,kit?T.MathUtils.clamp(action.pitch,-.54,.74):0)
    const bend=duck*(1-down)+impact*.53+down*1.36
+   const groundedTurn=player&&!kit&&!sit&&!menu&&ground?turn*pace:0
    const lean=.025+run*.248+bend*.57+.013*Math.sin(t*2.1)+(work?.18:0)-hit*.51+down*.32
    root.position.y=(sit?-.333:-.374*bend)+pace*(.023*Math.cos(phase*2)-.021)+.003*Math.sin(t*2)
-   pose('spine',lean,(-.126*pace*Math.sin(phase)+turn*.18)*(1-ready)+ready*.04*(action?.sideSign||1),turn*.065+.019*pace*Math.sin(phase))
-   pose('head',-.038-run*.18-bend*.34+ready*tilt*.61+down*.44+.026*Math.sin(t*1.73)+(talk?.058*Math.sin(t*6):0)+(work?.185:0),menu?-.059+.132*Math.sin(t*.61):turn*.26+.17*Math.sin(t*.91)*(1-pace)*(1-ready))
+   pose('spine',lean,(-.126*pace*Math.sin(phase)+turn*.18)*(1-ready)+ready*.04*(action?.sideSign||1),turn*.065+.036*groundedTurn+.019*pace*Math.sin(phase))
+   pose('head',-.038-run*.18-bend*.34+ready*tilt*.61+down*.44+.026*Math.sin(t*1.73)+(talk?.058*Math.sin(t*6):0)+(work?.185:0),menu?-.059+.132*Math.sin(t*.61):turn*.26-.08*groundedTurn+.17*Math.sin(t*.91)*(1-pace)*(1-ready))
    // Blend toward linear stance travel to limit sinusoidal foot drift.
    // Blend out for jumping, crouching and combat to retain authored poses.
    const plant=player&&!kit&&!menu&&ground?pace*(1-duck)*(1-air)*(1-run):0
@@ -109,7 +112,8 @@ export function skeleton(root,seed=0,player=false,civilian=null){
       continue
     }
     const gesture=talk&&s===1?.48+.22*Math.sin(t*4.2):0
-    pose('arm'+n,sit?(work?-.51:-.24):stride*swing+.089-.29*bend+air*s*.44-gesture,0,s*(.025+air*.44+.08*duck+gesture*.22))
+    const armSettle=player&&!kit&&!sit&&!menu&&ground ? .015*Math.sin(t*2.1+s*.8)*(1-pace) : 0
+    pose('arm'+n,sit?(work?-.51:-.24):stride*swing+.089-.29*bend+air*s*.44-gesture+armSettle,0,s*(.025+air*.44+.08*duck+gesture*.22))
     pose('fore'+n,sit?-1.07+(work?.078*Math.sin(8*t+s):0):-.21-run*.91-.42*bend-air*.51-gesture)
    }
  }
