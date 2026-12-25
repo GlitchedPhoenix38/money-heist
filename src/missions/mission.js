@@ -242,7 +242,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
          clockView??=clockField(v.scene);clockView.update(clockStatus,cfg.fx);props.root.visible=false;near=null
          hud.notify('Step into the light and hold position. Follow it when it moves.');return true
        }
-       keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end,{hasTicket:run.data.done.includes('ticket')})
+       keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end,{hasTicket:run.data.done.includes('ticket'),record:run.choices.record,approach:run.choices.clarify,hasRecordClue:run.data.done.includes('catalogue-clue')||run.data.done.includes('letter-clue')})
        if(document.pointerLockElement)document.exitPointerLock()
      }else complete(near)
      return true

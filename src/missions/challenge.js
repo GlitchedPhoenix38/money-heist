@@ -7,6 +7,8 @@ import {pairedLogicGame} from '../interactions/paired-logic.js'
 import {pairedLogicPanel} from '../ui/paired-logic.js'
 import {investigationGame} from '../interactions/investigation.js'
 import {investigationPanel} from '../ui/investigation.js'
+import {salonCouncil} from '../interactions/salon-council.js'
+import {salonPanel} from '../ui/salon-council.js'
 
 export function challenge(audio,done){
  const panel=document.createElement('section')
@@ -61,6 +63,9 @@ export function challenge(audio,done){
  return {close,get open(){return !panel.hidden},
    show(kind,level,ringCount,hasTimer,context={}){
      caseUI?.invalidate();caseUI=null;pairUI?.invalidate();pairUI=null;choiceUI?.invalidate();choiceUI=null;latticeUI=null
+     if(kind==='salon-council'){
+       panel.hidden=false;caseUI=salonPanel(panel,salonCouncil(context.record,context.approach,!!context.hasRecordClue),audio,{exit:()=>{close();done(false)},done:()=>{close();done(true)}});caseUI.show();return
+     }
      if(kind==='investigation'){
        panel.hidden=false;caseUI=investigationPanel(panel,investigationGame(level,!!context.hasTicket),audio,{exit:()=>{close();done(false)},done:()=>{close();done(true)}});caseUI.show();return
      }

@@ -1,5 +1,12 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 57 Chapter 5 original Rose Salon branching conversation
+
+- Replaced another shared constellation with a distinct fictional artists' council. Talk to the illustrator, letter author and curator in any order, hear conflicting wishes, make consent-respecting arrangements with multiple valid outcomes. The curator cannot finalize before both contributors agree; changing an agreed term invalidates the curator's previous confirmation. Earlier record and clarification choice change dialogue context/order, optional donated record adds context. No combat or pressure tactics; refusal and cancellation remain recoverable.
+- The original constellation objective ID, ordered boundary, choices, optional rewards and first-choice finale/history remain intact. No separate save schema: unfinished agreement is transient and cancellation writes nothing; completing the agreed restoration advances the existing objective.
+- PASS 54 deterministic suites, eight social context variants and eight old checkpoint cases; actual seeded game tested refusal, curator dependency, exit without changing save bytes, successful agreement and unchanged earlier choices. Real desktop/landscape/portrait dialog test passed native keyboard/touch, consent rejection, completion, 44px actions and cancellation. Vite build and 14 package cases. Candidate 4,194,845 bytes, SHA256 `eba38d25f3d89c9bd6ea765d77be31587c89b70621269fab208cce90131497c7`. Physical PC/mobile rendered acceptance still open.
+- NEXT Stage 58: make upper observatory actual role-specific environmental switches and vertical traversal, preserving the existing scope and old checkpoint IDs rather than another lattice. No manual release/deployment.
+
 ## 2026-12-25 — Stage 56 Chapter 4 interactive Phantom Express
 
 - Boarding now starts a genuinely interactive fantasy carriage scene, with three moving memory-window stages keyed to the prior river/garden decision. Focus the appropriate left/right window to stabilize the visible carriage-relative memory; wrong focus pauses charge without punishment. Actual carriage movement follows progress; reduced motion stays at midpoint. Native keyboard and touch controls, readable progress, exit/retry and no real vehicle simulation. No static puzzle replay at pavilion: colors step now reunites the remembered colors directly.

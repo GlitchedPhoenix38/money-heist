@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 56 moving Phantom Express
+## CURRENT RESUME POINT — Stage 57 Rose Salon social dialogue
+
+Chapter 5's repeated constellation is now an original, branching, consent-respecting artists' council. Actual seeded game and real desktop/landscape/portrait panel fixtures passed; earlier story choices, legacy save IDs and later finale retained. NEXT Stage 58 upper observatory complementary crew roles and environmental interaction per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual deployment.
+
+## Historical resume point — Stage 56 moving Phantom Express
 
 Interactive fantasy carriage replaces boarding's passive ride; authentic input, exact arrival checkpoint, exit/retry and no duplicate film tested. Pavilion lattice trimmed. Continuous Story Mode and old checkpoint history remain. NEXT Stage 57 Rose Salon social conversation/attribution, no static constellation. See [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual deployment.
 

@@ -8,9 +8,9 @@ export function masqueradeOperation(){
    [5,[-22,51,-14],[-19,57,-11],[28,63,43],'vale','No story is worth taking away from the person who tells it. Meridian will remember.']]
  return {
   id:'masquerade',after:'phantom-express',title:'Operation: Masquerade',
-  description:'Visit the Rose Salon exhibition with the crew. A lost attribution has divided the artists; listen, solve a memory puzzle and choose a respectful way to return the stories. No combat.',
+  description:'Visit the Rose Salon exhibition with the crew. A lost attribution has divided the artists; listen, reach an agreement with the artists and choose a respectful way to return the stories. No combat.',
   menu:{number:'05',name:'MASQUERADE',location:'Lantern / Rose Court / Rose Salon',plan:[
-   'Join the public reception and listen to the artists','Choose a record, collect a clue and resolve a misunderstanding','Restore the exhibit constellation and return the memory']},
+   'Join the public reception and listen to the artists','Choose a record, collect a clue and resolve a misunderstanding','Hear the artists’ wishes and confirm the agreed restoration']},
   phaseIds:['briefing','reception','exhibition','conversation','restoration','return'],
   phases:['Briefing','Reception','Exhibition','Conversation','Restoration','Return'],
   tension:['Calm','Wonder','Reflection','Reflection','Wonder','Finale'],
@@ -31,13 +31,13 @@ export function masqueradeOperation(){
     choicePrompt:'A contributor is worried their private story could be displayed. Both responses respect their consent. How do you want to make things right?',
     choiceLabels:{listen:'Listen first and honor their wishes',review:'Review the exhibit together'},
     choiceLines:{listen:['rook','We will honor the wishes of every contributor.'],review:['sable','We can review the exhibit together and ask before including a memory.']}},
-   {id:'constellation',phase:4,type:'puzzle',text:'Restore the exhibition constellation',at:[-49.4,0,12.8],model:'Prism',line:['lumen','The constellation remembers every donated color. A beautiful exhibit is made together.']},
+   {id:'constellation',phase:4,type:'puzzle',text:'Convene the artists and agree on the restoration',prompt:'Open the artists’ table',at:[-49.4,0,12.8],model:'Notes',line:['lumen','Everyone has a voice in the exhibition. We have an arrangement the contributors agreed to.']},
    {id:'return',phase:5,type:'interact',text:'Return the restored exhibition record',at:[-49.2,0,9.1],model:'Notes',value:1600,line:['sable','Thank you. The artists have their own stories again.']},
    {id:'debrief',phase:5,type:'finish',text:'Return to the Rose Court reception',at:invitation,model:'Sun',value:400}
   ],
   runtime:{spawn:[12.9,.032,12.85],lead:'vale',doorAfter:'brief',
    cast:[['sable',-49.8,0,7.15,Math.PI/2],['rook',-48.1,0,12.65,Math.PI/2],['lumen',-50.55,0,12.75,Math.PI/2]],
-   puzzles:{constellation:'lattice'},encounters:{},phaseEntryFilms:{},
+   puzzles:{constellation:'salon-council'},encounters:{},phaseEntryFilms:{},
    actionPhase:-1,finalPhase:5,finalObject:'debrief',beaconAt:invitation,skyline:[0,0,10],skylineShot:1,
    choiceFinale:{objective:'record',films:{catalogue:'finale-catalogue',letter:'finale-letter'}}},
   captions:{briefing:'The Lantern / An invitation',arrival:'Meridian / A public reception',finale:'Masquerade / Stories returned','finale-catalogue':'Masquerade / Shared art','finale-letter':'Masquerade / Personal remembrance'},
@@ -48,6 +48,6 @@ export function masqueradeOperation(){
    'finale-catalogue':finale('sable','The catalogue is ready for the artists who agreed to share their art.'),
    'finale-letter':finale('rook','The letter has been returned to its author. Some stories belong to just one person.')
   },
-  radio:{brief:['vale','Meet me at the Lantern.'],reception:['sable','Rose Court is on the west avenue. The reception is open.'],mask:['sable','Come through the open reception door and meet me by the masks.'],record:['sable','Choose how you want to preserve the memory.'],portrait:['rook','Meet me by the portrait.'],clarify:['rook','Hear out the contributor. Both replies honor their wishes.'],constellation:['lumen','Restore the three symbols, once per row and column.'],return:['sable','Return the exhibition record inside the salon.'],debrief:['vale','The reception is ready for your debrief.']}
+  radio:{brief:['vale','Meet me at the Lantern.'],reception:['sable','Rose Court is on the west avenue. The reception is open.'],mask:['sable','Come through the open reception door and meet me by the masks.'],record:['sable','Choose how you want to preserve the memory.'],portrait:['rook','Meet me by the portrait.'],clarify:['rook','Hear out the contributor. Both replies honor their wishes.'],constellation:['lumen','Speak to Celia, Nadiya and Tarin. Respect each contributor’s wishes before confirming the restoration.'],return:['sable','Return the exhibition record inside the salon.'],debrief:['vale','The reception is ready for your debrief.']}
  }
 }
