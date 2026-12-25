@@ -1,5 +1,12 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 61 Chapter 9 simultaneous waterfront light restoration
+
+- Replaced both repeated prism/rings with awakening the fictional beacon and a live two-memory sculpture. Ordinary E switches between Harbor, Mosaic and shared light; alternating tide demand affects both visible world-space charge columns, and both must be bright simultaneously under shared light. The chosen visitor response changes the first priority. Waiting away from the station pauses charge, not the optional reward countdown. No main failure or deadline; optional visitor artwork and bonus remain. No real infrastructure simulation.
+- Original ordered objective IDs and first choices remain, with eight legacy checkpoint restores tested. Unfinished sculpture state is transient; save remains unchanged until both memories settle.
+- PASS 58 deterministic regression suites, six difficulty/choice variants, Rapier station and sculpture clearance, eight legacy save boundaries; actual seeded browser public E input verified individual light allocation, simultaneous shared restoration and exact checkpoint (software draws suppressed after real asset load). Vite build and 14 archive checks passed. Candidate 4,199,553 bytes SHA256 `452ac115f69ddd59475861a0e15d55ab3bf5e69dd41dbf04a1d8f3c8e0c9f188`. Full rendered PC/mobile remains open.
+- NEXT Stage 62 multi-perspective research construction, followed by 63–65; preserve v1, original story and existing master. No manual deployment/publication.
+
 ## 2026-12-25 — Stage 60 Chapter 8 intercut crew perspectives and promise-dependent restoration
 
 - Wren cannot skip Rook or Sable by reading the same marker. Two bounded playable role scenes at the Lantern require actual temporary crew handoff, approach to that person's distinct note/sketch, and a respectful response from their perspective. Each response has immediate dialogue feedback; persistent consequential decision remains the existing shared promise. Wren is restored before each original checkpoint. Scope is limited to the two noncombat objectives; no permanent role or identity persistence.

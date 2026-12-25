@@ -95,6 +95,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 | stage-58 | [fa2ac9e3710bb93292450c367558814c5688c3a1](https://github.com/GlitchedPhoenix38/money-heist/commit/fa2ac9e3710bb93292450c367558814c5688c3a1) | Cooperative upper observatory link | 55 regressions, actual grounded player movement, real Lumen switch and Wren checkpoint, build and 14 package checks |
 | stage-59 | [38fe77814ec7efc2fa47d2ae518fa98e2fb5a2de](https://github.com/GlitchedPhoenix38/money-heist/commit/38fe77814ec7efc2fa47d2ae518fa98e2fb5a2de) | Dynamic two-memory rescue | 56 regressions, actual seeded underground movement/two-follower reunion and save, 14 package checks |
 
+| stage-60 | [aeea05a64ac42b9175759270e17ae63fe11af166](https://github.com/GlitchedPhoenix38/money-heist/commit/aeea05a64ac42b9175759270e17ae63fe11af166) | Intercut Rook and Sable perspectives and promise restoration | 57 suites, actual role switches, Wren restored, two Rapier targets, 14 package cases |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules

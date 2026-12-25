@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 60 playable crew perspectives and restoration branch
+## CURRENT RESUME POINT — Stage 61 simultaneous waterfront light restoration
+
+Both memory sculptures respond to the alternating fictional tide; direct E switches individual and shared light, concurrent charge required, optional timer nonblocking. Stable v1 IDs, legacy checkpoints, actual seeded public input and package validated. NEXT Stage 62 original cooperative research construction per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md), then 63–65. No deployment/publication.
+
+## Historical resume point — Stage 60 playable crew perspectives and restoration branch
 
 Chapter 8 now requires actual Rook/Sable perspective scenes, role-specific memory/response, Wren restored before checkpoints, persistent promise selects two distinct physical workshop restoration locations. Repeated lattice and Echo arena reduced. Prior Stage 59 actual underground rescue test also passed. NEXT Stage 61 waterfront environmental rescue per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md), then 62–65. Preserve original story, v1 saves, first-choice history and safe fictional mechanics. No manual deployment/release.
 

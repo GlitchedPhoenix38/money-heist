@@ -13,7 +13,7 @@ const prior=definitions.slice(0,definitions.indexOf(def)),key=d=>'meridian.missi
 const begin=(r,i)=>r.begin(i,{hp:r.def.levels[i].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
 const complete=(r,choice)=>{const o=r.current();return o.type==='choice'?r.choose(o.id,choice??o.options[0]):r.emit(o.type,o.id)}
 assert.equal(def.after,prior.at(-1).id);assert(def.levels.every(l=>l.count===0))
-assert.deepEqual(Object.values(def.runtime.puzzles),['prism','rings'])
+assert.deepEqual(def.runtime.puzzles,{});assert.equal(def.runtime.tideBalance,'rings')
 for(const id of ['terminal','beacon','quay'])assert.deepEqual(def.objectives.find(o=>o.id===id).at,blackTideLandmarks.find(x=>x.id===id).point)
 const bytes=await readFile(new URL('../public/assets/models/dawn.glb',import.meta.url));const chunk=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());const names=new Set(chunk.nodes.map(n=>n.name))
 for(const o of def.objectives)if(o.model)assert(names.has(o.model),'real model '+o.model)
