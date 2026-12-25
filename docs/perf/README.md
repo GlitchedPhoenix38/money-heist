@@ -40,6 +40,6 @@ The first Home frame started 3.10 s after navigation. Tutorial began at 14.07 s 
 | Render submission | 6.9 | 39 | 57.9 |
 | Input timestamp to next callback, 136 samples | 592.3 | 1741.4 | 4417.5 |
 
-459 mission intervals reached one second. The HUD summary counts 464 including tutorial, with p95 based only on the rolling window. All mission frames executed nine steps. Peak reported heap was 61,532,096 bytes, with 101 textures and 81 geometries at peak. These counters do not establish absence of a leak.
+459 mission intervals reached one second. The HUD summary counts 464 including tutorial, with p95 based only on the rolling window. 467 of 472 mission frames executed nine steps. The rest executed one or two. Peak reported heap was 61,532,096 bytes, with 101 textures and 81 geometries at peak. These counters do not establish absence of a leak.
 
 Two investigations remain distinct. Most gaps substantially exceed callback costs. Compare software scheduling and presentation against an identical hardware trace. The outlier callback at 62.896 s lasted 4,465.4 ms with 3.9 ms in simulation and 5.6 ms in the final render call. Capture a CPU profile around the first minute, separating mission HUD/portrait work, cast, audio, other rendering and garbage collection. These measurements do not establish a cause or periodicity. Repeat without diagnostics to quantify overhead on the target device.

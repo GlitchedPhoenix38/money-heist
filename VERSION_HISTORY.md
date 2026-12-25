@@ -15,6 +15,7 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 | Version | Verified commit | Acceptance | Remaining |
 | --- | --- | --- | --- |
 | [heist-h01](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-h01) | [f059983a38cba3ddd5b927bf9f4ce4af870418e1](https://github.com/GlitchedPhoenix38/money-heist/commit/f059983a38cba3ddd5b927bf9f4ce4af870418e1) | Single legacy boot and frame loop, protected storage and final cleanup. Verified remote master and matching tag. 72 regression scripts, build, 16 package cases, public route loop, emulated touch and production smoke. [Evidence](docs/H01.md). | Bank route disabled. H02 diagnostics, physical browser checks and reported hardware stalls open. |
+| [heist-h02](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-h02) | [e37f8df14f298ab6527c86eb169c96494131f1f9](https://github.com/GlitchedPhoenix38/money-heist/commit/e37f8df14f298ab6527c86eb169c96494131f1f9) | Verified master and tag. [Baseline](docs/perf/README.md), ten-minute automated route, 72 regression scripts, build, 16 package cases, disabled diagnostics smoke. | Physical RTX and phone comparison, manual route and performance acceptance open. |
 
 ## Version index
 

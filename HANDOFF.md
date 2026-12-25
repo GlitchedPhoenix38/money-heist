@@ -2,6 +2,8 @@
 
 **Stop point** — H02 implemented on existing master. [Status](PROJECT_STATUS.md) and [version index](VERSION_HISTORY.md) distinguish the implementation from its subsequent documentation checkpoint. No active stage, PR, deployment or publisher submission.
 
+**Verified H02 implementation** — [e37f8df14f298ab6527c86eb169c96494131f1f9](https://github.com/GlitchedPhoenix38/money-heist/commit/e37f8df14f298ab6527c86eb169c96494131f1f9), tag `heist-h02`. The following index commit also clarifies the step distribution.
+
 ## Findings
 
 [H02 trace guide and results](docs/perf/README.md) covers the opt-in recorder in `src/rendering/performance-report.js`, boot marks in `src/main.js`, frame probes in `src/game/legacy.js` and production route in `tests/performance-route.js`. The 10-minute automated SwiftShader run passed the capture checks and missed performance targets. The RTX laptop, physical phones, manual run and paired overhead measurements remain pending. Keep the callback outlier at 62.896 s separate from long presentation gaps. The compact overlay fixes the observed H01 tutorial overlap.
