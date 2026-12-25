@@ -7,8 +7,9 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 | Version | Exact recovery commit | Scope and verification | Outstanding acceptance |
 | --- | --- | --- | --- |
 | stage-24-baseline | [65afb5567d9f0abfca752a7418beeca377e7cb73](https://github.com/GlitchedPhoenix38/money-heist/commit/65afb5567d9f0abfca752a7418beeca377e7cb73) | Last bounded Stages 1–24 integration handoff; runtime last changed at b781a599253cb20a01b2c5c33c44519a376d8ae7. Ten deterministic suites, production build, packaging and bounded functional/browser evidence recorded in PROJECT_STATUS.md. | Physical devices/GPU, human campaign and beta, audio-policy and publisher/release acceptance remain open. No full release claim. |
+| stage-25.1 | [e7a5512f2568197cafe7c709beca85b297fdaee5](https://github.com/GlitchedPhoenix38/money-heist/commit/e7a5512f2568197cafe7c709beca85b297fdaee5) | Ordered route and stable phase contract, checkpoint validation, catalog cycle rejection; 11 regressions, production build and 12 package cases passed. | Browser launch unavailable; Stage 25.2 lifecycle adapter and remaining acceptance pending. |
 
-Stage 25–50 versions are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
+Stage 25.1 is a partial bounded checkpoint, not a finished Stage 25. Stages 26–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
 
