@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 37a original Rose Court and Salon venue
+
+- Base `9a5b2efc641c3471657bdbad02e66f7dbf8c0cd5`. Added new original public residential reception west of Meridian, with Art Deco geometric courtyard, open entrance, rose/brass salon, ceremonial masks, art and lighting geometry. Matching Rapier perimeter, entrance and interior furniture, three free-exploration inspections, separate visible district batch. Existing Aster/Dawnwater entrances and other boundaries remain intact; moved distant skyline towers away. No authored fifth operation yet.
+- PASS 29 regression suites (new venue uses actual Rapier movement and inspection routing, old saves isolated), 112-module build and 12 package cases. Candidate SHA256 `ab36faac7193bc6d2e3170f51016cfb23516af00bf6e8d23601f5b3d801d5186`. Full-world browser connectivity fixture extended but rendered acceptance not run; no manual deployment.
+- NEXT Stage 37b: author fully nonviolent Masquerade, static crew venue placement, meaningful conversation and optional clues; ensure dossier avoids combat wording and existing operation checkpoints remain compatible. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 36b Phantom Express fourth story operation (bounded vertical slice)
 
 - Base `a549fb104c6a6aaa3f09b965b39a8cfe7ec0c40c`. Fourth original operation unlocked after Silent Vault. Eleven required objectives: Lantern briefing and river/garden memory choice, board abstract fantasy carriage at existing tram shelter, cinematic transit to Dawnwater Walk, mosaic/pavilion, constellation, return to archive and fictional echo conclusion. Distinct optional clue windows and alternate endings; prior three operations and saves preserved. No real moving vehicle physics, realistic criminal tactics or voiceover.

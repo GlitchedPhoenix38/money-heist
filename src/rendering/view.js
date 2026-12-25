@@ -120,7 +120,7 @@ export function view(){
      camera.lookAt(-Math.min(.496,.295*camera.aspect),1.565,10)
    }else if(!player.rig.visible)camera.fov=cfg.fov
    camera.updateProjectionMatrix()
-   groups.city.visible=groups.tower.visible=groups.aster.visible=groups.dawnwater.visible=!under
+   groups.city.visible=groups.tower.visible=groups.aster.visible=groups.dawnwater.visible=groups.masquerade.visible=!under
    groups.lobby.visible=p.y>-4.3||p.z>-30
    groups.gallery.visible=p.z<-6
    lights.forEach((l,i)=>{l.visible=i>=3?menu:i===2?under:!menu&&p.z<6&&p.z>-27})

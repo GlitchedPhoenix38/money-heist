@@ -1,11 +1,12 @@
 import {aster} from './aster-layout.js'
 import {dawnwater} from './dawnwater-layout.js'
+import {masquerade} from './masquerade-layout.js'
 
-// The original side limits are intact except for the two explicitly
+// The original side limits are intact except for the explicitly
 // authored district entrances. Match each aperture to the new perimeter.
 export function citySideBoundary(physics,side){
  const x=side*38
- const [far,near]=side<0?[aster.far,aster.near]:[dawnwater.gateFar,dawnwater.gateNear]
- for(const [a,b] of [[-50,far],[near,50]])
+ const limits=side<0?[[-50,aster.far],[aster.near,masquerade.gateFar],[masquerade.gateNear,50]]:[[-50,dawnwater.gateFar],[dawnwater.gateNear,50]]
+ for(const [a,b] of limits)
    physics.box(x,2,(a+b)/2,.2,5,b-a)
 }

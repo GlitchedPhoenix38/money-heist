@@ -30,6 +30,7 @@ try{
    const {meridian}=await import('/src/environment/meridian.js')
    const {asterCourt}=await import('/src/environment/aster.js')
    const {dawnwaterWalk}=await import('/src/environment/dawnwater.js')
+   const {roseCourt}=await import('/src/environment/masquerade.js')
    const {player}=await import('/src/player/controller.js')
    const {tour}=await import('/src/interactions/tour.js')
    const {asterArea}=await import('/src/environment/aster-layout.js')
@@ -41,7 +42,7 @@ try{
      // Match the actual game static initialization order. No cast/controller
      // fixtures are added to the static world and no physics reset after spawn.
      vegetation(b.m);city(b)
-     const panels=bank(b);lantern(b);facility(b);meridian(b);asterCourt(b);dawnwaterWalk(b)
+     const panels=bank(b);lantern(b);facility(b);meridian(b);asterCourt(b);dawnwaterWalk(b);roseCourt(b)
      b.finish()
      const hero=player(scene,{root:new Group(),animate(){}},phys,b.m)
      const exploration=tour(panels,audio),hud={place:{},goal:{},prompt:{}}
@@ -95,6 +96,15 @@ try{
      go(-49.75,-18,'civic clock')
      inspect('Inspect the civic clock','HOUSE OF HOURS','House of Hours')
      go(-30,-18,'return through hall and west gate')
+     go(-30,7.75,'Rose Court approach')
+     go(-41.15,7.75,'Rose Court invitation')
+     inspect('Read the reception invitation','ROSE COURT','Rose Court')
+     go(-49.3,7.75,'Rose Salon masks')
+     inspect('Inspect the ceremonial masks','ROSE SALON','Rose Salon')
+     go(-49.4,12.8,'Rose Salon portrait')
+     inspect('Inspect the framed portrait','ROSE SALON','Rose Salon')
+     go(-49.3,7.75,'leave Rose Salon')
+     go(-30,7.75,'leave Rose Court')
      go(-30,20,'west crossing')
      go(0,20,'Meridian square crossing')
      go(30,20,'east avenue')
@@ -126,5 +136,5 @@ try{
  assert(result.walked>180)
  assert(result.log.every(p=>p.ground))
  assert.deepEqual(errors,[])
- console.log('PASS world connectivity — original spawn, existing print/tram rooms, both new districts, four new inspections and return',JSON.stringify(result))
+ console.log('PASS world connectivity — original spawn, existing print/tram rooms, three new districts, seven new inspections and return',JSON.stringify(result))
 }finally{try{await browser?.close()}finally{await server.close()}}
