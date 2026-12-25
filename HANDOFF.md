@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 58 upper observatory cooperative link
+## CURRENT RESUME POINT — Stage 59 dynamic memory rescue
+
+Chapter 7 uses two distinct following memory entities, reunion at the original mural, trimmed prism/rings, grounded/proximity validation and legacy checkpoint recovery. NEXT Stage 60 intercut playable Rook and Sable perspectives with meaningful branch restoration per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). Preserve continuous story, original IDs and prior choices. No deployment.
+
+## Historical resume point — Stage 58 upper observatory cooperative link
 
 Chapter 6 now uses the real elevated deck, Wren-specific viewpoint and Lumen-specific lens; actual public player movement and real crew switch were tested, Wren restored before original checkpoint. Optional clues and earlier choice preserved. NEXT Stage 59 dynamic dual-memory rescue per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). Full rendered device testing pending; no manual deploy.
 

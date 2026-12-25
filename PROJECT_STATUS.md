@@ -1,5 +1,12 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 59 Chapter 7 dynamic two-memory rescue
+
+- Replaced passage prism and archive rings with short narrative guide/awakening interactions. The two collected original memory fragments now become distinct, glowing world-space following entities with different speeds, recognizable amber sphere/teal diamond, bounded chamber following and visible distance information. Player guides both home; reunion cannot begin without both nearby and grounded Wren at mural. Remain by the mural until both settle. Walking away pauses/restarts the reunion without a countdown or defeat. No physical bodies, forced arena, or repeated pattern grid.
+- Original required IDs/order, optional choice, scores and v1 checkpoints remain; already collected fragments spawn safely from the saved story flags, so no separate save state and no loss on reload/retry. Two entities freeze outside the open chamber and can be recovered. Visual lifetime bounded and independent.
+- PASS 56 deterministic suites, three difficulty variants, real Rapier chamber clearance, two-entity readiness, leaving/retry, six legacy checkpoints, Vite build and package verification. Candidate 4,197,364 bytes, SHA256 `3406b1190f8fcbdf15c40322477f84bed38beeebda7db835e518f9d58681cd78`. Actual seeded browser public-movement test is included; full hardware/device acceptance remains open.
+- NEXT Stage 60: Rook and Sable playable perspectives, branch-dependent restoration and a narrative reconciliation instead of repeated grid/arena. Preserve first-choice history and existing v1 boundaries. No deploy/publication.
+
 ## 2026-12-25 — Stage 58 Chapter 6 role-specific observatory link
 
 - Replaced upper-gallery lattice with two physical optical stations inside the existing elevated observatory. Wren activates the city viewpoint, walks to Lumen, uses the actual crew switch, and Lumen activates the complementary orrery lens. Both roles, grounded presence and correct elevated position are checked; wrong role/location/floor cannot complete. A visible world-space linked beam, color, HUD guidance and correct crew label distinguish the task. Leaving the deck resets only unfinished transient work; optional city clue still available to Wren. On completion Wren is restored before saving at the same existing objective boundary. Original vertical stairs, later descent, initial story choice and finale remain.
