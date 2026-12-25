@@ -59,3 +59,6 @@ main nav.wide{max-height:72vh;overflow-y:auto;overscroll-behavior:contain}
 #touchPad:not([data-mode=film])>div:last-child{max-width:60vw}
 #touchPad[data-mode=film]{justify-content:flex-end}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:300px){#touchPad .virtualJoystick{width:88px}}
+@media(max-width:800px),(max-height:450px){
+ #performanceStats{top:32%;right:4px;max-width:32vw;font-size:10px;padding:3px;white-space:normal}
+}

@@ -54,7 +54,7 @@ import {loadSettings,saveSettings} from '../settings.js'
 
 // Meridian owns all its existing routes, HUD and simulation. The shell owns
 // scheduling and the lifetime shared by both boot and the running game.
-export async function bootLegacy({own,signal,orientation,progress,fail}){
+export async function bootLegacy({own,signal,trace,orientation,progress,fail}){
  const listen=(target,type,handler)=>target.addEventListener(type,handler,{signal})
  await progress(12,'Lighting Meridian Square')
  const v=own(view()),canvas=v.renderer.domElement
@@ -66,10 +66,13 @@ export async function bootLegacy({own,signal,orientation,progress,fail}){
      document.getElementById(id)?.remove()
    }
  }})
- const benchmark=new URLSearchParams(location.search).has('benchmark')
+ const benchmark=!!trace
  const perf=benchmark?performanceReport():null
  let perfPanel
- if(benchmark){perfPanel=document.createElement('output');perfPanel.id='performanceStats';perfPanel.setAttribute('aria-label','Local performance report');document.body.append(perfPanel)}
+ if(benchmark){perfPanel=document.createElement('output');perfPanel.id='performanceStats';perfPanel.setAttribute('aria-label','Local performance report');document.body.append(perfPanel)
+   perfPanel.snapshot=()=>({...trace.read(),longTasksSupported:trace.longTasksSupported,
+     gpu:v.gpu,viewport:[innerWidth,innerHeight],quality:cfg.quality,summary:perf.snapshot()})
+ }
  const cfg=loadSettings(v.quality)
  preloadVisuals(cfg)
  v.configure(cfg)
@@ -269,7 +272,11 @@ export async function bootLegacy({own,signal,orientation,progress,fail}){
     if(rotate){keys.clear();touch('');sim.trigger=sim.tap=sim.aim=false;acc=0;audio.pause();platform.playing(false)}
     else if(state==='Game'&&!document.hidden)audio.start()
   }
-  if(rotate)return
+  if(rotate){trace?.mark('portrait');return}
+  const playing=state==='Game'&&!operation.modal&&!document.hidden
+  if(trace)trace.mark(document.hidden?'hidden':state!=='Game'?state:operation.modal?'presentation':
+    tutorial.active?'tutorial':operation.active?operation.run.def.id:sim.active?'training':'exploration',playing)
+  let steps=0,simulationMs=0
   v.frameTime(gap,state==='Game'&&!operation.modal&&!document.hidden)
   ui.tick(dt)
   const missionOn=operation.active
@@ -278,6 +285,7 @@ export async function bootLegacy({own,signal,orientation,progress,fail}){
    actor.animate(dt,0,false,true,0,0,true)
   }else if(state==='Game'&&!operation.modal){
    if(!frames&&!missionOn)hero.rig.rotation.y=Math.PI
+   const simStart=trace?performance.now():0
    acc+=dt
    const action=sim.active?sim:null
    sim.pitch=camera.pitch;sim.sideSign=camera.side
@@ -291,8 +299,10 @@ export async function bootLegacy({own,signal,orientation,progress,fail}){
       camera.update(1/90,hero,sim,cfg)
       kit.update(sim);sim.tick(1/90,hero,v.camera,kit.origin)
     }
+    steps++
     acc-=1/90
    }
+   if(trace)simulationMs=performance.now()-simStart
    if(action){
      if(!missionOn)foundry.update(sim.time)
      fx.update(dt,sim);drawBots(dt,hero);board.update(v.camera)
@@ -346,15 +356,21 @@ export async function bootLegacy({own,signal,orientation,progress,fail}){
   notebookHUD.update(freeExplore?explore.notes:null,explore.study)
   studyCue.update(freeExplore&&explore.study.available&&hero.p.y<-3.8&&hero.p.z<-26&&hero.p.z>-44,explore.study.state.completed)
   audio.update(dt,sim.active||hero.p.z<0,visible,sim.active,missionOn?state==='Mission completed'?'finale':state==='Mission failed'?'failed':operation.music:'')
+  const renderStart=trace?performance.now():0
   v.render(front,t,missionOn?operation.subject:hero,dt,sim.active&&!missionOn,missionOn?operation.phase:-1,state==='Mission selection',sim.active)
   if(benchmark){
+    const end=performance.now(),info=v.renderer.info
+    trace.frame(frameStart,{gapMs:gap,mainMs:end-frameStart,simulationMs,steps,debtMs:acc*1000,
+      clippedMs:playing?Math.max(0,gap-100):0,renderMs:end-renderStart,draws:info.render.calls,
+      triangles:info.render.triangles,scale:v.renderScale,heapBytes:performance.memory?.usedJSHeapSize??null,
+      textures:info.memory.textures,geometries:info.memory.geometries})
     canvas.dataset.draws=v.renderer.info.render.calls;canvas.dataset.geo=v.renderer.info.memory.geometries
     canvas.dataset.textures=v.renderer.info.memory.textures;canvas.dataset.units=sim.active?sim.remaining:0
     canvas.dataset.balls=sim.orbs.filter(o=>o.live).length
     canvas.dataset.z=hero.p.z.toFixed(3);canvas.dataset.cast=cast.active.size;canvas.dataset.visible=visible
-    if(state==='Game'&&!document.hidden&&perf.sample(gap,performance.now()-frameStart)){
+    if(playing&&perf.sample(gap,end-frameStart)){
       const report=perf.snapshot()
-      perfPanel.textContent='GPU: '+(v.gpu||'renderer not disclosed')+'\n'+report.fps.toFixed(1)+' FPS · p95 '+report.p95.toFixed(0)+' ms · worst '+report.worst.toFixed(0)+' ms · stalls ≥1s: '+report.stalls+'\nMain thread max '+report.maxMain.toFixed(0)+' ms · scale '+Math.round(v.renderScale*100)+'% · '+v.renderer.info.render.calls+' draws'
+      perfPanel.textContent=innerWidth<=800||innerHeight<=450?report.fps.toFixed(1)+' FPS · render '+Math.round(end-renderStart)+' ms':'GPU: '+(v.gpu||'renderer not disclosed')+'\n'+report.fps.toFixed(1)+' FPS · p95 '+report.p95.toFixed(0)+' ms · worst '+report.worst.toFixed(0)+' ms · stalls ≥1s: '+report.stalls+'\nMain thread max '+report.maxMain.toFixed(0)+' ms · scale '+Math.round(v.renderScale*100)+'% · '+v.renderer.info.render.calls+' draws'
     }
   }
  }

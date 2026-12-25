@@ -39,6 +39,7 @@ try{
  const checkProfile=async()=>assert.deepEqual(await page.evaluate(()=>({...localStorage})),Object.fromEntries(profile))
  await checkProfile()
  assert.equal(await page.evaluate(()=>readyCount),1)
+ assert.equal(await page.locator('#performanceStats,body>canvas[data-draws]').count(),0,'ordinary boot must leave diagnostics off')
  assert.deepEqual(await page.locator('nav button').allTextContents(),['Continue story','Continue','Play mission','Mission selection','Campaign archive','Free exploration','Lantern safehouse','Training facility','Settings','Controls','Credits'])
  console.log('PASS legacy boot, exact Home routes and unchanged saved profile')
  await page.evaluate(logicOnly=>{

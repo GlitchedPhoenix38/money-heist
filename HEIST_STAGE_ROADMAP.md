@@ -45,7 +45,7 @@ Isolate the existing boot path behind a mode registry. Add one legacy adapter, a
 
 ### H02 · Baseline traces
 
-**Requires** H01 · **Risk** Medium · **ChatGPT** GPT-6 / Medium
+**Implemented** [H02 trace and measurement limits](docs/perf/README.md) · **Requires** H01 · **Risk** Medium · **ChatGPT** GPT-6 / Medium
 
 Capture cold start, first control, mission, pause and replay traces. Add opt-in phase marks, frame-debt and memory counters plus a hardware log template.
 

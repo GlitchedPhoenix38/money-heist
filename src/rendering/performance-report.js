@@ -18,3 +18,59 @@ export function performanceReport(capacity=120){
  }
  return {sample,snapshot}
 }
+
+// Bounded, chronological copies on demand. The hot path only replaces slots.
+function ring(size){
+ const data=[]
+ let cursor=0,total=0
+ return {
+   add(value){data[cursor]=value;cursor=(cursor+1)%size;total++},
+   read(){return {total,rows:structuredClone(data.slice(cursor).concat(data.slice(0,cursor)))}}
+ }
+}
+export function sessionTrace(clock=performance){
+ const start=clock.now(),events=ring(128),frames=ring(600),tasks=ring(128)
+ let phase='',since=start,active=false,activeMs=0,input=null,first=false
+ const elapsed=now=>activeMs+(active?now-since:0)
+ function mark(name,playing=false){
+   if(name===phase&&playing===active)return
+   const now=clock.now()
+   activeMs=elapsed(now);since=now;active=playing;phase=name
+   events.add({at:now,phase,activeMs})
+ }
+ return {
+   mark,
+   input(time){
+     const now=clock.now()
+     if(!active||input!==null||!Number.isFinite(time)||time<start||time>now)return
+     input={time,dispatchMs:now-time}
+     if(!first){first=true;events.add({at:now,phase:'first-input',activeMs:elapsed(now)})}
+   },
+   task(at,duration){tasks.add([at,duration])},
+   frame(at,metrics){
+     frames.add({at,phase,...metrics,...(input&&{dispatchMs:input.dispatchMs,toFrameMs:at-input.time})})
+     input=null
+   },
+   read(){
+     const now=clock.now()
+     return {start,wallMs:now-start,activeMs:elapsed(now),events:events.read(),frames:frames.read(),longTasks:tasks.read()}
+   }
+ }
+}
+
+export function browserTrace(signal){
+ const trace=sessionTrace()
+ let observer
+ if(globalThis.PerformanceObserver?.supportedEntryTypes?.includes('longtask')){
+   observer=new PerformanceObserver(list=>{
+     for(const entry of list.getEntries())trace.task(entry.startTime,entry.duration)
+   })
+   observer.observe({type:'longtask',buffered:true})
+   signal.addEventListener('abort',()=>observer.disconnect(),{once:true})
+ }
+ for(const type of ['keydown','pointerdown','pointermove','mousemove']){
+   window.addEventListener(type,e=>{if(e.isTrusted)trace.input(e.timeStamp)},{capture:true,passive:true,signal})
+ }
+ document.addEventListener('visibilitychange',()=>trace.mark(document.hidden?'hidden':'visible'),{signal})
+ return {...trace,longTasksSupported:!!observer}
+}

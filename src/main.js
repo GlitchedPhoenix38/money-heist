@@ -1,3 +1,4 @@
+import {browserTrace} from './rendering/performance-report.js'
 import {orientationGate} from './ui/orientation-gate.js'
 import {platform} from './platform/index.js'
 import {gameModes} from './game/modes.js'
@@ -8,17 +9,23 @@ function fail(e){
  console.error(e);$('#load').hidden=false;$('#status').textContent='Unable to load. '+e.message+' — Reload in a WebGL 2 browser.'
  $('main').hidden=$('#hud').hidden=true
 }
+let trace
 async function progress(v,s){
+ trace?.mark(s)
  $('progress').value=v;$('#status').textContent=s
  await new Promise(resolve=>setTimeout(resolve,28))
  game.signal.throwIfAborted()
 }
 
 const game=gameModes(async scope=>{
+ if(new URLSearchParams(location.search).has('benchmark')){
+   trace=browserTrace(scope.signal)
+   trace.mark('boot')
+ }
  const orientation=scope.own(orientationGate())
  await orientation.ready(scope.signal)
  scope.signal.throwIfAborted()
- return bootLegacy({...scope,orientation,progress,fail})
+ return bootLegacy({...scope,trace,orientation,progress,fail})
 })
 
 addEventListener('pagehide',event=>{

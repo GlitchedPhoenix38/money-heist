@@ -1,16 +1,14 @@
 # Session handoff | The Grand Heist
 
-**Stop point** — H01 on existing master. The owner asked to continue development from P1. Work was bounded to the first stage. See [status](PROJECT_STATUS.md), [stage evidence](docs/H01.md) and [version history](VERSION_HISTORY.md). Verify current master and any local work before editing. A documentation-only index can follow a named implementation checkpoint.
+**Stop point** — H02 implemented on existing master. [Status](PROJECT_STATUS.md) and [version index](VERSION_HISTORY.md) distinguish the implementation from its subsequent documentation checkpoint. No active stage, PR, deployment or publisher submission.
 
-**Verified H01 checkpoint** — [f059983a38cba3ddd5b927bf9f4ce4af870418e1](https://github.com/GlitchedPhoenix38/money-heist/commit/f059983a38cba3ddd5b927bf9f4ce4af870418e1), tag [heist-h01](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-h01). The subsequent index changes documentation only.
+## Findings
 
-## What changed
+[H02 trace guide and results](docs/perf/README.md) covers the opt-in recorder in `src/rendering/performance-report.js`, boot marks in `src/main.js`, frame probes in `src/game/legacy.js` and production route in `tests/performance-route.js`. The 10-minute automated SwiftShader run passed the capture checks and missed performance targets. The RTX laptop, physical phones, manual run and paired overhead measurements remain pending. Keep the callback outlier at 62.896 s separate from long presentation gaps. The compact overlay fixes the observed H01 tutorial overlap.
 
-The document shell in `src/main.js` registers the existing Meridian game with `src/game/modes.js`. `src/game/legacy.js` now owns legacy initialization and simulation. Menu transitions remain within this world. `story` is disabled, while the original Play story action still leads into Meridian. The stage includes teardown and cancellation guards, `tests/modes.js` in the regression chain and a standalone public-route check in `tests/modes-browser.js`. No live campaign replacement, bank assets or migrations. Preserve the [33-key inventory](docs/H01.md).
+## Next proposed stage
 
-## Exact next proposal
-
-H02 · Baseline traces. Recommend GPT-6 / Medium for bounded instrumentation and test work. Start at `src/game/legacy.js` for the real frame body, `src/main.js` for boot milestones and `src/rendering/performance-report.js` for opt-in counters. Extend `tests/browser-performance.js` with an ordinary route through first control, mission, pause and return. Separate active and wall time, input delay, simulation debt, rendering, long tasks and memory. Keep diagnostics bounded and local. Recheck the benchmark overlay at 680×410, where it obscured tutorial text in H01. Save traces and the hardware log template under `docs/perf/`. Record missing devices, including the reported RTX laptop, instead of estimating their FPS from software rendering.
+H03 · Story and result resolver. Recommend GPT-6 / High for state and compatibility decisions. Inspect `src/missions/story-flow.js`, `catalog.js`, `mission.js` and `src/ui/menu.js`. Define explicit story, standalone and replay intents, stable graph validation, once-only completion and a legacy next-target adapter in `src/story/`. Start with two inert chapters and test the twelve existing operations at all difficulties. Recheck both seeded seal paths and selected replay. Save durability belongs to H04 and visible results to H05.
 
 ## Open work
 

@@ -4,6 +4,10 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {createServer} from 'vite'
 import {writeFile} from 'node:fs/promises'
+if(process.argv[2]==='route'){
+ const {performanceRoute}=await import('./performance-route.js')
+ await performanceRoute()
+}else{
 const mode=process.argv[2]||'desktop',mobile=mode==='mobile'
 const duration=Number(process.env.PERF_SECONDS||75)*1000
 const server=await createServer({server:{host:'127.0.0.1',port:0,strictPort:true}})
@@ -59,3 +63,4 @@ try{
  console.log(JSON.stringify({mode,...stats},null,2))
  if(process.env.PERF_OUT)await writeFile(process.env.PERF_OUT,JSON.stringify({mode,...stats},null,2))
 }finally{await browser?.close();await server.close()}
+}

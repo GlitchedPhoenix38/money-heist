@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {performanceReport} from '../src/rendering/performance-report.js'
+import {performanceReport,sessionTrace} from '../src/rendering/performance-report.js'
 const report=performanceReport(120)
 for(let i=0;i<120;i++)report.sample(16,4)
 assert.equal(report.snapshot().fps,62.5)
@@ -10,3 +10,42 @@ for(let i=0;i<120;i++)report.sample(20,2)
 assert.equal(report.snapshot().fps,50);assert.equal(report.snapshot().p95,20);assert.equal(report.snapshot().stalls,1)
 assert.equal(report.sample(NaN,0),false)
 console.log('PASS bounded opt-in performance report tracks rolling FPS and persistent stalls')
+
+let time=0
+const trace=sessionTrace({now:()=>time})
+trace.mark('boot')
+time=50;trace.input(40)
+trace.mark('tutorial',true)
+time=60;trace.input(53);trace.input(55)
+time=70;trace.frame(time,{steps:1,simulationMs:2,renderMs:4})
+const first=trace.read()
+assert.equal(first.frames.rows[0].dispatchMs,7)
+assert.equal(first.frames.rows[0].toFrameMs,17)
+assert.equal(first.events.rows.filter(row=>row.phase==='first-input').length,1)
+time=80;trace.mark('Paused')
+time=1000;trace.mark('Paused')
+assert.equal(trace.read().activeMs,30)
+assert.equal(trace.read().wallMs,1000)
+trace.mark('mission',true)
+time=1030;trace.mark('hidden')
+time=2000
+assert.equal(trace.read().activeMs,60)
+for(let i=0;i<1000;i++){
+ time++
+ trace.mark('scene'+i)
+ trace.frame(time,{steps:i})
+ trace.task(time,55)
+}
+const data=trace.read()
+assert.equal(data.events.rows.length,128)
+assert.equal(data.frames.total,1001)
+assert.equal(data.frames.rows.length,600)
+assert.equal(data.frames.rows[0].steps,400)
+assert.equal(data.frames.rows.at(-1).steps,999)
+assert.equal(data.longTasks.total,1000)
+assert.deepEqual(data.longTasks.rows[0],[2873,55])
+assert.equal(data.longTasks.rows.length,128)
+assert.equal(data.frames.rows.at(-1).dispatchMs,undefined)
+data.frames.rows[0].steps=-1
+assert.equal(trace.read().frames.rows[0].steps,400)
+console.log('PASS trace clock, pause/visibility exclusion, input timing, bounded histories and snapshot isolation')
