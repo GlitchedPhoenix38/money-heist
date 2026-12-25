@@ -1,10 +1,12 @@
 import * as T from 'three'
+import {environmentLOD} from '../rendering/environment-lod.js'
 import {spatialBatches} from '../rendering/spatial-batches.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {materials,canvas,rand} from '../rendering/materials.js'
 export function builder(scene,physics){
  const m=materials(), batches=new Map(),dummy=new T.Object3D()
  const cube=new T.BoxGeometry(),round=new RoundedBoxGeometry(1,1,1,2,.12),cyl=new T.CylinderGeometry(.5,.5,1,32),ball=new T.IcosahedronGeometry(.5,1),plane=new T.PlaneGeometry()
+ const lods=environmentLOD({round,cyl,ball})
  const groups={}
  let group
  function zone(name){
@@ -52,6 +54,7 @@ export function builder(scene,physics){
     for(const cell of spatialBatches(ms)){
      const o=new T.InstancedMesh(geo,mat,cell.length)
      cell.forEach((v,i)=>o.setMatrixAt(i,v))
+     if(lods.has(geo))o.userData.environmentLOD={full:geo,low:lods.get(geo)}
      o.computeBoundingSphere()
      o.castShadow=!mat.transparent&&!mat.isMeshBasicMaterial;o.receiveShadow=true;group.add(o)
     }

@@ -31,3 +31,6 @@ main nav.wide{max-height:72vh;overflow-y:auto;overscroll-behavior:contain}
  body.panel #shade{backdrop-filter:none}
 }
 #rotationNotice{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:2rem;background:#101622;color:#fff4da;text-align:center;font:600 1rem system-ui;line-height:1.5}
+
+#performanceStats{position:fixed;right:8px;top:8px;z-index:9500;max-width:min(75vw,37rem);white-space:pre-wrap;background:#000b;color:#fff;font:11px/1.35 monospace;padding:6px;pointer-events:none}
+#performanceStats:empty{display:none}

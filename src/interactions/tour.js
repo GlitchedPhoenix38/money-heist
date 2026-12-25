@@ -13,7 +13,7 @@ import {echoTrail} from './echo-trail.js'
 import {sunriseStudy,studyNear,studyRequirement} from './sunriseStudy.js'
 
 export function tour(panels,audio){
- let open=false,fraction=0,index=0,near=null,message='',timer=0
+ let open=false,fraction=0,appliedFraction=null,index=0,near=null,message='',timer=0
  const route=['Enter Meridian Bank','Visit the reception desk','Descend to the Gold Gallery','Inspect the gold display','Explore Meridian Bank']
  const spots=[
    {point:[4.2,0,-11],action:'Read directory',message:'Gold Gallery  /  B1     •     Boardroom  /  East'},
@@ -42,6 +42,8 @@ export function tour(panels,audio){
  function reset(){journal.choose(null);trail.cancel();open=false;fraction=index=timer=0;near=null;message='';notes.reset();study.reset();move(0)}
  function move(dt){
   fraction=Math.max(0,Math.min(1,fraction+dt*(open?1.58:-1.58)))
+  if(fraction===appliedFraction)return
+  appliedFraction=fraction
   for(let {s,g,c} of panels){
     g.position.x=s*(1+2.04*fraction)
     c.setTranslation({x:g.position.x,y:1.65,z:0})

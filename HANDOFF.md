@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 69 performance fixes and browser testing
+## CURRENT RESUME POINT — Stage 70 browser performance optimization
+
+Stage 70 low-poly real 3D Low graphics and idle door collider work, local benchmark overlay. 69 deterministic suites, build and 16 package checks pass; actual 75s mobile software WebGL comparison 405,994→327,858 peak triangles, both rotation/controls pass. Real-device RTX freeze cause remains unconfirmed; production desktop software test underway. Owner explicitly requested automatic phone detection and proportional virtual joystick; NEXT Stage 71, retain keyboard/mouse and save behavior.
+
+## Historical resume point — Stage 69 performance fixes and browser testing
 
 Owner reports recurring multi-second freezes on RTX 4050, wants browser-first desktop/mobile optimization; prioritize high-effort debugging. Stage 69 implemented audio scheduler/lifetime, adaptive render resolution, spatial culling, bounded shadow/resource allocation, mobile defaults and portrait pause. 67 suites, production build and 16 package checks passed; see PROJECT_STATUS.md for exact baseline and limitations. Actual software desktop forced High baseline measured, post-fix High software ran too slowly to finish; continue actual mobile/desktop fallback soak and verify real controls/rotation. Do not imply exact RTX symptom fixed without physical evidence. Preserve master and saves, no manual deployment.
 

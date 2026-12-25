@@ -1,3 +1,4 @@
+import {performanceReport} from './rendering/performance-report.js'
 import {architectureDetails} from './environment/architecture-detail.js'
 import {firstTutorial} from './ui/first-tutorial.js'
 import {touchControls} from './ui/touch.js'
@@ -60,6 +61,10 @@ async function progress(v,s){
 async function init(){
  await progress(12,'Lighting Meridian Square')
  const v=view(),canvas=v.renderer.domElement
+ const benchmark=new URLSearchParams(location.search).has('benchmark')
+ const perf=benchmark?performanceReport():null
+ let perfPanel
+ if(benchmark){perfPanel=document.createElement('output');perfPanel.id='performanceStats';perfPanel.setAttribute('aria-label','Local performance report');document.body.append(perfPanel)}
  const cfg=loadSettings(v.quality)
  preloadVisuals(cfg)
  v.configure(cfg)
@@ -258,6 +263,7 @@ async function init(){
  await progress(91,'Preparing shaders')
  ui.show('Home')
  function frame(now){
+  const frameStart=perf?performance.now():0
   const gap=now-last;last=now
   const dt=Math.min(.1,Math.max(0,gap/1000))
   const rotate=state==='Game'&&portrait.matches
@@ -344,11 +350,15 @@ async function init(){
   studyCue.update(freeExplore&&explore.study.available&&hero.p.y<-3.8&&hero.p.z<-26&&hero.p.z>-44,explore.study.state.completed)
   audio.update(dt,sim.active||hero.p.z<0,visible,sim.active,missionOn?state==='Mission completed'?'finale':state==='Mission failed'?'failed':operation.music:'')
   v.render(front,t,missionOn?operation.subject:hero,dt,sim.active&&!missionOn,missionOn?operation.phase:-1,state==='Mission selection',sim.active)
-  if(location.search.includes('benchmark')){
+  if(benchmark){
     canvas.dataset.draws=v.renderer.info.render.calls;canvas.dataset.geo=v.renderer.info.memory.geometries
     canvas.dataset.textures=v.renderer.info.memory.textures;canvas.dataset.units=sim.active?sim.remaining:0
     canvas.dataset.balls=sim.orbs.filter(o=>o.live).length
     canvas.dataset.z=hero.p.z.toFixed(3);canvas.dataset.cast=cast.active.size;canvas.dataset.visible=visible
+    if(state==='Game'&&!document.hidden&&perf.sample(gap,performance.now()-frameStart)){
+      const report=perf.snapshot()
+      perfPanel.textContent='GPU: '+(v.gpu||'renderer not disclosed')+'\n'+report.fps.toFixed(1)+' FPS · p95 '+report.p95.toFixed(0)+' ms · worst '+report.worst.toFixed(0)+' ms · stalls ≥1s: '+report.stalls+'\nMain thread max '+report.maxMain.toFixed(0)+' ms · scale '+Math.round(v.renderScale*100)+'% · '+v.renderer.info.render.calls+' draws'
+    }
   }
   requestAnimationFrame(frame)
  }

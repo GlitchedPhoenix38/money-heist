@@ -4,6 +4,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
 import {FXAAPass} from 'three/addons/postprocessing/FXAAPass.js'
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
+import {setEnvironmentLOD} from './environment-lod.js'
 import {initialQuality,pixelScale,frameBudget} from './frame-budget.js'
 import {sky} from './materials.js'
 export function view(){
@@ -41,20 +42,22 @@ export function view(){
    composer.addPass(bloom);composer.addPass(output);composer.addPass(fxaa)
  }
  const budget=frameBudget()
- let cfg,groups,blend=0,depth=0,ceiling=1,renderScale=1,w=0,h=0,shadowPreset=-1,lastHall=null,shadowElapsed=0
+ let cfg,groups,blend=0,depth=0,ceiling=1,renderScale=1,w=0,h=0,shadowPreset=-1,qualityPreset=-1,lastHall=null,shadowElapsed=0
  // Only decorative batches opt in. Quality changes leave interactive meshes alone.
- const accents=[]
+ const accents=[],lodMeshes=[]
  function setGroups(value){
    groups=value
    for(const group of Object.values(groups)){
      for(const mesh of group.children){
        if(mesh.material?.userData?.minQuality)accents.push(mesh)
+       if(mesh.userData.environmentLOD)lodMeshes.push(mesh)
      }
    }
    applyQuality()
  }
  function applyQuality(){
    for(const mesh of accents)mesh.visible=cfg.quality>=mesh.material.userData.minQuality
+   for(const mesh of lodMeshes)setEnvironmentLOD(mesh,cfg.quality)
  }
  function sizeTargets(){
    const width=Math.max(1,Math.floor(w*renderScale)),height=Math.max(1,Math.floor(h*renderScale))
@@ -78,6 +81,7 @@ export function view(){
      sun.shadow.map?.dispose();sun.shadow.map=null
      renderer.shadowMap.needsUpdate=true
    }
+   if(qualityPreset!==cfg.quality){qualityPreset=cfg.quality;renderer.shadowMap.needsUpdate=true}
    renderer.shadowMap.autoUpdate=false
    if(cfg.quality>=2){ensureComposer();bloom.strength=cfg.quality===3?.175:.12}
    else if(composer){bloom.dispose();output.dispose();fxaa.dispose();composer.dispose();composer=bloom=output=fxaa=null}
