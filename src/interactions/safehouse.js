@@ -1,3 +1,4 @@
+import {latticeGame} from './lattice.js'
 // The Lantern is a safe exploration hub. Preparation is a session-only
 // briefing preference, not a reward, bypass, purchase or save mutation.
 export const preparations=Object.freeze([
@@ -12,5 +13,6 @@ export function lanternNear(hero,enabled){
 }
 export function safehouse(story=null,trail=null,rewards=null){
  let chosen=null
- return {story,trail,rewards,get choice(){return chosen},choose(id){const next=preparations.find(p=>p.id===id);if(!next)return false;chosen=next;return true},reset(){chosen=null}}
+ const lattice=latticeGame()
+ return {story,trail,rewards,lattice,get choice(){return chosen},choose(id){const next=preparations.find(p=>p.id===id);if(!next)return false;chosen=next;return true},reset(){chosen=null;lattice.reset()}}
 }

@@ -1,11 +1,13 @@
 import {tiles,prismGame} from '../interactions/prism.js'
 import {clock} from '../ui/training.js'
+import {latticeGame} from '../interactions/lattice.js'
+import {latticePanel} from '../ui/lattice.js'
 
 export function challenge(audio,done){
  const panel=document.createElement('section')
  panel.id='challenge';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');document.body.append(panel)
- let rings,game,energy,cursor,timed
- function close(){panel.hidden=true;panel.replaceChildren()}
+ let rings,game,energy,cursor,timed,latticeUI=null
+ function close(){latticeUI=null;panel.hidden=true;panel.replaceChildren()}
  function pick(i){
    if(energy){
      if(i>=rings.length)return
@@ -53,13 +55,18 @@ export function challenge(audio,done){
  }
  return {close,get open(){return !panel.hidden},
    show(kind,level,ringCount,hasTimer){
+     latticeUI=null
+     if(kind==='lattice'){
+       panel.hidden=false;latticeUI=latticePanel(panel,latticeGame(level),audio,{exit:()=>{close();done(false)},done:()=>{close();done(true)}});latticeUI.show();return
+     }
      energy=kind==='rings';timed=hasTimer;rings=Array(ringCount).fill(0);game=prismGame(level)
      panel.setAttribute('aria-label',energy?'Light engine':'Prism');panel.hidden=false;reset()
    },
    time(n){
-     if(energy&&timed)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
+     if(!latticeUI&&energy&&timed)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
    },
    key(e){
+     if(latticeUI){latticeUI.key(e);return}
      const k=e.code
      e.preventDefault()
      if(k==='Escape'){close();done(false);return}

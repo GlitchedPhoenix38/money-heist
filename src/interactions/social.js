@@ -2,13 +2,14 @@ import {tiles,prismGame} from './prism.js'
 import {prism} from '../cast/roster.js'
 import {preparations} from './safehouse.js'
 import {civilianEncounters,hasCivilianScene} from './civilian.js'
+import {latticePanel} from '../ui/lattice.js'
 import {studyPanel} from '../ui/study.js'
 
 export function social(crowd,audio,onMode,study,canCivilian=()=>true){
  const panel=document.createElement('section')
  panel.id='social';panel.hidden=true;panel.setAttribute('role','dialog');document.body.append(panel)
  const puzzle=prismGame(),civilian=civilianEncounters()
- let target=null,opened=false
+ let target=null,opened=false,latticeUI=null
  const studyUI=study?studyPanel(panel,study,audio,close):null
  function scan(p,hud,yaw){
   const person=crowd.nearest(p,yaw)
@@ -20,7 +21,7 @@ export function social(crowd,audio,onMode,study,canCivilian=()=>true){
   hud.prompt.textContent='[ E ]    '+(target==='prism'?'Play Prism':target.d.name+'    /    '+(mood[target.state]||target.d.role))
  }
  function close(paused=false){
-   civilian.cancel();opened=false;panel.hidden=true;panel.replaceChildren();panel.removeAttribute('aria-label');panel.removeAttribute('aria-modal')
+   civilian.cancel();latticeUI=null;opened=false;panel.hidden=true;panel.replaceChildren();panel.removeAttribute('aria-label');panel.removeAttribute('aria-modal')
    document.body.classList.remove('conversation');target=null;onMode(false,paused)
  }
  function control(parent,text,action,cls=''){
@@ -142,6 +143,7 @@ export function social(crowd,audio,onMode,study,canCivilian=()=>true){
    document.body.classList.add('conversation');panel.hidden=false
    panel.setAttribute('aria-label','Lantern safehouse');panel.setAttribute('aria-modal','true')
    function render(){
+     panel.setAttribute('aria-label','Lantern safehouse')
      panel.innerHTML='<article class="fieldBook"><small>MERIDIAN CITY / THE LANTERN</small><h2>Safehouse</h2><p role="status" aria-live="polite"></p><div class="answers"></div></article>'
      const message=panel.querySelector('p'),list=panel.querySelector('.answers')
      message.textContent=model.choice?.text||'Choose a briefing focus, talk to the crew, or review an available operation.'
@@ -154,8 +156,13 @@ export function social(crowd,audio,onMode,study,canCivilian=()=>true){
      if(model.story)control(list,'Crew conversation',()=>showStory(false))
      if(model.trail)control(list,'Echo trails',showTrails)
      if(model.rewards)control(list,'Archive rewards',()=>showRewards())
+     if(model.lattice)control(list,'Archive lattice'+(model.lattice.state.solved?' · Restored':''),showLattice)
      control(list,'Review operations',()=>{close();launch()},'selected')
      control(list,'Return to Lantern',()=>close(),'leave')
+   }
+   function showLattice(){
+     target='lattice';latticeUI=latticePanel(panel,model.lattice,audio,{exit:()=>{target='safehouse';latticeUI=null;render();panel.querySelector('button').focus()}})
+     latticeUI.show()
    }
    function showRewards(focus=null){
      const rewards=model.rewards
@@ -215,6 +222,7 @@ export function social(crowd,audio,onMode,study,canCivilian=()=>true){
  }
  function key(e){
    if(target==='study'){studyUI.key(e);return}
+   if(target==='lattice'&&latticeUI){latticeUI.key(e);return}
    e.preventDefault()
    if(e.repeat)return
    const buttons=[...panel.querySelectorAll('button:not(:disabled)')]

@@ -1,5 +1,6 @@
 import {touchControls} from './ui/touch.js'
 import './ui/fieldBook.css'
+import './ui/lattice.css'
 import {meridian} from './environment/meridian.js'
 import {asterCourt} from './environment/aster.js'
 import {dawnwaterWalk} from './environment/dawnwater.js'

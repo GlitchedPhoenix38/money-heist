@@ -1,6 +1,6 @@
 # The Grand Heist — story campaign expansion workflow (Stages 25–50)
 
-**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stages 26.1–26.2 original roster exploration handoff implemented and functionally verified; Stage 26.3a role insights and 26.3b temporary authored scope delivered; Stage 27 bounded safehouse and Stage 28 branching dialogue and Stage 29 civilian dialogue and Stage 30 coordinator link and Stage 31 echo trails and Stage 32 rewards/loadouts delivered; Stage 33 next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
+**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stages 26.1–26.2 original roster exploration handoff implemented and functionally verified; Stage 26.3a role insights and 26.3b temporary authored scope delivered; Stage 27 bounded safehouse and Stage 28 branching dialogue and Stage 29 civilian dialogue and Stage 30 coordinator link and Stage 31 echo trails and Stage 32 rewards/loadouts and Stage 33 lattice puzzle delivered; Stage 34 next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
 
 ## Target experience
 
@@ -14,7 +14,7 @@ Each major operation should have an authored setup, preparation choice, distinct
 
 ## Implementation sequence
 
-Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 bounded implementation is delivered (26.1–26.3b); Stage 27 bounded implementation delivered; Stages 28–32 bounded implementation delivered; Stage 33 next. Later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
+Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 bounded implementation is delivered (26.1–26.3b); Stage 27 bounded implementation delivered; Stages 28–33 bounded implementation delivered; Stage 34 next. Later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
 
 | Stage | Scope and deliverable | Depends on | Acceptance gate |
 | --- | --- | --- | --- |
@@ -115,6 +115,10 @@ Two alternate original public-art echo trails through real on-map inspections, t
 
 One-time earned archive seals, validated separate ledger, retroactive legitimate best recovery and unlockable existing starting-slot preferences for fresh runs. No monetization, replay farming, score or checkpoint mutation. Regressions/build/archive pass; rendered acceptance pending.
 
-## Next checkpoint — 33
+## Completed bounded checkpoint — 33
 
-Original fictional logic puzzle with explicit in-world clues, accessible controls and retry/reset; keep existing puzzles and saves.
+Original Archive lattice, two uniquely solvable 3×3 symbol clue sets, optional hints, check/reset, safehouse and opt-in future mission challenge support. Existing Prism/rings and saves untouched. Regression/build/package evidence passes; rendered acceptance open.
+
+## Next checkpoint — 34
+
+Optional original fictional action remix, varied phase pacing and optional resonant objectives; preserve ordinary training and story mechanics.

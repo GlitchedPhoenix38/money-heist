@@ -120,3 +120,7 @@ The public exhibits of Meridian host two optional fantastical resonance trails. 
 ## Stage 32 — Archive seals and loadout preferences
 
 One-time fictional seals are earned by distinct successful operations; valid prior bests recover the same entitlement. A separate versioned ledger derives the balance and prevents duplicate claims and spending. In the Lantern, the player may unlock Ripple or Eclipse as a starting-slot preference and select it explicitly. No real payments, extra equipment, changed damage or score; all original equipment stays usable and checkpoint restores retain recorded slots. Fresh-run selection defaults to Halo.
+
+## Stage 33 — Archive lattice
+
+An original fictional Art Deco-inspired constellation mosaic with two unique authored 3×3 clue sets. Each row and column contains Sun, Moon and Star once; fixed clues, optional Sable hints, explicit check and reset make it understandable and accessible by keyboard and touch. Play at the Lantern; future authored operations can opt into the reusable `lattice` challenge. No real-world lock, security procedure, points or new save fields. Existing Prism, rings and Sunrise Study are unchanged.
