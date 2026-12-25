@@ -21,8 +21,18 @@ export function missionRoute(def){
    if(o.type==='choice'){
      if(o.optional||!Array.isArray(o.options)||o.options.length<2||o.options.length>8||
         [...o.options].some(value=>!id(value))||new Set(o.options).size!==o.options.length)invalid('choice options')
+     const mapping=(value,check)=>record(value)&&Object.keys(value).length===o.options.length&&o.options.every(k=>Object.hasOwn(value,k)&&check(value[k]))
+     if(o.choiceLabels!==undefined&&!mapping(o.choiceLabels,v=>typeof v==='string'&&v.length>0&&v.length<=120))invalid('choice labels')
+     if(o.choicePrompt!==undefined&&(typeof o.choicePrompt!=='string'||!o.choicePrompt.length||o.choicePrompt.length>400))invalid('choice prompt')
+     if(o.choiceLines!==undefined&&!mapping(o.choiceLines,v=>Array.isArray(v)&&v.length===2&&v.every(s=>typeof s==='string'&&s.length)))invalid('choice lines')
      choices.set(o.id,new Set(o.options))
-   }else if(o.options!==undefined)invalid('options on non-choice objective')
+   }else if(o.options!==undefined||o.choiceLabels!==undefined||o.choiceLines!==undefined||o.choicePrompt!==undefined)invalid('options on non-choice objective')
+ }
+ const finale=def.runtime?.choiceFinale
+ if(finale!==undefined){
+   const options=choices.get(finale?.objective),variants=finale?.films
+   if(!options||!record(variants)||Object.keys(variants).length!==options.size||
+      [...options].some(k=>!Object.hasOwn(variants,k)||typeof variants[k]!=='string'||!Array.isArray(def.films?.[variants[k]])||!def.films[variants[k]].length))invalid('choice finale')
  }
  // Conditions are intentionally narrow: one authored choice/value per
  // optional goal. Required objectives never depend on a branch, so every

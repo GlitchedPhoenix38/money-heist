@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 35a authored mission choice UI and finale foundation
+
+- Base `e462c6ca255ad13d8eb65a969bf335853a73ce29`. Wired explicit mission choice objectives to real modal controller via E, allowed ID buttons/number keys, keyboard focus, cancel/no-write and lifecycle one-shot guards. Only the campaign `choose` contract advances a choice. Authored choice labels/prompts/response lines and choice-specific finale film map validated against available IDs and films; fallback original finale unchanged. Existing two missions have no new choice objectives or save fields. No new third operation is shipped yet.
+- PASS 25 regressions including actual choice panel controller DOM fixture (keyboard selection and cancel, detached callback invalidation, saved choices and alternate finale selection; no rendered input claim), validation, legacy builds. PASS 107-module build and 12 package cases; candidate 2,722,200 bytes SHA256 `7a7b71098590899743ef93aaf6a34f7ce4ccab7a989946c900bba6a12f10eaca`. Browser/physical acceptance pending. No manual deployment.
+- NEXT Stage 35b: author Silent Vault as a third bounded original operation, unlock after Lantern Echo, original Lantern briefing/temporary perspective, House of Hours lattice, alternate optional public-art/memory clues and distinct ending; existing fictional archive encounter and no realistic crime instruction. Test all branches/difficulties, restore/replay and legacy two-operation isolation. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 34 optional fictional Foundry echo remix (bounded implementation)
 
 - Base `cb30d1ee57d9a405c968a8b2fe27c99cf27c228b`. Added optional Echo remix · 3 phases to Foundry. Counts vary from bounded selected preset (base−1, base, base+1 capped 1–8), existing survival carries health/score/time. Each phase has a distinct optional fictional resonance task (change existing color, restore charge, both) driven by existing simulation events. New mode has independent session-only results, no regular training/survival record writes, scores, damage, targeting, equipment, AI, existing campaign or save changes. Failed/cancelled runs do not award or advance phases. Restart and Home reset transient state. This is a bounded original action playlist; new story encounters and full visual/balance acceptance remain pending.

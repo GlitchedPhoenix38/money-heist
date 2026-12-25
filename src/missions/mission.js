@@ -3,6 +3,7 @@ import {Vector3} from 'three'
 import {missionCatalog} from './catalog.js'
 import {definitions} from './definitions.js'
 import {finishAndReward} from './rewards.js'
+import {decisionLine,missionFilmFrames} from './choice-presentation.js'
 import {kits} from '../training/config.js'
 import {collection} from './collection.js'
 import {director} from './director.js'
@@ -44,7 +45,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function movie(name,caption,done){
    keys.clear();near=null;cinema=name
    if(document.pointerLockElement)document.exitPointerLock()
-   film.play(name,caption,run.def.films[name],lifecycle.once(()=>{
+   film.play(name,caption,missionFilmFrames(run,name),lifecycle.once(()=>{
      cinema='';viewpoint=null;keys.clear()
      done()
    }))
@@ -91,17 +92,17 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    }
    show('Game')
  }
- function complete(obj){
+ function complete(obj,value){
    if(crewControl&&crewControl.id!=='wren')return
    const timer=run.def.runtime.timer
    if(!run.available(obj))return
    const bonus=timer&&obj.id===timer.end&&run.data.remaining>0&&run.emit('bonus',timer.bonus)
-   if(!run.emit(obj.type,obj.id))return
+   if(!(obj.type==='choice'?run.choose(obj.id,value):run.emit(obj.type,obj.id)))return
    near=null
    props.take(obj.id)
    audio.reward(obj.value?'loot':'objective')
    hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(bonus?'    +'+run.def.bonus+' PTS':''))
-   if(obj.line)hud.say(...obj.line)
+   const line=decisionLine(obj,value);if(line)hud.say(...line)
    if(obj.id===timer?.start)run.data.remaining=level.seconds
    if(run.current())save()
    lifecycle.advance(run)
@@ -120,7 +121,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    if(kind==='complete'){
      lastAward=finishAndReward(run,rewards)
      movie('finale',captions.finale,()=>{
-       const [, ,end,look]=films.finale.at(-1)
+       const [, ,end,look]=missionFilmFrames(run,'finale').at(-1)
        viewpoint=square;cam.position.fromArray(end);cam.lookAt(...look)
        audio.reward('win');show('Mission completed')
      })
@@ -160,7 +161,11 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return true
    }
    if(e.code==='KeyE'&&near){
-     if(near.type==='puzzle'){
+     if(near.type==='choice'){
+       const obj=near;keys.clear()
+       puzzle.showChoice(obj,lifecycle.once(value=>{if(active&&run.current()===obj&&value!==null)complete(obj,value);keys.clear();lock()}))
+       if(document.pointerLockElement)document.exitPointerLock()
+     }else if(near.type==='puzzle'){
        keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end)
        if(document.pointerLockElement)document.exitPointerLock()
      }else complete(near)

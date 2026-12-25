@@ -86,3 +86,7 @@ body:not(.play) :is(#radio,#film,#challenge),.rolling #hud,.solving :is(#hud,#ra
 /* The outside written link has no physical cast portrait. */
 #radio.remote img[hidden]{display:none}
 #radio.remote{border-color:#dbbb87}
+
+#challenge .missionChoice .answers{display:grid;gap:.7rem}
+#challenge .missionChoice .answers button{min-height:44px;height:auto;white-space:normal;padding:.65rem;text-align:left;line-height:1.35}
+#challenge .missionChoice h2{font-size:clamp(23px,4.5vh,40px)}
