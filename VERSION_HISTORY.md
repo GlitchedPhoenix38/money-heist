@@ -22,6 +22,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-28 | [c4d9fe6cba47a30ef8db3a5e43f18a20dbbc9ece](https://github.com/GlitchedPhoenix38/money-heist/commit/c4d9fe6cba47a30ef8db3a5e43f18a20dbbc9ece) | Distinct Vale/Rook/Sable dialogue branches, validated separate story ledger, history and later briefing callback. 18 regressions, build and 12 archive cases passed. | Rendered dialogue/touch pending; Stage 29 next. |
 
+| stage-29 | [4e8b87e68325e454192b406fad321d47bbd62782](https://github.com/GlitchedPhoenix38/money-heist/commit/4e8b87e68325e454192b406fad321d47bbd62782) | Optional Inez/Kit civilian dialogues, eight nonviolent outcomes, session-only Lantern summary; 19 regressions, build and 12 archive cases passed. | Rendered conversations and physical acceptance pending; Stage 30 next. |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
