@@ -156,6 +156,18 @@ try{
    assert.equal(hero.actor,wren);assert.equal(control.id,'wren');assert(!cast.active.has('wren'))
    assert.equal(cast.active.get(id).actor,actor);assert.equal(cast.controlled,null)
  }
- assert.deepEqual([...store],original)
+ // The same real actor transfer can be authorized in a scripted cast
+ // only through an explicit safe scope, not merely by being in range.
+ cast.direct(true);place(12.9,12.85)
+ assert(!control.toggle(true),'scripted cast denies ordinary exploration transfer')
+ const scope={floor:0,allows:id=>id==='lumen',contains:p=>p.x>8.2&&p.x<15.6&&p.z>8&&p.z<13.45&&Math.abs(p.y)<.25}
+ assert.equal(control.target(true,scope)?.d.id,'lumen')
+ const originalScripted=cast.active.get('lumen').p.clone()
+ assert(control.toggle(true,scope),'explicit authored crew scope')
+ assert.equal(control.id,'lumen');assert.equal(cast.controlled,'lumen');assert(!cast.active.has('lumen'));assert(cast.active.has('wren'))
+ place(1,10);assert(!control.toggle(true,scope),'outside authored scope');control.reset()
+ assert.equal(control.id,'wren');assert.equal(hero.actor,wren);assert.equal(cast.controlled,null)
+ assert.equal(cast.active.get('lumen').p.distanceTo(originalScripted),0,'restore authored staging')
+ assert.deepEqual(actors(),rosterIds);assert.deepEqual([...store],original)
  console.log('Crew switch: original roster, real capsule/parked collision, single actor ownership, movement/camera, gating, density, return/reset, save isolation passed (original GLB rig/geometry fixture)')
 }finally{control.reset();cast.dispose();phys.dispose();shadow.dispose()}

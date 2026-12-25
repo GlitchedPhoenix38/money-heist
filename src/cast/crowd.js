@@ -40,9 +40,9 @@ export function createCrowd(v,factory,people,phys,shadow,cfg){
    const a=detach(id)
    if(a&&!a.borrowed)a.actor.root.traverse(o=>o.skeleton?.dispose())
  }
- function takeCrew(id){
+ function takeCrew(id,authored=false){
    const a=active.get(id)
-   if(scripted||controlled||!a?.d.crew||a.borrowed)return
+   if(scripted&&!authored||controlled||!a?.d.crew||a.borrowed)return
    controlled=detach(id)
    return controlled.actor
  }

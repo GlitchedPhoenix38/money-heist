@@ -10,7 +10,7 @@ import {missionHUD} from './hud.js'
 import {challenge} from './challenge.js'
 import './mission.css'
 
-export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,lock,show}){
+export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,lock,show}){
  const catalog=missionCatalog(definitions)
  let run=catalog.selected
  const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
@@ -23,7 +23,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    keys.clear();lock()
  })
  function reset(){
-   lifecycle.reset()
+   crewControl?.reset();lifecycle.reset()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
    active=false;cinema='';near=focus=viewpoint=null
@@ -35,6 +35,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    camera.update(.25,hero,null,cfg)
  }
  function save(){
+   // Never persist a temporary perspective in the v1 Wren checkpoint.
+   crewControl?.reset()
    run.save(hero.p.toArray(),cast.snapshot())
  }
  function movie(name,caption,done){
@@ -88,6 +90,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    show('Game')
  }
  function complete(obj){
+   if(crewControl&&crewControl.id!=='wren')return
    const timer=run.def.runtime.timer
    if(!run.available(obj))return
    const bonus=timer&&obj.id===timer.end&&run.data.remaining>0&&run.emit('bonus',timer.bonus)
@@ -134,6 +137,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return e.code!=='Escape'
    }
    if(puzzle.open){puzzle.key(e);return true}
+   if(crewControl&&crewControl.id!=='wren')return ['KeyE','KeyV','KeyH'].includes(e.code)
    const escort=run.def.runtime.escort
    if(escort&&e.code==='KeyV'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&run.current()?.id===escort.objective){
      const vale=cast.active.get(escort.crew)
@@ -172,6 +176,11 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      film.frame(dt)
    }else{
      film.release(dt)
+     if(crewControl&&crewControl.id!=='wren'){
+       const scope=run.crewScope
+       if(!scope?.contains(hero.p)||sim.active||puzzle.open){crewControl.reset();hud.notify('Returned to Wren')}
+       near=null;hud.update(dt,cam,hero.p,sim,null);props.update(dt,time,run,false);return
+     }
      data.elapsed+=dt
      if(run.def.runtime.timer&&data.remaining>0&&!data.done.includes(run.def.runtime.timer.end)){
        const prev=data.remaining
@@ -214,6 +223,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true)}},
    select,reset,begin,update,key,aim,renderMode,
+   get switchScope(){return active&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},
    get escorting(){const e=run.def.runtime.escort;return !!(active&&e&&run.data&&run.current()?.id===e.objective)},
    get phase(){return cinema==='briefing'?0:run.data?.phase??0},

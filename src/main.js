@@ -126,7 +126,7 @@ async function init(){
   else{state='Game';lock()}
  },explore.study)
  await progress(90,'Opening the dream archive')
- const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,lock,show:page=>ui.show(page)})
+ const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,lock,show:page=>ui.show(page)})
  const ui=menu(cfg,change,audio,k=>{
   audio.mix()
   saveSettings(cfg)
@@ -145,9 +145,9 @@ async function init(){
     else if(state!=='Home')ui.back()
    }else if(state==='Game'&&!operation.modal){
     if(['ControlLeft','AltLeft','Space'].includes(e.code)||e.ctrlKey)e.preventDefault()
-    if(!sim.active&&!operation.active&&e.code==='KeyX'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-      const enabled=!explore.journal.racing
-      if(crewControl.toggle(enabled)){
+    if(!sim.active&&(!operation.active||operation.switchScope)&&e.code==='KeyX'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      const scope=operation.switchScope,enabled=!!scope||!explore.journal.racing
+      if(crewControl.toggle(enabled,scope)){
         acc=0;chat.invalidate();insight.reset();switchNotice=0
       }else switchNotice=2.3
       return
@@ -254,17 +254,18 @@ async function init(){
   if(sim.active)visible=0
   platform.playing(state==='Game'&&!operation.modal&&(!sim.active||!sim.ending))
   const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
-  const switchTarget=freeExplore?crewControl.target(!explore.journal.racing):null
+  const authoredScope=state==='Game'?operation.switchScope:null
+  const switchTarget=authoredScope?crewControl.target(true,authoredScope):freeExplore?crewControl.target(!explore.journal.racing):null
   const switchReady=!!switchTarget
   const roleOption=insightOption(freeExplore);insight.tick(freeExplore?dt:0,roleOption)
   touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption)
-  if(freeExplore){
+  if(freeExplore||authoredScope){
     switchNotice=Math.max(0,switchNotice-dt)
     const swapped=crewControl.id!=='wren'
     crewHint.hidden=!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
     const label=switchReady||swapped||switchNotice?'PLAYING AS '+crewControl.name.toUpperCase():'CREW   /   THE LANTERN'
     const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+(switchTarget?.d.name||(swapped?'Wren':'a crew member'))):
-      insight.message||(switchReady?'[ X ]  Switch to '+switchTarget.d.name:roleOption?'[ G ] '+roleOption.label:swapped?'Return to Wren at the Lantern':
+      insight.message||(switchReady?'[ X ]  Switch to '+switchTarget.d.name:roleOption?'[ G ] '+roleOption.label:swapped?(authoredScope?'Return to Wren to continue':'Return to Wren at the Lantern'):
       Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m')
     if(crewLabel.textContent!==label)crewLabel.textContent=label
     if(crewDistance.textContent!==hint)crewDistance.textContent=hint
