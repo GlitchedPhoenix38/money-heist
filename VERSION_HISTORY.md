@@ -50,6 +50,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-38b | [647f04b99306e5e26f747a76b907e08b0eb0b77c](https://github.com/GlitchedPhoenix38/money-heist/commit/647f04b99306e5e26f747a76b907e08b0eb0b77c) | Glass Empire sixth operation | 32 suites, six route variants and upper crew transfer, build/package; rendered acceptance pending |
 
+| stage-39a | [a450e4a8866ad04a8be99a0d0d9e0ca119cfedbd](https://github.com/GlitchedPhoenix38/money-heist/commit/a450e4a8866ad04a8be99a0d0d9e0ca119cfedbd) | Original Below Meridian dream-memory annex | 33 suites, real Rapier route/camera, build/package; rendered acceptance pending |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
