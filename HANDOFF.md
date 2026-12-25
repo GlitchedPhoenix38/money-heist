@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 68 verified tutorial + original 3D graphics candidate
+## CURRENT RESUME POINT — Stage 69 performance fixes and browser testing
+
+Owner reports recurring multi-second freezes on RTX 4050, wants browser-first desktop/mobile optimization; prioritize high-effort debugging. Stage 69 implemented audio scheduler/lifetime, adaptive render resolution, spatial culling, bounded shadow/resource allocation, mobile defaults and portrait pause. 67 suites, production build and 16 package checks passed; see PROJECT_STATUS.md for exact baseline and limitations. Actual software desktop forced High baseline measured, post-fix High software ran too slowly to finish; continue actual mobile/desktop fallback soak and verify real controls/rotation. Do not imply exact RTX symptom fixed without physical evidence. Preserve master and saves, no manual deployment.
+
+## Historical resume point — Stage 68 verified tutorial + original 3D graphics candidate
 
 The owner-requested continuous campaign, first-start playable tutorial, original 3D architecture/material and crew visual upgrade are implemented. 65 deterministic suites, actual final rendered software WebGL frame, actual opening tutorial and specific campaign mechanics pass; 16 archive cases and numeric preflight pass. Candidate SHA256 `4f5c5e60f393dd0842a7679e38fe16d9dde88a8d7b6651650f1fe3c8373cdeb1`, 4,477,785 bytes. Physical device sustained rendering and full human playthrough/release approval remain open. Only continue with new owner scope or explicit device testing; do not invent more stages or publish. Recovery index exact verified SHAs in VERSION_HISTORY.md.
 

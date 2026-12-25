@@ -164,8 +164,9 @@ async function init(){
  const ui=menu(cfg,change,audio,k=>{
   audio.mix()
   saveSettings(cfg)
-  if(!['quality','scale','shadow','density'].includes(k))return
-  v.configure(cfg);cast.configure()
+  if(!['quality','scale','shadow','density','adaptive'].includes(k))return
+  if(k!=='density')v.configure(cfg)
+  if(k==='density')cast.configure()
   hero.actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
  },sim,operation,records,{choice:()=>hub.choice,story:()=>hub.story?.ending,visit:visitLantern,back:backLantern},{get active(){return tutorial.active},needs:()=>tutorial.shouldStart(operation.storyProgress,operation.hasResume),start:startTutorial,restart:()=>startTutorial(tutorial.story),skip:()=>tutorial.skip()})
  function openLantern(){
@@ -181,6 +182,7 @@ async function init(){
  function backLantern(){cast.direct(false);cast.configure();ui.show('Game');openLantern()}
  const pause=()=>{keys.clear();chat.blur();if(state==='Game')ui.show('Paused')}
  addEventListener('keydown',e=>{
+   if(rotationPaused)return
    if(chat.opened){chat.key(e);return}
    if(e.repeat)return
    if(state==='Game'&&tutorial.active&&tutorial.key(e))return
@@ -216,6 +218,12 @@ async function init(){
    }
  })
  addEventListener('keyup',e=>{if(e.code!=='Space')keys.delete(e.code)})
+ const portrait=matchMedia('(pointer: coarse) and (orientation: portrait)')
+ const rotationNotice=document.createElement('div')
+ rotationNotice.id='rotationNotice';rotationNotice.hidden=true;rotationNotice.setAttribute('role','status')
+ rotationNotice.textContent='Rotate your phone to landscape to continue playing.'
+ document.body.append(rotationNotice)
+ let rotationPaused=false
  const touch=touchControls(canvas,
    (dx,dy)=>{if(state==='Game'&&!operation.modal)camera.look(dx,dy,cfg.mouse*(sim.aim?cfg.aimSpeed:1))},
    down=>{sim.trigger=down;if(down)sim.tap=!sim.charge&&!sim.swap},
@@ -250,7 +258,16 @@ async function init(){
  await progress(91,'Preparing shaders')
  ui.show('Home')
  function frame(now){
-  const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now
+  const gap=now-last;last=now
+  const dt=Math.min(.1,Math.max(0,gap/1000))
+  const rotate=state==='Game'&&portrait.matches
+  if(rotate!==rotationPaused){
+    rotationPaused=rotate;rotationNotice.hidden=!rotate
+    if(rotate){keys.clear();touch('');sim.trigger=sim.tap=sim.aim=false;acc=0;audio.pause();platform.playing(false)}
+    else if(state==='Game'&&!document.hidden)audio.start()
+  }
+  if(rotate){requestAnimationFrame(frame);return}
+  v.frameTime(gap,state==='Game'&&!operation.modal&&!document.hidden)
   ui.tick(dt)
   const missionOn=operation.active
   if(front){

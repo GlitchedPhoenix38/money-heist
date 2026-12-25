@@ -7,9 +7,9 @@ assert.equal(defaultSettings(2).scale,1)
 assert.equal(defaultSettings(3).scale,1.15)
 assert.equal(defaultSettings(3).fx,2)
 assert.deepEqual(defaultSettings(NaN),defaultSettings(1))
-const valid={quality:3,scale:1.15,shadow:0,density:2,mouse:2.2,volume:0,music:.34,effects:.12,ambient:0,dialogue:.2,aimSpeed:1.2,shake:0,fov:82,fx:0,difficulty:2,count:8,subtitles:0,guides:0,missionLevel:0}
+const valid={adaptive:0,quality:3,scale:1.15,shadow:0,density:2,mouse:2.2,volume:0,music:.34,effects:.12,ambient:0,dialogue:.2,aimSpeed:1.2,shake:0,fov:82,fx:0,difficulty:2,count:8,subtitles:0,guides:0,missionLevel:0}
 map.set(key,JSON.stringify(valid));assert.deepEqual(loadSettings(0,storage),valid,'all existing valid controls must retain their saved values')
-const malformed={quality:99,shadow:-1,scale:0,density:2.5,mouse:'2',volume:0,music:null,effects:-1,ambient:1.1,dialogue:0,aimSpeed:0,shake:-1,fov:999,fx:3,difficulty:99,count:-2,subtitles:true,guides:false,missionLevel:1.5,preset:{count:99},stage:{},unexpected:'data'}
+const malformed={adaptive:2,quality:99,shadow:-1,scale:0,density:2.5,mouse:'2',volume:0,music:null,effects:-1,ambient:1.1,dialogue:0,aimSpeed:0,shake:-1,fov:999,fx:3,difficulty:99,count:-2,subtitles:true,guides:false,missionLevel:1.5,preset:{count:99},stage:{},unexpected:'data'}
 map.set(key,JSON.stringify(malformed))
 const recovered=loadSettings(0,storage)
 assert.deepEqual(recovered,{...defaultSettings(0),volume:0,dialogue:0,subtitles:1,guides:0})

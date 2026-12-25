@@ -28,7 +28,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial){
    nav.append(el);return el
  }
  function options(){
-  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
+  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Adaptive resolution','adaptive',['Off','On']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
    let label=document.createElement('label')
    label.textContent=text
    let select=typeof items?.[0]==='string'

@@ -4,13 +4,15 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
 import {FXAAPass} from 'three/addons/postprocessing/FXAAPass.js'
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
+import {initialQuality,pixelScale,frameBudget} from './frame-budget.js'
 import {sky} from './materials.js'
 export function view(){
- const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
+ const coarse=globalThis.matchMedia?.('(pointer: coarse)').matches??false
+ const renderer=new T.WebGLRenderer({antialias:!coarse,powerPreference:'high-performance'})
  document.body.prepend(renderer.domElement)
  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info')
  const gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):''
- const quality=/RTX|Radeon RX/i.test(gpu)?2:/SwiftShader/i.test(gpu)?0:1
+ const quality=initialQuality(gpu,coarse)
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(57,1,.038,172)
  scene.background=scene.environment=sky()
  scene.fog=new T.FogExp2(0xb6bec6,.015)
@@ -28,12 +30,18 @@ export function view(){
  const district=new T.Group()
  scene.add(district)
  const skyMap=scene.background,night=new T.Color(0x152032)
- const composer=new EffectComposer(renderer)
+ let composer,bloom,output,fxaa
  renderer.info.autoReset=false
- composer.addPass(new RenderPass(scene,camera))
- const bloom=new UnrealBloomPass(new T.Vector2(512,256),.14,.34,1.28)
- composer.addPass(bloom);composer.addPass(new OutputPass());composer.addPass(new FXAAPass())
- let cfg,groups,blend=0,depth=0
+ function ensureComposer(){
+   if(composer)return
+   composer=new EffectComposer(renderer)
+   composer.addPass(new RenderPass(scene,camera))
+   bloom=new UnrealBloomPass(new T.Vector2(512,256),.14,.34,1.28)
+   output=new OutputPass();fxaa=new FXAAPass()
+   composer.addPass(bloom);composer.addPass(output);composer.addPass(fxaa)
+ }
+ const budget=frameBudget()
+ let cfg,groups,blend=0,depth=0,ceiling=1,renderScale=1,w=0,h=0,shadowPreset=-1,lastHall=null,shadowElapsed=0
  // Only decorative batches opt in. Quality changes leave interactive meshes alone.
  const accents=[]
  function setGroups(value){
@@ -48,21 +56,38 @@ export function view(){
  function applyQuality(){
    for(const mesh of accents)mesh.visible=cfg.quality>=mesh.material.userData.minQuality
  }
+ function sizeTargets(){
+   const width=Math.max(1,Math.floor(w*renderScale)),height=Math.max(1,Math.floor(h*renderScale))
+   if(renderer.domElement.width!==width||renderer.domElement.height!==height)renderer.setSize(width,height,false)
+   if(composer&&(composer.readBuffer.width!==width||composer.readBuffer.height!==height))composer.setSize(width,height)
+ }
  function resize(){
-  const w=innerWidth||1,h=innerHeight||1
-  camera.aspect=w/h;camera.updateProjectionMatrix()
-  renderer.setSize(w*cfg.scale,h*cfg.scale,false)
-  composer.setSize(Math.floor(w*cfg.scale),Math.floor(h*cfg.scale))
+   const width=innerWidth||1,height=innerHeight||1
+   if(width===w&&height===h)return
+   w=width;h=height
+   camera.aspect=w/h;camera.updateProjectionMatrix()
+   ceiling=pixelScale(cfg.scale,w,h,cfg.adaptive!==0,coarse)
+   budget.reset(ceiling);renderScale=ceiling;sizeTargets()
  }
  function configure(settings){
    cfg=settings
    renderer.shadowMap.enabled=sun.castShadow=cfg.shadow>0
-   sun.shadow.mapSize.setScalar(Math.min(renderer.capabilities.maxTextureSize,512*2**cfg.shadow))
-   sun.shadow.map?.dispose();sun.shadow.map=null
-   renderer.shadowMap.autoUpdate=cfg.quality>=2;renderer.shadowMap.needsUpdate=true
-   bloom.strength=cfg.quality===3?.175:.12
+   if(shadowPreset!==cfg.shadow){
+     shadowPreset=cfg.shadow
+     sun.shadow.mapSize.setScalar(Math.min(renderer.capabilities.maxTextureSize,512*2**cfg.shadow))
+     sun.shadow.map?.dispose();sun.shadow.map=null
+     renderer.shadowMap.needsUpdate=true
+   }
+   renderer.shadowMap.autoUpdate=false
+   if(cfg.quality>=2){ensureComposer();bloom.strength=cfg.quality===3?.175:.12}
+   else if(composer){bloom.dispose();output.dispose();fxaa.dispose();composer.dispose();composer=bloom=output=fxaa=null}
    applyQuality()
-   resize()
+   w=h=0;resize()
+ }
+ function frameTime(ms,active){
+   if(!active||cfg.adaptive===0||!groups)return
+   const next=budget.sample(ms,ceiling)
+   if(next!==renderScale){renderScale=next;sizeTargets()}
  }
  // Submit the hall and effect shaders while the player reads the briefing.
  let warmKey=''
@@ -84,6 +109,10 @@ export function view(){
  }
  function render(menu,t,player,dt=1/60,hall=false,phase=-1,selection=false,action=false){
    renderer.info.reset()
+   shadowElapsed+=dt
+   if(hall!==lastHall||cfg.shadow>0&&cfg.quality>=2&&shadowElapsed>=1/30){
+     renderer.shadowMap.needsUpdate=true;shadowElapsed=0;lastHall=hall
+   }
    const skyline=!!player.skyline
    groups.horizon.visible=skyline
    scene.backgroundIntensity=skyline?.18:1
@@ -152,6 +181,6 @@ export function view(){
    if(cfg.quality>=2)composer.render()
    else renderer.render(scene,camera)
  }
- return {scene,district,camera,renderer,quality,gpu,prepareHall,configure,resize,render,setGroups,
- dispose(){bloom.dispose();composer.dispose();renderer.dispose()}}
+ return {scene,district,camera,renderer,quality,gpu,frameTime,get renderScale(){return renderScale},prepareHall,configure,resize,render,setGroups,
+ dispose(){bloom?.dispose();output?.dispose();fxaa?.dispose();composer?.dispose();renderer.dispose()}}
 }

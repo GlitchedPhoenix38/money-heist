@@ -25,3 +25,9 @@ main nav.wide{max-height:72vh;overflow-y:auto;overscroll-behavior:contain}
 @media(any-pointer:coarse) and (orientation:landscape) and (max-width:479px){
  body:has(#touchPad[data-mode=tour] [data-control=KeyB]:not([hidden])):has(#touchPad [data-control=KeyG]:not([hidden])):has(#touchPad [data-control=KeyX]:not([hidden])) #crewHint{bottom:calc(3 * clamp(44px,11vh,62px) + max(8px,env(safe-area-inset-bottom)) + 18px)}
 }
+/* Avoid a full-screen compositing/filter pass on coarse-pointer devices. */
+@media(pointer:coarse){
+ body>canvas{filter:none}
+ body.panel #shade{backdrop-filter:none}
+}
+#rotationNotice{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:2rem;background:#101622;color:#fff4da;text-align:center;font:600 1rem system-ui;line-height:1.5}

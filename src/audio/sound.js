@@ -1,12 +1,13 @@
 export function sound(cfg){
  let fx,voices,air,music
+ let lastInside
  let linger=0,office=0,buffer,ctx,master,wind,room,clock=0,tick=0,suspended=true
  function voice(freq,seconds,level,type='sine',end=freq,bus=fx){
    const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime
    o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+seconds)
    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(level,t+Math.min(.032,seconds*.19))
    g.gain.exponentialRampToValueAtTime(.0001,t+seconds)
-   o.connect(g).connect(bus);o.start(t);o.stop(t+seconds)
+   o.connect(g).connect(bus);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+seconds)
  }
  function noise(hz,volume,seconds=0,bus=fx){
    const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain()
@@ -17,7 +18,7 @@ export function sound(cfg){
    src.buffer=buffer
    src.loop=!seconds;filter.frequency.value=hz;g.gain.value=volume
    src.connect(filter).connect(g).connect(bus);src.start()
-   if(seconds){g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+seconds);src.stop(ctx.currentTime+seconds)}
+   if(seconds){src.onended=()=>{src.disconnect();filter.disconnect();g.disconnect()};g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+seconds);src.stop(ctx.currentTime+seconds)}
    return g.gain
  }
  let lastMix=[]
@@ -105,8 +106,12 @@ export function sound(cfg){
     else{noise(670,.064,1.95,air);voice(91,2.7,.034,'triangle',75,air)}
   }
   if(!ctx||suspended)return
-  wind.setTargetAtTime(inside?.013:.19,ctx.currentTime,.45)
-  room.setTargetAtTime(inside?.129:.01,ctx.currentTime,.45)
+  if(lastInside!==inside){
+    lastInside=inside
+    wind.cancelScheduledValues(ctx.currentTime);room.cancelScheduledValues(ctx.currentTime)
+    wind.setTargetAtTime(inside?.013:.19,ctx.currentTime,.45)
+    room.setTargetAtTime(inside?.129:.01,ctx.currentTime,.45)
+  }
   if((clock-=dt)<0){
     if(score==='failed')return
     const action=training||score==='complication'

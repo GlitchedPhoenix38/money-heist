@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {spatialBatches} from '../rendering/spatial-batches.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {materials,canvas,rand} from '../rendering/materials.js'
 export function builder(scene,physics){
@@ -48,9 +49,12 @@ export function builder(scene,physics){
  }
  function finish(){
    for(let {geo,mat,group,ms} of batches.values()){
-    const o=new T.InstancedMesh(geo,mat,ms.length)
-    ms.forEach((v,i)=>o.setMatrixAt(i,v))
-    o.castShadow=!mat.transparent&&!mat.isMeshBasicMaterial;o.receiveShadow=true;group.add(o)
+    for(const cell of spatialBatches(ms)){
+     const o=new T.InstancedMesh(geo,mat,cell.length)
+     cell.forEach((v,i)=>o.setMatrixAt(i,v))
+     o.computeBoundingSphere()
+     o.castShadow=!mat.transparent&&!mat.isMeshBasicMaterial;o.receiveShadow=true;group.add(o)
+    }
    }
    return groups
  }
