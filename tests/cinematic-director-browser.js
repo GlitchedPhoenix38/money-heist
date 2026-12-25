@@ -83,7 +83,7 @@ try{
      return {reduced,natural,skipped,failures}
    })
    assert.equal(result.reduced,reducedMotion==='reduce')
-   assert.equal(result.natural,37);assert.equal(result.skipped,74)
+   assert.equal(result.natural,43);assert.equal(result.skipped,86)
    assert.deepEqual(result.failures,[]);assert.deepEqual(errors,[])
    await page.close()
    console.log('Cinematic director contract passed:',reducedMotion,result.natural,'natural sequences,',result.skipped,'skip paths')

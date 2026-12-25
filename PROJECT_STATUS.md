@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 40b Broken Allegiance eighth story operation (bounded existing workshop)
+
+- Base `6b4d38dfa24f8cae5fb337bef730d35660c21574`. Eighth original operation unlocked after Below Meridian. Eleven required objectives, crew disagreement, Rook dialogue reflects Masquerade catalogue/letter or explicitly unknown legacy, collaboration/reflection choice with distinct optional clue and finale, existing west print room constellation, dream archive and fictional echo encounter. First completion records current promise, replay retains original. Bounded existing workshop route; distinct new industrial district not built yet.
+- PASS 36 regression suites including six difficulty/choice routes, prior known/unknown dialogue, exact original art, first-completion history and replay, v1 checkpoints and previous seven saves isolated; 86 natural/172 skip director cases, 121-module build and 12 package cases. Candidate SHA256 `4a709861d26f32cec8607ea4912dab2a662f7aabdbc0f115737c635804852e6d`. Rendered/physical acceptance pending; no manual deploy.
+- NEXT Stage 40c: distinct original industrial art workshop court and safe integration with Broken Allegiance, then Stage 41 Black Tide. GPT-6.2 High for new geography, collision and compatibility.
+
 ## 2026-12-25 — Stage 40a first-completion story consequence foundation
 
 - Base `9cef1f87de975fa802710f9ce1e7b1d97998df75`. Added separate validated operation history keyed by stable operation/choice IDs. Successful first completion stores exactly authored choices, replay/cancel cannot overwrite, existing completed best-only records stay unknown (no invented history); protected malformed/future data and session fallback. Integrated legitimate finish path and read-only later dialogue selection with authored neutral fallback. No new eighth operation consumes history yet. Existing mission checkpoint and reward formats unchanged.
