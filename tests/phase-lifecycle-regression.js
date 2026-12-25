@@ -38,7 +38,7 @@ for(const def of definitions){
    if(event.entryFilm){
      enterFilms++
      assert.equal(event.entryFilm,def.runtime.phaseEntryFilms[event.to.phaseId])
-     if(event.entryFilm==='complication')assert.equal(event.to.objectiveType,'encounter')
+     if(event.entryFilm==='complication')assert.equal(event.to.objectiveType,def.id==='silent-vault'?'interact':'encounter')
    }
    assert.equal(lifecycle.advance(run),false)
    for(const opt of def.objectives.filter(o=>o.optional&&run.available(o))){

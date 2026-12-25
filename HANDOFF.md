@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 54 Chapter 2 investigation
+## CURRENT RESUME POINT — Stage 55 Chapter 3 world-space time shift
+
+Continuous Story Mode stays primary. Stage 54 introduces evidence casebook; Stage 55 introduces actual grounded, moving/stationary light fields inside House of Hours, and eliminates that chapter's repeated Echo encounter in favor of original noncombat reunion. Keep v1 objective IDs, checkpoint and history. NEXT Stage 56 interactive fictional memory carriage per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No deployment/publishing.
+
+## Historical resume point — Stage 54 Chapter 2 investigation
 
 Continuous Story Mode (Stage 53) remains the primary campaign path. Stage 54 replaces the Lantern Echo tram prism with a real evidence casebook and reduces the second rings puzzle to an authored register opening. Original IDs and v1 checkpoint compatibility retained; passing actual seeded gameplay and actual DOM fixtures recorded in PROJECT_STATUS.md. Next Stage 55 time-shift interaction in House of Hours according to [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual deploy.
 

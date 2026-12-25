@@ -23,7 +23,7 @@ Next stages are a proposed work sequence within the approved overhaul, not imple
 | Stage / existing story chapter | Distinct playable focus | Change the repeated loop |
 | --- | --- | --- |
 | 54 / Lantern Echo **implemented (bounded)** | Investigation: reconstruct a fictional worker's journey from observations and testimony, draw a supported conclusion | Tram casebook replaces prism; second rings step reduced to narrative register interaction. Actual gameplay and evidence tests passed. |
-| 55 / Silent Vault | Time-shifted archive room with changing light states and environmental decisions | A compact puzzle space whose state changes the route; remove the default return-to-gallery feel. |
+| 55 / Silent Vault **implemented (bounded)** | Time-shifted archive room with changing light states and environmental decisions | Three actual in-room light fields, moving dusk and grounded stabilization; replaced repeat Echo wave with narrative reunion. Return to gallery remains as original story beat, not another arena. |
 | 56 / Phantom Express | Play inside the impossible moving carriage; react to changing fictional scenery and choose which memories to stabilize | A real in-motion sequence, not only a transport cinematic and another static puzzle. |
 | 57 / Masquerade | Social investigation with contrasting testimony and meaningful conversations | No combat; reconstruct the artists' attribution through observation and consent-based decisions instead of a copied lattice. |
 | 58 / Glass Empire | Vertical puzzle/traversal with complementary crew roles and environmental switches | The observatory itself is the challenge, with distinct ascent/descent, not a marker chain. |

@@ -11,7 +11,7 @@ const [dawn,echo]=definitions,storage=new Map();globalThis.localStorage={getItem
 const key=(d,s='.checkpoint')=>'meridian.mission.v1.'+d.id+s
 const begin=(r,i)=>r.begin(i,{hp:r.def.levels[i].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
 const complete=(r,choice)=>{const o=r.current();return o.type==='choice'?r.choose(o.id,choice):r.emit(o.type,o.id)}
-assert.equal(def.after,echo.id);assert.equal(def.runtime.puzzles.hours,'lattice');assert.deepEqual(def.objectives.find(o=>o.id==='hours').at,asterLandmarks.find(x=>x.id==='hours').point)
+assert.equal(def.after,echo.id);assert.equal(def.runtime.puzzles.hours,'clock-shift');assert.deepEqual(def.objectives.find(o=>o.id==='hours').at,asterLandmarks.find(x=>x.id==='hours').point)
 const bytes=await readFile(new URL('../public/assets/models/dawn.glb',import.meta.url));const chunk=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());const names=new Set(chunk.nodes.map(n=>n.name))
 for(const o of def.objectives)if(o.model)assert(names.has(o.model),'real model '+o.model)
 let catalog=missionCatalog(definitions);assert(!catalog.select(def.id));assert(!catalog.select(echo.id));let current=catalog.selected;begin(current,0);while(current.current())assert(complete(current));assert(current.finish());assert(catalog.select(echo.id));assert(!catalog.select(def.id));current=catalog.selected;begin(current,0);while(current.current())assert(complete(current));assert(current.finish());assert(catalog.select(def.id))

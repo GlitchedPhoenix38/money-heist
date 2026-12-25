@@ -57,9 +57,9 @@ export function missionHUD(cfg,cast,audio,getRun){
    const icon=behind||Math.abs(side)>.9?side<0?'◀':'▶':obj.optional?'☆':'◆'
    label(el,icon+'  '+d+' m')
  }
- function update(dt,cam,p,sim,near,linkAvailable=false){
+ function update(dt,cam,p,sim,near,linkAvailable=false,objectiveOverride=null){
    const campaign=getRun(),def=campaign.def
-   const data=campaign.data,obj=campaign.current(),stats=campaign.stats()
+   const data=campaign.data,obj=objectiveOverride??campaign.current(),stats=campaign.stats()
    const availableOptional=def.objectives.filter(o=>o.optional&&campaign.available(o))
    const opt=availableOptional.find(o=>o.at)??availableOptional[0],timed=availableOptional.find(o=>o.id===def.runtime.timer?.bonus)
    label(title,'0'+(data.phase+1)+'  /  '+def.phases[data.phase]+'    •    '+stats.count+' / '+stats.required)

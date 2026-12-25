@@ -15,6 +15,8 @@ import {director} from './director.js'
 import {phaseLifecycle} from './lifecycle.js'
 import {missionHUD} from './hud.js'
 import {challenge} from './challenge.js'
+import {clockShift,clockRoom} from '../interactions/clock-shift.js'
+import {clockField} from '../rendering/clock-field.js'
 import './mission.css'
 
 export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show}){
@@ -25,13 +27,15 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  const props=await collection(v.scene,run.def,cfg)
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
- let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false
+ let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null
  const puzzle=challenge(audio,solved=>{
    if(solved)complete(run.current())
    keys.clear();lock()
  })
+ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
+ function resetClock(){if(clockTask&&active)props.root.visible=true;clockTask=null;clockStatus=null;clockView?.hide()}
  function reset(){
-   crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
+   resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
    active=false;continuous=false;linked=false;cinema='';near=focus=viewpoint=null
@@ -198,6 +202,11 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
        puzzle.showChoice(obj,lifecycle.once(value=>{if(active&&run.current()===obj&&value!==null)complete(obj,value);keys.clear();lock()}))
        if(document.pointerLockElement)document.exitPointerLock()
      }else if(near.type==='puzzle'){
+       if(run.def.runtime.puzzles[near.id]==='clock-shift'){
+         clockTask=clockShift(run.data.level);clockStatus=clockTask.state(motionPreference.matches)
+         clockView??=clockField(v.scene);clockView.update(clockStatus,cfg.fx);props.root.visible=false;near=null
+         hud.notify('Step into the light and hold position. Follow it when it moves.');return true
+       }
        keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end,{hasTicket:run.data.done.includes('ticket')})
        if(document.pointerLockElement)document.exitPointerLock()
      }else complete(near)
@@ -246,6 +255,19 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      const o=run.current()
      near=null
      if(!o||film.active)return
+     if(clockTask){
+       if(!clockRoom(hero.p)){resetClock();hud.notify('Return to the clock to restart the time field.')}
+       else{
+         const prior=clockStatus.index
+         clockStatus=clockTask.tick(dt,hero.p,hero.ground,motionPreference.matches)
+         if(clockStatus.done){resetClock();complete(o);return}
+         clockView.update(clockStatus,cfg.fx)
+         if(prior!==clockStatus.index)hud.notify(clockStatus.name+' light awakened')
+         const status=clockStatus
+         hud.update(dt,cam,hero.p,sim,null,false,{...o,at:status.at,text:status.name+' '+(status.index+1)+' / '+status.count+' · '+Math.floor(status.charge*20)*5+'% | '+status.description})
+         time+=dt;return
+       }
+     }
      if(o.at){
        const d=target.fromArray(o.at).distanceTo(hero.p)
        if(o.type==='reach'||o.type==='finish'){
@@ -266,7 +288,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false)}},
-   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},update,key,aim,renderMode,dispose(){tram?.dispose();tram=null;props.dispose()},
+   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open},
