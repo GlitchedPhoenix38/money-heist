@@ -1,12 +1,13 @@
 import {tiles,prismGame} from './prism.js'
 import {prism} from '../cast/roster.js'
 import {preparations} from './safehouse.js'
+import {civilianEncounters,hasCivilianScene} from './civilian.js'
 import {studyPanel} from '../ui/study.js'
 
-export function social(crowd,audio,onMode,study){
+export function social(crowd,audio,onMode,study,canCivilian=()=>true){
  const panel=document.createElement('section')
  panel.id='social';panel.hidden=true;panel.setAttribute('role','dialog');document.body.append(panel)
- const puzzle=prismGame()
+ const puzzle=prismGame(),civilian=civilianEncounters()
  let target=null,opened=false
  const studyUI=study?studyPanel(panel,study,audio,close):null
  function scan(p,hud,yaw){
@@ -19,7 +20,7 @@ export function social(crowd,audio,onMode,study){
   hud.prompt.textContent='[ E ]    '+(target==='prism'?'Play Prism':target.d.name+'    /    '+(mood[target.state]||target.d.role))
  }
  function close(paused=false){
-   opened=false;panel.hidden=true;panel.replaceChildren();panel.removeAttribute('aria-label');panel.removeAttribute('aria-modal')
+   civilian.cancel();opened=false;panel.hidden=true;panel.replaceChildren();panel.removeAttribute('aria-label');panel.removeAttribute('aria-modal')
    document.body.classList.remove('conversation');target=null;onMode(false,paused)
  }
  function control(parent,text,action,cls=''){
@@ -37,9 +38,24 @@ export function social(crowd,audio,onMode,study){
    const list=panel.querySelector('.answers')
    const choices=d.choices||[['What’s nearby?',d.y<0?'The big medallion at the end of the gallery is worth a closer look.':'Look for the Lantern on the east side of the square. They’ve got a new tile game.']]
    if(response)control(list,'Continue',()=>talk(d))
-   else choices.forEach(([q,a],i)=>control(list,(i+1)+'   '+q,()=>talk(d,a)))
+   else{
+     choices.forEach(([q,a],i)=>control(list,(i+1)+'   '+q,()=>talk(d,a)))
+     if(hasCivilianScene(d.id)&&canCivilian())control(list,'Ask how they are doing',()=>{civilian.begin(d.id);showCivilian(d)})
+   }
    control(list,'Leave',()=>close(),'leave')
    list.querySelector('button:not(:disabled)').focus()
+ }
+ function showCivilian(d){
+   const scene=civilian.current();if(!scene){talk(d);return}
+   crowd.speak(d.id,scene.line)
+   panel.innerHTML='<article class="fieldBook"><small>MERIDIAN / CIVILIAN STORY</small><h2></h2><p role="status" aria-live="polite"></p><p class="civilianLine"></p><div class="answers"></div></article>'
+   panel.querySelector('h2').textContent=d.name
+   panel.querySelector('[role=status]').textContent=scene.state+(scene.outcome?' · '+scene.outcome:'')
+   panel.querySelector('.civilianLine').textContent=scene.line
+   const list=panel.querySelector('.answers')
+   for(const choice of scene.choices)control(list,choice.text,()=>{if(civilian.choose(scene.node,choice.id))showCivilian(d)})
+   control(list,scene.outcome?'Return to conversation':'Leave conversation',()=>{civilian.cancel();talk(d)},'leave')
+   control(list,'Close',()=>close(),'leave');list.querySelector('button').focus()
  }
  function draw(focus=0){
    panel.innerHTML='<div class="prism"><small>THE LANTERN   /   TABLE GAME</small><h2>PRISM</h2><div class="levels"></div><p aria-live="polite"></p><div class="sequence"></div><div class="tiles"></div><div class="commands"></div></div>'
@@ -130,6 +146,7 @@ export function social(crowd,audio,onMode,study){
      const message=panel.querySelector('p'),list=panel.querySelector('.answers')
      message.textContent=model.choice?.text||'Choose a briefing focus, talk to the crew, or review an available operation.'
      if(model.story?.ending){const note=document.createElement('p');note.textContent=model.story.ending;message.after(note)}
+     const outcomes=civilian.outcomes();if(outcomes.length){const note=document.createElement('p');note.textContent='Square check-ins · '+outcomes.map(o=>o.outcome).join(' / ');message.after(note)}
      for(const item of preparations){
        const b=control(list,item.title,()=>{model.choose(item.id);render();panel.querySelector('[data-prep="'+item.id+'"]').focus()})
        b.dataset.prep=item.id;b.setAttribute('aria-pressed',String(model.choice?.id===item.id))
@@ -180,5 +197,5 @@ export function social(crowd,audio,onMode,study){
    const dir=['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k)||k==='Tab'&&e.shiftKey?-1:1
    if(k.startsWith('Arrow')||['Tab','KeyW','KeyS','KeyA','KeyD'].includes(k))buttons[(i+dir+buttons.length)%buttons.length].focus()
  }
- return {journal,scan,open,openStudy,openSafehouse,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},invalidate(){if(!opened)target=null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
+ return {journal,scan,open,openStudy,openSafehouse,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},invalidate(){if(!opened)target=null},reset(){target=null;civilian.reset();puzzle.reset(0)},blur(){if(opened)close(true)}}
 }

@@ -127,7 +127,7 @@ async function init(){
    platform.playing(false);state='Dialogue';document.exitPointerLock?.()
   }else if(paused)ui.show('Paused')
   else{state='Game';lock()}
- },explore.study)
+ },explore.study,()=>!explore.journal.racing)
  await progress(90,'Opening the dream archive')
  const operation=await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,lock,show:page=>ui.show(page)})
  const ui=menu(cfg,change,audio,k=>{

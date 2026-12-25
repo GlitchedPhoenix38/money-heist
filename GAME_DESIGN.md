@@ -104,3 +104,7 @@ The existing Lantern is the original crew hub. Three reversible briefing focuses
 ## Stage 28 — Crew stories
 
 Vale asks whether the crew should focus on Meridian’s people or archive memories; the answer unlocks a distinct Rook or Sable conversation. The final promise appears in later briefings and the full choice history stays readable. Stable node/choice IDs are stored separately from v1 mission saves; no replay farming or changes to existing operations. The new ledger enables future authored consequences and avoids inventing numerical relationship rewards.
+
+## Stage 29 — Civilian stories
+
+Inez and Kit have optional original encounters about Meridian’s fictional archive lights and memories. The player can offer company, listen, respect space or offer trusted help; each path has a distinct narrative outcome. Qualitative emotional labels are story presentation, not a realistic manipulation system. No force, real-world tactics, physical escort, rewards or persistent save changes. The Lantern shows the most recent session outcomes. Existing NPC dialogues remain.
