@@ -7,6 +7,11 @@ import {architect as d,architectArea,architectLandmarks,architectInspection} fro
 import {gallerySideWall} from '../src/environment/below-meridian-layout.js'
 import {tour} from '../src/interactions/tour.js'
 import {follow} from '../src/camera/follow.js'
+import {architectDefinition} from '../src/missions/definitions.js'
+import {missionCrewPlan} from '../src/missions/crew-scope.js'
+import {crewSwitch} from '../src/player/crew-switch.js'
+import {createCrowd} from '../src/cast/crowd.js'
+import {roster} from '../src/cast/roster.js'
 const noOp=()=>{},audio={step:noOp,click:noOp,door:noOp}
 const storage=new Map([['meridian.mission.v1.crimson-dawn.best','5678']]),before=[...storage]
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
@@ -22,7 +27,7 @@ try{
  }
  const mat=new Proxy({}, {get:(_target,k)=>k==='p'?()=>({}):{}})
  architectAnnex({zone:noOp,m:mat,box:noOp,solid:(_m,...args)=>phys.box(...args),put:noOp,sign:noOp,physics:phys})
- const hero=player(new T.Scene(),{root:new T.Group(),animate:noOp},phys,{blob:new T.MeshBasicMaterial()})
+ const scene=new T.Scene(),shadow=new T.MeshBasicMaterial(),wren={root:new T.Group(),animate:noOp},hero=player(scene,wren,phys,{blob:shadow})
  const place=(x,y,z)=>{
    hero.reset();hero.p.set(x,y+.09,z);phys.reset(hero.p)
    for(let i=0;i<20;i++)hero.update(1/90,new Set(),0,audio,null)
@@ -58,6 +63,14 @@ try{
  place(-8.5,-4.5,-32.5);push('KeyW',Math.PI/2);assert(hero.p.x>-10)
  place(8.5,-4.5,-37.5);push('KeyW',-Math.PI/2);assert(hero.p.x<10)
  place(-21.0,-4.5,-39.5);push('KeyW',Math.PI/2);assert(hero.p.x>-23)
+ for(const [id,x,y,z] of architectDefinition.runtime.cast){assert(!phys.blocked(x,y,z),'clear cast '+id);place(x,y,z)}
+ for(const o of architectDefinition.objectives.filter(o=>o.at?.[0]<-10&&o.at?.[1]<-4)){const [x,y,z]=o.at;assert(!phys.blocked(x,y,z),'clear objective '+o.id);place(x,y,z)}
+ const cfg={density:2,quality:1,fov:65,shake:0},cast=createCrowd({scene},{make:()=>({root:new T.Group(),animate:noOp}),dispose:noOp},roster().filter(d=>d.crew),phys,shadow,cfg)
+ try{
+   cast.direct(true,architectDefinition.runtime.cast)
+   const plan=missionCrewPlan(architectDefinition,architectDefinition.objectives.filter(o=>!o.optional)),control=crewSwitch(hero,cast,phys,camera,new Set(),cfg)
+   for(const [role,x,z] of [['lumen',-16.6,-37.4],['sable',-19.5,-34.8]]){place(x,-4.5,z);const scope=plan.forObjective(role);assert.equal(control.target(true,scope)?.d.id,role);assert(control.toggle(true,scope));assert.equal(control.id,role);assert(control.toggle(true,scope));assert.equal(hero.actor,wren)}
+ }finally{cast.dispose()}
  const exploration=tour([],audio),hud={place:{},goal:{},prompt:{}}
  for(const landmark of architectLandmarks){
    const [x,y,z]=landmark.point;place(x,y,z)
@@ -69,5 +82,5 @@ try{
    assert.equal(architectInspection({...p,y:0}),null)
  }
  exploration.reset();assert.deepEqual([...storage],before)
- console.log('Architect: actual gallery-to-laboratory route and return, camera clearance, closed perimeter, floor-aware inspections and save isolation passed')
+ console.log('Architect: actual gallery-to-laboratory route and return, camera clearance, both crew handoffs, closed perimeter, floor-aware inspections and save isolation passed')
 }finally{phys.dispose()}

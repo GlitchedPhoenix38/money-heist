@@ -7,6 +7,7 @@ import {glassEmpireOperation} from './glass-empire.js'
 import {belowMeridianOperation} from './below-meridian.js'
 import {brokenAllegiance} from './broken-allegiance.js'
 import {blackTideOperation} from './black-tide.js'
+import {architectOperation} from './architect.js'
 
 export const gallery={
  floor:-4.5,points:[[-.62,-32],[1.68,-29],[-1.4,-27.4],[1.58,-34.3],[-1.76,-35.6]],
@@ -39,4 +40,5 @@ export const glassEmpireDefinition=glassEmpireOperation()
 export const belowMeridianDefinition=belowMeridianOperation()
 export const brokenAllegianceDefinition=brokenAllegiance(gallery)
 export const blackTideDefinition=blackTideOperation()
-export const definitions=[dawnDefinition,echoDefinition,silentVaultDefinition,phantomExpressDefinition,masqueradeDefinition,glassEmpireDefinition,belowMeridianDefinition,brokenAllegianceDefinition,blackTideDefinition]
+export const architectDefinition=architectOperation()
+export const definitions=[dawnDefinition,echoDefinition,silentVaultDefinition,phantomExpressDefinition,masqueradeDefinition,glassEmpireDefinition,belowMeridianDefinition,brokenAllegianceDefinition,blackTideDefinition,architectDefinition]

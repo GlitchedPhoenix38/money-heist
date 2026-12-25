@@ -3,12 +3,14 @@ import {clock} from '../ui/training.js'
 import {latticeGame} from '../interactions/lattice.js'
 import {latticePanel} from '../ui/lattice.js'
 import {missionChoicePanel} from '../ui/mission-choice.js'
+import {pairedLogicGame} from '../interactions/paired-logic.js'
+import {pairedLogicPanel} from '../ui/paired-logic.js'
 
 export function challenge(audio,done){
  const panel=document.createElement('section')
  panel.id='challenge';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');document.body.append(panel)
- let rings,game,energy,cursor,timed,latticeUI=null,choiceUI=null
- function close(){choiceUI?.invalidate();choiceUI=null;latticeUI=null;panel.hidden=true;panel.replaceChildren()}
+ let rings,game,energy,cursor,timed,latticeUI=null,choiceUI=null,pairUI=null
+ function close(){pairUI?.invalidate();pairUI=null;choiceUI?.invalidate();choiceUI=null;latticeUI=null;panel.hidden=true;panel.replaceChildren()}
  function pick(i){
    if(energy){
      if(i>=rings.length)return
@@ -56,7 +58,10 @@ export function challenge(audio,done){
  }
  return {close,get open(){return !panel.hidden},
    show(kind,level,ringCount,hasTimer){
-     choiceUI?.invalidate();choiceUI=null;latticeUI=null
+     pairUI?.invalidate();pairUI=null;choiceUI?.invalidate();choiceUI=null;latticeUI=null
+     if(kind==='paired'){
+       panel.hidden=false;pairUI=pairedLogicPanel(panel,pairedLogicGame(level),audio,{exit:()=>{close();done(false)},done:()=>{close();done(true)}});pairUI.show();return
+     }
      if(kind==='lattice'){
        panel.hidden=false;latticeUI=latticePanel(panel,latticeGame(level),audio,{exit:()=>{close();done(false)},done:()=>{close();done(true)}});latticeUI.show();return
      }
@@ -67,11 +72,12 @@ export function challenge(audio,done){
      close();panel.hidden=false;choiceUI=missionChoicePanel(panel,objective,audio,value=>{close();finish(value)});choiceUI.show()
    },
    time(n){
-     if(!choiceUI&&!latticeUI&&energy&&timed)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
+     if(!choiceUI&&!latticeUI&&!pairUI&&energy&&timed)panel.querySelector('strong').textContent=n>0?'BONUS   /   '+clock(Math.ceil(n)):'Bonus expired  •  Continue at your own pace'
    },
    key(e){
      if(choiceUI){choiceUI.key(e);return}
      if(latticeUI){latticeUI.key(e);return}
+     if(pairUI){pairUI.key(e);return}
      const k=e.code
      e.preventDefault()
      if(k==='Escape'){close();done(false);return}

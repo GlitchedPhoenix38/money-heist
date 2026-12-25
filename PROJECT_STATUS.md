@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 42b Architect tenth story operation and paired logic
+
+- Base `2b9d67f97b375197bffd81709dffdf32afd5deeb`. Tenth original operation unlocked after Black Tide: eleven required objectives, actual temporary Lumen/Sable perspectives in research lab, new three-symbol complementary clue puzzle (both hints required, three unique variants, keyboard/touch UI and recoverable retry), design/artist choice and distinct clue/ending, lattice restoration and return. No combat.
+- PASS 42 regression suites including six difficulty/choice routes, both actual Rapier crew handoffs and return, all three paired solutions, actual challenge UI/keyboard and stale callback fixture, underground checkpoint restore, one-time reward and prior nine isolated; 106 natural/212 skip director cases, 132-module build and 12 package cases. Candidate SHA256 `619aefa6c925fd11e9adef64601ff6a7f41f376307e257c6ade58fdb6ca07c9a`. Rendered/hardware acceptance pending; no manual deploy.
+- NEXT Stage 43: Eclipse original fantasy science-art chamber with escalated fictional echoes and authored consequences. GPT-6.2 High.
+
 ## 2026-12-25 — Stage 42a Architect research-art annex
 
 - Base `f2b3d1a9e24d0ea8fa2bb40887a1dcc795c31736`. Original public dream laboratory and research passage west of the existing gallery, static fictional prism sculpture, constellation art and three floor-aware inspections, matching floor/ceiling and collision; new marked public opening with other walls intact. No real science or security apparatus, no tenth operation yet.
