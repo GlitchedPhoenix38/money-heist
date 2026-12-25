@@ -69,3 +69,6 @@ scenario('development reference',lambda d:(d/'index.html').write_text('localhost
 scenario('missing PixelFX license',lambda d:(d/'PIXELFX-LICENSE.txt').unlink(),'Missing or empty archive entry')
 
 scenario('missing PixelFX atlas',lambda d:(d/'assets/visuals/memory.png').unlink(),'Missing or empty archive entry')
+
+scenario('missing generated limestone texture',lambda d:(d/'assets/textures/meridian-limestone.png').unlink(),'Missing or empty archive entry')
+scenario('stale generated limestone texture',lambda d:(d/'assets/textures/meridian-limestone.png').write_bytes(b'old texture'),'Stale asset or license')

@@ -124,12 +124,12 @@ export function view(){
    groups.lobby.visible=p.y>-4.3||p.z>-30
    groups.gallery.visible=p.z<-6
    lights.forEach((l,i)=>{l.visible=i>=3?menu:i===2?under:!menu&&p.z<6&&p.z>-27})
-   hemi.intensity=menu?.39:.67+.10*blend-.11*depth
+   hemi.intensity=menu?.39:.64+.13*blend-.08*depth
    if(under)hemi.groundColor.setHex(0x605676)
-   scene.environmentIntensity=menu?.74:.61-.095*blend-.15*depth
+   scene.environmentIntensity=menu?.74:.65-.085*blend-.15*depth
    sun.intensity=(3.17-2.23*blend)*(1-depth)+.15*depth
    scene.fog.density=menu?.029:.009-.003*depth
-   renderer.toneMappingExposure=menu?.91:.87+.045*blend+.022*depth
+   renderer.toneMappingExposure=menu?.91:.89+.045*blend+.025*depth
    lights[2].color.setHex(0xffb756)
    if(phase>=0){
      // Hold the same four point-light slots as the menu. The Lantern supplies

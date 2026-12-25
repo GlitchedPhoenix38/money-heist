@@ -1,5 +1,13 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 67 genuine 3D architectural graphics
+
+- Generated an original honed limestone albedo using built-in image generation and optimized the selected swatch to a 512×512 PNG (261,525 bytes). It is loaded as an actual repeatable sRGB material on instanced 3D stone meshes, with existing procedural normal/roughness and load fallback. No external stock image or background billboard. Exact asset `public/assets/textures/meridian-limestone.png`; SHA256 `6d26dd6d77e7b2860ef784a45704ab522ebba697a0ee35092ee48ecb91f788b9`; prompt/provenance in ASSET_LICENSES.md.
+- Added 304 genuine 3D instanced ornaments across plaza, tower façade, lobby and gallery in 16 new batches: original compass inlay, limestone pier bases/capitals, layered cornice, high atrium coffers, embossed case fronts and final chamber relief. Fine bronze/ink details opt out on Low; core materials/geometry remain visible. Refined existing illumination/exposure without increasing the point-light pool. No collision, gameplay or save changes.
+- PASS 64 regression suites, asset PNG dimensions/hash, geometry/material quality split, bounded batching, no collision edits; Vite build and 16 package cases (missing/stale texture rejected). Private candidate 4,468,249 bytes SHA256 `375952d19e4963193497e8f76092e8c4fb9d02871a538c0521cdd674fbaaaad3`.
+- PASS actual software WebGL rendered tutorial plaza using the original game render, captured the real 3D canvas and visually inspected the screenshot. Five material batches with 50 limestone instances used the generated 512px albedo; scene sample 340 draw calls / 432,028 triangles at Medium/shadows off, not a hardware performance benchmark. Initial continuous screenshot timed out in software; one-frame WebGL capture succeeded. Real PC/mobile and sustained frame rate acceptance remain open.
+- NEXT Stage 68 targeted original crew costume/material and animation polish, preserve joints, controls, shared wardrobe and game saves; final candidate and visual check. No external copied assets/music, paid services or manual publication.
+
 ## 2026-12-25 — Stage 66 first-play 3D tutorial
 
 - First fresh Play Story enters a dedicated guided introduction in the existing real Meridian Square before any plot/mission begins. Five hands-on steps: look using mouse/touch drag (arrow keys accessibility alternative), walk to an original 3D light, use it, jump and land, return/use to begin Crimson Dawn. Actual grounded position and real camera/jump state are required; no artificial teleport or fixed wait. Opening story retains Stage65 contextual puzzle and fictional combat guidance.

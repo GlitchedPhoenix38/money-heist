@@ -1,3 +1,4 @@
+import {architectureDetails} from './environment/architecture-detail.js'
 import {firstTutorial} from './ui/first-tutorial.js'
 import {touchControls} from './ui/touch.js'
 import './ui/fieldBook.css'
@@ -79,6 +80,7 @@ async function init(){
  tideTerminal(b)
  architectAnnex(b)
  eclipseAnnex(b)
+ architectureDetails(b)
  const groups=b.finish(),hall=groups.hall
  v.setGroups(groups);v.scene.add(hall);hall.visible=false
  hall.traverse(o=>{if(o.isInstancedMesh)o.castShadow=o.material.name==='Barrier'})

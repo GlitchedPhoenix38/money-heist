@@ -67,6 +67,7 @@ if not (dist/'index.html').is_file():
     raise SystemExit('Run Build Game.bat first.')
 required=['index.html','THREE-LICENSE.txt','RAPIER-LICENSE.txt','PIXELFX-LICENSE.txt']
 required.extend('assets/visuals/'+name+'.png' for name in ('diamond','memory','reward','achievement'))
+required.append('assets/textures/meridian-limestone.png')
 required.extend('assets/models/'+model+'.glb' for model in ('citizen','dawn','eclipse','halo','ripple','wren'))
 # Validate before replacing any previously packaged candidate.
 with TemporaryDirectory(dir=root) as folder:

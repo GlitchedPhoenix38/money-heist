@@ -98,6 +98,19 @@ export function materials(){
    }
    return m
  }
+ // Original generated limestone albedo on real meshes; keep the procedural
+ // stone map and physically shaded normal/roughness as a safe load fallback.
+ const limestone=p(0xe0d8c9,.72,.025,stone)
+ limestone.name='Meridian limestone'
+ limestone.userData.textureReady=false
+ new T.TextureLoader().load('./assets/textures/meridian-limestone.png',texture=>{
+   texture.name='Meridian limestone albedo'
+   texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping
+   texture.repeat.copy(stone.map.repeat);texture.anisotropy=4
+   limestone.map=texture;limestone.userData.textureReady=true;limestone.needsUpdate=true
+ },undefined,()=>{limestone.userData.textureReady=false})
+ const detailBronze=p(0xb99a62,.31,.72),detailInk=p(0x324455,.53,.21)
+ detailBronze.userData.minQuality=detailInk.userData.minQuality=1
  const light=(color,i=1)=>new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(i)})
  const windows=canvas(512,512,c=>{
    for(let y=0;y<8;y++)for(let x=0;x<8;x++){
@@ -134,7 +147,7 @@ export function materials(){
  g.addColorStop(0,'#000c');g.addColorStop(.6,'#0005');g.addColorStop(1,'#0000')
  c.fillStyle=g;c.fillRect(0,0,128,128)
  }),transparent:true,depthWrite:false})
- return {p,light,blob,glass,marble:p(0xe6ded2,.21,.16,marble),onyx:p(0x212a39,.17,.35,marble),
+ return {p,light,blob,glass,limestone,detailBronze,detailInk,marble:p(0xe6ded2,.21,.16,marble),onyx:p(0x212a39,.17,.35,marble),
  stone:p(0x989791,.76,.02,stone),ivory:p(0xeee4cc,.65,0,stone),asphalt:p(0x363e49,.48,.12,stone),
  bronze:p(0xc39859,.24,.79),steel:p(0x93a3ad,.245,.81),gold:p(0xffb331,.23,.72),
  black:p(0x18232d,.35,.44),wood:p(0x975539,.48,.02,wood),sofa:p(0x542827,.57,.03,leather),

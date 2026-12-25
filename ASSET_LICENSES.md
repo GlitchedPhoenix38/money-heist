@@ -4,6 +4,8 @@
 
 | Asset | Generator or source | Origin |
 | --- | --- | --- |
+| Meridian limestone albedo, Stage 67 | public/assets/textures/meridian-limestone.png, generated 2026-12-25 with built-in image generation; 512px optimized palette PNG | Original generated neutral honed limestone swatch for mapping onto real mesh surfaces. Existing procedural normal/roughness maps remain project-authored; no external stock asset. Prompt: orthographic seamless warm grey-beige finely honed limestone, subtle natural pores and mineral fossil flecks, neutral diffuse light, full bleed, no text, perspective, objects or borders. |
+| Stage 67 architecture ornament | src/environment/architecture-detail.js | Original instanced bevelled stone and bronze real 3D meshes; no image billboards or new collisions. |
 | Stages 35–44 original operations, district scenes and logic UI | src/missions, src/environment, src/interactions/paired-logic.js, src/ui | Original text, geometry, layout, props, cinematic paths and fictional logic using the existing project models/materials. No external art, recordings, SDKs or new music. |
 | Rose Court/Salon, Glass Empire, Copper Works, Tide Terminal, memory/research/Eclipse annexes and memory carriage | src/environment/{masquerade*,glass-empire*,workshop*,black-tide*,below-meridian*,architect*,eclipse*}.js, src/missions/transit.js | Original code-authored 3D geometry, collision, inlays, sculpture, story and procedural carriage. |
 | Aster Court, House of Hours, Dawnwater Walk and Glassleaf Pavilion | src/environment/aster.js, aster-layout.js, dawnwater.js and dawnwater-layout.js | Project-authored district geometry, materials, layouts and lore; existing project resources only. |

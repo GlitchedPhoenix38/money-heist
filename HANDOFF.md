@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 66 first-play tutorial
+## CURRENT RESUME POINT — Stage 67 genuine 3D art upgrade
+
+Original generated 512px limestone actual material plus 304 mesh ornaments in 16 batched draws across plaza/façade/lobby/gallery, quality fallback preserved, no collisions changed. 64 suites, 16 archive cases, real software-WebGL test and inspected actual tutorial plaza screenshot passed (capture one rendered frame directly, not repeated software screenshot). NEXT Stage 68 original crew mesh/material and animation refinement, final visual checks and private package. Physical real-device performance remains unverified.
+
+## Historical resume point — Stage 66 first-play tutorial
 
 A fresh Play Story starts actual 3D movement/look/use/jump tutorial before plot; separate preference, existing saves untouched, pause replay/skip. Actual fresh desktop and landscape-emulated mobile inputs passed, 63 regression suites/build/14 package checks. Existing story onboarding remains contextual; actual replay/reload/skip browser passed with unchanged active save and direct Continue Story. NEXT Stage 67 genuine 3D geometry/materials/lighting upgrade, Stage 68 original character/animation and visual checks; use generated original textures mapped to real meshes where useful. No manual release/deployment.
 
