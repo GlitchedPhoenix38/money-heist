@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 61 simultaneous waterfront light restoration
+## CURRENT RESUME POINT — Stage 62 cooperative research-art assembly
+
+Actual role-specific carrying and shared installation replaces paired and lattice grids; preserve original v1 saves. 59 deterministic suites including real role carrying, installation and Wren join pass; final build/package pass. First browser run reset role on traversal; movement-zone tolerance fix preserves grounded activation, rerun saw actual Lumen switch/pickup; full browser result pending. Recheck tests/research-assembly-browser.js in Stage 65. NEXT Stage 63 light/shadow chamber, then 64–65 per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual release/deployment.
+
+## Historical resume point — Stage 61 simultaneous waterfront light restoration
 
 Both memory sculptures respond to the alternating fictional tide; direct E switches individual and shared light, concurrent charge required, optional timer nonblocking. Stable v1 IDs, legacy checkpoints, actual seeded public input and package validated. NEXT Stage 62 original cooperative research construction per [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md), then 63–65. No deployment/publication.
 

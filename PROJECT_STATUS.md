@@ -1,5 +1,11 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 62 Chapter 10 cooperative research-art assembly
+
+- Replaced the paired-symbol and lattice grids with an original physical installation. Switch to Lumen to carry the optical prism, walk it to the display, then switch to Sable and carry the story frame. Wren joins the assembled artwork; both crew are restored before their original checkpoint. Carrying is visible in the world and requires grounded proximity and the correct role. Switching away before installation returns the uninstalled piece; no failure or deadline. Restored artwork remains visible through later dedication. Original memory choice, reward and stable IDs retained.
+- PASS 59 deterministic regression suites, role/ground/position validation, interruption and retry, real Rapier standing clearance, world visual lifetime and eight legacy checkpoints. Real player/controller and Rapier with actual crew ownership verified both complete carried routes, installations and Wren completion. The first seeded browser run exposed a role reset during movement: widened only assembly movement floor tolerance, retaining precise grounded activation and the original switch scope. Fixed browser rerun observed Lumen switch and pickup, full browser completion pending. Final Vite build and 14 archive cases passed. Candidate 4,200,563 bytes SHA256 `4a18bf0bd77e2eaf8fdfb2a3762c78f1a0be047d6fd8ddc507ca218c630dbd3a`. Full rendered device acceptance remains open.
+- NEXT Stage 63 light/shadow chamber; then compact causal finale and integration/polish. No manual deployment/publication.
+
 ## 2026-12-25 — Stage 61 Chapter 9 simultaneous waterfront light restoration
 
 - Replaced both repeated prism/rings with awakening the fictional beacon and a live two-memory sculpture. Ordinary E switches between Harbor, Mosaic and shared light; alternating tide demand affects both visible world-space charge columns, and both must be bright simultaneously under shared light. The chosen visitor response changes the first priority. Waiting away from the station pauses charge, not the optional reward countdown. No main failure or deadline; optional visitor artwork and bonus remain. No real infrastructure simulation.

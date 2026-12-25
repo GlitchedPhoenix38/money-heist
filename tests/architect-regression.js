@@ -31,7 +31,7 @@ for(let difficulty=0;difficulty<def.levels.length;difficulty++)for(const choice 
    if(['lumen','sable'].includes(o.id)){
      assert(scope?.allows(o.id)&&!scope.allows(o.id==='lumen'?'sable':'lumen'))
      assert(scope.contains({x:o.at[0],y:o.at[1]+.032,z:o.at[2]}));assert(!scope.contains({x:o.at[0],y:0,z:o.at[2]}))
-   }else assert(!scope)
+   }else if(o.id==='paired'){assert(scope?.allows('lumen')&&scope?.allows('sable'));assert(scope.contains({x:o.at[0],y:o.at[1]+.032,z:o.at[2]}))}else assert(!scope)
    if(o.type==='choice')assert(!run.choose(o.id,'invalid'))
    assert(complete(run,choice))
    for(const candidate of def.objectives.filter(x=>x.optional&&run.available(x))){assert.equal(candidate.when.value,choice);assert(run.emit(candidate.type,candidate.id));optionals++}

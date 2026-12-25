@@ -24,6 +24,8 @@ import {observatoryLink} from '../interactions/observatory-link.js'
 import {observatoryView} from '../rendering/observatory-link.js'
 import {memoryRescue} from '../interactions/memory-rescue.js'
 import {rescueMemories} from '../rendering/rescue-memories.js'
+import {researchAssembly,assemblyZone} from '../interactions/research-assembly.js'
+import {researchAssemblyView} from '../rendering/research-assembly.js'
 import {tideBalance,tideStation} from '../interactions/tide-balance.js'
 import {tideBalanceView} from '../rendering/tide-balance.js'
 import {perspectiveScene,perspectiveReady,workshopBranch} from '../interactions/crew-perspectives.js'
@@ -37,7 +39,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  const props=await collection(v.scene,run.def,cfg)
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
- let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null,ride=null,rideView=null,rideUI=null,rideStatus=null,rideArrival=false,observatoryTask=null,observatoryScene=null,rescueTask=null,rescueScene=null,rescueStatus=null,tideTask=null,tideScene=null,tideStatus=null
+ let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null,ride=null,rideView=null,rideUI=null,rideStatus=null,rideArrival=false,observatoryTask=null,observatoryScene=null,rescueTask=null,rescueScene=null,rescueStatus=null,tideTask=null,tideScene=null,tideStatus=null,assemblyTask=null,assemblyScene=null,assemblyStatus=null
  const puzzle=challenge(audio,solved=>{
    if(solved)complete(run.current())
    keys.clear();lock()
@@ -76,8 +78,9 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function clearObservatory(){observatoryTask=null;observatoryScene?.hide()}
  function clearRescue(){rescueTask=null;rescueStatus=null;rescueScene?.hide()}
  function clearTide(){tideTask=tideStatus=null;tideScene?.hide()}
+ function clearAssembly(){assemblyTask=assemblyStatus=null;assemblyScene?.hide()}
  function reset(){
-   clearTide();clearRescue();clearObservatory();closeRide();rideArrival=false;resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
+   clearAssembly();clearTide();clearRescue();clearObservatory();closeRide();rideArrival=false;resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
    active=false;continuous=false;linked=false;cinema='';near=focus=viewpoint=null
@@ -233,6 +236,14 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      if(document.pointerLockElement)document.exitPointerLock()
      return true
    }
+   if(assemblyTask&&e.code==='KeyE'){
+     const result=assemblyTask.act(crewControl?.id??'wren',hero.p,hero.ground)
+     if(result==='carry')hud.notify('Carry the piece to the display.')
+     else if(result==='installed'){crewControl?.reset();hud.notify('Piece installed. Return to the next perspective.')}
+     else if(result==='complete'){clearAssembly();complete(run.current())}
+     else hud.notify('Use the marked position with the indicated crew member.')
+     return true
+   }
    if(observatoryTask&&e.code==='KeyE'){
      if(near?.optional&&crewControl?.id==='wren'){complete(near);return true}
      if(observatoryTask.activate(crewControl?.id??'wren',hero.p,hero.ground)){
@@ -321,6 +332,19 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
        hud.update(dt,cam,hero.p,sim,near,false,{...display,crewName:role.toUpperCase()})
        props.update(dt,time,run,false);time+=dt;return
      }
+     if(linkedObjective?.id===run.def.runtime.researchAssembly&&assemblyZone(hero.p)){
+       assemblyTask??=researchAssembly();assemblyScene??=researchAssemblyView(v.scene)
+       const role=crewControl?.id??'wren',s=assemblyStatus=assemblyTask.state(role)
+       assemblyScene.update(s,hero.p);data.elapsed+=dt;near=null
+       if(assemblyTask.nearby(role,hero.p,hero.ground))near={...linkedObjective,at:s.at,prompt:s.index===2?'Join the artwork':s.carrying?'Install '+s.name:'Carry '+s.name}
+       const where=role===s.role?s.carrying?'Carry to the display':s.name:'Switch to '+s.role+' (X)'
+       hud.update(dt,cam,hero.p,sim,near,false,{...linkedObjective,crewName:role.toUpperCase(),at:s.at,text:'Construction '+s.index+' / 2 · '+where})
+       props.update(dt,time,run,false);time+=dt;return
+     }
+     if(assemblyTask){clearAssembly();crewControl?.reset();hud.notify('Return to the lab to restart construction.')}
+     if(run.def.runtime.researchAssembly&&data.done.includes('paired')&&['archive-choice','lattice','return'].includes(linkedObjective?.id)){
+       assemblyScene??=researchAssemblyView(v.scene);assemblyScene.update({index:2,done:true},hero.p)
+     }else if(assemblyScene&&!assemblyTask)assemblyScene.hide()
      if(linkedObjective?.id===run.def.runtime.observatoryLink&&run.crewScope?.contains(hero.p)){
        if(!observatoryTask){observatoryTask=observatoryLink(run.choices['memory-choice']);observatoryScene??=observatoryView(v.scene)}
        const s=observatoryTask.state(),role=crewControl?.id??'wren'
@@ -410,7 +434,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false)}},
-   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get tideBalance(){return tideStatus?structuredClone(tideStatus):null},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){tideScene?.dispose();tideScene=tideTask=tideStatus=null;rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
+   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get researchAssembly(){return assemblyStatus?structuredClone(assemblyStatus):null},get tideBalance(){return tideStatus?structuredClone(tideStatus):null},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){assemblyScene?.dispose();assemblyScene=assemblyTask=assemblyStatus=null;tideScene?.dispose();tideScene=tideTask=tideStatus=null;rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!ride&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!ride&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open||!!ride},

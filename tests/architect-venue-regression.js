@@ -12,6 +12,7 @@ import {missionCrewPlan} from '../src/missions/crew-scope.js'
 import {crewSwitch} from '../src/player/crew-switch.js'
 import {createCrowd} from '../src/cast/crowd.js'
 import {roster} from '../src/cast/roster.js'
+import {researchAssembly,assemblyZone,assemblyCenter} from '../src/interactions/research-assembly.js'
 const noOp=()=>{},audio={step:noOp,click:noOp,door:noOp}
 const storage=new Map([['meridian.mission.v1.crimson-dawn.best','5678']]),before=[...storage]
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}
@@ -70,6 +71,27 @@ try{
    cast.direct(true,architectDefinition.runtime.cast)
    const plan=missionCrewPlan(architectDefinition,architectDefinition.objectives.filter(o=>!o.optional)),control=crewSwitch(hero,cast,phys,camera,new Set(),cfg)
    for(const [role,x,z] of [['lumen',-16.6,-37.4],['sable',-19.5,-34.8]]){place(x,-4.5,z);const scope=plan.forObjective(role);assert.equal(control.target(true,scope)?.d.id,role);assert(control.toggle(true,scope));assert.equal(control.id,role);assert(control.toggle(true,scope));assert.equal(hero.actor,wren)}
+
+   cast.direct(true,architectDefinition.runtime.cast)
+   const assembly=researchAssembly(),scope=plan.forObjective('paired')
+   const approach=(at,condition)=>{
+     for(let i=0;i<650;i++){
+       if(condition())return
+       const dx=at[0]-hero.p.x,dz=at[2]-hero.p.z,yaw=Math.atan2(-dx,-dz)
+       hero.update(1/90,new Set([Math.hypot(dx,dz)>.3?'KeyW':'']),yaw,audio,null)
+       assert(assemblyZone(hero.p),'construction movement stays in lab '+hero.p.toArray())
+     }
+     assert.fail('assembly route timed out '+hero.p.toArray())
+   }
+   place(-16.6,-4.5,-37.4)
+   for(const role of ['lumen','sable']){
+     if(role==='sable')approach([-19.5,-4.5,-34.8],()=>control.target(true,scope)?.d.id==='sable')
+     assert.equal(control.target(true,scope)?.d.id,role);assert(control.toggle(true,scope))
+     approach(assembly.state(role).at,()=>assembly.nearby(role,hero.p,hero.ground));assert.equal(assembly.act(role,hero.p,hero.ground),'carry')
+     approach(assemblyCenter,()=>assembly.nearby(role,hero.p,hero.ground));assert.equal(assembly.act(role,hero.p,hero.ground),'installed')
+     control.reset();assert.equal(hero.actor,wren)
+   }
+   approach(assemblyCenter,()=>assembly.nearby('wren',hero.p,hero.ground));assert.equal(assembly.act('wren',hero.p,hero.ground),'complete')
  }finally{cast.dispose()}
  const exploration=tour([],audio),hud={place:{},goal:{},prompt:{}}
  for(const landmark of architectLandmarks){
@@ -82,5 +104,5 @@ try{
    assert.equal(architectInspection({...p,y:0}),null)
  }
  exploration.reset();assert.deepEqual([...storage],before)
- console.log('Architect: actual gallery-to-laboratory route and return, camera clearance, both crew handoffs, closed perimeter, floor-aware inspections and save isolation passed')
+ console.log('Architect: actual gallery-to-laboratory route and return, camera clearance, actual two-role carry/install/Wren join, both crew handoffs, closed perimeter, floor-aware inspections and save isolation passed')
 }finally{phys.dispose()}
