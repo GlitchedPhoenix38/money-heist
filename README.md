@@ -8,9 +8,13 @@ To continue this project in any AI coding session, provide this repository and t
 
 - Start with [AGENTS.md](AGENTS.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).
 - See [VERSION_HISTORY.md](VERSION_HISTORY.md) for stage recovery points, standing checkpoint authorization and rollback rules.
-- Follow [CAMPAIGN_EXPANSION.md](CAMPAIGN_EXPANSION.md) for the approved Stage 25–50 story expansion (Stage 26.1 next; new operations still planned).
+- Follow [CAMPAIGN_EXPANSION.md](CAMPAIGN_EXPANSION.md) for the approved Stage 25–50 story expansion (Stage 26.2 next; new operations still planned).
 - Consult [ROADMAP.md](ROADMAP.md) for proposed milestones and [GAME_DESIGN.md](GAME_DESIGN.md) for the established design and unresolved decisions.
 - Use the playbook's continue and handoff prompts; preserve the existing code and follow the repository's approval rules.
+
+## Playable crew — Lantern switch
+
+In **Free exploration**, approach Lumen at the Lantern terrace on clear ground. When the HUD offers it, press **X** (or the contextual **Crew** touch button in landscape) to play as Lumen. Wren waits at the previous position; approach Wren and switch back. Current identity appears on the HUD. Switching is unavailable during missions, training, dialogue, relay, crouch/jump, or blocked/out-of-range positions. Returning to the main menu or launching a mission/training restores Wren. No new save fields or combat abilities yet. Stage 26.1 was functionally tested with original rigs and real physics; rendered/public touch verification remains pending.
 
 ## Free exploration awareness
 

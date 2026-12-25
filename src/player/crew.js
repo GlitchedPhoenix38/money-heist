@@ -113,5 +113,5 @@ export function skeleton(root,seed=0,player=false,civilian=null){
     pose('fore'+n,sit?-1.07+(work?.078*Math.sin(8*t+s):0):-.21-run*.91-.42*bend-air*.51-gesture)
    }
  }
- return {root,animate}
+ return {root,animate,setPlayer(active){if(!civilian)player=!!active}}
 }

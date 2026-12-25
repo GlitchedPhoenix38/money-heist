@@ -5,7 +5,9 @@ import {skeleton} from '../player/crew.js'
 import {civilianFace} from './face.js'
 
 export async function wardrobe(wren){
- const citizen=(await new GLTFLoader().loadAsync('./assets/models/citizen.glb')).scene
+ return createWardrobe(wren,(await new GLTFLoader().loadAsync('./assets/models/citizen.glb')).scene)
+}
+export function createWardrobe(wren,citizen){
  const template=clone(wren),cache=new Map()
  let cloth
  template.traverse(o=>{if(o.material?.name==='Crimson')cloth=o.material.map})

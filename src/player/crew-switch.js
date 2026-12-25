@@ -1,0 +1,53 @@
+// The first authored switch opportunity is the Lantern terrace, in free
+// exploration only. Control moves between existing actor bodies, never clones.
+const inLantern=p=>Math.abs(p.y)<.25&&p.x>8.2&&p.x<15.6&&p.z>8.0&&p.z<13.45
+
+export function crewSwitch(hero,cast,physics,camera,keys,cfg){
+ const wren=hero.actor
+ let id='wren'
+ const targetId=()=>id==='wren'?'lumen':'wren'
+ function target(enabled){
+   if(!enabled||!hero.ground||hero.crouch||!inLantern(hero.p))return null
+   const a=cast.active.get(targetId())
+   return a&&inLantern(a.p)&&a.p.distanceTo(hero.p)<=2.45&&a.p.distanceTo(hero.p)>=.75?a:null
+ }
+ function view(yaw){
+   keys.clear();hero.actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
+   camera.reset();camera.face(yaw-Math.PI)
+   camera.update(.25,hero,null,cfg)
+ }
+ function toggle(enabled){
+   const a=target(enabled)
+   if(!a)return false
+   const point=a.p.clone();point.y=.032
+   const previous=hero.p.clone(),yaw=hero.rig.rotation.y,nextYaw=a.group.rotation.y
+   // Validate both standing positions before moving either collider. Do not
+   // transfer through scenery or onto an obstructed/unsettled floor.
+   if(!physics.standingAt(point,a.c)||!physics.standingAt(previous)||
+      !physics.line(previous,point))return false
+   if(id==='wren'){
+     const next=cast.takeCrew('lumen')
+     if(!next)return false
+     hero.transfer(next,point,nextYaw)
+     cast.parkWren(wren,previous,yaw);id='lumen'
+   }else{
+     const parked=cast.unparkWren()
+     if(!parked)return false
+     hero.transfer(parked.actor,point,nextYaw)
+     cast.releaseCrew(previous,yaw);id='wren'
+   }
+   view(nextYaw)
+   return true
+ }
+ // Exiting exploration must restore the real Wren actor (and Wren-owned
+ // equipment mounts) before mission/training setup, independent of position.
+ function reset(){
+   if(id==='wren')return
+   const parked=cast.unparkWren()
+   const point=parked?.p.clone()??hero.p.clone(),yaw=parked?.group.rotation.y??Math.PI
+   hero.transfer(wren,point,yaw);cast.releaseCrew();id='wren'
+   view(yaw)
+ }
+ return {target,toggle,reset,get id(){return id},get name(){return id==='wren'?'Wren':'Lumen'},
+   get nextName(){return id==='wren'?'Lumen':'Wren'}}
+}

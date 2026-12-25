@@ -47,5 +47,16 @@ export function player(scene,actor,physics,m){
    blob.position.set(p.x,p.y+.024,p.z);blob.visible=ground
    if(p.y<-6)reset()
  }
- return {rig,p,reset,update,get stamina(){return stamina},get crouch(){return crouch},get ground(){return ground}}
+ // Keep the original player capsule and controller; only the owned actor
+ // and its standing position change. Preserve stamina across a handoff.
+ function transfer(next,point,yaw){
+   if(next!==actor){
+     actor.setPlayer?.(false);rig.remove(actor.root)
+     actor=next;actor.setPlayer?.(true);rig.add(actor.root)
+   }
+   p.copy(point);rig.rotation.y=yaw;rig.visible=true;physics.reset(p)
+   vel.setScalar(0);grace=.1;vy=step=turn=0;ground=true;crouch=false
+   blob.position.set(p.x,p.y+.024,p.z);blob.visible=true
+ }
+ return {rig,p,reset,update,transfer,get actor(){return actor},get stamina(){return stamina},get crouch(){return crouch},get ground(){return ground}}
 }

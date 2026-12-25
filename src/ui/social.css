@@ -31,3 +31,6 @@
 :is(#social,#challenge) .tiles button:disabled{opacity:.4;cursor:default}
 #crewHint{position:absolute;right:3vw;bottom:5vh;letter-spacing:.13em;font:600 1.65vh Bahnschrift,Arial;background:#090b13c9;border-right:3px solid #e5344e;padding:1.4vh}
 #crewHint b{color:#ff6574;margin-left:1em}
+@media(any-pointer:coarse) and (orientation:landscape){
+ #crewHint{bottom:calc(2 * clamp(44px,11vh,62px) + max(8px,env(safe-area-inset-bottom)) + 14px);max-width:min(48vw,22rem);font-size:clamp(11px,1.65vh,15px)}
+}

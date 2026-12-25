@@ -139,5 +139,5 @@ export function social(crowd,audio,onMode,study){
    const dir=['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k)||k==='Tab'&&e.shiftKey?-1:1
    if(k.startsWith('Arrow')||['Tab','KeyW','KeyS','KeyA','KeyD'].includes(k))buttons[(i+dir+buttons.length)%buttons.length].focus()
  }
- return {journal,scan,open,openStudy,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
+ return {journal,scan,open,openStudy,key,puzzle,get opened(){return opened},get speaker(){return opened&&target&&typeof target!=='string'?target:null},invalidate(){if(!opened)target=null},reset(){target=null;puzzle.reset(0)},blur(){if(opened)close(true)}}
 }

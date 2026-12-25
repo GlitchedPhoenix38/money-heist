@@ -49,6 +49,16 @@ export async function physics(){
    return c
  },
  removeNPC(c){people.delete(c.handle);world.removeCollider(c,false)},
+ // A crew transfer must fit the real standing player capsule, not just
+ // the smaller NPC walker. Ignore only the target NPC and current player.
+ standingAt(p,ignore){
+   world.updateSceneQueries()
+   const clear=!world.intersectionWithShape({x:p.x,y:p.y+.895,z:p.z},identity,standing,
+     undefined,undefined,capsule,undefined,c=>c.handle!==ignore?.handle)
+   const floor=world.castRay(new R.Ray({x:p.x,y:p.y+.15,z:p.z},{x:0,y:-1,z:0}),
+     .23,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))
+   return clear&&!!floor
+ },
  blocked(x,y,z){
    return !!world.intersectionWithShape({x,y:y+.85,z},identity,walker,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))
  },

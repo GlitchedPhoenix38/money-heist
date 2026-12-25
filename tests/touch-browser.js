@@ -47,6 +47,14 @@ try{
  await page.evaluate(()=>changeTouch('tour'))
  await page.getByRole('button',{name:'Book',exact:true}).tap()
  assert.deepEqual(await read(),[['keydown','KeyJ'],['keyup','KeyJ']])
+ // Crew switching is contextual and does not rebuild the tour movement pad.
+ assert.equal(await page.getByRole('button',{name:'Crew',exact:true}).count(),0)
+ await page.evaluate(()=>changeTouch('tour',false,true))
+ const crew=page.getByRole('button',{name:'Crew',exact:true})
+ await crew.tap()
+ assert.deepEqual(await read(),[['keydown','KeyX'],['keyup','KeyX']])
+ await page.evaluate(()=>changeTouch('tour',false,false))
+ assert(!(await crew.isVisible()))
  // The mission radio remains available, but Vale must only appear for
  // the explicit Dawn escort objective (not Echo or later Dawn objectives).
  await page.evaluate(()=>changeTouch('mission',false))

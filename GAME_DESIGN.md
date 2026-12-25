@@ -85,6 +85,10 @@ Retain the existing landscape movement/action pad and touch look. Vale is availa
 
 The owner now wants a deeper original cinematic campaign with at least twelve substantial interconnected operations, preparation at the Lantern safehouse, playable crew perspectives and contextual switching, consequential text dialogue and outside radio coordination. Author fictional civilian encounters with de-escalation and safety outcomes, abstract tension, logic puzzles, alternative exploration routes, stylized drone combat, meaningful rewards and distinct endings. Preserve the existing sunrise narrative, characters, original assets, operations and saves; extend rather than clone or replace. New institutions, scenarios and dialogue must be fictional and original. Avoid realistic crime or coercion instruction. Voiceover is deferred by the owner; use readable text with speaker cues and accessibility controls, without changing existing audio. [CAMPAIGN_EXPANSION.md](CAMPAIGN_EXPANSION.md) is the approved development path; proposed mission concepts and mechanics remain unimplemented until their checkpoints.
 
+## Stage 26.1 — Lantern playable crew handoff
+
+Wren and Lumen can exchange playable control in free exploration at a close, unobstructed ground-level Lantern opportunity, using their actual original rigs and colors. Wren waits safely as an NPC while Lumen is controlled; the same player capsule, locomotion, stamina and camera apply. The original Wren story/Foundry equipment mount and default identity are restored before mission/training. No switch in combat, dialogue, relay or unsafe physical states; no persistent character save mutation or unique abilities yet. Further roster choices and authored role abilities belong to Stage 26.2/26.3; original operations are unchanged.
+
 ## Remaining design / acceptance questions
 - Confirm campaign pacing, audience rating and balance through playtesting; the twelve-operation target is approved.
 - Which platform comes first: desktop browser, mobile browser, or specific game portal?

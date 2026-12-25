@@ -4,26 +4,60 @@ import {wardrobe,portrait} from './wardrobe.js'
 import {createAwareness} from './awareness.js'
 
 export async function crowd(v,wren,phys,shadow,cfg){
- const factory=await wardrobe(wren),people=roster(),active=new Map()
+ return createCrowd(v,await wardrobe(wren),roster(),phys,shadow,cfg)
+}
+// Reusable cast ownership boundary; the same implementation is used with
+// the original asset factory in production and lightweight actors in tests.
+export function createCrowd(v,factory,people,phys,shadow,cfg){
+ const active=new Map()
+ let controlled=null
  const ground=new T.PlaneGeometry(1.21,.89)
  const frustum=new T.Frustum(),matrix=new T.Matrix4(),sphere=new T.Sphere(new T.Vector3(),1.43)
- function spawn(d){
-   if(active.has(d.id))return
-   const group=new T.Group(),p=group.position,actor=factory.make(d)
+ function spawn(d,actor=null,point=null,yaw=d.yaw,borrowed=false){
+   if(active.has(d.id)||controlled?.d.id===d.id)return
+   const group=new T.Group(),p=group.position
+   actor??=factory.make(d)
    const [x,z]=d.path[0]
-   p.set(x,d.y,z);group.rotation.y=d.yaw
+   if(point)p.copy(point)
+   else p.set(x,d.y,z)
+   group.rotation.y=yaw
    const blob=new T.Mesh(ground,shadow);blob.rotation.x=-Math.PI/2;blob.position.y=.018
    group.add(actor.root,blob);v.scene.add(group)
    const c=phys.addNPC(p,d.action==='sit'||d.action==='work')
-   active.set(d.id,{d,p,group,c,actor,next:1,direction:1,wait:d.crew?3+d.seed:Math.random()*1.2,
+   const a={d,p,group,c,actor,borrowed,next:1,direction:1,wait:d.crew?3+d.seed:Math.random()*1.2,
     state:'idle',speed:0,elapsed:0,alert:0,blocked:0,animTime:0,travel:0,poseTravel:0,
-    awareness:d.kind==='guard'?createAwareness():null})
+    awareness:d.kind==='guard'?createAwareness():null}
+   active.set(d.id,a)
+   return a
+ }
+ function detach(id){
+   const a=active.get(id);if(!a)return
+   a.actor.root.removeFromParent();v.scene.remove(a.group);phys.removeNPC(a.c)
+   active.delete(id)
+   return a
  }
  function despawn(id){
-  const a=active.get(id);if(!a)return
-  v.scene.remove(a.group);phys.removeNPC(a.c)
-  a.actor.root.traverse(o=>o.skeleton?.dispose())
-  active.delete(id)
+   const a=detach(id)
+   if(a&&!a.borrowed)a.actor.root.traverse(o=>o.skeleton?.dispose())
+ }
+ function takeCrew(id){
+   const a=active.get(id)
+   if(scripted||controlled||!a?.d.crew||a.borrowed)return
+   controlled=detach(id)
+   return controlled.actor
+ }
+ function parkWren(actor,p,yaw){
+   if(!controlled||active.has('wren'))return
+   const d={id:'wren',name:'Wren',role:'The Operative',crew:true,kind:'crew',
+     path:[[p.x,p.z]],y:p.y,yaw,seed:0,action:'idle',height:1,width:1}
+   return spawn(d,actor,p,yaw,true)
+ }
+ function unparkWren(){return active.get('wren')?.borrowed?detach('wren'):undefined}
+ function releaseCrew(p,yaw){
+   if(!controlled)return
+   const {d,actor}=controlled
+   controlled=null
+   return spawn(d,actor,p,yaw??d.yaw)
  }
  let holding=false,scripted=false,speaker='',follow=false
  function place(a,x,y,z,yaw){
@@ -67,7 +101,7 @@ export async function crowd(v,wren,phys,shadow,cfg){
     if(d.tier<=cfg.density)spawn(d);else despawn(d.id)
    }
  }
- function reset(){for(const id of active.keys())despawn(id);configure()}
+ function reset(){for(const [id,a] of active)if(!a.borrowed)despawn(id);configure()}
  function free(a,x,z,hero){
    if(Math.abs(a.p.y-hero.y)<1.6&&Math.hypot(x-hero.x,z-hero.z)<.8)return false
    for(const other of active.values()){
@@ -170,6 +204,7 @@ export async function crowd(v,wren,phys,shadow,cfg){
  function nearest(p,yaw){
    let range=Infinity,best=null
    for(const a of active.values()){
+    if(a.borrowed)continue // Wren is a return-control target, not a dialogue NPC.
     const r=p.distanceTo(a.p)
     if(r>2.32)continue
     const score=r+.48*((a.p.x-p.x)*Math.sin(yaw)+(a.p.z-p.z)*Math.cos(yaw))/Math.max(.2,r)
@@ -189,6 +224,6 @@ export async function crowd(v,wren,phys,shadow,cfg){
    a.actor.face.update(dt,a.speechTime>0?'speaking':'listening')
  }
  configure()
- return {active,direct,toggleHold(){holding=!holding;return holding},speak,express,attention,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
-  dispose(){for(const id of active.keys())despawn(id);ground.dispose();factory.dispose()}}
+ return {active,direct,takeCrew,parkWren,unparkWren,releaseCrew,get controlled(){return controlled?.d.id??null},toggleHold(){holding=!holding;return holding},speak,express,attention,cue(id,walk){speaker=id;follow=walk},snapshot:()=>Array.from(active,([id,a])=>[id,...a.p.toArray(),a.group.rotation.y]),configure,update,nearest,reset,photo:d=>portrait(v.renderer,factory,d),
+  dispose(){for(const id of active.keys())despawn(id);controlled?.actor.root.traverse(o=>o.skeleton?.dispose());controlled=null;ground.dispose();factory.dispose()}}
 }

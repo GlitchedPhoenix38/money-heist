@@ -1,6 +1,6 @@
 # The Grand Heist — story campaign expansion workflow (Stages 25–50)
 
-**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stage 26.1 is next. Stage 25 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
+**Direction approved: 2026-12-25.** Stages 25.1–25.3 ordered phase contract, cinematic lifecycle and bounded choice foundation are implemented and deterministically verified; Stage 26.1 playable Wren/Lumen exploration handoff now implemented and functionally verified; Stage 26.2 is next. Stage 25/26 rendered acceptance remains pending. No new mission content or other new stages implemented. The established Stage 1–24 game and its two interconnected operations remain the baseline; their outstanding acceptance gates are retained in ROADMAP.md and HANDOFF.md.
 
 ## Target experience
 
@@ -14,7 +14,7 @@ Each major operation should have an authored setup, preparation choice, distinct
 
 ## Implementation sequence
 
-Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26.1 is next; all other rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
+Stage 25 bounded implementation is delivered (25.1–25.3); rendered/public-control acceptance remains pending. Stage 26 is in progress (26.1 delivered; 26.2 next); later rows are planned. Dependencies refer to stage numbers; earlier acceptance issues remain independent unless a change touches them. Each stage is complete only when its scope and applicable acceptance checks are documented; fixture success alone is not full gameplay acceptance.
 
 | Stage | Scope and deliverable | Depends on | Acceptance gate |
 | --- | --- | --- | --- |
@@ -75,6 +75,10 @@ The phase entry/exit lifecycle adapter uses 25.1 stable IDs, preserves numeric r
 
 Implemented the opt-in required choice objective and conditional optional goals, with stable authored IDs/values and checkpoint/retry/replay/cancel lifetime. Synthetic non-shipped alternate outcomes scored 2,025 vs 900; both existing no-choice v1 missions stay intact. Cross-mission consequence persistence and dialogue UI remain Stage 28 work. Refer to PROJECT_STATUS.md for 13 regressions/build/package evidence; actual browser smoke remains blocked.
 
-## Next checkpoint — 26.1
+## Completed bounded checkpoint — 26.1
 
-Start the first safe-context playable crew switch and return using existing original assets and one controlled player body. Inspect player rig/controller, cast/roster/factory, crowd physics, camera, gear and main lifecycle. Keep Wren as existing campaign/training default, gate unsafe modes, test ownership transfer, reset and save isolation. No broad rewrite. Future abilities and safehouse content follow their planned slices. Use actual rendered browser testing when available; retain the Stage 25 and older acceptance gaps rather than claiming them complete.
+First safe-context playable Wren/Lumen handoff at the Lantern delivered: X or contextual Crew touch button, actual actor transfer and one controlled capsule, parked Wren, physical standing/line-of-sight/relay gating and reset to Wren before original mission/training. Real GLB actor/physics fixture and integration suite pass, rendered checks pending. No unique crew abilities or mission switching yet.
+
+## Next checkpoint — 26.2
+
+Expand the same safe transfer to Vale, Rook and Sable with understandable contextual target selection, one player/NPC body per identity and return/default restoration. Test every original member and real controls when a browser is available. Preserve Wren-only existing campaign/training plus escort and radio. Stage 26.3 handles bounded ability hooks and authored mission switching scope; Stage 27 safehouse follows.

@@ -19,6 +19,7 @@ import {social} from './interactions/social.js'
 import {view} from './rendering/view.js'
 import {player} from './player/controller.js'
 import {crew} from './player/crew.js'
+import {crewSwitch} from './player/crew-switch.js'
 import {builder} from './environment/builder.js'
 import {city,vegetation} from './environment/city.js'
 import {bank} from './environment/bank.js'
@@ -72,6 +73,7 @@ async function init(){
  const records=foundryRecords()
  function beginTraining(){records.begin(survival?'survival':'training',cfg.difficulty,cfg.count)}
  function train(on){
+   crewControl.reset()
    sim.survivalWave=survival&&on?wave:0
    fx.reset();battle.visible=on
    if(on){sim.start(cfg);fx.spawn(sim.bots)}
@@ -81,6 +83,9 @@ async function init(){
    v.renderer.shadowMap.needsUpdate=true;acc=0
  }
  const explore=tour(panels,audio),keys=new Set(),hud={place:$('#place'),goal:$('#goal'),prompt:$('#prompt')}
+ const crewControl=crewSwitch(hero,cast,phys,camera,keys,cfg)
+ const crewLabel=$('#crewLabel'),crewDistance=$('#distance'),crewHint=$('#crewHint')
+ let switchNotice=0
  const attentionHUD=awarenessHUD($('#awareness')),notebookHUD=discoveryHUD($('#fieldNotes')),studyCue=studyMarker(v.scene)
  let elapsed=0,visible=0
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
@@ -88,13 +93,13 @@ async function init(){
  function change(page,back){
   keys.clear();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
-  if(page==='Mission selection')cast.direct(true)
+  if(page==='Mission selection'){crewControl.reset();cast.direct(true)}
   if(page==='Training')v.prepareHall(hall)
   if(page==='Train'||page==='Survival'){
     survival=page==='Survival';wave=1;beginTraining();train(true);return
   }
   if(page==='Home'||page==='Reset'){
-    wave=1
+    switchNotice=0;wave=1
     if(page==='Home'){survival=false;records.cancel();operation.reset()}
     else if(sim.active)beginTraining()
     train(page==='Reset'&&sim.active)
@@ -125,7 +130,7 @@ async function init(){
   saveSettings(cfg)
   if(!['quality','scale','shadow','density'].includes(k))return
   v.configure(cfg);cast.configure()
-  actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
+  hero.actor.root.traverse(o=>{if(o.isMesh)o.castShadow=cfg.quality>=2})
  },sim,operation,records)
  const pause=()=>{keys.clear();chat.blur();if(state==='Game')ui.show('Paused')}
  addEventListener('keydown',e=>{
@@ -138,6 +143,13 @@ async function init(){
     else if(state!=='Home')ui.back()
    }else if(state==='Game'&&!operation.modal){
     if(['ControlLeft','AltLeft','Space'].includes(e.code)||e.ctrlKey)e.preventDefault()
+    if(!sim.active&&!operation.active&&e.code==='KeyX'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      const enabled=!explore.journal.racing
+      if(crewControl.toggle(enabled)){
+        acc=0;chat.invalidate();switchNotice=0
+      }else switchNotice=2.3
+      return
+    }
     if(!sim.active&&!operation.active&&e.code==='KeyJ'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
       chat.journal(explore.journal);return
     }
@@ -221,11 +233,7 @@ async function init(){
      if(!missionOn&&survival)sim.survivalWave=wave
    }else{
      camera.update(dt,hero,null,cfg)
-     if(!missionOn){
-     chat.scan(hero.p,hud,camera.yaw)
-     $('#crewHint').hidden=hero.p.z<2||hero.p.z>16||hero.p.x>8
-     $('#distance').textContent=Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m'
-     }
+     if(!missionOn)chat.scan(hero.p,hud,camera.yaw)
    }
    $('#stamina').value=hero.stamina;frames++
   }
@@ -240,8 +248,20 @@ async function init(){
   }
   if(sim.active)visible=0
   platform.playing(state==='Game'&&!operation.modal&&(!sim.active||!sim.ending))
-  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting)
   const freeExplore=state==='Game'&&!missionOn&&!sim.active&&!operation.modal
+  const switchReady=freeExplore&&!!crewControl.target(!explore.journal.racing)
+  touch(state!=='Game'?'':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady)
+  if(freeExplore){
+    switchNotice=Math.max(0,switchNotice-dt)
+    const swapped=crewControl.id!=='wren'
+    crewHint.hidden=!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
+    const label=switchReady||swapped||switchNotice?'PLAYING AS '+crewControl.name.toUpperCase():'CREW   /   THE LANTERN'
+    const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+crewControl.nextName):
+      switchReady?'[ X ]  Switch to '+crewControl.nextName:swapped?'Return to Wren at the Lantern':
+      Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m'
+    if(crewLabel.textContent!==label)crewLabel.textContent=label
+    if(crewDistance.textContent!==hint)crewDistance.textContent=hint
+  }else crewHint.hidden=true
   attentionHUD.update(freeExplore?cast.attention():null)
   notebookHUD.update(freeExplore?explore.notes:null,explore.study)
   studyCue.update(freeExplore&&explore.study.available&&hero.p.y<-3.8&&hero.p.z<-26&&hero.p.z>-44,explore.study.state.completed)
