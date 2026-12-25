@@ -1,3 +1,4 @@
+import {openingHint} from './onboarding.js'
 import {Vector3} from 'three'
 import {clock} from '../ui/training.js'
 import {rewardFX,effectSettings} from '../rendering/film-effects.js'
@@ -6,6 +7,8 @@ function label(el,value){if(el.textContent!==value)el.textContent=value}
 export function missionHUD(cfg,cast,audio,getRun){
  $('#hud').insertAdjacentHTML('beforeend','<aside id="operation" hidden><div id="bonus"></div><div id="markers"><div></div><div></div></div><div id="notice"></div><div id="reserve"></div></aside>')
  document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span role="status" aria-live="polite"></span></div></div>')
+ $('#objective')?.insertAdjacentHTML('beforeend','<div id="storyHint" hidden role="status" aria-live="polite"></div>')
+ const storyHint=$('#storyHint'),coarse=globalThis.window?.matchMedia?.('(any-pointer: coarse) and (orientation: landscape)')??{matches:false}
  const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')
  const title=$('#objective small'),goal=$('#goal'),health=$('#bars meter'),place=$('#place'),reserve=$('#reserve'),prompt=$('#prompt')
  let line=0,toast=0,lastLoot=-1,formatted='',reward=null
@@ -64,6 +67,7 @@ export function missionHUD(cfg,cast,audio,getRun){
    const opt=availableOptional.find(o=>o.at)??availableOptional[0],timed=availableOptional.find(o=>o.id===def.runtime.timer?.bonus)
    label(title,'0'+(data.phase+1)+'  /  '+def.phases[data.phase]+'    •    '+stats.count+' / '+stats.required)
    label(goal,obj.text+(sim.active?'   /   '+sim.remaining+' left':''))
+   if(storyHint){const hint=openingHint(def.id,obj.id,coarse.matches,!!cfg.guides);storyHint.hidden=!hint;label(storyHint,hint)}
    if(lastLoot!==stats.loot){lastLoot=stats.loot;formatted=lastLoot.toLocaleString('en-US')}
    label(place,def.tension[data.phase]+'    /    '+formatted+' PTS')
    health.value=sim.active?sim.hp/sim.max:data.hp/def.levels[data.level].tolerance
@@ -72,7 +76,7 @@ export function missionHUD(cfg,cast,audio,getRun){
    optional.hidden=!opt
    if(opt){const lines=[];if(opt!==timed)lines.push('☆  '+opt.text);if(timed)lines.push(data.remaining===0?'Bonus expired   /   No time limit':'☆  '+timed.text+'    '+clock(Math.ceil(data.remaining)));label(optional,lines.join('   ·   '))}
    prompt.hidden=!near
-   if(near)label(prompt,'[ E ]    '+(near.prompt||near.text)+(near.value?'   +'+near.value+' PTS':''))
+   if(near)label(prompt,(coarse.matches?'[ USE ]    ':'[ E ]    ')+(near.prompt||near.text)+(near.value?'   +'+near.value+' PTS':''))
    if(cfg.guides&&(obj.at||opt?.at))cam.updateMatrixWorld()
    mark(markers.children[0],obj.at?obj:null,cam,p)
    mark(markers.children[1],opt?.at?opt:null,cam,p)
@@ -86,7 +90,7 @@ export function missionHUD(cfg,cast,audio,getRun){
  function toggle(on){
    reward?.clear()
    $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true
-   $('#crewHint').hidden=true;line=toast=0;radio.firstChild.hidden=false;radio.classList?.remove('remote')
+   $('#crewHint').hidden=true;if(storyHint)storyHint.hidden=true;line=toast=0;radio.firstChild.hidden=false;radio.classList?.remove('remote')
    cast.cue('',false)
  }
  return {say,sayRemote,clearLine,notify,update,tick,toggle,get speaking(){return line>0}}

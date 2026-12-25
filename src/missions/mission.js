@@ -1,7 +1,7 @@
 import {crewReport,outsideReport} from './coordination.js'
 import {Vector3} from 'three'
 import {missionCatalog} from './catalog.js'
-import {storyChapter,storyProgress,linkedBriefing,chapterCaption} from './story-flow.js'
+import {storyChapter,storyProgress,linkedBriefing,chapterCaption,linkedGreeting} from './story-flow.js'
 import {definitions} from './definitions.js'
 import {finishAndReward} from './rewards.js'
 import {decisionLine,missionFilmFrames,missionFilmName,missionFilmCaption} from './choice-presentation.js'
@@ -24,6 +24,7 @@ import {observatoryLink} from '../interactions/observatory-link.js'
 import {observatoryView} from '../rendering/observatory-link.js'
 import {memoryRescue} from '../interactions/memory-rescue.js'
 import {rescueMemories} from '../rendering/rescue-memories.js'
+import {compactOpening} from './onboarding.js'
 import {finaleResumePosition,finaleRecapIds,finaleRecapFrames,completeFinaleRecap,finaleArtwork} from './finale-payoff.js'
 import {finaleArtworkView} from '../rendering/finale-artwork.js'
 import {eclipsePath} from '../interactions/eclipse-path.js'
@@ -107,7 +108,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    if(document.pointerLockElement)document.exitPointerLock()
    const actualCaption=missionFilmCaption(run,name)??caption
    let shots=name==='finale-recap'?finaleRecapFrames(run,history):missionFilmFrames(run,name)
-   if(continuous&&linked&&name==='briefing')shots=linkedBriefing(run.def,shots)
+   if(continuous&&name==='briefing'){if(linked)shots=linkedBriefing(run.def,shots);else if(run.def.id==='crimson-dawn')shots=compactOpening(shots)}
    film.play(missionFilmName(run,name),continuous?chapterCaption(run.def,name,actualCaption):actualCaption,shots,lifecycle.once(()=>{
      cinema='';viewpoint=null;tram?.stop();hud.clearLine();keys.clear()
      done()
@@ -117,7 +118,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    const {runtime,captions,title}=run.def
    cast.direct(true,[[runtime.lead,...run.route[0].at,.18],...(run.castPositions??[])])
    place(runtime.spawn);save()
-   movie('arrival',captions.arrival,()=>{lock();hud.notify(title)})
+   movie('arrival',captions.arrival,()=>{const greeting=linkedGreeting(run,continuous,linked);if(greeting)complete(greeting);else hud.notify(title);lock()})
  }
  function encounter(){
    const staging=run.def.runtime.encounters[run.current().id]
@@ -463,7 +464,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false)}},
-   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get eclipsePath(){return eclipseStatus?structuredClone(eclipseStatus):null},get researchAssembly(){return assemblyStatus?structuredClone(assemblyStatus):null},get tideBalance(){return tideStatus?structuredClone(tideStatus):null},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){finaleScene?.dispose();finaleScene=finaleArt=null;eclipseScene?.dispose();eclipseScene=eclipseTask=eclipseStatus=null;assemblyScene?.dispose();assemblyScene=assemblyTask=assemblyStatus=null;tideScene?.dispose();tideScene=tideTask=tideStatus=null;rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
+   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get finaleArtwork(){return finaleArt?structuredClone(finaleArt):null},get eclipsePath(){return eclipseStatus?structuredClone(eclipseStatus):null},get researchAssembly(){return assemblyStatus?structuredClone(assemblyStatus):null},get tideBalance(){return tideStatus?structuredClone(tideStatus):null},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){finaleScene?.dispose();finaleScene=finaleArt=null;eclipseScene?.dispose();eclipseScene=eclipseTask=eclipseStatus=null;assemblyScene?.dispose();assemblyScene=assemblyTask=assemblyStatus=null;tideScene?.dispose();tideScene=tideTask=tideStatus=null;rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!ride&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!ride&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open||!!ride},

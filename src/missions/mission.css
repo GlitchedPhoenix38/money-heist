@@ -174,3 +174,8 @@ body:not(.play) #memoryRide{display:none}
 .salonVoice{background:#090b15;padding:.8em;border-left:3px solid #dbaf7d;color:#f6e9d4}
 .salonAnswers{display:grid;gap:6px}
 #challenge .salonCouncil .commands{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Opening guidance fits the objective instead of adding another modal. */
+#storyHint{font-size:clamp(10px,1.7vh,14px);font-weight:500;color:#ffdbab;line-height:1.3;margin-top:.45em;letter-spacing:0;text-transform:none;white-space:normal}
+#hud:has(#storyHint:not([hidden])) #bonus{top:19vh}
+@media(any-pointer:coarse) and (orientation:landscape){#storyHint{font-size:11px;max-width:50vw}}

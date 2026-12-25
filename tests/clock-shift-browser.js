@@ -39,21 +39,20 @@ try{
    await wait(i=>qa.operation.run.current()?.id==='atrium'||qa.operation.clockChallenge?.index>=i,phase)
    const observed=await page.evaluate(()=>({current:qa.operation.run.current()?.id,phase:qa.operation.clockChallenge?.index,p:qa.hero.p.toArray(),target:qa.operation.clockChallenge?.at}));console.log('field',phase,observed)
    if(observed.current==='atrium'||observed.phase>phase)continue
-   let advanced=false
-   for(let step=0;step<80;step++){
-     const s=await page.evaluate(()=>({phase:qa.operation.clockChallenge?.index,at:qa.operation.clockChallenge?.at,p:qa.hero.p.toArray(),yaw:qa.camera.yaw,current:qa.operation.run.current()?.id}))
-     if(s.current==='atrium'||s.phase!==phase){assert(s.current==='atrium'||s.phase>phase,'time field unexpectedly reset');advanced=true;break}
-     const dx=s.at[0]-s.p[0],dz=s.at[2]-s.p[2]
-     if(Math.hypot(dx,dz)<.7){await page.waitForTimeout(150);continue}
-     // Read-only camera-relative vectors determine ordinary movement keys.
-     const x=dx*Math.cos(s.yaw)-dz*Math.sin(s.yaw),z=dx*Math.sin(s.yaw)+dz*Math.cos(s.yaw)
-     const controls=[]
-     if(Math.abs(x)>.25)controls.push(x>0?'d':'a')
-     if(Math.abs(z)>.25)controls.push(z>0?'s':'w')
-     await page.keyboard.down('Alt')
-     try{for(const k of controls)await page.keyboard.down(k);await page.waitForTimeout(160)}finally{for(const k of controls)await page.keyboard.up(k);await page.keyboard.up('Alt')}
-   }
+   const advanced=await page.evaluate(phase=>new Promise(resolve=>{
+     const press=(code,type)=>window.dispatchEvent(new KeyboardEvent(type,{code,bubbles:true}))
+     let held=new Set(),start=performance.now()
+     function frame(){
+       const s=qa.operation.clockChallenge,current=qa.operation.run.current()?.id
+       if(current==='atrium'||s?.index>phase||!s||performance.now()-start>90000){for(const k of held)press(k,'keyup');resolve(current==='atrium'||s?.index>phase);return}
+       const p=qa.hero.p,yaw=qa.camera.yaw,dx=s.at[0]-p.x,dz=s.at[2]-p.z,x=dx*Math.cos(yaw)-dz*Math.sin(yaw),z=dx*Math.sin(yaw)+dz*Math.cos(yaw)
+       const next=new Set();if(Math.hypot(dx,dz)>.62){if(Math.abs(x)>.15)next.add(x>0?'KeyD':'KeyA');if(Math.abs(z)>.15)next.add(z>0?'KeyS':'KeyW');if(next.size)next.add('AltLeft')}
+       for(const k of held)if(!next.has(k))press(k,'keyup');for(const k of next)if(!held.has(k))press(k,'keydown');held=next;requestAnimationFrame(frame)
+     }
+     requestAnimationFrame(frame)
+   }),phase)
    assert(advanced,'public movement did not complete time field '+phase)
+
  }
  await wait(()=>qa.operation.run.current()?.id==='atrium'&&!qa.operation.clockChallenge)
  const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)

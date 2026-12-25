@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {definitions} from '../src/missions/definitions.js'
 import {missionCatalog} from '../src/missions/catalog.js'
-import {storyChapter,storyProgress,linkedBriefing,chapterCaption} from '../src/missions/story-flow.js'
+import {storyChapter,storyProgress,linkedBriefing,chapterCaption,linkedGreeting} from '../src/missions/story-flow.js'
 import {phaseLifecycle} from '../src/missions/lifecycle.js'
 import {finishAndReward,rewardLedger} from '../src/missions/rewards.js'
 import {operationHistory} from '../src/missions/operation-history.js'
@@ -31,10 +31,11 @@ for(const difficulty of [0,1,2]){
    const before=missionCatalog(definitions),resume=storyChapter(before.entries)
    assert.equal(resume.def.id,expected.id);assert(resume.saved)
    assert(before.select(resume.def.id));assert.equal(before.selected.restore().level,difficulty)
+   if(i===0)assert.equal(linkedGreeting(run,true,true),null)
    if(i>0){
      const bridge=linkedBriefing(expected,expected.films.briefing)
-     assert.equal(bridge.length,expected.films.briefing.length+1)
-     assert(bridge[0][5].length>20);assert.deepEqual(bridge.slice(1),expected.films.briefing)
+     assert.equal(bridge.length,expected.films.briefing.length)
+     assert(bridge[0][5].length>20);assert.deepEqual(bridge.slice(1),expected.films.briefing.slice(1));assert(bridge[0][5].includes(expected.films.briefing[0][5]));assert.equal(linkedGreeting(run,true,true),run.current());assert.equal(linkedGreeting(run,true,false),null)
      assert.match(chapterCaption(expected,'briefing','x'),/Story \/ Chapter/)
    }
    // Completion is written before a once-only finale callback. Simulate a

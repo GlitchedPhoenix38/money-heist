@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 64 compact causal finale
+## CURRENT RESUME POINT — Stage 65 complete; first-play tutorial and real 3D graphics next
+
+Continuous story pacing and fresh opening hints implemented; eleven linked greetings automatically advance only after the arrival film, legacy resume unaffected. 62 suites, deterministic complete three-difficulty graphs, actual seeded clock shift and crew assembly reruns, actual fresh opening/transition/personal ending and exact saves pass. Rendered hardware/device acceptance remains open; browser fixture was logic-only after real load. Owner latest instruction: first start with tutorial and improve real 3D graphics, maybe generated images as textures or references. NEXT Stage 66 explicit guided playable tutorial before first story opening, then Stage 67 3D geometry, original textures/materials and lighting; Stage 68 character/animation and visual acceptance if needed. Scope and safeguards in [CAMPAIGN_REDESIGN.md](CAMPAIGN_REDESIGN.md). No manual deployment/publication.
+
+## Historical resume point — Stage 64 compact causal finale
 
 The final chapter now has one history-driven recap, short contiguous path into the chamber and promise/history-dependent 3D artwork. All old IDs/order/choice/optional/rewards retained; old positions of relocated objectives mapped safely on resume, not saved until progress. 61 deterministic suites, build/package pass; actual seeded browser pass: safe old resume, optional clue, recap skip, three grouped IDs and exact checkpoint. NEXT Stage 65 story pacing/tutorial/final integration and honest physical acceptance gaps. No manual release/deployment.
 

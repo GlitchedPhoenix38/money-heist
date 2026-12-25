@@ -9,7 +9,7 @@ const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)??null
 for(const d of definitions.slice(0,9)){const r=campaign(d);r.begin(0,{hp:d.levels[0].tolerance,slot:0,ammo:kits.map(k=>k.capacity)});while(r.current()){const o=r.current();assert(o.type==='choice'?r.choose(o.id,o.options[0]):r.emit(o.type,o.id))}r.finish()}
 const r=campaign(def);r.begin(0,{hp:def.levels[0].tolerance,slot:0,ammo:kits.map(k=>k.capacity)})
 while(r.current().id!=='paired'){const o=r.current();assert(o.type==='choice'?r.choose(o.id,'sky'):r.emit(o.type,o.id))}
-assert(r.save([-17.7,-4.468,-36.6],[['vale',9.94,0,11.42,0],...r.castPositions]))
+assert(r.save([-16.6,-4.468,-37.4],[['vale',9.94,0,11.42,0],...r.castPositions]))
 const key='meridian.mission.v1.'+def.id+'.checkpoint',initial=storage.get(key)
 const server=await createServer({server:{host:'127.0.0.1',port:0,strictPort:true}})
 let browser,page;const errors=[]
@@ -26,32 +26,37 @@ try{
 
  await wait(()=>qa.operation.researchAssembly?.index===0);console.log('Loaded laboratory')
  await page.evaluate(()=>window.originalWren=qa.hero.actor)
- const walk=async(at,condition)=>{
-   let ready=false
-   for(let step=0;step<90;step++){
-     if(await page.evaluate(condition))return
-     const s=await page.evaluate(()=>({p:qa.hero.p.toArray(),yaw:qa.camera.yaw,role:document.querySelector('#crewLabel').textContent,assembly:qa.operation.researchAssembly}));if(step%10===0)console.log('Moving',s.p,s.role,s.assembly?.carrying)
-     const dx=at[0]-s.p[0],dz=at[2]-s.p[2],x=dx*Math.cos(s.yaw)-dz*Math.sin(s.yaw),z=dx*Math.sin(s.yaw)+dz*Math.cos(s.yaw)
-     const controls=[];if(Math.abs(x)>.15)controls.push(x>0?'d':'a');if(Math.abs(z)>.15)controls.push(z>0?'s':'w')
-     for(const k of controls)await page.keyboard.down(k)
-     try{await page.waitForTimeout(120)}finally{for(const k of controls)await page.keyboard.up(k)}
-   }
-   assert.fail('Public movement did not reach '+at)
+ const walk=async(at,kind,label)=>{
+   const reached=await page.evaluate(({at,kind,label})=>new Promise(resolve=>{
+     const press=(code,type)=>window.dispatchEvent(new KeyboardEvent(type,{code,bubbles:true}))
+     let held=new Set(),start=performance.now()
+     function frame(){
+       const prompt=document.querySelector('#prompt'),hint=document.querySelector('#distance')
+       const match=kind==='switch'?hint.textContent.includes(label):!prompt.hidden&&prompt.textContent.includes(label)
+       if(match||performance.now()-start>90000){for(const k of held)press(k,'keyup');resolve(match);return}
+       const p=qa.hero.p,yaw=qa.camera.yaw,dx=at[0]-p.x,dz=at[2]-p.z,x=dx*Math.cos(yaw)-dz*Math.sin(yaw),z=dx*Math.sin(yaw)+dz*Math.cos(yaw)
+       const next=new Set();if(Math.abs(x)>.15)next.add(x>0?'KeyD':'KeyA');if(Math.abs(z)>.15)next.add(z>0?'KeyS':'KeyW')
+       if(next.size)next.add('AltLeft')
+       for(const k of held)if(!next.has(k))press(k,'keyup');for(const k of next)if(!held.has(k))press(k,'keydown');held=next;requestAnimationFrame(frame)
+     }
+     requestAnimationFrame(frame)
+   }),{at,kind,label})
+   assert(reached,'Public movement to '+label)
  }
  await wait(()=>document.querySelector('#distance').textContent.includes('Switch to Lumen'))
  await page.keyboard.press('x');await wait(()=>qa.hero.actor!==window.originalWren&&document.querySelector('#crewLabel').textContent.includes('LUMEN'));console.log('Lumen switched')
  await wait(()=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes('Carry Optical'))
  await page.keyboard.press('e');await wait(()=>qa.operation.researchAssembly?.carrying);console.log('Carrying piece')
- await walk([-19.2,-4.5,-35.6],()=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes('Install Optical'))
+ await walk([-19.2,-4.5,-35.6],'prompt','Install Optical')
  await page.keyboard.press('e');await wait(()=>qa.operation.researchAssembly?.index===1&&qa.hero.actor===window.originalWren);console.log('Prism installed')
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),initial)
- await walk([-19.6,-4.5,-34.4],()=>document.querySelector('#distance').textContent.includes('Switch to Sable'))
+ await walk([-19.5,-4.5,-34.8],'switch','Switch to Sable')
  await page.keyboard.press('x');await wait(()=>qa.hero.actor!==window.originalWren&&document.querySelector('#crewLabel').textContent.includes('SABLE'));console.log('Sable switched')
  await wait(()=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes('Carry Story'))
  await page.keyboard.press('e');await wait(()=>qa.operation.researchAssembly?.carrying);console.log('Carrying piece')
- await walk([-19.2,-4.5,-35.6],()=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes('Install Story'))
+ await walk([-19.2,-4.5,-35.6],'prompt','Install Story')
  await page.keyboard.press('e');await wait(()=>qa.operation.researchAssembly?.index===2&&qa.hero.actor===window.originalWren);console.log('Frame installed')
- await walk([-19.2,-4.5,-35.6],()=>!document.querySelector('#prompt').hidden&&document.querySelector('#prompt').textContent.includes('Join the artwork'))
+ await walk([-19.2,-4.5,-35.6],'prompt','Join the artwork')
  await page.keyboard.press('e');await wait(()=>qa.operation.run.current()?.id==='archive-choice'&&qa.hero.actor===window.originalWren)
  const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);assert(saved.done.includes('paired'));assert(saved.position[1]<-4)
  assert.deepEqual(errors,[]);console.log('PASS actual assembly: two public crew switches, carrying via movement, separate installations, Wren joins and exact checkpoint; seeded software fixture')

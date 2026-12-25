@@ -26,10 +26,20 @@ export function linkedBriefing(def,path){
  const link=links[def?.id]
  if(!link||!path?.length)return path
  const [first,...rest]=path
- // A bridge line adds a causal beat; the original briefing remains intact.
- return [[Math.max(6,first[0]),first[1],first[1],first[3],first[4],link],...path]
+ // Combine the causal transition and original opening line rather than
+ // adding another cut. Keep every later authored story beat intact.
+ const line=link+' '+first[5]
+ return [[Math.min(10,Math.max(first[0],line.split(/\s+/).length/2.9)),first[1],first[2],first[3],first[4],line],...rest]
 }
 export function chapterCaption(def,name,caption){
  const number=def.menu?.number??'01'
  return name==='briefing'?'Story / Chapter '+number+' / '+def.menu.name:caption
+}
+
+// A fresh sequential chapter already delivers this same crew briefing on
+// screen. Advance that one speech only after its arrival film; no arbitrary
+// skip, changed IDs, rewards or choice. Legacy resumed saves stay untouched.
+export function linkedGreeting(run,continuous,linked){
+ const o=run?.current()
+ return continuous&&linked&&run.def.after&&o===run.route[0]&&o.type==='speak'&&o.id===run.def.runtime.doorAfter&&!o.value&&!run.def.runtime.escort?o:null
 }
