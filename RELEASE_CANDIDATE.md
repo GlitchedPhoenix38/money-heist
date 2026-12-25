@@ -1,4 +1,6 @@
-# The Grand Heist — Stage 50 development candidate
+# The Grand Heist — Stage 50 development candidate (historical)
+
+**Superseded for new development testing by Stage 51.** See [Stage 51 visual upgrade and candidate](docs/stage51/README.md). The Stage 50 archive and rollback commit remain valid historical checkpoints.
 **Date:** 2026-12-25. **Status: implementation consolidated; release approval and real-device acceptance pending.** This is an SDK-free non-commercial development build, not an approved public release.
 
 ## Verified candidate

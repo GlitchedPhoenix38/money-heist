@@ -129,7 +129,7 @@ for(reduced of [false,true]){
        assert.equal(film.index,i)
        film.frame(duration/2)
        assert(finite())
-       if(reduced)assert.equal(panel.lastChild.style.opacity,0)
+       if(reduced)assert.equal(Number(panel.lastChild.style.opacity),0)
        film.frame(duration/2+.001)
      }
      assert.equal(finished,1);assert(panel.hidden&&!film.active)

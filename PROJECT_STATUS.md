@@ -1,5 +1,12 @@
 # Project status — The Grand Heist
 
+## 2026-12-25 — Stage 51 PixelFX cinematic and objective visual polish
+
+- Owner-approved reference: [PixelFX](https://github.com/patch-gg/pixelfx) at `5294518ce7c72e48b6100a744596e0acf57f2826`; selective unchanged MIT core and diamond wipe / collect burst modules, with original dark gold palette and full public notices. No new dependency, external requests, font, audio, game mechanics or publisher integration.
+- All authored story films now have a gold geometric close/reveal overlay when Effects is Medium/High. Objective completion gets a compact earned gold particle burst. Canvas2D overlays update only when active (320×180 and 112×108), do not intercept input, respect Low/reduced-motion and retain existing camera paths, subtitles, skips, saves and lifecycle. Letterbox readability and notification sizes improved. Reviewed actual Canvas2D desktop, landscape and portrait presentation captures; fixed distortion and small text. These are presentation fixtures, not full gameplay.
+- PASS 49 deterministic regression suites (including actual PixelFX pixels/lifetime tests and existing 130 natural/260 skip film cases), production build, 13 package integrity checks, real Canvas2D browser test at 1280×720, 844×390 and 390×844. Candidate 2,767,345 bytes, SHA-256 `070a7c271d05efbc658b20530343f11017c2c9494683f47e3e41d64c844e9209`; 13 files. Full real-device and release acceptance still open. Stage 50 candidate remains recoverable.
+- NEXT: verify full rendered campaign and device behavior; further cinematics, effects or UI improvements can be scoped by the owner. Do not add unrelated effects or alter gameplay just to increase visual density. No manual deployment or publishing.
+
 ## 2026-12-25 — Stage 50 consolidated development candidate (release acceptance open)
 
 - Base `22a5d697c184bb468efa64977b154417990fd8bd`. Clean `npm ci`, all 48 regression suites, Vite 6.4.6 production build, fresh full npm audit zero known advisories, 12 package cases and portal numeric preflight pass. Stage 50 normalized ZIP metadata for reproducibility: two consecutive packages of identical production tree match byte-for-byte. Final candidate: 2,749,271 bytes, 12 files, SHA256 `b9f57f2649942042d0d218195917f066831a5bbd2bc41f954a61e15af736a12d`. See [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md) for exact base, checks, limitations and test steps.

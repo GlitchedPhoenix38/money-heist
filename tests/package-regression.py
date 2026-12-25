@@ -65,3 +65,5 @@ scenario('missing module type',lambda d:replace_html(d,'type="module"','type="te
 scenario('stale license',lambda d:(d/'THREE-LICENSE.txt').write_text('stale'),'Stale asset or license')
 scenario('missing model',lambda d:(d/'assets/models/wren.glb').unlink(),'Missing or empty archive entry')
 scenario('development reference',lambda d:(d/'index.html').write_text('localhost'),'Development reference')
+
+scenario('missing PixelFX license',lambda d:(d/'PIXELFX-LICENSE.txt').unlink(),'Missing or empty archive entry')

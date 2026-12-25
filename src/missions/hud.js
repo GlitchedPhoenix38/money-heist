@@ -1,5 +1,6 @@
 import {Vector3} from 'three'
 import {clock} from '../ui/training.js'
+import {rewardFX,effectSettings} from '../rendering/film-effects.js'
 const $=q=>document.querySelector(q)
 function label(el,value){if(el.textContent!==value)el.textContent=value}
 export function missionHUD(cfg,cast,audio,getRun){
@@ -7,7 +8,8 @@ export function missionHUD(cfg,cast,audio,getRun){
  document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span role="status" aria-live="polite"></span></div></div>')
  const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')
  const title=$('#objective small'),goal=$('#goal'),health=$('#bars meter'),place=$('#place'),reserve=$('#reserve'),prompt=$('#prompt')
- let line=0,toast=0,lastLoot=-1,formatted=''
+ let line=0,toast=0,lastLoot=-1,formatted='',reward=null
+ const motion=globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false}
  // Escort permission comes from the operation's explicit escort contract,
  // not its door-unlock objective (Lantern Echo opens doors without an escort).
  function follows(){
@@ -37,8 +39,10 @@ export function missionHUD(cfg,cast,audio,getRun){
    label(radio.querySelector('span'),report.text)
    return true
  }
- function notify(text){
+ function notify(text,earned=false){
    toast=2.1;label(notice,text);notice.hidden=false
+   reward?.clear()
+   if(earned&&effectSettings(cfg,motion.matches)){reward??=rewardFX(notice.parentElement);reward?.start()}
  }
  function mark(el,obj,cam,p){
    el.hidden=!obj||!cfg.guides
@@ -72,13 +76,15 @@ export function missionHUD(cfg,cast,audio,getRun){
    if(cfg.guides&&(obj.at||opt?.at))cam.updateMatrixWorld()
    mark(markers.children[0],obj.at?obj:null,cam,p)
    mark(markers.children[1],opt?.at?opt:null,cam,p)
-   if((toast-=dt)<=0)notice.hidden=true
+   if((toast-=dt)<=0){notice.hidden=true;reward?.clear()}
  }
  function clearLine(){line=0;radio.hidden=true;cast.cue('',follows())}
  function tick(dt){
+   if(!effectSettings(cfg,motion.matches))reward?.clear();else reward?.tick(dt)
    if((line-=dt)<=0)clearLine()
  }
  function toggle(on){
+   reward?.clear()
    $('#operation').hidden=!on;radio.hidden=notice.hidden=prompt.hidden=true
    $('#crewHint').hidden=true;line=toast=0;radio.firstChild.hidden=false;radio.classList?.remove('remote')
    cast.cue('',false)

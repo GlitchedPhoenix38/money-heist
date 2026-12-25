@@ -1,6 +1,10 @@
 # The Grand Heist — AI session handoff (2026-12-25)
 
-## CURRENT RESUME POINT — Stage 50 consolidated (physical and release acceptance open)
+## CURRENT RESUME POINT — Stage 51 PixelFX visual polish (physical and release acceptance open)
+
+Use actual latest remote master. Stage 51 adds two selected licensed PixelFX effects (cinematic close/reveal and objective reward), compact readable typography, low-effects/reduced-motion fallback and Canvas2D tests. Prior twelve-operation campaign, story, saves and audio unchanged. Read the current [PROJECT_STATUS.md](PROJECT_STATUS.md), [Stage 51 verification and design](docs/stage51/README.md) and rollback index. Stage 50's private candidate is historical. No manually deployed or approved release.
+
+## Historical resume point — Stage 50 consolidated (physical and release acceptance open)
 
 Start from actual latest remote master. The owner requested the staged story expansion workflow, now recorded in [CAMPAIGN_EXPANSION.md](CAMPAIGN_EXPANSION.md). Twelve operations total targeted (two existing, ten proposed), original crew perspectives, preparation, choices/consequences, fictional civilian safety/negotiation, radio, exploration/puzzles and stylized action. No voiceover or audio redesign. Stage 25.1 now has a shared ordered mission route contract with stable phase IDs, strict chronological checkpoint validation, safe checkpoint writes and catalog cycle rejection; both shipped missions keep their v1 format. Stage 25.2 adds a shared transient phase/cinematic lifecycle with authored entry films, restore without repeated introductions, and one-shot cancellation guards integrated into mission.js. Stage 25.3 adds opt-in choice objectives, conditional optional goals, validated checkpoint choice maps and explicit cancel/idempotent completion; no shipped choice dialogue or new missions yet. Stage 26.1 adds actual original Wren/Lumen actor handoff at the Lantern in free exploration via X or Crew touch button, one controlled collider, parked Wren, and mode-safe default restoration. The non-commercial master-linked Vercel playtest is https://money-heist-nu.vercel.app/; no manual deployment or release is part of this checkpoint.
 

@@ -165,3 +165,7 @@ The standalone document emits `meridian:ready` after initialization and `meridia
 Saved settings are validated individually against the existing menu ranges on startup. A missing, malformed or unsupported preference uses the detected graphics default or ordinary control default; valid preferences are retained. Only known settings are persisted on subsequent menu changes. Mission checkpoints, best scores, journal progress and Foundry records are not cleared by settings recovery.
 
 Each field chapter earns a stamp and unlocks crew guidance for assignments. Rook estimates straight-line distance, Lumen identifies the floor and Sable previews the following inspection. Toggle Crew tools in J. The relay stays unaided.
+
+### Stage 51 cinematic effects
+
+Medium/High Effects enable selected MIT PixelFX diamond transition overlays in story cutscenes and gold objective-completion particles. Low and OS reduced-motion retain accessible static/fade presentation. No extra installation or external services. See [Stage 51 design and verification](docs/stage51/README.md). Run `node tests/pixelfx-regression.js` for deterministic checks and `node tests/pixelfx-browser.js` for real Canvas2D desktop/mobile presentation checks (set `CHROME_PATH` if needed).

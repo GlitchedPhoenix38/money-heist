@@ -22,7 +22,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  let run=catalog.selected,lastAward=0,tram=null
  const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
  const props=await collection(v.scene,run.def,cfg)
- const film=director(cam,hud.say),lifecycle=phaseLifecycle(transition)
+ const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
  let time=0,active=false,near=null,cinema='',level,focus,viewpoint
  const puzzle=challenge(audio,solved=>{
@@ -108,7 +108,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    near=null
    props.take(obj.id)
    audio.reward(obj.value?'loot':'objective')
-   hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(bonus?'    +'+run.def.bonus+' PTS':''))
+   hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(bonus?'    +'+run.def.bonus+' PTS':''),true)
    const line=consequenceLine(history,run.def,obj.id,decisionLine(obj,value));if(line)hud.say(...line)
    if(obj.id===timer?.start)run.data.remaining=level.seconds
    if(transit)place(transit.arrival,transit.yaw)

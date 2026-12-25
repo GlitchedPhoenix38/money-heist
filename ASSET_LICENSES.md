@@ -38,11 +38,13 @@
 | Title and controls | index.html and src/ui | Original typesetting and inline vector paths. Uses system fonts without redistributing font files |
 | Documentation screenshots | docs/*.jpg | Chrome captures of this game |
 
-No external game art, audio, stock model or city plan is bundled. No additional license for the original project work is granted by this manifest.
+No external audio, stock model or city plan is bundled. Stage 51 selectively incorporates licensed procedural PixelFX visuals as noted below. No additional license for the original project work is granted by this manifest.
 
 ## Distributed libraries
 
 - Three.js 0.180.0 including add-ons, MIT. See [THREE-LICENSE.txt](public/THREE-LICENSE.txt).
 - @dimforge/rapier3d-compat 0.12.0 including its WebAssembly payload, Apache-2.0. See [RAPIER-LICENSE.txt](public/RAPIER-LICENSE.txt).
 
-Both notices are included in the web build. Development tools include Vite 6.4.6 (MIT), Playwright Core 1.62.1 (Apache-2.0) and Blender 5.3. They are excluded from the public archive. Package versions are tracked in package-lock.json.
+- PixelFX (Patch and Hugo Duprez), selected diamond-wipe and collect-burst plus core at [5294518](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826), MIT; [license and upstream notices](public/PIXELFX-LICENSE.txt). No Patch font, gallery, CLI, account or external service.
+
+All notices are included in the web build. Development tools include Vite 6.4.6 (MIT), Playwright Core 1.62.1 (Apache-2.0) and Blender 5.3. They are excluded from the public archive. Package versions are tracked in package-lock.json.
