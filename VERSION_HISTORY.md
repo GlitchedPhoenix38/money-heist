@@ -76,6 +76,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | stage-45 | [5801b20863f02a9d611d30b86b0e3c83cda300e2](https://github.com/GlitchedPhoenix38/money-heist/commit/5801b20863f02a9d611d30b86b0e3c83cda300e2) | Campaign archive, epilogues and alternate replay outcomes | 46 suites, first-choice/legacy protection and replay deduplication; rendered acceptance pending |
 
+| stage-46 | [272866bdb537d3ac66150d34882c78c0af17a311](https://github.com/GlitchedPhoenix38/money-heist/commit/272866bdb537d3ac66150d34882c78c0af17a311) | Cinematic/subtitle polish | 46 suites, 130 natural/260 skip cases; real cloud WebGL blocked |
+
 Stage 25 has a bounded implementation recovery point at 25.3; rendered and hardware acceptance remain open. Stage 26 bounded implementation is delivered; its individual partial checkpoints remain recoverable. Rendered acceptance remains open. Stages 27–50 are not implemented or tagged yet. No GitHub tag/release is claimed for the baseline: the currently available GitHub connector supports commits and branch updates, not creating tags/releases. The linked full SHA is already a permanent, reachable Git recovery point.
 
 ## Checkpoint rules
