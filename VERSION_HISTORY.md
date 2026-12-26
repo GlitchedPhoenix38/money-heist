@@ -12,7 +12,7 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 ## H07.1 input checkpoint
 
-Shared keyboard, mouse and touch ownership. Pre-change rollback on master: `0e82238a4ca41d82c84ddbedfa9f6d8ba6d2559e`. Test results and remaining H07 tasks are recorded in [HANDOFF.md](HANDOFF.md).
+Shared keyboard, mouse and touch ownership. Verified implementation [3c1b60a0a31417f60d6efb2c2a570a40ad2693d1](https://github.com/GlitchedPhoenix38/money-heist/commit/3c1b60a0a31417f60d6efb2c2a570a40ad2693d1). Pre-change rollback on master: `0e82238a4ca41d82c84ddbedfa9f6d8ba6d2559e`. Test results and remaining H07 tasks are recorded in [HANDOFF.md](HANDOFF.md).
 
 ## Heist implementation checkpoints
 

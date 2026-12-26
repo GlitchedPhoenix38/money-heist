@@ -2,7 +2,7 @@
 
 ## H07.1 · Shared input ownership
 
-Branch `master`. Last completed substage H07.1. Pre-change rollback commit `0e82238a4ca41d82c84ddbedfa9f6d8ba6d2559e`. The implementation commit is indexed in [version history](VERSION_HISTORY.md).
+Branch `master`. Last completed substage H07.1. Verified implementation [3c1b60a0a31417f60d6efb2c2a570a40ad2693d1](https://github.com/GlitchedPhoenix38/money-heist/commit/3c1b60a0a31417f60d6efb2c2a570a40ad2693d1). Pre-change rollback commit `0e82238a4ca41d82c84ddbedfa9f6d8ba6d2559e`. The implementation commit is indexed in [version history](VERSION_HISTORY.md).
 
 Keyboard, mouse and touch share first-press and final-release handling. Mission movement and camera drag survive the change to combat while unavailable action buttons release their owners. Changes cover `src/input/actions.js`, `src/game/legacy.js`, `src/ui/touch.js`, `tests/action-owners.js`, `tests/touch-browser.js`, the package regression script and the four checkpoint documents.
 
