@@ -1,5 +1,7 @@
 ## PC01 Windows desktop direction (26 December 2026)
 
+**PC01 exact verified implementation recovery checkpoint:** [d0b5fb55c52ae2e4047905de9fafd9205fb7523f](https://github.com/GlitchedPhoenix38/money-heist/commit/d0b5fb55c52ae2e4047905de9fafd9205fb7523f). Windows candidate archive SHA256: `55ace3a3329febb43572a5126d05313ede9055d8664828d75a7b25c74616e8fe` (164,711,185 bytes). Remote implementation tree matched the tested local tree byte-for-byte; Windows physical launch remains open.
+
 The last verified pre-conversion rollback point is `4cedc5faed0dc0a3c1c85c3ea338c640f0ceda0e`. PC01 replaces ship-target mobile/web work with standalone Windows x64 and cinematic effects. See [PC01](docs/PC01.md). No history rewrite.
 
 # Version checkpoints and rollback

@@ -1,5 +1,7 @@
 # Session handoff | The Grand Heist
 
+**PC01 exact verified implementation recovery checkpoint:** [d0b5fb55c52ae2e4047905de9fafd9205fb7523f](https://github.com/GlitchedPhoenix38/money-heist/commit/d0b5fb55c52ae2e4047905de9fafd9205fb7523f). Windows candidate archive SHA256: `55ace3a3329febb43572a5126d05313ede9055d8664828d75a7b25c74616e8fe` (164,711,185 bytes). Remote implementation tree matched the tested local tree byte-for-byte; Windows physical launch remains open.
+
 ## PC01 · Steam-target PC-only graphics
 
 [Current scope and evidence](docs/PC01.md). Owner explicitly retired mobile/touch, and browser release is no longer targeted. Preserve campaign, versioned saves and rollback point `4cedc5faed0dc0a3c1c85c3ea338c640f0ceda0e`. Two isolated internal collaborators delivered effects and PBR/performance patches; lead integrated and verified. Next exact action: run the Windows x64 package on the owner’s RTX 4050 laptop and collect hardware acceptance (High then Ultra). No Steam upload or new bank campaign. Model recommendation: strong coding model, High effort for GPU profiling. Previous stages below are historical.
