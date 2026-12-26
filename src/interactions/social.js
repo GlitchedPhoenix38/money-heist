@@ -1,3 +1,4 @@
+import {gameRoot} from '../platform/viewport.js'
 import {tiles,prismGame} from './prism.js'
 import {prism} from '../cast/roster.js'
 import {preparations} from './safehouse.js'
@@ -7,7 +8,7 @@ import {studyPanel} from '../ui/study.js'
 
 export function social(crowd,audio,onMode,study,canCivilian=()=>true){
  const panel=document.createElement('section')
- panel.id='social';panel.hidden=true;panel.setAttribute('role','dialog');document.body.append(panel)
+ panel.id='social';panel.hidden=true;panel.setAttribute('role','dialog');gameRoot().append(panel)
  const puzzle=prismGame(),civilian=civilianEncounters()
  let target=null,opened=false,latticeUI=null
  const studyUI=study?studyPanel(panel,study,audio,close):null

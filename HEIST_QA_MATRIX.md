@@ -27,6 +27,10 @@ At [b266df7](https://github.com/GlitchedPhoenix38/money-heist/tree/b266df70dc831
 
 [H04 durable saves](docs/H04.md): 74 regression scripts, 12 before/after-write faults and replay/dropped-write faults, real IndexedDB transaction/recovery/import tests, seeded touch seal failure and reload, production build and 16 package cases passed. Existing legacy best/replay formats retained; true multi-tab atomicity is limited to the new IndexedDB store. Physical force-close and full human route acceptance remain open.
 
+## H06 viewport evidence
+
+[H06 viewport implementation and measured test ledger](docs/H06.md): 75 regression scripts, locked build, 16 package cases; actual legacy WebGL boot, DPR 2 geometry at seven mobile sizes, native fullscreen/exit and denied cross-origin iframe, plus real WebGL permitted-iframe fixture at DPR 1 and 3, nested production mission start/skip/continue and accessibility fixtures. Full-render gameplay capture inspected; subsequent sweeps use redraw suppression. Physical mobile browsers and human acceptance remain open.
+
 ## Repeatable checks for future stages
 
 Use a new profile plus a preserved Stage 72 profile. Record SHA, device, OS, browser build, host/iframe, renderer, viewport, DPR, scale, preset, route, initial save revision, seed, inputs, warm-up and actual vs expected. Record video or screenshots at the fault and attach sanitized logs, trace timestamps and repro rate. Include keyboard-only, mouse drag without lock, touch-only, sound off, 200% text, reduced motion and guides off.

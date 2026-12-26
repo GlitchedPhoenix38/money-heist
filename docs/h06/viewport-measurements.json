@@ -1,0 +1,288 @@
+[
+  {
+    "name": "initial",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 780,
+      "height": 390
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 780,
+      "height": 390
+    },
+    "buffer": [
+      390,
+      195
+    ],
+    "scale": 0.5,
+    "aspect": 2,
+    "dpr": 2
+  },
+  {
+    "name": "mobile-568x320",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 568,
+      "height": 320
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 568,
+      "height": 320
+    },
+    "buffer": [
+      284,
+      160
+    ],
+    "scale": 0.5,
+    "aspect": 1.775,
+    "dpr": 2
+  },
+  {
+    "name": "mobile-667x375",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 667,
+      "height": 375
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 667,
+      "height": 375
+    },
+    "buffer": [
+      333,
+      187
+    ],
+    "scale": 0.5,
+    "aspect": 1.7786666666666666,
+    "dpr": 2
+  },
+  {
+    "name": "mobile-844x390",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 844,
+      "height": 390
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 844,
+      "height": 390
+    },
+    "buffer": [
+      422,
+      195
+    ],
+    "scale": 0.5,
+    "aspect": 2.164102564102564,
+    "dpr": 2
+  },
+  {
+    "name": "mobile-932x430",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 932,
+      "height": 430
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 932,
+      "height": 430
+    },
+    "buffer": [
+      466,
+      215
+    ],
+    "scale": 0.5,
+    "aspect": 2.167441860465116,
+    "dpr": 2
+  },
+  {
+    "name": "mobile-1024x768",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 1024,
+      "height": 768
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 1024,
+      "height": 768
+    },
+    "buffer": [
+      512,
+      384
+    ],
+    "scale": 0.5,
+    "aspect": 1.3333333333333333,
+    "dpr": 2
+  },
+  {
+    "name": "mobile-390x780",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 390,
+      "height": 780
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 390,
+      "height": 780
+    },
+    "buffer": [
+      195,
+      390
+    ],
+    "scale": 0.5,
+    "aspect": 0.5,
+    "dpr": 2
+  },
+  {
+    "name": "mobile-780x390",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 780,
+      "height": 390
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 780,
+      "height": 390
+    },
+    "buffer": [
+      390,
+      195
+    ],
+    "scale": 0.5,
+    "aspect": 2,
+    "dpr": 2
+  },
+  {
+    "name": "fullscreen",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 780,
+      "height": 390
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 780,
+      "height": 390
+    },
+    "buffer": [
+      390,
+      195
+    ],
+    "scale": 0.5,
+    "aspect": 2,
+    "dpr": 2
+  },
+  {
+    "name": "after-native-exit",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 780,
+      "height": 390
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 780,
+      "height": 390
+    },
+    "buffer": [
+      390,
+      195
+    ],
+    "scale": 0.5,
+    "aspect": 2,
+    "dpr": 2
+  },
+  {
+    "name": "denied-embed",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 568,
+      "height": 320
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 568,
+      "height": 320
+    },
+    "buffer": [
+      284,
+      160
+    ],
+    "scale": 0.5,
+    "aspect": 1.775,
+    "dpr": 2
+  },
+  {
+    "name": "denied-embed-expanded",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 740,
+      "height": 360
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 740,
+      "height": 360
+    },
+    "buffer": [
+      370,
+      180
+    ],
+    "scale": 0.5,
+    "aspect": 2.0555555555555554,
+    "dpr": 2
+  },
+  {
+    "name": "denied-embed-play",
+    "root": {
+      "left": 0,
+      "top": 0,
+      "width": 740,
+      "height": 360
+    },
+    "canvas": {
+      "left": 0,
+      "top": 0,
+      "width": 740,
+      "height": 360
+    },
+    "buffer": [
+      370,
+      180
+    ],
+    "scale": 0.5,
+    "aspect": 2.0555555555555554,
+    "dpr": 2
+  }
+]

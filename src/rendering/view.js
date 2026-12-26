@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {gameRoot} from '../platform/viewport.js'
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js'
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
@@ -8,10 +9,11 @@ import {touchFirst} from '../ui/device-profile.js'
 import {setEnvironmentLOD} from './environment-lod.js'
 import {initialQuality,pixelScale,frameBudget} from './frame-budget.js'
 import {sky} from './materials.js'
-export function view(){
+export function view(viewport){
  const coarse=touchFirst()
  const renderer=new T.WebGLRenderer({antialias:!coarse,powerPreference:'high-performance'})
- document.body.prepend(renderer.domElement)
+ gameRoot().prepend(renderer.domElement)
+ renderer.setPixelRatio(1)
  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info')
  const gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):''
  const quality=initialQuality(gpu,coarse)
@@ -66,13 +68,16 @@ export function view(){
    if(composer&&(composer.readBuffer.width!==width||composer.readBuffer.height!==height))composer.setSize(width,height)
  }
  function resize(){
-   const width=innerWidth||1,height=innerHeight||1
+   if(!cfg)return
+   const {width,height}=viewport.bounds
+   if(width<=0||height<=0)return
    if(width===w&&height===h)return
    w=width;h=height
    camera.aspect=w/h;camera.updateProjectionMatrix()
    ceiling=pixelScale(cfg.scale,w,h,cfg.adaptive!==0,coarse)
    budget.reset(ceiling);renderScale=ceiling;sizeTargets()
  }
+ const unsubscribe=viewport.subscribe(resize)
  function configure(settings){
    cfg=settings
    renderer.shadowMap.enabled=sun.castShadow=cfg.shadow>0
@@ -186,6 +191,18 @@ export function view(){
    if(cfg.quality>=2)composer.render()
    else renderer.render(scene,camera)
  }
- return {scene,district,camera,renderer,quality,gpu,frameTime,get renderScale(){return renderScale},prepareHall,configure,resize,render,setGroups,
- dispose(){bloom?.dispose();output?.dispose();fxaa?.dispose();composer?.dispose();renderer.dispose()}}
+ function viewportReport(){
+   camera.updateMatrixWorld()
+   const box=renderer.domElement.getBoundingClientRect()
+   const samples=[-.9,0,.9].map(x=>{
+     const halfHeight=Math.tan(T.MathUtils.degToRad(camera.fov/2))*4
+     const world=new T.Vector3(x*halfHeight*camera.aspect,0,-4).applyMatrix4(camera.matrixWorld)
+     const projected=world.clone().project(camera)
+     return {world:world.toArray(),pixel:[box.left+(projected.x+1)*box.width/2,box.top+(1-projected.y)*box.height/2]}
+   })
+   return {...viewport.snapshot(),canvas:{left:box.left,top:box.top,width:box.width,height:box.height},
+     buffer:[renderer.domElement.width,renderer.domElement.height],scale:renderScale,aspect:camera.aspect,dpr:devicePixelRatio,centerRay:camera.getWorldDirection(new T.Vector3()).toArray(),samples}
+ }
+ return {scene,district,camera,renderer,quality,gpu,frameTime,viewportReport,get renderScale(){return renderScale},prepareHall,configure,resize,render,setGroups,
+ dispose(){unsubscribe();bloom?.dispose();output?.dispose();fxaa?.dispose();composer?.dispose();renderer.dispose()}}
 }

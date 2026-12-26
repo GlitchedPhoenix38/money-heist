@@ -15,7 +15,7 @@ try{
  const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:120000,polling:100})
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?test')
  await page.locator('#rotationNotice').waitFor()
- assert.equal(await page.evaluate(()=>!!window.qa||!!document.querySelector('body>canvas')),false,'must not create graphics before the initial portrait gate')
+ assert.equal(await page.evaluate(()=>!!window.qa||!!document.querySelector('#gameRoot>canvas')),false,'must not create graphics before the initial portrait gate')
  assert.equal(await page.locator('.rotationPhone').evaluate(el=>getComputedStyle(el).animationName),'rotatePhone')
  await page.emulateMedia({reducedMotion:'reduce'})
  assert.equal(await page.locator('.rotationPhone').evaluate(el=>getComputedStyle(el).animationName),'none')

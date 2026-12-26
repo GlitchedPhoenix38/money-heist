@@ -1,3 +1,4 @@
+import {gameRoot} from '../platform/viewport.js'
 import {landscapeQuery} from '../ui/device-profile.js'
 import {openingHint} from './onboarding.js'
 import {Vector3} from 'three'
@@ -7,7 +8,7 @@ const $=q=>document.querySelector(q)
 function label(el,value){if(el.textContent!==value)el.textContent=value}
 export function missionHUD(cfg,cast,audio,getRun){
  $('#hud').insertAdjacentHTML('beforeend','<aside id="operation" hidden><div id="bonus"></div><div id="markers"><div></div><div></div></div><div id="notice"></div><div id="reserve"></div></aside>')
- document.body.insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span role="status" aria-live="polite"></span></div></div>')
+ gameRoot().insertAdjacentHTML('beforeend','<div id="radio" hidden><img alt=""><div><small></small><span role="status" aria-live="polite"></span></div></div>')
  $('#objective')?.insertAdjacentHTML('beforeend','<div id="storyHint" hidden role="status" aria-live="polite"></div>')
  const storyHint=$('#storyHint'),coarse=globalThis.window?.matchMedia?.(landscapeQuery)??{matches:false}
  const radio=$('#radio'),notice=$('#notice'),point=new Vector3(),optional=$('#bonus'),markers=$('#markers')

@@ -1,3 +1,4 @@
+import {gameRoot} from '../platform/viewport.js'
 import {tiles,prismGame} from '../interactions/prism.js'
 import {clock} from '../ui/training.js'
 import {latticeGame} from '../interactions/lattice.js'
@@ -12,7 +13,7 @@ import {salonPanel} from '../ui/salon-council.js'
 
 export function challenge(audio,done){
  const panel=document.createElement('section')
- panel.id='challenge';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');document.body.append(panel)
+ panel.id='challenge';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');gameRoot().append(panel)
  let rings,game,energy,cursor,timed,latticeUI=null,choiceUI=null,pairUI=null,caseUI=null
  function close(){caseUI?.invalidate();caseUI=null;pairUI?.invalidate();pairUI=null;choiceUI?.invalidate();choiceUI=null;latticeUI=null;panel.hidden=true;panel.replaceChildren()}
  function pick(i){

@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE GRAND HEIST</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./src/ui/style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>THE GRAND HEIST</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./src/ui/style.css"></head>
 <body>
+<div id="gameRoot">
 <div id="shade"></div>
 <section id="load"><div class="micro">MERIDIAN CITY &nbsp; / &nbsp; 04</div><div class="loadTitle">THE GRAND <b>HEIST</b></div><strong id="status">Preparing the city</strong><progress max="100" value="5"></progress></section>
 <main hidden>
@@ -21,5 +22,7 @@
 <div id="bars"><div>✚ <meter min="0" max="1" value="1"></meter></div><div>ϟ <meter id="stamina" min="0" max="1" value="1"></meter></div></div>
 <div id="prompt" hidden></div>
 </section>
+<div id="screenActions" hidden><button type="button" id="screenAction">Fullscreen</button><span id="screenStatus" role="status" aria-live="polite"></span><a id="screenNewTab" target="_blank" rel="noopener" hidden>Open in new tab · saves may be separate</a></div>
+</div>
 <script type="module" src="./src/main.js"></script>
 </body></html>

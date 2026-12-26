@@ -1,13 +1,13 @@
-#social .fieldBook{width:min(31rem,90vw);max-height:85vh;overflow:auto;padding:2rem;box-sizing:border-box;background:#101722;color:#fff2db;border-top:2px solid #d8ae68}
+#social .fieldBook{width:min(31rem,90cqw);max-height:85cqh;overflow:auto;padding:2rem;box-sizing:border-box;background:#101722;color:#fff2db;border-top:2px solid #d8ae68}
 #social .fieldBook small{letter-spacing:.16em;color:#dbbb87}
 #social .fieldBook .answers{display:grid;gap:.5rem}
 #social .fieldBook button{height:auto;white-space:normal;text-align:left;padding:.75rem}
 #social .fieldBook button:focus-visible{outline:2px solid #ffe0aa;outline-offset:-3px}
 #social .fieldBook button:disabled{color:#acadb0;cursor:default}
-#social .fieldBook p{font-size:clamp(14px,1.9vh,18px);line-height:1.45;white-space:normal}
-#social .fieldBook button{font-size:clamp(14px,1.85vh,18px);line-height:1.3}
+#social .fieldBook p{font-size:clamp(14px,1.9cqh,18px);line-height:1.45;white-space:normal}
+#social .fieldBook button{font-size:clamp(14px,1.85cqh,18px);line-height:1.3}
 @media(max-height:540px){
- #social .fieldBook{padding:1rem;max-height:82vh}
+ #social .fieldBook{padding:1rem;max-height:82cqh}
  #social .fieldBook h2{font-size:20px}
  #social .fieldBook button{padding:.46rem}
 }

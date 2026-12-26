@@ -1,5 +1,6 @@
 import {browserTrace} from './rendering/performance-report.js'
 import {orientationGate} from './ui/orientation-gate.js'
+import {viewportController,gameRoot} from './platform/viewport.js'
 import {platform} from './platform/index.js'
 import {gameModes} from './game/modes.js'
 import {bootLegacy} from './game/legacy.js'
@@ -7,7 +8,7 @@ import {bootLegacy} from './game/legacy.js'
 const $=selector=>document.querySelector(selector)
 function fail(e){
  console.error(e);$('#load').hidden=false;$('#status').textContent='Unable to load. '+e.message+' — Reload in a WebGL 2 browser.'
- $('main').hidden=$('#hud').hidden=true
+ $('main').hidden=$('#hud').hidden=$('#screenActions').hidden=true
 }
 let trace
 async function progress(v,s){
@@ -22,10 +23,12 @@ const game=gameModes(async scope=>{
    trace=browserTrace(scope.signal)
    trace.mark('boot')
  }
+ const viewport=scope.own(viewportController())
+ scope.own(platform.attachScreen(gameRoot(),viewport))
  const orientation=scope.own(orientationGate())
  await orientation.ready(scope.signal)
  scope.signal.throwIfAborted()
- return bootLegacy({...scope,trace,orientation,progress,fail})
+ return bootLegacy({...scope,trace,orientation,viewport,progress,fail})
 })
 
 addEventListener('pagehide',event=>{
@@ -37,5 +40,6 @@ addEventListener('pagehide',event=>{
 game.start('legacy').then(ready=>{
  if(!ready)return
  $('#load').hidden=true
+ $('#screenActions').hidden=false
  platform.ready()
 }).catch(fail)

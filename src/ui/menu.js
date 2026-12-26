@@ -18,10 +18,15 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
  const nav=$('nav')
  // Fullscreen can change outside the setting (browser controls, host frame,
  // OS Escape). Synchronize the live control without recreating the menu.
- document.addEventListener('fullscreenchange',()=>{
+ const syncScreen=()=>{
    const control=nav.querySelector('[data-setting=full]')
-   if(control)control.checked=!!document.fullscreenElement
- },{signal})
+   if(control){
+     control.checked=platform.screenActive
+     control.disabled=platform.screenState==='requesting'
+     control.parentElement.firstChild.textContent=platform.screenState==='fit'?'Fullscreen · Fit active':platform.screenState==='requesting'?'Fullscreen · Requesting…':'Fullscreen'
+   }
+ }
+ for(const event of ['fullscreenchange','meridian:screenchange'])document.addEventListener(event,syncScreen,{signal})
  function button(title,fn,primary=false){
    const el=document.createElement('button')
    el.className=primary?'primary':''
@@ -37,16 +42,16 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    let e=document.createElement(select?'select':'input')
    if(select)items.forEach((s,i)=>e.add(new Option(s,i)))
    else if(items)Object.assign(e,{type:'range',min:items[0],max:items[1],step:items[2]})
-   else {e.type='checkbox';e.checked=!!document.fullscreenElement}
+   else {e.type='checkbox';e.checked=platform.screenActive}
    e.dataset.setting=k;e.setAttribute('aria-label',text)
    e.value=cfg[k]
    e.onchange=async()=>{
-    if(!items){try{await platform.fullscreen()}catch{label.firstChild.textContent='Fullscreen unavailable'}e.checked=!!document.fullscreenElement;return}
+    if(!items){try{await platform.fullscreen()}catch{label.firstChild.textContent='Fullscreen unavailable'}e.checked=platform.screenActive;return}
     cfg[k]=+e.value
     if(k==='quality'){cfg.shadow=cfg.quality;cfg.scale=[.65,.85,1,1.15][cfg.quality];show('Settings','[data-setting=quality]')}
     apply(k)
    }
-   label.append(e);nav.append(label)
+   label.append(e);nav.append(label);if(!items)syncScreen()
   }
  }
  function show(page,focusSelector){
@@ -66,6 +71,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    change(page,back)
    document.body.className=play?'play':home?'home':page==='Mission selection'||page==='Campaign archive'?'panel dossier':page==='Mission completed'||page==='Mission failed'?'panel result-page':'panel'
    $('main').hidden=play;$('#hud').hidden=!play
+   const screen=$('#screenActions');if(screen)screen.dataset.visible=String(home||paused||play)
    $('#logo').hidden=!home;$('footer').hidden=!home
    $('h1').hidden=home;$('h1').textContent=page.toUpperCase()
    nav.className=home||paused?'':'wide';nav.replaceChildren()

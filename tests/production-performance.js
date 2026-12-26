@@ -19,7 +19,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#objective small').textContent.includes('2 / 5'),null,{timeout:120000,polling:500})
  console.log('Actual production tutorial input passed; rendering for '+seconds+'s')
  await page.waitForTimeout(seconds*1000)
- const report=await page.evaluate(()=>({benchmark:document.querySelector('#performanceStats')?.textContent,draws:Number(document.querySelector('body>canvas').dataset.draws),width:document.querySelector('body>canvas').width,loaded:document.querySelector('#load').hidden,devHook:!!window.qa}))
+ const report=await page.evaluate(()=>({benchmark:document.querySelector('#performanceStats')?.textContent,draws:Number(document.querySelector('#gameRoot>canvas').dataset.draws),width:document.querySelector('#gameRoot>canvas').width,loaded:document.querySelector('#load').hidden,devHook:!!window.qa}))
  assert(report.loaded&&report.draws>0&&!report.devHook)
  assert.match(report.benchmark,/FPS/);assert.match(report.benchmark,/SwiftShader|GPU|renderer/i)
  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);assert.deepEqual(external,[])

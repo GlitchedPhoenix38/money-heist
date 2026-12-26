@@ -39,7 +39,7 @@ try{
  const checkProfile=async()=>assert.deepEqual(await page.evaluate(()=>({...localStorage})),Object.fromEntries(profile))
  await checkProfile()
  assert.equal(await page.evaluate(()=>readyCount),1)
- assert.equal(await page.locator('#performanceStats,body>canvas[data-draws]').count(),0,'ordinary boot must leave diagnostics off')
+ assert.equal(await page.locator('#performanceStats,#gameRoot>canvas[data-draws]').count(),0,'ordinary boot must leave diagnostics off')
  assert.deepEqual(await page.locator('nav button').allTextContents(),['Continue story','Continue','Play mission','Mission selection','Campaign archive','Free exploration','Lantern safehouse','Training facility','Settings','Controls','Credits'])
  console.log('PASS legacy boot, exact Home routes and unchanged saved profile')
  await page.evaluate(logicOnly=>{
@@ -59,7 +59,7 @@ try{
    await tick()
    const before=initial.draws
    await tick()
-   return [initial.draws-before,qa.v===initial.v,qa.phys===initial.phys,qa.cast===initial.cast,document.querySelectorAll('body>canvas').length,readyCount]
+   return [initial.draws-before,qa.v===initial.v,qa.phys===initial.phys,qa.cast===initial.cast,document.querySelectorAll('#gameRoot>canvas').length,readyCount]
  }),[1,true,true,true,1,1])
  for(let i=0;i<20;i++){
    if(i%3===0){
@@ -92,7 +92,7 @@ try{
  })
  assert.deepEqual(result,[['cast','operation','phys','tutorial','v'],0])
  await checkProfile()
- assert.equal(await page.locator('body>canvas,#touchPad,#rotationNotice,#operation,#film,#radio,#combat,#social,#challenge,#storyHint,#tutorialInstruction').count(),0)
+ assert.equal(await page.locator('#gameRoot>canvas,#touchPad,#rotationNotice,#operation,#film,#radio,#combat,#social,#challenge,#storyHint,#tutorialInstruction').count(),0)
  assert.equal(await page.evaluate(()=>!!window.qa),false)
  assert.deepEqual(errors,[])
  console.log('PASS cached page return, one final disposal, loop cancelled, no browser errors')

@@ -1,3 +1,4 @@
+import {gameRoot} from '../platform/viewport.js'
 import './touch.css'
 import {landscapeQuery} from './device-profile.js'
 import {joystickVector} from './joystick.js'
@@ -6,7 +7,7 @@ export function touchControls(canvas,look,fire,aim,signal){
  const media=matchMedia(landscapeQuery)
  const panel=document.createElement('div')
  panel.id='touchPad';panel.hidden=true
- document.body.append(panel)
+ gameRoot().append(panel)
  const held=new Map()
  let mode='',drag=null,stickId=null,stick=null,thumb=null
  const movement={x:0,z:0}

@@ -5,33 +5,33 @@
 #sight span{width:6px;height:2px;background:none;box-shadow:var(--gap) 0,calc(-1 * var(--gap)) 0}
 #sight b{height:6px;width:2px;background:none;box-shadow:0 var(--gap),0 calc(-1 * var(--gap))}
 #sight.hit{color:#ffdf98;transform:rotate(45deg) scale(1.5)}
-.tag{position:absolute;transform:translate(-50%,-100%);font:600 1.32vh Bahnschrift,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:.46vh .68vh;text-align:center;min-width:7.4vh;background:#050b16ba}
-.tag div,#readout div{height:.34vh;background:var(--tone);transform-origin:left;margin-top:.38vh}
-#hint{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);font-size:1.66vh;letter-spacing:.14em;white-space:pre;font-weight:600}
+.tag{position:absolute;transform:translate(-50%,-100%);font:600 1.32cqh Bahnschrift,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:.46cqh .68cqh;text-align:center;min-width:7.4cqh;background:#050b16ba}
+.tag div,#readout div{height:.34cqh;background:var(--tone);transform-origin:left;margin-top:.38cqh}
+#hint{position:absolute;left:50%;bottom:7cqh;transform:translateX(-50%);font-size:1.66cqh;letter-spacing:.14em;white-space:pre;font-weight:600}
 #combat .alert{background:#bc1028;color:white}
-#readout{position:absolute;bottom:5vh;right:3vw;text-align:right;background:linear-gradient(105deg,#0a101ca1,#050913e8);min-width:21vh;padding:1.34vh 2.1vh;border-right:.31vh solid var(--tone)}
-#readout small{justify-content:flex-end;color:var(--tone);margin:0;font-size:1.5vh}
-#readout strong{font:4.8vh Impact,sans-serif;letter-spacing:.042em}
-#readout span{font-size:2vh;color:#ccd1dc}
+#readout{position:absolute;bottom:5cqh;right:3cqw;text-align:right;background:linear-gradient(105deg,#0a101ca1,#050913e8);min-width:21cqh;padding:1.34cqh 2.1cqh;border-right:.31cqh solid var(--tone)}
+#readout small{justify-content:flex-end;color:var(--tone);margin:0;font-size:1.5cqh}
+#readout strong{font:4.8cqh Impact,sans-serif;letter-spacing:.042em}
+#readout span{font-size:2cqh;color:#ccd1dc}
 #place{white-space:pre;font-variant-numeric:tabular-nums}
-.loadout{display:flex;justify-content:space-between;padding:2vh 0 3vh;font-size:1.75vh}
-.foundryRecords{border-top:1px solid #ffffff27;padding:.75vh 0;display:grid;gap:.4em}
-.foundryRecords p{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:.35em .8em;flex-wrap:wrap;font-size:clamp(12px,1.8vh,16px);line-height:1.3}
+.loadout{display:flex;justify-content:space-between;padding:2cqh 0 3cqh;font-size:1.75cqh}
+.foundryRecords{border-top:1px solid #ffffff27;padding:.75cqh 0;display:grid;gap:.4em}
+.foundryRecords p{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:.35em .8em;flex-wrap:wrap;font-size:clamp(12px,1.8cqh,16px);line-height:1.3}
 .foundryRecords b{color:#ffc7bd;font-variant-numeric:tabular-nums;font-weight:600}
 nav.trainingMenu button{width:max-content;max-width:100%}
-nav.settings,nav.bindings{grid-template-columns:1fr 1fr;column-gap:5vw;width:min(84vw,131vh)}
+nav.settings,nav.bindings{grid-template-columns:1fr 1fr;column-gap:5cqw;width:min(84cqw,131cqh)}
 nav.settings button,nav.bindings button{grid-column:1}
-nav.settings label{height:6.1vh}
+nav.settings label{height:6.1cqh}
 nav.settings select,nav.settings input[type=range]{width:42%}
-nav.wide button{min-width:29vh}
-#logo{margin-bottom:4vh;font-size:calc(var(--u)*14.9)}
+nav.wide button{min-width:29cqh}
+#logo{margin-bottom:4cqh;font-size:calc(var(--u)*14.9)}
 nav:not(.wide) button:nth-child(2){color:#ffdbcf}
 footer:after{content:'04   /   CRIMSON DAWN';color:#ff697a;margin-left:1.1em;border-left:1px solid #ffffff55;padding-left:1.8em}
-h1{font-size:min(8.3vh,8.2vw)}
+h1{font-size:min(8.3cqh,8.2cqw)}
 @media (max-aspect-ratio:1/1){
  nav.settings,nav.bindings{grid-template-columns:1fr;gap:0}
- nav.settings label,nav.bindings .row{height:4.25vh}
- #hint{bottom:19vh;font-size:2.2vw}
- #objective{font-size:3.1vw}
- #place{font-size:1.8vw}
+ nav.settings label,nav.bindings .row{height:4.25cqh}
+ #hint{bottom:19cqh;font-size:2.2cqw}
+ #objective{font-size:3.1cqw}
+ #place{font-size:1.8cqw}
 }

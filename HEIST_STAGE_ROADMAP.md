@@ -99,6 +99,8 @@ Unify Home, selection, pause and win routing. Add focused Continue Story, protec
 
 ### H06 · Viewport ownership
 
+**Implemented (bounded)** — [H06 evidence](docs/H06.md). Root measurement, native fullscreen and Fit, canvas/projection coverage and emulated Chromium embed/rotation tests delivered. Physical device, hardware/browser bars, human and complete accessibility acceptance remain open.
+
 **Requires** H01,H05 · **Risk** High · **ChatGPT** GPT-6 / High
 
 Create the game root, measurement controller, Fullscreen/Exit/Fit actions and projection diagnostics. Integrate safe insets and orientation lifecycle.

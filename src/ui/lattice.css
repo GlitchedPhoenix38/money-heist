@@ -1,11 +1,11 @@
 :is(#social,#challenge):has(.lattice){align-items:center;padding:1rem;background:#03040bb8}
-:is(#social,#challenge) .lattice{width:min(32rem,94vw);max-height:90vh;overflow:auto;box-sizing:border-box;background:#101722;color:#fff2db;padding:1.2rem;border-top:2px solid #d8ae68}
-:is(#social,#challenge) .lattice small{color:#dbbb87;font-size:clamp(11px,1.5vh,14px)}
-:is(#social,#challenge) .lattice h2{font-size:clamp(21px,3.4vh,30px);margin:.4rem 0}
-:is(#social,#challenge) .lattice p{font-size:clamp(13px,1.9vh,16px);line-height:1.4;margin:.45rem 0;min-height:0}
+:is(#social,#challenge) .lattice{width:min(32rem,94cqw);max-height:90cqh;overflow:auto;box-sizing:border-box;background:#101722;color:#fff2db;padding:1.2rem;border-top:2px solid #d8ae68}
+:is(#social,#challenge) .lattice small{color:#dbbb87;font-size:clamp(11px,1.5cqh,14px)}
+:is(#social,#challenge) .lattice h2{font-size:clamp(21px,3.4cqh,30px);margin:.4rem 0}
+:is(#social,#challenge) .lattice p{font-size:clamp(13px,1.9cqh,16px);line-height:1.4;margin:.45rem 0;min-height:0}
 .latticeBoard{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin:.6rem 0}
-:is(#social,#challenge) .latticeBoard button{height:clamp(44px,8vh,64px);min-width:0;font-size:clamp(12px,2vw,17px);color:#ffe8b4;border:1px solid #89724d;background:#152332;justify-content:center;white-space:normal;padding:.35rem}
+:is(#social,#challenge) .latticeBoard button{height:clamp(44px,8cqh,64px);min-width:0;font-size:clamp(12px,2cqw,17px);color:#ffe8b4;border:1px solid #89724d;background:#152332;justify-content:center;white-space:normal;padding:.35rem}
 :is(#social,#challenge) .latticeBoard button.fixed{border-color:#d8ae68;color:#fff2db;background:#293446;opacity:1}
 :is(#social,#challenge) .latticeCommands{display:flex;flex-wrap:wrap;gap:.35rem}
-:is(#social,#challenge) .latticeCommands button{height:auto;min-height:44px;white-space:normal;font-size:clamp(12px,1.8vh,16px);padding:.4rem .65rem}
+:is(#social,#challenge) .latticeCommands button{height:auto;min-height:44px;white-space:normal;font-size:clamp(12px,1.8cqh,16px);padding:.4rem .65rem}
 :is(#social,#challenge) .lattice button:focus-visible{outline:2px solid #ffe0aa;outline-offset:-3px}

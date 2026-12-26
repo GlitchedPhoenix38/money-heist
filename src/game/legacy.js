@@ -54,10 +54,10 @@ import {loadSettings,saveSettings} from '../settings.js'
 
 // Meridian owns all its existing routes, HUD and simulation. The shell owns
 // scheduling and the lifetime shared by both boot and the running game.
-export async function bootLegacy({own,signal,trace,orientation,progress,fail}){
+export async function bootLegacy({own,signal,trace,orientation,viewport,progress,fail}){
  const listen=(target,type,handler)=>target.addEventListener(type,handler,{signal})
  await progress(12,'Lighting Meridian Square')
- const v=own(view()),canvas=v.renderer.domElement
+ const v=own(view(viewport)),canvas=v.renderer.domElement
  own({dispose(){
    canvas.onclick=canvas.oncontextmenu=canvas.onmousedown=null
    canvas.remove()
@@ -69,9 +69,9 @@ export async function bootLegacy({own,signal,trace,orientation,progress,fail}){
  const benchmark=!!trace
  const perf=benchmark?performanceReport():null
  let perfPanel
- if(benchmark){perfPanel=document.createElement('output');perfPanel.id='performanceStats';perfPanel.setAttribute('aria-label','Local performance report');document.body.append(perfPanel)
+ if(benchmark){perfPanel=document.createElement('output');perfPanel.id='performanceStats';perfPanel.setAttribute('aria-label','Local performance report');document.getElementById('gameRoot').append(perfPanel)
    perfPanel.snapshot=()=>({...trace.read(),longTasksSupported:trace.longTasksSupported,
-     gpu:v.gpu,viewport:[innerWidth,innerHeight],quality:cfg.quality,summary:perf.snapshot()})
+     gpu:v.gpu,viewport:[viewport.bounds.width,viewport.bounds.height],projection:v.viewportReport(),quality:cfg.quality,summary:perf.snapshot()})
  }
  const cfg=loadSettings(v.quality)
  preloadVisuals(cfg)
@@ -258,7 +258,6 @@ export async function bootLegacy({own,signal,trace,orientation,progress,fail}){
  listen(document,'pointerlockchange',()=>{if(!document.pointerLockElement&&!chat.opened&&!operation.modal)pause()})
  listen(window,'blur',()=>{pause();audio.pause()})
  listen(document,'visibilitychange',()=>{if(document.hidden){pause();audio.pause()}})
- listen(window,'resize',v.resize)
  listen(canvas,'webglcontextlost',e=>{e.preventDefault();pause();fail(new Error('Graphics context lost'))})
  await progress(91,'Preparing shaders')
  ui.show('Home')
@@ -370,7 +369,7 @@ export async function bootLegacy({own,signal,trace,orientation,progress,fail}){
     canvas.dataset.z=hero.p.z.toFixed(3);canvas.dataset.cast=cast.active.size;canvas.dataset.visible=visible
     if(playing&&perf.sample(gap,end-frameStart)){
       const report=perf.snapshot()
-      perfPanel.textContent=innerWidth<=800||innerHeight<=450?report.fps.toFixed(1)+' FPS · render '+Math.round(end-renderStart)+' ms':'GPU: '+(v.gpu||'renderer not disclosed')+'\n'+report.fps.toFixed(1)+' FPS · p95 '+report.p95.toFixed(0)+' ms · worst '+report.worst.toFixed(0)+' ms · stalls ≥1s: '+report.stalls+'\nMain thread max '+report.maxMain.toFixed(0)+' ms · scale '+Math.round(v.renderScale*100)+'% · '+v.renderer.info.render.calls+' draws'
+      perfPanel.textContent=viewport.bounds.width<=800||viewport.bounds.height<=450?report.fps.toFixed(1)+' FPS · render '+Math.round(end-renderStart)+' ms':'GPU: '+(v.gpu||'renderer not disclosed')+'\n'+report.fps.toFixed(1)+' FPS · p95 '+report.p95.toFixed(0)+' ms · worst '+report.worst.toFixed(0)+' ms · stalls ≥1s: '+report.stalls+'\nMain thread max '+report.maxMain.toFixed(0)+' ms · scale '+Math.round(v.renderScale*100)+'% · '+v.renderer.info.render.calls+' draws'
     }
   }
  }

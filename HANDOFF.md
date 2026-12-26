@@ -1,5 +1,15 @@
 # Session handoff | The Grand Heist
 
+**Branch:** `master`. Previous verified head and rollback source: `4a47c0eaa0442ce00afd1f2a9f76dd6196ec692d`. H06 viewport ownership implementation is delivered; full hardware/human acceptance remains open. Exact implementation recovery SHA is indexed in [VERSION_HISTORY.md](VERSION_HISTORY.md) following remote verification.
+
+**Changes:** `index.html`, `src/main.js`, `src/platform/{index,viewport,fullscreen}.js`, `src/rendering/view.js`, `src/game/legacy.js`, DOM overlay mount sites, `src/ui/menu.js`, root-relative CSS and safe anchors. Dedicated tests `tests/viewport-{regression,browser,embed-browser}.js`; previous canvas selectors updated to root ownership. No story/save schema/difficulty/audio or dependency version changes. See [H06 technical evidence](docs/H06.md).
+
+**Checks:** locked install, 75 regressions, Vite production build, 16 package cases, actual mobile WebGL boot, CSS root/canvas/camera/buffer/edge samples, seven viewport sizes, actual fullscreen root and exit, settings, denied iframe host growth and public exploration; permitted cross-origin fullscreen in real WebGL fixture at DPR 1 and 3. Initial full-render screenshot inspected, repeated redraws suppressed during legacy sweep. Real nested production exploration/mission start/skip/continue passed without QA hooks or external requests; desktop/mobile accessibility DOM fixture and 20 public mode round trips with byte-exact saves, one renderer and cached-page teardown passed. Physical Safari/Android and full human acceptance remain pending.
+
+**Next exact task:** H07 action ownership in roadmap order. Recommended GPT-6.2 / Medium (High for complex lifecycle changes). Read current touch, device profile, legacy keyboard handlers and joystick implementation; add shared per-owner actions, hybrid override and hold/toggle, independent release and neutralization across interruptions. Do not change mission progression or restart past stages. H08 HUD overlap and readability follow H07. Keep H05/H06 human/device acceptance open. New bank campaign remains disabled. No manual deployment.
+
+## Prior H05 handoff (historical; superseded by H06 above)
+
 **Branch** `master`. H04 is complete. **H05.1 implements the Meridian result screen.** Verified GitHub implementation [3d5e236b79d1f402004a962c9fa03f40d0303f80](https://github.com/GlitchedPhoenix38/money-heist/commit/3d5e236b79d1f402004a962c9fa03f40d0303f80). The [version index](VERSION_HISTORY.md) identifies recovery commits. Pre-H05 rollback point is `e680c6b997f82fee9a6d6133f8df9eda7b221904`.
 
 On a verified standalone or replay completion, Continue story selects the earliest eligible unfinished operation at the completed difficulty (an existing save supplies its own level). Continuous play still bridges chapters directly. The last result focuses View epilogue and opens the recorded archive ending. Failed persistence shows the recovery warning and Main menu. The recap is a native disclosure below the main actions.

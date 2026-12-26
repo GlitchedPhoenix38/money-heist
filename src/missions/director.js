@@ -1,3 +1,4 @@
+import {gameRoot} from '../platform/viewport.js'
 import {Vector3,MathUtils} from 'three'
 import {cinematicFX,effectSettings,filmSample,filmTheme} from '../rendering/film-effects.js'
 
@@ -6,7 +7,7 @@ export function director(camera,onLine,cfg){
  const film=document.createElement('div')
  film.id='film';film.hidden=true
  film.innerHTML='<strong role="status" aria-live="polite"></strong><span>SPACE / ENTER &nbsp; / &nbsp; SKIP</span><div aria-hidden="true"></div>'
- document.body.append(film)
+ gameRoot().append(film)
  const end=new Vector3(),position=new Vector3(),rotation=camera.quaternion.clone()
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)')
  let lens,still=false,framed=false,visual=null
