@@ -10,6 +10,10 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 | --- | --- | --- | --- |
 | [heist-plan-p1](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-plan-p1) | [6152dcb8f5b618c9d537ae10321a60baeaa211b0](https://github.com/GlitchedPhoenix38/money-heist/commit/6152dcb8f5b618c9d537ae10321a60baeaa211b0) | Verified master push and matching remote tag. 15 Markdown files, 44 stage contracts, 16 phases, nine chapters, 340 target minutes, 147 relative links and historical status/handoff text checked. [Runtime evidence](HEIST_QA_MATRIX.md). | Planning only. No H stage implemented, no new game release. |
 
+## H07.2 hybrid input checkpoint
+
+Verified implementation [ff2ffc709c3387343c45e5ec61513679e080e511](https://github.com/GlitchedPhoenix38/money-heist/commit/ff2ffc709c3387343c45e5ec61513679e080e511). Rollback source `15f92de1796f4c4c419d6249859d16c1c69bce24`. Three isolated workstreams integrated, 79 regression suites, 16 package cases, real emulated mobile/hybrid input and nested production smoke passed. [Evidence](docs/H07.md). Physical acceptance remains open. H08 next.
+
 ## H07.1 input checkpoint
 
 Shared keyboard, mouse and touch ownership. Verified implementation [3c1b60a0a31417f60d6efb2c2a570a40ad2693d1](https://github.com/GlitchedPhoenix38/money-heist/commit/3c1b60a0a31417f60d6efb2c2a570a40ad2693d1). Pre-change rollback on master: `0e82238a4ca41d82c84ddbedfa9f6d8ba6d2559e`. Test results and remaining H07 tasks are recorded in [HANDOFF.md](HANDOFF.md).
