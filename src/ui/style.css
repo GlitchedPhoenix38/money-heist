@@ -115,3 +115,74 @@ body.home #gameRoot main{padding-block:calc(1.2cqh + var(--safe-top)) calc(5cqh 
 body.result-page #gameRoot main{padding-block:calc(clamp(12px,3cqh,28px) + var(--safe-top)) calc(clamp(12px,3cqh,28px) + var(--safe-bottom))}
 #gameRoot :is(#social,#challenge){padding-inline:calc(4cqw + var(--safe-left)) calc(4cqw + var(--safe-right));padding-bottom:calc(6cqh + var(--safe-bottom))}
 #gameRoot footer{bottom:calc(4.4cqh + var(--safe-bottom))}
+
+
+/* H08: one scrollable menu surface; preserve the existing world scale and
+   art direction. Text scaling affects presentation, never the canvas. */
+#gameRoot{--ui-text-scale:1}
+#gameRoot main{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;justify-content:safe center;scroll-padding:8px}
+#gameRoot main{top:calc(8px + var(--safe-top));bottom:calc(8px + var(--safe-bottom));height:auto;padding-block:0}
+body.result-page #gameRoot main{padding-block:0}
+#gameRoot main :is(h1,#logo,nav:not(.results),footer){flex-shrink:0;max-width:100%}
+#gameRoot main h1{font-size:calc(clamp(25px,6.5cqh,48px) * var(--ui-text-scale));line-height:1.08;overflow-wrap:anywhere;margin:0 0 16px}
+#gameRoot main h1 small{font-size:calc(clamp(12px,1.75cqh,16px) * var(--ui-text-scale));letter-spacing:.15em;white-space:normal;line-height:1.3}
+body.home #gameRoot #logo{font-size:clamp(32px,10cqh,86px);line-height:.9;margin:0 0 16px}
+#gameRoot main nav:not(.results){max-height:none;overflow:visible;gap:8px;width:min(100%,36rem);min-width:0;padding:0;overscroll-behavior:auto}
+body.home #gameRoot main,body.paused #gameRoot main{padding-block:0}
+body.home #gameRoot main nav,body.paused #gameRoot main nav{width:min(100%,30rem)}
+body.home #gameRoot footer{position:static;margin-top:16px;width:auto;max-width:100%;font-size:calc(11px * var(--ui-text-scale));white-space:normal;flex-wrap:wrap;line-height:1.3}
+#gameRoot main nav :is(button,label,.row,p){font-size:calc(clamp(14px,2cqh,17px) * var(--ui-text-scale));line-height:1.3}
+#gameRoot main nav small,#gameRoot .story-progress,#gameRoot .dossier .plan,#gameRoot .plan,#gameRoot #brief{font-size:calc(clamp(12px,1.8cqh,15px) * var(--ui-text-scale));line-height:1.4;overflow-wrap:anywhere;white-space:normal;letter-spacing:.04em}
+#gameRoot main nav button{height:auto;min-height:48px;min-width:48px;width:100%;max-width:100%;margin:0;gap:.65em;padding:.45em .7em;letter-spacing:.06em;white-space:normal;overflow-wrap:anywhere;transform:none;clip-path:none;text-align:left}
+#gameRoot main nav button svg{flex:0 0 1em}
+#gameRoot main nav button:focus-visible,#gameRoot main nav :is(input,select,summary):focus-visible{outline:2px solid #ffd47e;outline-offset:-2px}
+#gameRoot main nav button.primary{min-height:48px;clip-path:none}
+#gameRoot main nav:not(.results) :is(label,.row){height:auto;min-height:48px;gap:8px;white-space:normal;overflow-wrap:anywhere}
+#gameRoot main nav:not(.results) label :is(select,input[type=range]){font-size:inherit;min-height:48px;min-width:48px;max-width:100%;width:100%;margin:0;box-sizing:border-box}
+#gameRoot main nav:not(.results) label input[type=checkbox]{width:48px;height:48px;justify-self:end;margin:0}
+#gameRoot main nav.settings{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,48rem);gap:8px 16px}
+#gameRoot main nav.settings label{display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,1fr);align-items:center;min-width:0}
+#gameRoot main nav.settings .layoutPreference{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(48px,1fr)}
+#gameRoot main nav.settings button{grid-column:1/-1}
+#gameRoot main nav.settings .layoutPreference select{min-height:48px}
+#gameRoot main nav.settings input[type=range]{padding-inline:6px}
+#gameRoot[data-text-scale="150"] main nav.settings,#gameRoot[data-text-scale="200"] main nav.settings{grid-template-columns:1fr}
+#gameRoot[data-text-scale="150"] main nav.settings label,#gameRoot[data-text-scale="200"] main nav.settings label{grid-template-columns:minmax(0,1fr);padding-block:4px}
+#gameRoot main nav .missionChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#gameRoot main nav .missionChoices small{grid-column:1/-1}
+#gameRoot main nav .missionChoices button{min-height:48px;width:100%;min-width:0;font-size:calc(clamp(13px,1.85cqh,16px) * var(--ui-text-scale))}
+#gameRoot[data-text-scale="200"] main nav .missionChoices{grid-template-columns:1fr}
+#gameRoot main nav.campaignArchive article{min-width:0}
+#gameRoot main nav.campaignArchive article h2{font-size:calc(clamp(14px,2.1cqh,18px) * var(--ui-text-scale));overflow-wrap:anywhere}
+#gameRoot main nav.results .resultActions{min-width:0}
+#gameRoot main nav.results .resultRecap{min-width:0;min-height:calc(48px * var(--ui-text-scale));overflow-wrap:anywhere}
+#gameRoot main nav.results .resultRecap .row{height:auto;min-height:48px;gap:8px}
+#gameRoot main nav.results .resultRecap summary{min-height:48px;line-height:1.3;padding:.5em 0;font-size:calc(clamp(14px,2cqh,17px) * var(--ui-text-scale));cursor:pointer}
+#gameRoot #screenAction,#gameRoot #screenStatus,#gameRoot #screenNewTab{font-size:calc(12px * var(--ui-text-scale));line-height:1.35;overflow-wrap:anywhere}
+#gameRoot #screenAction,#gameRoot #screenNewTab{min-width:48px;min-height:48px}
+#gameRoot #screenNewTab{display:flex;align-items:center}
+body.play #gameRoot #screenNewTab{display:none}
+@media(max-width:700px),(max-height:480px){
+ #gameRoot main{padding-inline:calc(max(8px,3cqw) + var(--safe-left)) calc(max(8px,3cqw) + var(--safe-right))}
+ #gameRoot main nav.settings{grid-template-columns:1fr;gap:8px}
+ body.home #gameRoot main nav,body.paused #gameRoot main nav{width:min(100%,36rem);grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.home #gameRoot main nav > :not(button),body.home #gameRoot main nav > button.primary,body.paused #gameRoot main nav > :not(button),body.paused #gameRoot main nav > button.primary{grid-column:1/-1}
+ /* Keep all scrolling menu hit targets below the independent fullscreen
+    control, including its longer Fit state in a small host. */
+ body.home #gameRoot main,body.paused #gameRoot main{top:calc(64px + var(--safe-top));height:auto}
+ body.home #gameRoot:has(#screenAction[data-state="fit"]) main,body.paused #gameRoot:has(#screenAction[data-state="fit"]) main{top:calc(120px + var(--safe-top));height:auto}
+}
+@media(max-width:400px){
+ body.home #gameRoot main nav,body.paused #gameRoot main nav{grid-template-columns:1fr}
+ #gameRoot main nav.settings label,#gameRoot main nav.settings .layoutPreference{grid-template-columns:1fr}
+ #gameRoot main nav .missionChoices{grid-template-columns:1fr}
+}
+#gameRoot #challenge:has(.missionChoice){align-items:center;justify-content:center;padding:calc(8px + var(--safe-top)) calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left))}
+#gameRoot #challenge .missionChoice{min-width:0;width:min(100%,42rem);max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding:8px;padding:clamp(12px,3cqh,24px);text-align:left}
+#gameRoot #challenge .missionChoice small{justify-content:flex-start;font-size:calc(12px * var(--ui-text-scale));line-height:1.3;letter-spacing:.12em}
+#gameRoot #challenge .missionChoice h2{font:700 calc(clamp(22px,4.5cqh,32px) * var(--ui-text-scale))/1.15 Bahnschrift,Arial,sans-serif;letter-spacing:.02em;margin:.55em 0;overflow-wrap:anywhere}
+#gameRoot #challenge .missionChoice p{font-size:calc(clamp(14px,2.15cqh,17px) * var(--ui-text-scale));line-height:1.45;min-height:0;margin:.5em 0 .8em;overflow-wrap:anywhere}
+#gameRoot #challenge .missionChoice .answers{display:grid;gap:8px}
+#gameRoot #challenge .missionChoice .answers button{height:auto;min-height:48px;min-width:48px;width:100%;font-size:calc(clamp(14px,2cqh,17px) * var(--ui-text-scale));line-height:1.35;padding:.5em .7em;white-space:normal;overflow-wrap:anywhere;transform:none;clip-path:none;background:#ffffff0b;border:1px solid #ffffff30}
+#gameRoot #challenge .missionChoice .answers button:focus-visible,#gameRoot #challenge .missionChoice .answers button:hover{outline:2px solid #ffd47e;outline-offset:-2px;background:#46212d}
+#gameRoot #challenge .missionChoice .missionChoiceExit{color:#e6e3de;border-color:#dfc18e80;background:#111723}

@@ -114,7 +114,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  const fx=effects(battle,cfg),remixRun=foundryRemix()
  let remix=false
  const sim=combat(phys,foundry.blocks,(type,a,b,visual)=>{fx.event(type,a,b,sim,visual);audio.event(type,sim);if(remix)remixRun.note(type)})
- const drawBots=drones(battle,sim,b.m,cfg),board=dashboard(sim,phys)
+ const drawBots=drones(battle,sim,b.m,cfg),board=dashboard(sim,phys,touchEnabled)
  let survival=false,wave=1
  const records=foundryRecords()
  function beginTraining(){
@@ -260,7 +260,29 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    actions.press('keyboard:'+e.code,e.code,e)
  })
  listen(window,'keyup',e=>actions.release('keyboard:'+e.code))
- let rotationPaused=false
+ let rotationPaused=false,rotationFocus=null,rotationInert=[]
+ function focusRotation(){
+   rotationFocus=document.activeElement
+   const notice=document.getElementById('rotationNotice')
+   rotationInert=[...document.querySelectorAll('main,#social,#challenge,#memoryRide,#touchPad,#screenActions')]
+     .map(el=>[el,el.inert])
+   for(const [el] of rotationInert)el.inert=true
+   if(notice){notice.tabIndex=-1;notice.focus({preventScroll:true})}
+ }
+ function restoreRotation(){
+   for(const [el,inert] of rotationInert)if(el.isConnected)el.inert=inert
+   rotationInert=[]
+   const notice=document.getElementById('rotationNotice')
+   if(rotationFocus!==document.body&&rotationFocus?.isConnected&&!rotationFocus.closest('[hidden]')&&rotationFocus.getClientRects().length&&!rotationFocus.disabled)
+     rotationFocus.focus({preventScroll:true})
+   else if(document.activeElement===notice)notice.blur()
+   rotationFocus=null
+ }
+ // Do not let a native keyboard activation reach controls behind the portrait
+ // notice while waiting for the frame to make the underlying surface inert.
+ window.addEventListener('keydown',e=>{
+   if(orientation.portrait&&['Enter','Space'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation()}
+ },{capture:true,signal})
  const touch=touchControls(canvas,
    (dx,dy)=>{if(state==='Game'&&!operation.modal)camera.look(dx,dy,cfg.mouse*(sim.aim?cfg.aimSpeed:1))},
    actions,signal,{enabled:touchEnabled,aimMode:()=>cfg.touchAimMode??0})
@@ -300,8 +322,8 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
   const rotate=orientation.portrait
   if(rotate!==rotationPaused){
     rotationPaused=rotate
-    if(rotate){neutralizeInput();touch('');unlock();audio.pause();platform.playing(false)}
-    else if(state==='Game'&&!document.hidden)audio.start()
+    if(rotate){neutralizeInput();touch('');focusRotation();unlock();audio.pause();platform.playing(false)}
+    else{restoreRotation();if(state==='Game'&&!document.hidden)audio.start()}
   }
   if(profile.refresh()){
     touch.clear();mouse.clear();sim.tap=false
@@ -383,10 +405,10 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
     crewHint.hidden=!hubReady&&!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
     const label=switchReady||swapped||switchNotice?'PLAYING AS '+crewControl.name.toUpperCase():'CREW   /   THE LANTERN'
     const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+(switchTarget?.d.name||(swapped?'Wren':'a crew member'))):
-      insight.message||(switchReady?'[ X ]  Switch to '+switchTarget.d.name:roleOption?'[ G ] '+roleOption.label:swapped?(operation.perspectiveActive?'Approach the marked perspective memory':operation.observatoryLink?'Align the orrery as Lumen':operation.researchAssembly?'Carry your piece to the marked display':authoredScope?'Return to Wren to continue':'Return to Wren at the Lantern'):
+      insight.message||(switchReady?(touchEnabled()?'More · Crew  ':'[ X ]  ')+switchTarget.d.name:roleOption?(touchEnabled()?'More · Role  ':'[ G ] ')+roleOption.label:swapped?(operation.perspectiveActive?'Approach the marked perspective memory':operation.observatoryLink?'Align the orrery as Lumen':operation.researchAssembly?'Carry your piece to the marked display':authoredScope?'Return to Wren to continue':'Return to Wren at the Lantern'):
       Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m')
     if(crewLabel.textContent!==label)crewLabel.textContent=label
-    const display=hint+(hubReady?' · [ B ] Safehouse':'')
+    const display=hint+(hubReady?(touchEnabled()?' · More · Hub':' · [ B ] Safehouse'):'')
     if(crewDistance.textContent!==display)crewDistance.textContent=display
   }else crewHint.hidden=true
   attentionHUD.update(freeExplore?cast.attention():null)

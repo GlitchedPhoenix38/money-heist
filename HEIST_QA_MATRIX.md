@@ -19,6 +19,10 @@ At [b266df7](https://github.com/GlitchedPhoenix38/money-heist/tree/b266df70dc831
 
 **Still open** — full manual campaign timings and endings, unseeded mid-chapter handoffs, browser toolbar and iframe behavior, touch comfort, Safari, Firefox, real GPU stalls, long-run leaks, thermal throttling and battery. The following tests are **requirements**, not results.
 
+## H08 HUD evidence
+
+[H08 implementation and limits](docs/H08.md): 80 deterministic regression scripts, build and 16 archive checks; actual WebGL 568×320 public mirrored 200% settings, journal, rotation focus; actual DOM five-size native geometry, modal and independent result checks including 200% minimum width, safe cutouts, 48px/8px and all secondary controls directly hit. Nova independently identified and verified correction of short-landscape overflow in all 108 native DOM layouts. Re-ran H07 mobile/hybrid/exit. Physical devices, full human matrix and comparable RTX performance remain open.
+
 ## H07 input evidence
 
 [H07.2 implementation and limits](docs/H07.md): 79 deterministic scripts, Vite production build and 16 archive checks; Chrome emulation actual WebGL mobile and fine-primary hybrid public-input routes including hold/toggle, real mouse chords, profile/contact deferral, native capture/rotation/blur, forced-input Pause recovery and exact legacy save preservation. Independent test work confirmed and reproduced touch-only escape overlap/pointer-lock and stale locked mouse movement bugs, fixed and re-verified. Nested-path production smoke on Low software-rendered profile passed without QA hooks or failed/external requests. Physical phone/Safari, full human matrix and comparable RTX timings remain open.

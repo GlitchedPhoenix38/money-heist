@@ -1,0 +1,62 @@
+// Actual WebGL game, public controls and orientation focus. Logic-only
+// redraw suppression after real boot is optional; no GPU performance claim.
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright-core'
+import {createServer} from 'vite'
+const server=await createServer({server:{host:'127.0.0.1',port:0,strictPort:true}})
+let browser
+try{
+ await server.listen()
+ browser=await chromium.launch({...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'}),args:['--mute-audio','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-zygote']})
+ const page=await browser.newPage({viewport:{width:568,height:320},hasTouch:true,isMobile:true,deviceScaleFactor:2,reducedMotion:'reduce'})
+ page.setDefaultTimeout(120000)
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ await page.addInitScript(()=>{
+  localStorage.setItem('meridian-settings',JSON.stringify({quality:0,scale:.5,shadow:0,adaptive:0,volume:0,density:0,fx:0}))
+  localStorage.setItem('meridian.first-tutorial.v1','complete')
+  localStorage.setItem('meridian.mission.v1.crimson-dawn.best','12345')
+ })
+ const wait=(f,arg)=>page.waitForFunction(f,arg,{timeout:120000,polling:100})
+ const button=n=>page.getByRole('button',{name:n,exact:true})
+ const tap=async loc=>{await loc.scrollIntoViewIfNeeded();assert(await loc.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),'button obscured: '+await loc.innerText());await loc.tap()}
+ await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?test')
+ await wait(()=>window.qa&&document.querySelector('#load').hidden)
+ assert(await page.evaluate(()=>!qa.v.renderer.getContext().isContextLost()))
+ if(process.env.H08_LOGIC_ONLY==='1')await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})
+ await tap(button('Settings'))
+ const setting=k=>page.locator('[data-setting='+k+']')
+ await setting('leftHanded').selectOption('1')
+ await setting('textScale').selectOption('200')
+ assert.equal(await page.locator('#gameRoot').getAttribute('data-left-handed'),'true')
+ assert.equal(await page.locator('#gameRoot').evaluate(e=>getComputedStyle(e).getPropertyValue('--ui-text-scale').trim()),'2')
+ await tap(button('Back'));await tap(button('Free exploration'))
+ await page.locator('.virtualJoystick').waitFor()
+ const axis=await page.evaluate(()=>{const a=document.querySelector('.virtualJoystick').getBoundingClientRect(),b=document.querySelector('.primaryActions').getBoundingClientRect();return {stick:a.x+a.width/2,actions:b.x+b.width/2}})
+ assert(axis.stick>axis.actions,'mirrored touch clusters are in the wrong order')
+ await tap(page.locator('[data-h08-more]'))
+ await tap(button('Book'))
+ const journal=page.getByRole('dialog',{name:'Field assignments'})
+ await journal.waitFor()
+ const target=journal.locator('button:not(:disabled)').first()
+ await target.focus()
+ const focusText=await target.innerText()
+ await page.setViewportSize({width:320,height:568})
+ await page.locator('#rotationNotice').waitFor()
+ await wait(()=>document.querySelector('#social').inert)
+ assert(await page.locator('#rotationNotice').evaluate(e=>document.activeElement===e))
+ // Native keyboard events behind portrait must not activate selected menu.
+ await page.keyboard.press('Enter')
+ assert(await journal.isVisible())
+ await page.setViewportSize({width:568,height:320})
+ await page.locator('#rotationNotice').waitFor({state:'hidden'})
+ await wait(text=>!document.querySelector('#social').inert&&document.activeElement.textContent===text,focusText)
+ await tap(journal.locator('button').last())
+ await journal.waitFor({state:'hidden'})
+ assert(await page.locator('.secondaryActions').isHidden(),'sheet must not reopen after interrupted modal')
+ await tap(button('Pause'));await tap(button('Settings'))
+ assert.equal(await setting('leftHanded').inputValue(),'1')
+ assert.equal(await setting('textScale').inputValue(),'200')
+ assert.equal(await page.evaluate(()=>localStorage.getItem('meridian.mission.v1.crimson-dawn.best')),'12345')
+ assert.deepEqual(errors,[])
+ console.log('PASS actual game 568×320 mirrored HUD, 200% settings, public journal, portrait inert/focus restoration, keyboard activation guard and protected score')
+}finally{await browser?.close();await server.close()}

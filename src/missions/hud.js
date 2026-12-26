@@ -70,12 +70,18 @@ export function missionHUD(cfg,cast,audio,getRun,touchEnabled){
    const opt=availableOptional.find(o=>o.at)??availableOptional[0],timed=availableOptional.find(o=>o.id===def.runtime.timer?.bonus)
    label(title,'0'+(data.phase+1)+'  /  '+def.phases[data.phase]+'    •    '+stats.count+' / '+stats.required)
    label(goal,obj.text+(sim.active?'   /   '+sim.remaining+' left':''))
-   if(storyHint){const hint=openingHint(def.id,obj.id,usingTouch(),!!cfg.guides);storyHint.hidden=!hint;label(storyHint,hint)}
+   if(storyHint){
+     const touch=usingTouch()
+     let hint=openingHint(def.id,obj.id,touch,!!cfg.guides)
+     if(hint&&touch&&obj.id==='atrium')hint='Follow Vale · More → Vale asks them to wait'
+     if(hint&&touch&&obj.id==='echo')hint='Aim, Pulse and Load · More → Focus'
+     storyHint.hidden=!hint;label(storyHint,hint)
+   }
    if(lastLoot!==stats.loot){lastLoot=stats.loot;formatted=lastLoot.toLocaleString('en-US')}
    label(place,def.tension[data.phase]+'    /    '+formatted+' PTS')
    health.value=sim.active?sim.hp/sim.max:data.hp/def.levels[data.level].tolerance
    reserve.hidden=sim.active
-   label(reserve,(objectiveOverride?.crewName??'WREN')+'    /    '+(Object.keys(def.runtime.encounters??{}).length?['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]:'No combat')+(cfg.guides?'    [H] Crew'+(linkAvailable?'    [T] Link':''):''))
+   label(reserve,(objectiveOverride?.crewName??'WREN')+'    /    '+(Object.keys(def.runtime.encounters??{}).length?['Halo','Ripple','Eclipse'][data.slot]+'    '+data.ammo[data.slot]:'No combat')+(cfg.guides?(usingTouch()?'    More → Radio'+(linkAvailable?' · Link':''):'    [H] Crew'+(linkAvailable?'    [T] Link':'')):''))
    optional.hidden=!opt
    if(opt){const lines=[];if(opt!==timed)lines.push('☆  '+opt.text);if(timed)lines.push(data.remaining===0?'Bonus expired   /   No time limit':'☆  '+timed.text+'    '+clock(Math.ceil(data.remaining)));label(optional,lines.join('   ·   '))}
    prompt.hidden=!near

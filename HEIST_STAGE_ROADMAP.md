@@ -137,6 +137,8 @@ Author mirrored play layouts, large targets, expandable secondary actions, inven
 - **Manual** Finish conversation, inspect inventory and enter the next fixture without a keyboard.
 - **Checkpoint** `heist-h08` · **Rollback** restore former layout and preserve result ordering. **Limit** Combat uses simulated HUD states until H14.
 
+**Implemented (bounded)** — [H08 evidence](docs/H08.md). Verified mirrored grip, validated text scaling, More sheet, safe modal/result reflow and emulated input/rotation focus; physical devices, human comfort and full M/I acceptance remain open. Existing gameplay only; proposed bank campaign disabled.
+
 ## Phase 04 · Movement and camera
 
 ### H09 · Locomotion states

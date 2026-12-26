@@ -1,10 +1,16 @@
 # Session handoff | The Grand Heist
 
-## H07.2 · Hybrid input and two-thumb aiming
+## H08 · Reachable HUD and menus
+
+Base implementation `ff2ffc709c3387343c45e5ec61513679e080e511`; pre-H08 master/rollback `56fec8b193e2de72e55c863208fecf8f6d1d8dd3`. [Runtime implementation, evidence and limitations](docs/H08.md). Persistent left-handed and text settings, expandable secondary controls, native gesture/focus ownership, 48px controls, safe reflow in menu, legacy modal and result. Real WebGL minimum viewport controls and portrait focus verified; 80 regressions, full H07 mobile/hybrid/forced keyboard recovery, five viewports and 16 archive checks. Result overlap at 200% reproduced and fixed with independently verified safe recap and primary action. Private candidate SHA256 `1c5116db5167d3668a16db7a19b894b946de36f193959fa53c31bba75bf21f43`. No manual deploy, no new branch/PR, proposed campaign remains disabled.
+
+**Next proposed stage** — H09 locomotion states, separately scoped. Read H09 requirements, preserve legacy saves, do not activate the bank campaign. Physical phones, Safari, full human story/input and RTX performance proof remain open.
+
+## H07.2 · Hybrid input and two-thumb aiming (historical)
 
 Verified implementation [ff2ffc709c3387343c45e5ec61513679e080e511](https://github.com/GlitchedPhoenix38/money-heist/commit/ff2ffc709c3387343c45e5ec61513679e080e511). Base/rollback source master `15f92de1796f4c4c419d6249859d16c1c69bce24`. [Evidence and limitations](docs/H07.md). Three isolated workstreams (runtime, mobile settings, independent QA) integrated by one lead writer. No game branch/PR or manual deploy. Profile and aim settings persisted with old saves unchanged; input ownership, interruption, recovery and stale pointer-lock movement/chord handling verified. 79 regressions, combined public input mobile and hybrid Chromium scenarios, 780/568 touch recovery, actual keyboard/mouse and touch toggle, build and 16 package cases passed. Final package SHA256 `fa72a62f43df942b72a845e2ac138048a319345baaa64a7cc46e902e32854e95`; production nested-path smoke passed with software Low profile and no page/network errors. Physical phones/RTX, full human input matrix remain open.
 
-**Next task** — H08 reachable HUD and menus. Keep 48px targets, safe margins, primary controls accessible, reduced overlap and desktop keyboard/focus. Do not add the new bank campaign or unrelated mechanics. Retain original save/route behavior. The owner requests autonomous, scoped continuation with shared workstream assignment and tested master checkpoints.
+**Historical next task (completed by H08)** — H08 reachable HUD and menus. Keep 48px targets, safe margins, primary controls accessible, reduced overlap and desktop keyboard/focus. Do not add the new bank campaign or unrelated mechanics. Retain original save/route behavior. The owner requests autonomous, scoped continuation with shared workstream assignment and tested master checkpoints.
 
 ## H07.1 · Shared input ownership (historical)
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {createServer} from 'vite'
 import {mkdir} from 'node:fs/promises'
-const fixture='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/src/ui/style.css"><main><div id="logo"></div><h1></h1><nav></nav><footer></footer></main><div id="hud" hidden></div>'
+const fixture='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/src/ui/style.css"><div id="gameRoot"><main><div id="logo"></div><h1></h1><nav></nav><footer></footer></main><div id="hud" hidden></div></div>'
 const server=await createServer({server:{host:'127.0.0.1',port:0,strictPort:true},plugins:[{name:'mission-dossier-fixture',configureServer(s){s.middlewares.use('/__mission_ui',(_req,res)=>{res.setHeader('Content-Type','text/html');res.end(fixture)})}}]})
 let browser
 try{

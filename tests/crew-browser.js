@@ -50,8 +50,11 @@ try{
  },[...storage])
  const until=(fn,arg,timeout=60000)=>page.waitForFunction(fn,arg,{polling:100,timeout})
  const click=name=>mobile?page.getByRole('button',{name,exact:true}).tap():page.getByRole('button',{name,exact:true}).click()
+ const more=page.locator('[data-h08-more]')
+ const expand=async()=>{if(await more.isVisible()&&await more.getAttribute('aria-expanded')!=='true')await more.tap()}
  const key=async k=>{
    if(mobile&&['h','v'].includes(k)){
+     await expand()
      const b=page.getByRole('button',{name:k==='h'?'Radio':'Vale',exact:true})
      if(await b.isVisible()){await b.tap();return}
    }
@@ -82,6 +85,7 @@ try{
  const saved=storage.get(ownKey)
  if(mobile)await until(()=>!document.querySelector('#touchPad').hidden)
  if(mode==='combat'){
+   await expand()
    const focus=page.getByRole('button',{name:'Focus',exact:true})
    const radioButton=page.getByRole('button',{name:'Radio',exact:true})
    assert(await focus.isVisible()&&await radioButton.isVisible())
@@ -97,7 +101,7 @@ try{
    await checkIsolation(saved)
    console.log('Mission combat three-contact Focus/Aim/Pulse and Radio verified')
  }else if(mode==='echo'){
-   if(mobile)assert.equal(await page.getByRole('button',{name:'Vale',exact:true}).count(),0)
+   if(mobile){await expand();assert.equal(await page.getByRole('button',{name:'Vale',exact:true}).count(),0)}
    await advance(.3)
    const first=await snapshot();assert(Math.abs(first.x-1.36)<.001,'Non-escort Echo moved Vale on resume: '+JSON.stringify(first))
    await key('v');await key('h');await radio().waitFor({state:'visible'})
@@ -133,7 +137,7 @@ try{
    assert.deepEqual(await page.evaluate(()=>qa.operation.run.data.done),['vale','atrium','prism'])
    await checkIsolation()
  }else{
-   if(mobile)await page.getByRole('button',{name:'Vale',exact:true}).waitFor()
+   if(mobile){await expand();await page.getByRole('button',{name:'Vale',exact:true}).waitFor()}
    await key('v');await notice('Holding here')
    const held=await snapshot();await north()
    await hold('w',()=>qa.hero.p.z<1.9);await advance(.5)
@@ -160,7 +164,7 @@ try{
    await hold('w',()=>qa.operation.run.current()?.id==='prism')
    assert((await snapshot()).z>=.86-1e-6)
    assert.deepEqual(await page.evaluate(()=>qa.operation.run.data.done),['vale','atrium'])
-   if(mobile)await page.getByRole('button',{name:'Vale',exact:true}).waitFor({state:'hidden'})
+   if(mobile){await expand();await page.getByRole('button',{name:'Vale',exact:true}).waitFor({state:'hidden'})}
    await checkIsolation()
    await key('Escape');await click('Restart mission')
    await page.locator('#film[data-film="briefing"]').waitFor()

@@ -30,6 +30,9 @@ try{
    changeTouch('combat')
  })
  const read=()=>page.evaluate(()=>events.splice(0))
+ const more=page.locator('[data-h08-more]')
+ const expand=async()=>{if(await more.getAttribute('aria-expanded')!=='true')await more.tap()}
+ const collapse=async()=>{if(await more.getAttribute('aria-expanded')==='true')await more.tap()}
  await page.locator('#touchPad').waitFor()
  await page.touchscreen.tap(320,110)
  assert.deepEqual(await read(),[],'a touch on the view must not emit combat mouse-button events')
@@ -49,6 +52,7 @@ try{
  await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]})
  assert.deepEqual(await read(),[['fire',true],['fire',false]],'pointer cancellation releases fire')
  await page.evaluate(()=>changeTouch('tour'))
+ await expand()
  await page.getByRole('button',{name:'Book',exact:true}).tap()
  assert.deepEqual(await read(),[['keydown','KeyJ'],['keyup','KeyJ']])
  // Crew switching is contextual and does not rebuild the tour movement pad.
@@ -65,12 +69,13 @@ try{
  await page.evaluate(()=>changeTouch('tour',false,false,false,true))
  assert(!(await role.isVisible()))
  const hub=page.getByRole('button',{name:'Hub',exact:true})
- assert.equal(await page.locator('#touchPad > div').last().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),4)
+ assert(await page.locator('.secondaryActions').isVisible(),'contextual actions occupy the expanded secondary sheet')
  await hub.tap();assert.deepEqual(await read(),[['keydown','KeyB'],['keyup','KeyB']])
  await page.evaluate(()=>changeTouch('tour',false,false,false,false));assert(!(await hub.isVisible()))
  // The mission radio remains available, but Vale must only appear for
  // the explicit Dawn escort objective (not Echo or later Dawn objectives).
  await page.evaluate(()=>changeTouch('mission',false))
+ await expand()
  assert.equal(await page.getByRole('button',{name:'Vale',exact:true}).count(),0,'Unavailable escort action shown')
  await page.getByRole('button',{name:'Radio',exact:true}).tap()
  assert.deepEqual(await read(),[['keydown','KeyH'],['keyup','KeyH']])
@@ -96,6 +101,7 @@ try{
  const heldMove=await page.evaluate(()=>({...movement}))
  assert(Math.abs(heldMove.z)>.1)
  await page.evaluate(()=>changeTouch('mission-combat'))
+ assert.equal(await more.getAttribute('aria-expanded'),'false','context transition closes secondary sheet')
  assert.deepEqual(await page.evaluate(()=>({...movement})),heldMove)
  await read()
  lookPoint.x+=15
@@ -104,10 +110,12 @@ try{
  await read()
  await send('touchEnd',[])
  assert.deepEqual(await page.evaluate(()=>({...movement})),{x:0,z:0})
+ await expand()
  await page.getByRole('button',{name:'Focus',exact:true}).tap()
  assert.deepEqual(await read(),[['keydown','KeyF'],['keyup','KeyF']])
  await page.getByRole('button',{name:'Radio',exact:true}).tap()
  assert.deepEqual(await read(),[['keydown','KeyH'],['keyup','KeyH']])
+ await collapse()
  const aimBox=await page.getByRole('button',{name:'Aim',exact:true}).boundingBox()
  const fireBox=await page.getByRole('button',{name:'Pulse',exact:true}).boundingBox()
  const touches=[{x:aimBox.x+aimBox.width/2,y:aimBox.y+aimBox.height/2,id:1},{x:fireBox.x+fireBox.width/2,y:fireBox.y+fireBox.height/2,id:2}]

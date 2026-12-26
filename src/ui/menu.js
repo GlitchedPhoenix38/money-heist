@@ -1,4 +1,5 @@
 import './training.css'
+import {applyUISettings} from '../settings.js'
 import {briefing,clock} from './training.js'
 import {platform} from '../platform/index.js'
 import {recordTime} from '../training/records.js'
@@ -16,6 +17,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
  const motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')??{matches:false}
  let back='Home'
  const nav=$('nav')
+ applyUISettings(cfg)
  // Fullscreen can change outside the setting (browser controls, host frame,
  // OS Escape). Synchronize the live control without recreating the menu.
  const syncScreen=()=>{
@@ -27,52 +29,57 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    }
  }
  for(const event of ['fullscreenchange','meridian:screenchange'])document.addEventListener(event,syncScreen,{signal})
- function button(title,fn,primary=false){
+ function button(title,fn,primary=false,parent=nav){
    const el=document.createElement('button')
-   el.className=primary?'primary':''
+   el.type='button';el.className=primary?'primary':''
    el.innerHTML='<svg viewBox="0 0 24 24" fill="'+(title==='Play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7"><path d="'+(icons[title]||'M5 12H19M12 5L19 12L12 19')+'"/></svg>'+title
    el.onclick=()=>{if(!nav.contains(el))return;audio.start();audio.click();fn()}
-   nav.append(el);return el
+   parent.append(el);return el
  }
  function options(){
-  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Adaptive resolution','adaptive',['Off','On']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Control mode','controlProfile',['Auto','Touch','Keyboard & mouse']],['Touch aim mode','touchAimMode',['Hold','Toggle']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
+  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Adaptive resolution','adaptive',['Off','On']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Control mode','controlProfile',['Auto','Touch','Keyboard & mouse']],['Touch aim mode','touchAimMode',['Hold','Toggle']],['Left-handed controls','leftHanded',['Right-handed','Left-handed']],['Text scale','textScale',['100%','125%','150%','200%']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
    let label=document.createElement('label')
    label.textContent=text
    let select=typeof items?.[0]==='string'
    let e=document.createElement(select?'select':'input')
-   if(select)items.forEach((s,i)=>e.add(new Option(s,i)))
+   const values=select?(k==='textScale'?[100,125,150,200]:items.map((_,i)=>i)):null
+   if(select)items.forEach((s,i)=>e.add(new Option(s,values[i])))
    else if(items)Object.assign(e,{type:'range',min:items[0],max:items[1],step:items[2]})
    else {e.type='checkbox';e.checked=platform.screenActive}
    e.dataset.setting=k;e.setAttribute('aria-label',text)
-   const inputPreference=k==='controlProfile'||k==='touchAimMode'
-   if(inputPreference){
-     // Full-width rows keep the longest option readable and these new
-     // controls easy to tap, including on a coarse/fine hybrid.
-     label.style.gridColumn='1 / -1';label.style.minHeight='48px'
-     e.style.minHeight='48px';e.style.width='min(60%, 18rem)'
-     e.id='setting-'+k;label.htmlFor=e.id
-   }
+   const inputPreference=['controlProfile','touchAimMode','leftHanded','textScale'].includes(k)
+   e.id='setting-'+k;label.htmlFor=e.id
+   if(inputPreference)label.classList.add('layoutPreference')
    e.value=cfg[k]
    e.onchange=async()=>{
     if(!items){try{await platform.fullscreen()}catch{label.firstChild.textContent='Fullscreen unavailable'}e.checked=platform.screenActive;return}
     // Native selects constrain ordinary input. Do not let a missing or
     // programmatically invalid new choice replace a saved preference.
-    if(inputPreference&&!items.some((_,index)=>String(index)===e.value)){e.value=cfg[k];return}
+    if(inputPreference&&!values.some(value=>String(value)===e.value)){e.value=cfg[k];return}
     cfg[k]=+e.value
+    if(k==='leftHanded'||k==='textScale'){applyUISettings(cfg);e.scrollIntoView?.({block:'nearest',inline:'nearest'})}
     if(k==='quality'){cfg.shadow=cfg.quality;cfg.scale=[.65,.85,1,1.15][cfg.quality];show('Settings','[data-setting=quality]')}
     apply(k)
    }
    label.append(e);nav.append(label);if(!items)syncScreen()
   }
+  button('Reset layout',()=>{
+    cfg.leftHanded=0;cfg.textScale=100;applyUISettings(cfg)
+    nav.querySelector('[data-setting=leftHanded]').value=0
+    nav.querySelector('[data-setting=textScale]').value=100
+    apply('textScale')
+  })
  }
  function show(page,focusSelector){
    drawMenu(page)
    // Recreated controls must keep keyboard users on the same setting/dossier.
    // On transitions, start at the first enabled control; never focus hidden UI.
    if(page==='Game'){if(mission.active)fromSafehouse=false;return}
+   // A long prior panel must not leave a freshly opened menu scrolled past its exit.
+   $('main').scrollTop=nav.scrollTop=0
    const target=focusSelector&&nav.querySelector(focusSelector)
    const focus=target||nav.querySelector('button:not(:disabled),select:not(:disabled),input:not(:disabled)')
-   focus?.focus({preventScroll:true});if(target)target.scrollIntoView?.({block:'nearest',inline:'nearest'})
+   focus?.focus({preventScroll:true});focus?.scrollIntoView?.({block:'nearest',inline:'nearest'})
  }
  function drawMenu(page){
    resultAnimation?.clear();resultAnimation=null
@@ -80,7 +87,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    if(home||paused)back=page; if(home)fromSafehouse=false
    if(page===sim.ending||page.startsWith('Mission '))back='Home'
    change(page,back)
-   document.body.className=play?'play':home?'home':page==='Mission selection'||page==='Campaign archive'?'panel dossier':page==='Mission completed'||page==='Mission failed'?'panel result-page':'panel'
+   document.body.className=play?'play':home?'home':paused?'panel paused':page==='Mission selection'||page==='Campaign archive'?'panel dossier':page==='Mission completed'||page==='Mission failed'?'panel result-page':'panel'
    $('main').hidden=play;$('#hud').hidden=!play
    const screen=$('#screenActions');if(screen)screen.dataset.visible=String(home||paused||play)
    $('#logo').hidden=!home;$('footer').hidden=!home
@@ -195,15 +202,17 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
      title.textContent=[run.def.title,run.def.levels[run.data.level].name,...(ending?['STORY COMPLETE']:[])].join('    /    ')
      nav.append(title)
      appendSaveWarning(nav,run.saveStatus,run.recoveryPending)
+     const resultActions=document.createElement('div');resultActions.className='resultActions';nav.append(resultActions)
+     const resultRecap=document.createElement('div');resultRecap.className='resultRecap'
      if(win){
-       if(target?.kind==='operation')button('Continue story',()=>mission.startStory(run.data.level),true)
-       if(ending)button('View epilogue',()=>show('Campaign archive'),true)
-       if(durable)button('Replay mission',()=>mission.launch('replay',{difficulty:run.data.level}))
+       if(target?.kind==='operation')button('Continue story',()=>mission.startStory(run.data.level),true,resultActions)
+       if(ending)button('View epilogue',()=>show('Campaign archive'),true,resultActions)
+       if(durable)button('Replay mission',()=>mission.launch('replay',{difficulty:run.data.level}),false,resultActions)
      }else{
-       if(run.saved)button('Retry checkpoint',()=>mission.retry(),true)
-       button('Restart mission',()=>mission.retry(true),!run.saved)
+       if(run.saved)button('Retry checkpoint',()=>mission.retry(),true,resultActions)
+       button('Restart mission',()=>mission.retry(true),!run.saved,resultActions)
      }
-     button('Main menu',()=>show('Home'),win&&!durable)
+     button('Main menu',()=>show('Home'),win&&!durable,resultActions)
      if(win){
        const recap=document.createElement('details'),summary=document.createElement('summary')
        summary.textContent='Score recap · '+s.total+' pts'
@@ -215,15 +224,16 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
          row.className='row';amount.textContent=value;row.append(name,amount);recap.append(row)
        }
        if(mission.rewards){const reward=document.createElement('p');reward.textContent=(mission.lastAward?'Earned '+mission.lastAward+' archive seals · ':'')+mission.rewards.tokens+' seals available';recap.append(reward)}
-       nav.append(recap)
-       if(!ending&&mission.archive)button('Campaign archive',()=>show('Campaign archive'))
+       resultRecap.append(recap)
+       if(!ending&&mission.archive)button('Campaign archive',()=>show('Campaign archive'),false,resultActions)
        if(effectSettings(cfg,motion.matches))resultAnimation=resultFX(grade)
      }else{
        const note=document.createElement('p')
        note.textContent='The swarm exhausted Wren’s energy.'+(run.saved?' Your fragments are safe at the checkpoint.':'')
-       nav.append(note)
+       resultRecap.append(note)
      }
-     if(hub)button('Return to Lantern',()=>hub.visit())
+     if(hub)button('Return to Lantern',()=>hub.visit(),false,resultActions)
+     nav.append(resultRecap)
      return
    }
    if(page==='Training'){

@@ -6,7 +6,7 @@ function label(node,value){if(node.textContent!==value)node.textContent=value}
 export function clock(time){
  return Math.floor(time/60).toString().padStart(2,'0')+':'+Math.floor(time%60).toString().padStart(2,'0')
 }
-export function dashboard(s,physics){
+export function dashboard(s,physics,touchEnabled=()=>false){
  const overlay=document.createElement('div')
  overlay.id='combat'
  overlay.innerHTML=`<div id="vignette"></div>
@@ -41,7 +41,7 @@ export function dashboard(s,physics){
    label(energy,n.toString().padStart(2,'0'))
    label(cap,' / '+k.capacity)
    bar.style.transform='scaleX('+(s.charge?1-s.charge/k.charge:n/k.capacity)+')'
-   label(hint,s.charge?'RECHARGING':s.swap?'SYNCING':!n?'EMPTY    /    R   RECHARGE':s.time<5?'RMB   AIM       LMB   ATTACK       1–3   SWITCH':'')
+   label(hint,s.charge?'RECHARGING':s.swap?'SYNCING':!n?(touchEnabled()?'EMPTY · LOAD':'EMPTY    /    R   RECHARGE'):s.time<5?(touchEnabled()?'AIM · PULSE · MORE → 1–3':'RMB   AIM       LMB   ATTACK       1–3   SWITCH'):'')
    hint.classList.toggle('alert',s.empty>0)
    hurt.style.opacity=Math.min(1,s.hurt*2.5+(s.hp<s.max*.25?.23:0))
    sight.style.setProperty('--gap',((s.aim?5:10)+s.kick*12)+'px')
