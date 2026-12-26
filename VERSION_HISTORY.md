@@ -10,6 +10,10 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 | --- | --- | --- | --- |
 | [heist-plan-p1](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-plan-p1) | [6152dcb8f5b618c9d537ae10321a60baeaa211b0](https://github.com/GlitchedPhoenix38/money-heist/commit/6152dcb8f5b618c9d537ae10321a60baeaa211b0) | Verified master push and matching remote tag. 15 Markdown files, 44 stage contracts, 16 phases, nine chapters, 340 target minutes, 147 relative links and historical status/handoff text checked. [Runtime evidence](HEIST_QA_MATRIX.md). | Planning only. No H stage implemented, no new game release. |
 
+## H08 reachable HUD checkpoint
+
+Verified implementation [b14ca1bf15198647d9de0ff482d756e35b88425a](https://github.com/GlitchedPhoenix38/money-heist/commit/b14ca1bf15198647d9de0ff482d756e35b88425a). Pre-H08 master rollback source `56fec8b193e2de72e55c863208fecf8f6d1d8dd3`. 80 regressions, 108 native touch layouts, 16 archive checks, seeded story result routes and final nested production smoke passed. [Evidence](docs/H08.md). Physical devices and full human acceptance remain open. H09 next proposed stage.
+
 ## H07.2 hybrid input checkpoint
 
 Verified implementation [ff2ffc709c3387343c45e5ec61513679e080e511](https://github.com/GlitchedPhoenix38/money-heist/commit/ff2ffc709c3387343c45e5ec61513679e080e511). Rollback source `15f92de1796f4c4c419d6249859d16c1c69bce24`. Three isolated workstreams integrated, 79 regression suites, 16 package cases, real emulated mobile/hybrid input and nested production smoke passed. [Evidence](docs/H07.md). Physical acceptance remains open. H08 next.
