@@ -18,7 +18,7 @@ export function missionCatalog(definitions){
      visited.add(prerequisite);prerequisite=runs.get(prerequisite).def.after
    }
  }
- const available=run=>!run.def.after||run.saved||run.best>0||runs.get(run.def.after).best>0
+ const available=run=>!run.def.after||run.mainSaved||run.best>0||runs.get(run.def.after).best>0
  let selected=runs.values().next().value
  try{
    const prior=runs.get(localStorage.getItem(key))
@@ -26,8 +26,9 @@ export function missionCatalog(definitions){
  }catch{}
  return {
    get selected(){return selected},
-   get resume(){return selected.saved?selected:[...runs.values()].find(r=>r.saved)},
-   get entries(){return [...runs.values()].map(run=>({def:run.def,saved:run.saved,best:run.best,available:available(run)}))},
+   get resume(){return selected.mainSaved?selected:[...runs.values()].find(r=>r.mainSaved)},
+   get entries(){return [...runs.values()].map(run=>({def:run.def,saved:run.mainSaved,replaySaved:run.replaySaved,best:run.best,available:available(run),saveStatus:run.saveStatus,recoveryPending:run.recoveryPending}))},
+   recoverFinishes(reconcile){for(const run of runs.values())run.recoverFinish(j=>reconcile(run,j))},
    select(id){
      const run=runs.get(id)
      if(!run||!available(run))return false

@@ -1,21 +1,19 @@
 # Session handoff | The Grand Heist
 
-**Stop point** — H03 implemented and tested on existing master. See [status](PROJECT_STATUS.md), [H03 evidence](docs/H03.md) and [version index](VERSION_HISTORY.md). No active stage, PR, deployment or publisher submission.
-
-**Verified H03 implementation** — [0e017d687264d202c4ed65bec5c700f89eddd115](https://github.com/GlitchedPhoenix38/money-heist/commit/0e017d687264d202c4ed65bec5c700f89eddd115), indexed in the version history (tag creation unavailable).
+**Stop point** — H04 implemented and tested on existing master. See [status](PROJECT_STATUS.md), [H04 evidence](docs/H04.md), and [version index](VERSION_HISTORY.md). No active stage, PR, deployment or publisher submission.
 
 ## Findings
 
-- `src/story/graph.js` compiles finite chapter/beat graphs with explicit outcomes, effects, actor gates and joins. `session.js` owns immutable in-memory completion and pending-result acknowledgment. `legacy.js` provides read-only start/result targets; `missions/story-flow.js` uses them for existing story routing, including earlier available gaps.
-- 73 regression scripts, build, 16 package cases, production nested-route smoke, 20 legacy mode round trips and both seeded touch seal routes with selected replay passed. Browser redrawing was disabled after real startup for logic checks; no physical device or manual full-campaign test.
-- H03 did not change visible results, localStorage writers or replay launch controls. Inert chapter fixtures are not new bank content. [H02 traces](docs/perf/README.md) still need physical GPU comparison; the callback outlier is distinct from presentation gaps.
+- `src/missions/campaign.js` owns checked v1 writes, per-operation finish journal and separate replay checkpoint. `reconcileLegacyFinish` in `rewards.js` and verified history writes run before clearing the old slot. Startup calls `catalog.recoverFinishes` before recovering old best rewards. A failed finish displays the recovery warning and stops auto-continuation until recovery; unknown data is retained.
+- `src/story/saves.js` is the disabled-campaign IndexedDB logical-state store, validates H03 states by event replay, stores previous and protected entry snapshots, checks expected revision in one write transaction, supports portable export/import and explicit prior-generation recovery. World/actor save fields will need validation when authored.
+- 74 regression scripts, 12 pre/post-write faults, replay/dropped-write and future/stale protection, real IndexedDB tests, seeded touch quota-failure warning plus reload/continue, build, 16 package scenarios, final nested production smoke and both H03 seeded touch routing paths passed. [H04 evidence](docs/H04.md) records limitations. Physical devices and full rendered campaign not accepted.
 
 ## Next proposed stage
 
-H04 · Durable saves. Recommend GPT-6.2 / High for revisioned snapshots and recovery invariants. Start with `src/story/session.js`, `src/story/legacy.js`, `src/missions/campaign.js`, `rewards.js`, `operation-history.js`, save inventory in [H01](docs/H01.md), and the [architecture](HEIST_TECHNICAL_ARCHITECTURE.md) storage contract. Build revisioned snapshots/prior generation, protected replay copies, validated import/export, recoverable legacy finish journal and narrowly scoped session-only warning state. Inject failures at each write, check stale-tap/reload and preserve existing v1 bytes. Preserve pre-stage SHA and keep the new campaign disabled. H05 owns the visible unified result/menu routing and Next action.
+H05 · Result and resume UI. Recommend GPT-6.2 / Medium for bounded UI routing and integration tests (raise effort only if state migration is necessary). Inspect `src/ui/menu.js`, `src/missions/mission.js`, `src/missions/mission.css`, `src/story/legacy.js`, `src/ui/recovery.js` and [H04](docs/H04.md). Unify Home, selection, pause and results on explicit resolver intents; give every eligible result one visibly focused Continue Story/Next Chapter, retry, protected replay and Main Menu before fold, collapse score recap, consume once only. Preserve save journal and replay isolation. Verify the two touch seal paths and final ending, reload and failed save. New bank campaign stays disabled, no production deployment.
 
 ## Open work
 
-Physical phones, real browser cache/iframe behavior, sustained GPU work, full playthrough and audio policy remain open. Keep existing timestep until H11 testing. Do not deploy or submit a release.
+H06–08 mobile UI/control, physical phone/GPU/iframe, timing and full playthrough, audio policy unresolved. Legacy Web Storage cannot promise atomic cross-tab updates; don't add a broad migration without scope. Keep existing simulation timestep until H11. Do not deploy or submit a release.
 
 [Next-session prompt](UNIVERSAL_CONTINUE_PROMPT.md) · [Archived handoffs through Stage 72](docs/history/HANDOFF_STAGE72.md)

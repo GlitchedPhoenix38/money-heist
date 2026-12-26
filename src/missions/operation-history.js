@@ -26,7 +26,7 @@ export function operationHistory(definitions,storage=()=>globalThis.localStorage
  }
  let {data,mode}=read()
  function refresh(){if(mode==='persistent'){const next=read();if(next.mode==='persistent')data=next.data;else mode=next.mode}}
- function save(){if(mode==='persistent')try{storage().setItem(key,JSON.stringify(data))}catch{mode='session'}}
+ function save(){if(mode==='persistent')try{const raw=JSON.stringify(data),s=storage();s.setItem(key,raw);if(s.getItem(key)!==raw)mode='session'}catch{mode='session'}}
  function completed(run,first){
    refresh()
    const id=run?.def?.id,choices=run?.choices
@@ -49,7 +49,7 @@ export function operationHistory(definitions,storage=()=>globalThis.localStorage
  }
  let replay=readOutcomes()
  function refreshOutcomes(){if(replay.mode==='persistent'){const next=readOutcomes();if(next.mode==='persistent')replay=next;else replay.mode=next.mode}}
- function saveOutcomes(){if(replay.mode==='persistent')try{storage().setItem(outcomeKey,JSON.stringify(replay.data))}catch{replay.mode='session'}}
+ function saveOutcomes(){if(replay.mode==='persistent')try{const raw=JSON.stringify(replay.data),s=storage();s.setItem(outcomeKey,raw);if(s.getItem(outcomeKey)!==raw)replay.mode='session'}catch{replay.mode='session'}}
  function outcomesFromState(id){
    if(!options.has(id))return []
    const list=[...(Object.hasOwn(data.operations,id)?[data.operations[id]]:[]),...(Object.hasOwn(replay.data.operations,id)?replay.data.operations[id]:[])]

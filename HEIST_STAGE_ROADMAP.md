@@ -71,7 +71,7 @@ Define story, standalone and replay intents, stable beat graph validator, comple
 
 ### H04 · Durable saves
 
-**Requires** H03 · **Risk** Critical · **ChatGPT** GPT-6 / High
+**Implemented** [H04 evidence and scope](docs/H04.md) · **Requires** H03 · **Risk** Critical · **ChatGPT** GPT-6 / High
 
 Implement revisioned snapshots, prior generation, safe legacy finish journal, protected replay copy, export/import and migration fixtures. Add session-only warnings.
 

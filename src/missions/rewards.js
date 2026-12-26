@@ -27,7 +27,7 @@ export function rewardLedger(operationIds,storage=()=>globalThis.localStorage){
  }
  const initial=read();data=initial.data;mode=initial.mode
  function refresh(){if(mode!=='persistent')return;const v=read();if(v.mode==='persistent')data=v.data;else mode=v.mode}
- function save(){if(mode==='persistent')try{storage().setItem(key,JSON.stringify(data))}catch{mode='session'}}
+ function save(){if(mode==='persistent')try{const raw=JSON.stringify(data),s=storage();s.setItem(key,raw);if(s.getItem(key)!==raw)mode='session'}catch{mode='session'}}
  function earn(ids){
    refresh();let count=0
    for(const id of ids)if(known.has(id)&&!data.claims.includes(id)){data.claims.push(id);count++}
@@ -47,4 +47,26 @@ export function rewardLedger(operationIds,storage=()=>globalThis.localStorage){
 }
 // Production invokes this only at the campaign's successful final transition.
 // The run contract rejects unfinished runs and returns false on repeated finish.
-export function finishAndReward(run,ledger,history){const first=!run.best;if(!run.finish())return 0;history?.completed(run,first);history?.recordOutcome?.(run);return ledger?.claimCompleted(run.def.id)??0}
+export function reconcileLegacyFinish(run,journal,ledger,history){
+ let award=0
+ if(journal.history){
+   if(!history)return {ok:false,award}
+   history.completed(run,journal.first);history.recordOutcome?.(run)
+   if(history.mode!=='persistent'||history.outcomeMode!=='persistent')return {ok:false,award}
+   if(journal.first&&(!history.known(run.def.id)||!Object.entries(run.choices).every(([k,v])=>history.choice(run.def.id,k)===v)))return {ok:false,award}
+   if(!history.outcomes(run.def.id).some(c=>Object.keys(run.choices).every(k=>c[k]===run.choices[k])))return {ok:false,award}
+ }
+ if(journal.rewards){
+   if(!ledger)return {ok:false,award}
+   award=ledger.claimCompleted(run.def.id)
+   if(ledger.mode!=='persistent'||!ledger.claims.includes(run.def.id))return {ok:false,award}
+ }
+ return {ok:true,award}
+}
+export function finishAndReward(run,ledger,history){
+ let award=0
+ const finished=run.finish(journal=>{
+   const result=reconcileLegacyFinish(run,journal,ledger,history);award=result.award;return result.ok
+ },{history:!!history,rewards:!!ledger})
+ return finished?award:0
+}

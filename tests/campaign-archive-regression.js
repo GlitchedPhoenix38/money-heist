@@ -4,7 +4,7 @@ import {operationHistory} from '../src/missions/operation-history.js'
 import {campaignArchive} from '../src/missions/epilogue.js'
 import {campaign} from '../src/missions/campaign.js'
 import {missionCatalog} from '../src/missions/catalog.js'
-import {finishAndReward,rewardLedger} from '../src/missions/rewards.js'
+import {finishAndReward,rewardLedger,reconcileLegacyFinish} from '../src/missions/rewards.js'
 import {kits} from '../src/training/config.js'
 const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}
 const firstKey='meridian.operation-history.v1',replaysKey='meridian.operation-outcomes.v1'
@@ -27,6 +27,6 @@ for(const raw of ['bad json','{"version":2,"operations":{}}','{"version":1,"oper
  store.set(replaysKey,raw);const bad=operationHistory(definitions);assert.equal(bad.outcomeMode,'protected');assert.equal(bad.choice(final.id,'final-promise'),'shared');run=start(final);finish(run,'personal');finishAndReward(run,ledger,bad);assert.equal(store.get(replaysKey),raw)
 }
 store.delete(firstKey);store.delete(replaysKey);history=operationHistory(definitions);view=campaignArchive(missionCatalog(definitions).entries,history);assert.match(view.epilogue,/not recorded/)
-run=start(final);finish(run,'personal');finishAndReward(run,ledger,history);assert.equal(history.choice(final.id,'final-promise'),null);assert.deepEqual(history.outcomes(final.id),[{'final-promise':'personal'}])
+run=start(final);assert(run.recoverFinish(j=>reconcileLegacyFinish(run,j,ledger,history).ok));finish(run,'personal');finishAndReward(run,ledger,history);assert.equal(history.choice(final.id,'final-promise'),null);assert.deepEqual(history.outcomes(final.id),[{'final-promise':'personal'}])
 view=campaignArchive(missionCatalog(definitions).entries,history);assert.match(view.epilogue,/not recorded/);assert.equal(view.rows.at(-1).outcomes.length,1)
 console.log('Campaign archive: twelve rows, distinct replay outcomes, immutable first ending, unknown legacy, corrupt protection, epilogue and cancelled-run isolation passed')

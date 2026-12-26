@@ -3,6 +3,7 @@ import {briefing,clock} from './training.js'
 import {platform} from '../platform/index.js'
 import {recordTime} from '../training/records.js'
 import {effectSettings,resultFX} from '../rendering/film-effects.js'
+import {appendSaveWarning} from './recovery.js'
 const icons={
  Training:'M12 1V6M12 18V23M1 12H6M18 12H23M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12ZM10 12H14',
  Play:'M5 3L20 12L5 21Z',Settings:'M3 6H9M13 6H21M3 12H14M18 12H21M3 18H6M10 18H21M9 4H13V8H9ZM14 10H18V14H14ZM6 16H10V20H6Z',
@@ -75,6 +76,8 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
        button(story.completed||story.next.saved?'Continue story':'Play story',()=>tutorial?.needs()?tutorial.start(true):mission.startStory(cfg.missionLevel),true)
        const note=document.createElement('small');note.className='story-progress';note.textContent=tutorial?.needs()?'First play · guided tutorial before Crimson Dawn':story.completed+' / '+story.total+' story chapters completed · '+story.next.def.menu.name;nav.append(note)
      }
+     const warning=mission.entries?.find(e=>e.recoveryPending)||mission.entries?.find(e=>e.saveStatus&&e.saveStatus!=='saved')
+     if(warning)appendSaveWarning(nav,warning.saveStatus,warning.recoveryPending)
      button('Continue',()=>mission.resume(),!story?.next&&saved).disabled=!saved
      button('Play mission',()=>show('Mission selection'),!story?.next&&!saved)
      button('Mission selection',()=>show('Mission selection'))
@@ -85,6 +88,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
     }else{
      button('Resume',()=>show('Game'),true)
      if(mission.active){
+       appendSaveWarning(nav,mission.run.saveStatus,mission.run.recoveryPending)
        button('Retry checkpoint',()=>mission.begin(null,true)).disabled=!mission.run.saved
        button('Restart mission',()=>mission.begin(mission.run.data.level))
        button('Cancel mission',()=>{mission.run.cancel();show('Home')})
@@ -129,8 +133,10 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
          note.textContent='Complete '+prerequisite.def.menu.name+' to unlock '+entry.def.menu.name+'.'+(locked.length>1?' '+locked.length+' operations locked in sequence.':'')
          choices.append(note)
        }
-       if(mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true,false))
+       if(mission.run.mainSaved??mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true,false,false,false))
+       if(mission.run.replaySaved)button('Resume replay',()=>mission.begin(null,true,false,false,true))
      }
+     appendSaveWarning(nav,mission.run.saveStatus,mission.run.recoveryPending)
      button('Start mission',()=>mission.begin(cfg.missionLevel,false,false),true)
      const hint=document.createElement('small')
      hint.textContent='Field assignments · Choose Free exploration from Home and press J.'
@@ -160,9 +166,10 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
      const {run,score:s}=mission
      const win=page==='Mission completed'
      nav.classList.add('results')
-     nav.innerHTML='<small>'+run.def.title+'    /    '+run.def.levels[run.data.level].name+(win&&mission.continuous?'    /    STORY COMPLETE':'')+'</small>'
+     nav.innerHTML='<small>'+run.def.title+'    /    '+run.def.levels[run.data.level].name+(win&&mission.continuous&&!run.recoveryPending&&(!run.saveStatus||run.saveStatus==='saved')&&(!mission.storyProgress||mission.storyProgress.finished)?'    /    STORY COMPLETE':'')+'</small>'
+     appendSaveWarning(nav,run.saveStatus,run.recoveryPending)
      if(win){
-       for(const [name,value] of [['Loot score',s.loot],['Objectives',s.count+' / '+s.required],['Optional goals',s.opts+' / '+s.optional],['Completion time',clock(run.data.elapsed)],['Arcade score',run.data.arcade],['Bonus points',s.opts*run.def.bonus],['Total points',s.total],['Personal best',run.best]]){
+       for(const [name,value] of [['Loot score',s.loot],['Objectives',s.count+' / '+s.required],['Optional goals',s.opts+' / '+s.optional],['Completion time',clock(run.data.elapsed)],['Arcade score',run.data.arcade],['Bonus points',s.opts*run.def.bonus],['Total points',s.total],[run.saveStatus&&run.saveStatus!=='saved'?'Session best':'Personal best',run.best]]){
          nav.innerHTML+='<div class="row">'+name+'<b>'+value+'</b></div>'
        }
        nav.innerHTML+='<strong>'+s.rating+'</strong>'

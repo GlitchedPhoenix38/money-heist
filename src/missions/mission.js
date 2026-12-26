@@ -3,7 +3,8 @@ import {Vector3} from 'three'
 import {missionCatalog} from './catalog.js'
 import {storyChapter,storyProgress,linkedBriefing,chapterCaption,linkedGreeting} from './story-flow.js'
 import {definitions} from './definitions.js'
-import {finishAndReward} from './rewards.js'
+import {finishAndReward,reconcileLegacyFinish} from './rewards.js'
+import {saveWarning} from '../ui/recovery.js'
 import {decisionLine,missionFilmFrames,missionFilmName,missionFilmCaption} from './choice-presentation.js'
 import {memoryTram} from './transit.js'
 import {operationHistory,consequenceLine} from './operation-history.js'
@@ -38,7 +39,8 @@ import './mission.css'
 
 export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show,signal}){
  const catalog=missionCatalog(definitions),history=operationHistory(definitions)
- rewards?.recover(catalog.entries)
+ catalog.recoverFinishes((run,journal)=>reconcileLegacyFinish(run,journal,rewards,history).ok)
+ rewards?.recover(catalog.entries.filter(e=>!e.recoveryPending))
  let run=catalog.selected,lastAward=0,tram=null
  const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
  const props=await collection(v.scene,run.def,cfg)
@@ -102,6 +104,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    // Never persist a temporary perspective in the v1 Wren checkpoint.
    crewControl?.reset()
    run.save(hero.p.toArray(),cast.snapshot())
+   const warning=saveWarning(run.saveStatus,run.recoveryPending);if(warning)hud.notify(warning)
  }
  function movie(name,caption,done){
    keys.clear();near=null;cinema=name
@@ -135,11 +138,11 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    run=catalog.selected;props.select(run.def);square.p.fromArray(run.def.runtime.skyline)
    return true
  }
- function begin(index,restore=false,story=continuous,bridge=false){
+ function begin(index,restore=false,story=continuous,bridge=false,replay=restore?(!story&&run.replaying):(!story&&run.best>0)){
    reset();continuous=story;linked=bridge;square.p.fromArray(run.def.runtime.skyline);active=true;hero.reset();camera.reset();explore.reset()
    props.root.visible=true;hud.toggle(true)
-   if(restore&&run.saved){
-     const data=run.restore()
+   if(restore&&(replay?run.replaySaved:run.mainSaved)){
+     const data=run.restore({replay})
      level=run.def.levels[data.level]
      cast.direct(true,data.crew)
      if(data.done.includes(run.def.runtime.doorAfter))explore.open()
@@ -148,7 +151,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    }else{
      index??=run.data?.level??1
      level=run.def.levels[index]
-     run.begin(index,{hp:level.tolerance,slot:rewards?.preferredSlot??0,ammo:kits.map(k=>k.capacity)})
+     run.begin(index,{hp:level.tolerance,slot:rewards?.preferredSlot??0,ammo:kits.map(k=>k.capacity)},{replay})
      const first=run.route[0]
      cast.direct(true,[[run.def.runtime.lead,...first.at,0],...(run.castPositions??[])]);save()
      cast.direct(true);hero.rig.rotation.y=Math.PI
@@ -210,7 +213,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
        const [, ,end,look]=missionFilmFrames(run,'finale').at(-1)
        viewpoint=square;cam.position.fromArray(end);cam.lookAt(...look)
        audio.reward('win')
-       if(continuous&&continueStory(run.def.id,run.data.level))return
+       if(run.saveStatus==='saved'&&continuous&&continueStory(run.def.id,run.data.level))return
        show('Mission completed')
      })
      return
@@ -464,7 +467,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    document.body.classList.toggle('solving',puzzle.open||!!ride)
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
-   resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false)}},
+   resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false,false,false)}},
    select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get finaleArtwork(){return finaleArt?structuredClone(finaleArt):null},get eclipsePath(){return eclipseStatus?structuredClone(eclipseStatus):null},get researchAssembly(){return assemblyStatus?structuredClone(assemblyStatus):null},get tideBalance(){return tideStatus?structuredClone(tideStatus):null},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){finaleScene?.dispose();finaleScene=finaleArt=null;eclipseScene?.dispose();eclipseScene=eclipseTask=eclipseStatus=null;assemblyScene?.dispose();assemblyScene=assemblyTask=assemblyStatus=null;tideScene?.dispose();tideScene=tideTask=tideStatus=null;rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!ride&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!ride&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},

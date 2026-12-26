@@ -20,9 +20,9 @@ export function resolveLegacyStart(entries,{intent='story',selectedId=null,diffi
  if(!entry?.available)return blocked(intent,'unavailable-operation')
  if(intent==='replay'){
    if(!(entry.best>0)||resume)return blocked(intent,'invalid-replay')
-   // Protection against overwriting an active checkpoint is implemented in
-   // H04. Do not give a fresh replay target that could destroy a v1 save.
-   if(entry.saved)return blocked(intent,'protected-checkpoint')
+   // H04 keeps replay checkpoints in a separate slot. H05 will expose
+   // the explicit intent/continue controls. A pending finish still blocks it.
+   if(entry.recoveryPending)return blocked(intent,'recovery-pending')
    return operation(entry,intent,difficulty,false)
  }
  if(resume&&!entry.saved)return blocked(intent,'missing-checkpoint')

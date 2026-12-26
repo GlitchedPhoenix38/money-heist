@@ -144,7 +144,7 @@ assert.equal(storyChapter(catalog.entries,definitions[2].id).def.id,definitions[
 assert.equal(resolveLegacyResult(catalog.entries,{finishedId:definitions[2].id}).operationId,definitions[1].id)
 assert.equal(resolveLegacyStart(catalog.entries,{intent:'replay',selectedId:definitions[2].id}).operationId,definitions[2].id)
 begin(catalog.selected,2);assert(catalog.selected.save(catalog.selected.def.runtime.spawn,catalog.selected.castPositions))
-assert.equal(resolveLegacyStart(catalog.entries,{intent:'replay',selectedId:definitions[2].id}).reason,'protected-checkpoint')
+assert.equal(resolveLegacyStart(catalog.entries,{intent:'replay',selectedId:definitions[2].id}).kind,'operation')
 assert.equal(resolveLegacyStart(catalog.entries,{intent:'standalone',selectedId:'unknown'}).kind,'blocked')
 assert.equal(resolveLegacyStart(catalog.entries.map(e=>({...e,available:false}))).reason,'no-eligible-operation')
 assert.equal(storyChapter(catalog.entries,'unknown'),null)

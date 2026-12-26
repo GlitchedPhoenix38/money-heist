@@ -99,7 +99,7 @@ export function missionRoute(def){
  if(nodes.some(o=>!reached.includes(o.id)))invalid('unreachable optional objective')
  // A checkpoint's actual event order must have been possible, including
  // optional windows. Genuine v1 saves already store completion order.
- function validDone(done,values){
+ function validDone(done,values,{completed=false}={}){
    if(!Array.isArray(done)||done.length>nodes.length||!validChoices(done,values))return false
    const seen=[]
    for(const key of done){
@@ -107,7 +107,7 @@ export function missionRoute(def){
      if(!o||!available(seen,o,values))return false
      seen.push(key)
    }
-   return !!current(seen)
+   return completed?!current(seen):!!current(seen)
  }
  return {route,current,phase,available,validDone,hasChoices:choices.size>0,
    canChoose:(done,key,value,values)=>choices.get(key)?.has(value)===true&&

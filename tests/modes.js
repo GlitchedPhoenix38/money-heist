@@ -51,7 +51,7 @@ await assert.rejects(game.start('unknown'),/Unknown/)
 assert.equal(boots,0)
 await Promise.all(Array.from({length:20},()=>game.start('legacy')))
 assert.equal(boots,1)
-assert.deepEqual(reads,new Set(keys))
+assert.deepEqual(reads,new Set([...keys,...definitions.flatMap(d=>['finish.v1','replay.v1'].map(s=>'meridian.mission.v1.'+d.id+'.'+s))]))
 assert.deepEqual(bytes,original)
 assert.deepEqual(writes,[])
 for(let i=0;i<20;i++){await game.start('legacy');tick()}
