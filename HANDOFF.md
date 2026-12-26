@@ -2,6 +2,8 @@
 
 **Stop point** — H04 implemented and tested on existing master. See [status](PROJECT_STATUS.md), [H04 evidence](docs/H04.md), and [version index](VERSION_HISTORY.md). No active stage, PR, deployment or publisher submission.
 
+**Verified H04 implementation** — [e17e3848b9eccd5af29a9c196455ab07f7cc4b1c](https://github.com/GlitchedPhoenix38/money-heist/commit/e17e3848b9eccd5af29a9c196455ab07f7cc4b1c), indexed in the version history (tag creation unavailable).
+
 ## Findings
 
 - `src/missions/campaign.js` owns checked v1 writes, per-operation finish journal and separate replay checkpoint. `reconcileLegacyFinish` in `rewards.js` and verified history writes run before clearing the old slot. Startup calls `catalog.recoverFinishes` before recovering old best rewards. A failed finish displays the recovery warning and stops auto-continuation until recovery; unknown data is retained.
