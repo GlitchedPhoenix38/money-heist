@@ -229,7 +229,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
        if(effectSettings(cfg,motion.matches))resultAnimation=resultFX(grade)
      }else{
        const note=document.createElement('p')
-       note.textContent='The swarm exhausted Wren’s energy.'+(run.saved?' Your fragments are safe at the checkpoint.':'')
+       note.textContent=mission.placementIssue||('The swarm exhausted Wren’s energy.'+(run.saved?' Your fragments are safe at the checkpoint.':''))
        resultRecap.append(note)
      }
      if(hub)button('Return to Lantern',()=>hub.visit(),false,resultActions)

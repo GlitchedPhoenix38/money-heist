@@ -143,7 +143,7 @@ Author mirrored play layouts, large targets, expandable secondary actions, inven
 
 ### H09 · Locomotion states
 
-**Requires** H07 · **Risk** High · **ChatGPT** GPT-6 / Medium
+**Implemented** [H09 evidence and limitations](docs/H09.md) · **Requires** H07 · **Risk** High · **ChatGPT** GPT-6 / Medium
 
 Implement walk/run, acceleration, crouch under clearance, stealth cues, carry, stagger and traversal with placeholder poses in a metric test room.
 

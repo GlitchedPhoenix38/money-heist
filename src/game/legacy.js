@@ -147,7 +147,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  }
  function lock(){if(operation.modal||profile.touch||orientation.portrait||profile.lastPointerType==='touch')return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function neutralizeInput(resetClock=true){
-   touch.clear();mouse.clear();actions.clear();keys.clear();profile.clear()
+   touch.clear();mouse.clear();actions.clear();keys.clear();profile.clear();hero.interrupt()
    sim.aim=sim.tap=sim.trigger=false;if(resetClock)acc=0
  }
  function change(page,back){
@@ -203,7 +203,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  function visitLantern(){
    // Reset via the same ordinary home path; never overwrite a mission save.
    ui.show('Home');const point=lanternSpawns.map(p=>new Vector3(...p)).find(p=>phys.standingAt(p))
-   if(point){hero.p.copy(point);phys.reset(hero.p);camera.reset();camera.update(.25,hero,null,cfg)}
+   if(point){hero.place(point,hero.rig.rotation.y);camera.reset();camera.update(.25,hero,null,cfg)}
    ui.show('Game');if(point)openLantern()
  }
  function backLantern(){cast.direct(false);cast.configure();ui.show('Game');openLantern()}
@@ -326,7 +326,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
     else{restoreRotation();if(state==='Game'&&!document.hidden)audio.start()}
   }
   if(profile.refresh()){
-    touch.clear();mouse.clear();sim.tap=false
+    touch.clear();mouse.clear();actions.clear();keys.clear();hero.interrupt();sim.tap=false
     if(profile.touch)unlock()
   }
   escapeTouch()
@@ -347,6 +347,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    const simStart=trace?performance.now():0
    acc+=dt
    const action=sim.active?sim:null
+   hero.setCarry(!action&&missionOn&&!!operation.researchAssembly?.carrying)
    sim.pitch=camera.pitch;sim.sideSign=camera.side
    while(acc>=1/90){
     if(missionOn){operation.step(1/90);if(operation.modal){acc=0;break}}

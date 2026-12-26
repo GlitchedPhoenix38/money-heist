@@ -19,6 +19,10 @@ At [b266df7](https://github.com/GlitchedPhoenix38/money-heist/tree/b266df70dc831
 
 **Still open** — full manual campaign timings and endings, unseeded mid-chapter handoffs, browser toolbar and iframe behavior, touch comfort, Safari, Firefox, real GPU stalls, long-run leaks, thermal throttling and battery. The following tests are **requirements**, not results.
 
+## H09 locomotion evidence
+
+[H09 implementation and limitations](docs/H09.md): 82 regression scripts, 15 independent actual Rapier/controller metrics, 16 archive checks, production build and actual desktop/mobile public interruption probes. Valid crouched checkpoint and impossible blocked restore verified, including grounded anchor after airborne placement; actual seeded obstructed mission checkpoint displays failure/retry and preserves original durable saves. Physical devices, full human movement and hardware timing pending.
+
 ## H08 HUD evidence
 
 [H08 implementation and limits](docs/H08.md): 80 deterministic regression scripts, build and 16 archive checks; actual WebGL 568×320 public mirrored 200% settings, journal, rotation focus; actual DOM five-size native geometry, modal and independent result checks including 200% minimum width, safe cutouts, 48px/8px and all secondary controls directly hit. Nova independently identified and verified correction of short-landscape overflow in all 108 native DOM layouts. Re-ran H07 mobile/hybrid/exit. Physical devices, full human matrix and comparable RTX performance remain open.

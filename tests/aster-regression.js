@@ -27,7 +27,8 @@ try{
  asterCourt({zone:noOp,m:mat,box:noOp,solid,put:noOp,shadow:noOp,sign:noOp,physics:phys})
  const scene=new T.Scene(),hero=player(scene,{root:new T.Group(),animate:noOp},phys,{blob:new T.MeshBasicMaterial()})
  const place=(x,z)=>{
-   hero.reset();hero.p.set(x,.09,z);phys.reset(hero.p)
+   hero.reset();hero.p.set(x,.09,z);const restored=phys.reset(hero.p)
+   assert(restored.accepted,'fixture must begin at collision-clear authored point '+x+','+z)
    for(let i=0;i<20;i++)hero.update(1/90,new Set(),0,audio,null)
    assert(hero.ground,'must stand on ground at '+x+','+z)
  }
@@ -58,7 +59,9 @@ try{
  // attempting the hall facade away from its entrance does not pass through.
  place(-36.8,-6);push('KeyW',Math.PI/2);assert(hero.p.x>-38)
  place(36.8,-28);push('KeyS',Math.PI/2);assert(hero.p.x<38)
- place(-40.4,-24.9);push('KeyW',0);assert(hero.p.z>aster.far)
+ // The old point (-40.4,-24.9) overlapped the almanac collider.
+ // Start beside it at the same north perimeter and actually walk into the wall.
+ place(-43.5,-24.9);push('KeyW',0);assert(hero.p.z>aster.far)
  place(-40.4,-11);push('KeyS',0);assert(hero.p.z<aster.near)
  place(-43.35,-15.2);push('KeyW',Math.PI/2);assert(hero.p.x>aster.hall.east)
  // Reach both real inspection anchor positions with unmodified collisions.

@@ -48,6 +48,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  if(signal?.aborted){props.dispose();throw signal.reason}
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
  const target=new Vector3(),square={p:new Vector3(0,0,10),rig:{visible:true},skyline:true}
+ let placementIssue='',placementAdjusted=false
  let time=0,active=false,near=null,cinema='',level,focus,viewpoint,continuous=false,linked=false,clockTask=null,clockView=null,clockStatus=null,ride=null,rideView=null,rideUI=null,rideStatus=null,rideArrival=false,observatoryTask=null,observatoryScene=null,rescueTask=null,rescueScene=null,rescueStatus=null,tideTask=null,tideScene=null,tideStatus=null,assemblyTask=null,assemblyScene=null,assemblyStatus=null,eclipseTask=null,eclipseScene=null,eclipseStatus=null,finaleScene=null,finaleArt=null
  const puzzle=challenge(audio,solved=>{
    if(solved)complete(run.current())
@@ -90,6 +91,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function clearAssembly(){assemblyTask=assemblyStatus=null;assemblyScene?.hide()}
  function clearEclipse(){eclipseTask=eclipseStatus=null;eclipseScene?.hide()}
  function reset(){
+   placementIssue='';placementAdjusted=false
    interruptInput()
    finaleScene?.hide();finaleArt=null;clearEclipse();clearAssembly();clearTide();clearRescue();clearObservatory();closeRide();rideArrival=false;resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
@@ -98,9 +100,19 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    props.root.visible=false;cast.direct(false);hud.toggle(false)
  }
  function place(point,angle=0){
-   hero.reset();hero.p.fromArray(point);hero.rig.rotation.y=angle+Math.PI
-   phys.reset(hero.p);camera.reset();camera.face(angle);hero.rig.visible=true
+   let placement
+   try{placement=hero.place(point,angle+Math.PI)}catch(error){
+     if(error.message!=='No collision-safe local player reset position')throw error
+   }
+   if(!placement||!placement.local){
+     placementIssue='The checkpoint position is blocked and no nearby safe floor is clear. Your saved progress has not been overwritten. Retry the checkpoint or restart the chapter.'
+     show('Mission failed');return false
+   }
+   placementAdjusted=!placement.accepted
+   camera.reset();camera.face(angle);hero.rig.visible=true
    camera.update(.25,hero,null,cfg)
+   if(placementAdjusted)hud.notify('Position adjusted to nearby clear floor.')
+   return true
  }
  function save(){
    // Never persist a temporary perspective in the v1 Wren checkpoint.
@@ -123,17 +135,19 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function arrive(){
    const {runtime,captions,title}=run.def
    cast.direct(true,[[runtime.lead,...run.route[0].at,.18],...(run.castPositions??[])])
-   place(runtime.spawn);save()
+   if(!place(runtime.spawn))return
+   save()
    movie('arrival',captions.arrival,()=>{const greeting=linkedGreeting(run,continuous,linked);if(greeting)complete(greeting);else hud.notify(title);lock()})
  }
  function encounter(){
    const staging=run.def.runtime.encounters[run.current().id]
-   place(run.data.position,staging.angle)
+   if(!place(run.data.position,staging.angle))return false
    sim.start({preset:level,stage:staging.stage})
    Object.assign(sim,{hp:run.data.hp,slot:run.data.slot,ammo:[...run.data.ammo],sideSign:1,pitch:camera.pitch})
    sim.forward=sim.side=0
    board.toggle(true);battle.visible=true;fx.spawn(sim.bots);kit.update(sim)
    hud.notify(touchEnabled?.()?'Hold Focus to focus   •   Pulse':'Hold F to focus   •   Left mouse to pulse')
+   return true
  }
  function select(id){
    if(active||!catalog.select(id))return false
@@ -148,7 +162,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      level=run.def.levels[data.level]
      cast.direct(true,data.crew)
      if(data.done.includes(run.def.runtime.doorAfter))explore.open()
-     place(run.def.runtime.finalePayoff?finaleResumePosition(run.current()?.id,data.position):data.position)
+     if(!place(run.def.runtime.finalePayoff?finaleResumePosition(run.current()?.id,data.position):data.position))return
      lifecycle.start(run,true)
    }else{
      index??=run.data?.level??1
@@ -160,7 +174,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      hero.rig.visible=true
      lifecycle.start(run)
    }
-   show('Game')
+   if(!placementIssue)show('Game')
  }
  function launch(intent,{selectedId=run.def.id,difficulty=run.data?.level??1,resume=false}={}){
    const target=resolveLegacyStart(catalog.entries,{intent,selectedId,difficulty,resume})
@@ -207,7 +221,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    hud.notify('✓   '+obj.text+(obj.value?'    +'+obj.value+' PTS':'')+(bonus?'    +'+run.def.bonus+' PTS':''),true)
    const line=run.def.runtime.finalePayoff&&obj.id==='aster'?decisionLine(obj,value):consequenceLine(history,run.def,obj.id,decisionLine(obj,value));if(line)hud.say(...line)
    if(obj.id===timer?.start)run.data.remaining=level.seconds
-   if(transit)place(transit.arrival,transit.yaw)
+   if(transit&&!place(transit.arrival,transit.yaw))return
    if(run.current())save()
    lifecycle.advance(run)
  }
@@ -218,8 +232,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return
    }
    if(kind==='restore'){
-     if(to.objectiveType==='encounter')encounter()
-     hud.notify('Checkpoint restored')
+     if(to.objectiveType==='encounter'&&!encounter())return
+     hud.notify(placementAdjusted?'Checkpoint restored at nearby clear floor.':'Checkpoint restored')
      return
    }
    if(kind==='complete'){
@@ -234,7 +248,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      return
    }
    const ready=()=>{
-     if(to.objectiveType==='encounter')encounter()
+     if(to.objectiveType==='encounter'&&!encounter())return
      lock()
    }
    if(entryFilm&&!(rideArrival&&entryFilm===run.transit?.film))movie(entryFilm,captions[entryFilm],ready)
@@ -484,7 +498,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
    resume(){const saved=catalog.resume;return saved?launch('standalone',{selectedId:saved.def.id,resume:true}):false},
    launch,retry,
-   select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get finaleArtwork(){return finaleArt?structuredClone(finaleArt):null},get eclipsePath(){return eclipseStatus?structuredClone(eclipseStatus):null},get researchAssembly(){return assemblyStatus?structuredClone(assemblyStatus):null},get tideBalance(){return tideStatus?structuredClone(tideStatus):null},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){finaleScene?.dispose();finaleScene=finaleArt=null;eclipseScene?.dispose();eclipseScene=eclipseTask=eclipseStatus=null;assemblyScene?.dispose();assemblyScene=assemblyTask=assemblyStatus=null;tideScene?.dispose();tideScene=tideTask=tideStatus=null;rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
+   select,reset,begin,startStory,get placementIssue(){return placementIssue},get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get finaleArtwork(){return finaleArt?structuredClone(finaleArt):null},get eclipsePath(){return eclipseStatus?structuredClone(eclipseStatus):null},get researchAssembly(){return assemblyStatus?structuredClone(assemblyStatus):null},get tideBalance(){return tideStatus?structuredClone(tideStatus):null},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){finaleScene?.dispose();finaleScene=finaleArt=null;eclipseScene?.dispose();eclipseScene=eclipseTask=eclipseStatus=null;assemblyScene?.dispose();assemblyScene=assemblyTask=assemblyStatus=null;tideScene?.dispose();tideScene=tideTask=tideStatus=null;rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!ride&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!ride&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
    get filming(){return film.active},get active(){return active},get modal(){return film.active||puzzle.open||!!ride},

@@ -10,29 +10,80 @@ export async function physics(){
  const body=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased())
  const capsule=world.createCollider(R.ColliderDesc.capsule(.57,.32),body)
  let height=1.78
- const standing=new R.Capsule(.57,.319)
+ const standing=new R.Capsule(.57,.319),ducked=new R.Capsule(1.39/2-.32,.319)
+ let lastClear=null
  const people=new Set()
  const walker=new R.Capsule(.51,.294)
  const probe=new R.Ball(.16)
  const identity={x:0,y:0,z:0,w:1}
+ const coordinates=p=>({x:p.x,y:p.y,z:p.z})
+ const finite=p=>p&&[p.x,p.y,p.z].every(Number.isFinite)
+ // A tiny query margin avoids counting the floor beneath feet as overhead
+ // clearance. Ignore only the player's own capsule; other occupants block.
+ function clearAt(p,h,ignore){
+   return finite(p)&&!world.intersectionWithShape({x:p.x,y:p.y+h/2+.005,z:p.z},identity,h===1.78?standing:ducked,
+     undefined,undefined,capsule,undefined,c=>c.handle!==ignore?.handle)
+ }
+ function fit(p){return clearAt(p,1.78)?1.78:clearAt(p,1.39)?1.39:0}
+ function floorAt(p){
+   return !!world.castRay(new R.Ray({x:p.x,y:p.y+.15,z:p.z},{x:0,y:-1,z:0}),
+     .23,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))
+ }
+ function put(p,h){
+   height=h;capsule.setHalfHeight(h/2-.32)
+   body.setTranslation({x:p.x,y:p.y+h/2,z:p.z},true);world.step()
+ }
  return {
  box(x,y,z,w,h,d,angle=0){
    return world.createCollider(R.ColliderDesc.cuboid(w/2,h/2,d/2).setTranslation(x,y,z)
     .setRotation({x:Math.sin(angle/2),w:Math.cos(angle/2),y:0,z:0}))
  },
- reset(p){
-   height=1.78;capsule.setHalfHeight(.57)
-   body.setTranslation({x:p.x,y:p.y+.89,z:p.z},true);world.step()
+ reset(p,{preferNearby=false}={}){
+   // Reloading a valid crouched checkpoint must not expand a standing
+   // capsule through its roof. Validate before changing body or feet.
+   world.updateSceneQueries()
+   const requested=coordinates(p)
+   let at=requested,h=fit(at),accepted=!!h,fallback=null
+   if(!h){
+     function prior(){
+       const current=body.translation()
+       const previous={x:current.x,y:current.y-height/2,z:current.z}
+       for(const anchor of [lastClear,previous]){
+         const anchorHeight=anchor&&floorAt(anchor)?fit(anchor):0
+         if(anchorHeight){at=anchor;h=anchorHeight;fallback='previous';return}
+       }
+     }
+     // A mission checkpoint should prefer its own bounded same-floor area,
+     // not a remote prior spawn. Ordinary reset/crew transfer retains the
+     // previously validated grounded anchor when possible.
+     function nearby(){
+       if(!finite(p))return
+       for(const radius of [.5,1,1.5,2])for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1],[.707,.707],[-.707,.707],[.707,-.707],[-.707,-.707]]){
+         const candidate={x:p.x+radius*dx,y:p.y,z:p.z+radius*dz}
+         const candidateHeight=fit(candidate)
+         if(candidateHeight&&floorAt(candidate)){at=candidate;h=candidateHeight;fallback='nearby';return}
+       }
+     }
+     if(preferNearby)nearby()
+     if(!h)prior()
+     if(!h&&!preferNearby)nearby()
+     if(!h){
+       const current=body.translation();Object.assign(p,{x:current.x,y:current.y-height/2,z:current.z})
+       throw new Error('No collision-safe local player reset position')
+     }
+     Object.assign(p,at)
+   }
+   put(p,h)
+   const grounded=floorAt(p)
+   if(grounded)lastClear=coordinates(p)
+   return {accepted,crouched:h===1.39,grounded,fallback,local:accepted||fallback==='nearby'||finite(requested)&&Math.hypot(p.x-requested.x,p.z-requested.z)<=2.001&&Math.abs(p.y-requested.y)<=.25}
  },
  get height(){return height},
  posture(p,duck){
    const h=duck?1.39:1.78
    if(height===h)return duck
-   if(!duck&&world.intersectionWithShape({x:p.x,y:p.y+.895,z:p.z},identity,standing,undefined,undefined,capsule))return true
-   height=h
-   capsule.setHalfHeight(h/2-.32)
-   body.setTranslation({x:p.x,y:p.y+h/2,z:p.z},true)
-   world.step()
+   if(!duck&&!clearAt(p,1.78))return true
+   put(p,h)
    return duck
  },
  addDrone(p,r){
@@ -53,11 +104,7 @@ export async function physics(){
  // the smaller NPC walker. Ignore only the target NPC and current player.
  standingAt(p,ignore){
    world.updateSceneQueries()
-   const clear=!world.intersectionWithShape({x:p.x,y:p.y+.895,z:p.z},identity,standing,
-     undefined,undefined,capsule,undefined,c=>c.handle!==ignore?.handle)
-   const floor=world.castRay(new R.Ray({x:p.x,y:p.y+.15,z:p.z},{x:0,y:-1,z:0}),
-     .23,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))
-   return clear&&!!floor
+   return clearAt(p,1.78,ignore)&&floorAt(p)
  },
  blocked(x,y,z){
    return !!world.intersectionWithShape({x,y:y+.85,z},identity,walker,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))
@@ -72,7 +119,9 @@ export async function physics(){
    body.setNextKinematicTranslation({x:p.x,y:p.y+height/2,z:p.z})
    world.step()
    const footRay=new R.Ray({x:p.x,y:p.y+.15,z:p.z},{x:0,y:-1,z:0})
-   return delta.y<=0&&(controller.computedGrounded()||!!world.castRay(footRay,.21,true,undefined,undefined,capsule))
+   const grounded=delta.y<=0&&(controller.computedGrounded()||!!world.castRay(footRay,.21,true,undefined,undefined,capsule))
+   if(grounded)lastClear=coordinates(p)
+   return grounded
  },
  clearance(origin,dir){
    return world.castShape(origin,identity,dir,probe,1,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))?.toi??1

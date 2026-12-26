@@ -54,7 +54,7 @@ export function skeleton(root,seed=0,player=false,civilian=null){
   o.quaternion.copy(q).multiply(rot.setFromEuler(e.set(x,y,z))).multiply(world)
  }
  const npc=!player&&civilian?civilianMotion(root,pose,civilian):null
- let ready=0,tilt=0,phase=0,t=seed,duck=0,air=0,pace=0,impact=0,turn=0,run=0,wasAir=false
+ let ready=0,tilt=0,phase=0,t=seed,duck=0,air=0,pace=0,impact=0,turn=0,run=0,wasAir=false,carryPose=0,staggerPose=0
  function animate(dt,speed,crouch,ground,vy,spin,menu,action='',travel){
    // Opt-in only for unmasked civilian world actors. Player, crew, portraits
    // and any equipment-driven pose continue through the existing animation.
@@ -72,13 +72,14 @@ export function skeleton(root,seed=0,player=false,civilian=null){
    impact=T.MathUtils.damp(impact,0,9,dt);wasAir=!ground
    const sit=action==='sit'||action==='work',work=action==='work',talk=action==='talk'
    const kit=action?.kit,down=kit&&!action.hp?Math.min(1,action.fade*1.6):0
+   carryPose=mix(carryPose,Number(!kit&&action==='carry'));staggerPose=mix(staggerPose,Number(!kit&&action==='stagger'))
    const charge=kit?Math.sin(Math.PI*action.charge/kit.charge):0
    const hit=kit?action.hurt:0
    ready=mix(ready,kit&&(action.aim||action.ready||action.trigger||action.tap)?1:0)
    tilt=mix(tilt,kit?T.MathUtils.clamp(action.pitch,-.54,.74):0)
    const bend=duck*(1-down)+impact*.53+down*1.36
    const groundedTurn=player&&!kit&&!sit&&!menu&&ground?turn*pace:0
-   const lean=.025+run*.248+bend*.57+.013*Math.sin(t*2.1)+(work?.18:0)-hit*.51+down*.32
+   const lean=.025+run*.248+bend*.57+carryPose*.075+staggerPose*.16+.013*Math.sin(t*2.1)+(work?.18:0)-hit*.51+down*.32
    root.position.y=(sit?-.333:-.374*bend)+pace*(.023*Math.cos(phase*2)-.021)+.003*Math.sin(t*2)
    pose('spine',lean,(-.126*pace*Math.sin(phase)+turn*.18)*(1-ready)+ready*.04*(action?.sideSign||1),turn*.065+.036*groundedTurn+.019*pace*Math.sin(phase))
    pose('head',-.038-run*.18-bend*.34+ready*tilt*.61+down*.44+.026*Math.sin(t*1.73)+(talk?.058*Math.sin(t*6):0)+(work?.185:0),menu?-.059+.132*Math.sin(t*.61):turn*.26-.08*groundedTurn+.17*Math.sin(t*.91)*(1-pace)*(1-ready))
@@ -113,9 +114,14 @@ export function skeleton(root,seed=0,player=false,civilian=null){
     }
     const gesture=talk&&s===1?.48+.22*Math.sin(t*4.2):0
     const armSettle=player&&!kit&&!sit&&!menu&&ground ? .015*Math.sin(t*2.1+s*.8)*(1-pace) : 0
-    pose('arm'+n,sit?(work?-.51:-.24):stride*swing+.089-.29*bend+air*s*.44-gesture+armSettle,0,s*(.025+air*.44+.08*duck+gesture*.22))
-    pose('fore'+n,sit?-1.07+(work?.078*Math.sin(8*t+s):0):-.21-run*.91-.42*bend-air*.51-gesture)
+    pose('arm'+n,sit?(work?-.51:-.24):T.MathUtils.lerp(stride*swing+.089-.29*bend+air*s*.44-gesture+armSettle,-.68,carryPose)+staggerPose*.24,0,s*(.025+air*.44+.08*duck+gesture*.22+carryPose*.12+staggerPose*.2))
+    pose('fore'+n,sit?-1.07+(work?.078*Math.sin(8*t+s):0):T.MathUtils.lerp(-.21-run*.91-.42*bend-air*.51-gesture,-1.03,carryPose)-staggerPose*.2)
    }
  }
- return {root,animate,setPlayer(active){if(!civilian)player=!!active}}
+ function resetLocomotion(crouched=false,grounded=true){
+   ready=tilt=pace=impact=turn=run=carryPose=staggerPose=0
+   duck=Number(crouched);air=grounded?0:1;wasAir=!grounded
+   animate(0,0,crouched,grounded,0,0,false,null)
+ }
+ return {root,animate,resetLocomotion,setPlayer(active){if(!civilian)player=!!active}}
 }
