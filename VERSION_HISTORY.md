@@ -22,6 +22,8 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 | heist-h05.2 | [2d11a87fb828a47154a29db4c2537046d39e3168](https://github.com/GlitchedPhoenix38/money-heist/commit/2d11a87fb828a47154a29db4c2537046d39e3168) | Explicit entry/retry intents, replay resume and Home epilogue. Regression suite, build, packaging, touch replay reload, reconstructed catalog epilogue, retry and production smoke passed. | H06 viewport ownership next. Full-render human/device acceptance pending. |
 
+| heist-h06 (implementation recovery marker; tag unavailable) | [c9cdc4fda556a54426e794b0f207bf717ae2bfa6](https://github.com/GlitchedPhoenix38/money-heist/commit/c9cdc4fda556a54426e794b0f207bf717ae2bfa6) | Verified master tree; [H06 evidence](docs/H06.md): 75 regressions, locked build, 16 package cases, real legacy WebGL mobile viewport sweep, denied host growth, permitted iframe fullscreen at DPR 1/3, 20 mode/save round trips, desktop/mobile accessibility and nested production smoke. | H07 action ownership next. Physical browser/cutout, full human and H08 layout acceptance open. Forward rollback source `4a47c0eaa0442ce00afd1f2a9f76dd6196ec692d`. |
+
 ## Version index
 
 | Version | Exact recovery commit | Scope and verification | Outstanding acceptance |

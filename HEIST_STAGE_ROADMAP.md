@@ -99,7 +99,7 @@ Unify Home, selection, pause and win routing. Add focused Continue Story, protec
 
 ### H06 · Viewport ownership
 
-**Implemented (bounded)** — [H06 evidence](docs/H06.md). Root measurement, native fullscreen and Fit, canvas/projection coverage and emulated Chromium embed/rotation tests delivered. Physical device, hardware/browser bars, human and complete accessibility acceptance remain open.
+**Implemented (bounded)** — [H06 evidence](docs/H06.md) · [verified implementation](https://github.com/GlitchedPhoenix38/money-heist/commit/c9cdc4fda556a54426e794b0f207bf717ae2bfa6). Root measurement, native fullscreen and Fit, canvas/projection coverage and emulated Chromium embed/rotation tests delivered. Physical device, hardware/browser bars, human and complete accessibility acceptance remain open.
 
 **Requires** H01,H05 · **Risk** High · **ChatGPT** GPT-6 / High
 

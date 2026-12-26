@@ -1,6 +1,6 @@
 # Session handoff | The Grand Heist
 
-**Branch:** `master`. Previous verified head and rollback source: `4a47c0eaa0442ce00afd1f2a9f76dd6196ec692d`. H06 viewport ownership implementation is delivered; full hardware/human acceptance remains open. Exact implementation recovery SHA is indexed in [VERSION_HISTORY.md](VERSION_HISTORY.md) following remote verification.
+**Branch:** `master`. Previous verified head and rollback source: `4a47c0eaa0442ce00afd1f2a9f76dd6196ec692d`. H06 viewport ownership implementation is delivered; full hardware/human acceptance remains open. Verified GitHub implementation and recovery point: [c9cdc4fda556a54426e794b0f207bf717ae2bfa6](https://github.com/GlitchedPhoenix38/money-heist/commit/c9cdc4fda556a54426e794b0f207bf717ae2bfa6). The remote tree was verified by both the GitHub API and native Git fetch. No tag was created because the Git CLI lacks write authentication and the connector has no tag endpoint. The docs-only index follows this verified implementation.
 
 **Changes:** `index.html`, `src/main.js`, `src/platform/{index,viewport,fullscreen}.js`, `src/rendering/view.js`, `src/game/legacy.js`, DOM overlay mount sites, `src/ui/menu.js`, root-relative CSS and safe anchors. Dedicated tests `tests/viewport-{regression,browser,embed-browser}.js`; previous canvas selectors updated to root ownership. No story/save schema/difficulty/audio or dependency version changes. See [H06 technical evidence](docs/H06.md).
 
