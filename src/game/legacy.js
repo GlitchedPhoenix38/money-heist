@@ -1,9 +1,11 @@
 import {actionOwners} from '../input/actions.js'
-import {touchFirst} from '../ui/device-profile.js'
+import {inputProfile} from '../input/profile.js'
+import {mouseActions} from '../input/mouse.js'
 import {performanceReport} from '../rendering/performance-report.js'
 import {architectureDetails} from '../environment/architecture-detail.js'
 import {firstTutorial} from '../ui/first-tutorial.js'
 import {touchControls} from '../ui/touch.js'
+import {touchEscape} from '../ui/touch-escape.js'
 import '../ui/fieldBook.css'
 import '../ui/lattice.css'
 import {meridian} from '../environment/meridian.js'
@@ -63,7 +65,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    canvas.onclick=canvas.oncontextmenu=canvas.onmousedown=null
    canvas.remove()
    $('nav').replaceChildren()
-   for(const id of ['performanceStats','combat','social','operation','radio','storyHint','film','challenge','touchPad']){
+   for(const id of ['performanceStats','combat','social','operation','radio','storyHint','film','challenge','touchPad','touchEscape']){
      document.getElementById(id)?.remove()
    }
  }})
@@ -74,7 +76,8 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    perfPanel.snapshot=()=>({...trace.read(),longTasksSupported:trace.longTasksSupported,
      gpu:v.gpu,viewport:[viewport.bounds.width,viewport.bounds.height],projection:v.viewportReport(),quality:cfg.quality,summary:perf.snapshot()})
  }
- const cfg=loadSettings(v.quality)
+ const cfg=loadSettings(v.quality),profile=inputProfile(cfg)
+ const touchEnabled=()=>profile.touch&&!orientation.portrait
  preloadVisuals(cfg)
  v.configure(cfg)
  await progress(27,'Loading crew and physics')
@@ -138,9 +141,17 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  const attentionHUD=awarenessHUD($('#awareness')),notebookHUD=discoveryHUD($('#fieldNotes')),studyCue=own(studyMarker(v.scene))
  let elapsed=0,visible=0
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
- function lock(){if(operation.modal||touchFirst())return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
+ let expectedUnlock=false
+ function unlock(){
+   if(document.pointerLockElement){expectedUnlock=true;document.exitPointerLock?.()}
+ }
+ function lock(){if(operation.modal||profile.touch||orientation.portrait||profile.lastPointerType==='touch')return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
+ function neutralizeInput(resetClock=true){
+   touch.clear();mouse.clear();actions.clear();keys.clear();profile.clear()
+   sim.aim=sim.tap=sim.trigger=false;if(resetClock)acc=0
+ }
  function change(page,back){
-  actions.clear();keys.clear();touch('');insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
+  neutralizeInput();touch('');insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection'){crewControl.reset();cast.direct(true)}
   if(page==='Training')v.prepareHall(hall)
@@ -162,20 +173,20 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    if(operation.active)hub.reset()
    audio.start();lock()
   }else{
-   if(document.pointerLockElement)document.exitPointerLock()
+   unlock()
    if(!front&&!page.startsWith('Mission '))audio.pause()
   }
  }
  const chat=social(cast,audio,(open,paused)=>{
-  keys.clear()
+  neutralizeInput()
   if(open){
-   platform.playing(false);state='Dialogue';document.exitPointerLock?.()
+   platform.playing(false);state='Dialogue';unlock()
   }else if(paused)ui.show('Paused')
   else{state='Game';lock()}
  },explore.study,()=>!explore.journal.racing)
  await progress(90,'Opening the dream archive')
- const operation=own(await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,signal,show:page=>ui.show(page)}))
- const tutorial=own(firstTutorial({scene:v.scene,hero,camera,keys,hud,finish:launch=>{if(launch)operation.startStory(cfg.missionLevel);else ui.show('Home')}}))
+ const operation=own(await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,signal,interruptInput:neutralizeInput,touchEnabled,show:page=>ui.show(page)}))
+ const tutorial=own(firstTutorial({scene:v.scene,hero,camera,keys,hud,touchEnabled,finish:launch=>{if(launch)operation.startStory(cfg.missionLevel);else ui.show('Home')}}))
  function startTutorial(launch){ui.show('Home');tutorial.start(launch);ui.show('Game')}
  const ui=menu(cfg,change,audio,k=>{
   audio.mix()
@@ -196,9 +207,9 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    ui.show('Game');if(point)openLantern()
  }
  function backLantern(){cast.direct(false);cast.configure();ui.show('Game');openLantern()}
- const pause=()=>{actions.clear();keys.clear();chat.blur();if(state==='Game')ui.show('Paused')}
+ const pause=()=>{neutralizeInput();chat.blur();if(state==='Game')ui.show('Paused')}
  function keyDown(e){
-   if(rotationPaused)return
+   if(rotationPaused||orientation.portrait)return
    if(chat.opened){chat.key(e);return}
    if(e.repeat)return
    if(state==='Game'&&tutorial.active&&tutorial.key(e))return
@@ -233,17 +244,18 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
     }
    }
  }
+ const canCombat=()=>state==='Game'&&sim.active&&!sim.ending&&!operation.modal&&!orientation.portrait&&!document.hidden
  const actions=actionOwners((action,event)=>{
-   if(action==='aim'){sim.aim=true;return}
-   if(action==='fire'){sim.trigger=true;sim.tap=!sim.charge&&!sim.swap;return}
+   if(action==='aim'){if(canCombat())sim.aim=true;return}
+   if(action==='fire'){if(canCombat()){sim.trigger=true;sim.tap=!sim.charge&&!sim.swap}return}
    keyDown(event??{code:action,preventDefault(){}})
- },action=>{
+ },(action,cancelled)=>{
    if(action==='aim')sim.aim=false
-   else if(action==='fire')sim.trigger=false
+   else if(action==='fire'){sim.trigger=false;if(cancelled)sim.tap=false}
    else if(action!=='Space')keys.delete(action)
  })
  listen(window,'keydown',e=>{
-   if(rotationPaused)return
+   if(rotationPaused||orientation.portrait)return
    if(e.repeat||chat.opened||state!=='Game'){keyDown(e);return}
    actions.press('keyboard:'+e.code,e.code,e)
  })
@@ -251,22 +263,31 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  let rotationPaused=false
  const touch=touchControls(canvas,
    (dx,dy)=>{if(state==='Game'&&!operation.modal)camera.look(dx,dy,cfg.mouse*(sim.aim?cfg.aimSpeed:1))},
-   actions,signal)
- canvas.oncontextmenu=e=>e.preventDefault()
- canvas.onmousedown=e=>{
-   if(e.sourceCapabilities?.firesTouchEvents||state!=='Game'||!sim.active||sim.ending)return
-   if(e.button===2)actions.press('mouse:2','aim')
-   if(e.button===0)actions.press('mouse:0','fire')
+   actions,signal,{enabled:touchEnabled,aimMode:()=>cfg.touchAimMode??0})
+ const escapeTouch=touchEscape({root:document.getElementById('screenActions')??document.getElementById('gameRoot')??document.body,signal,pause,
+   playing:()=>state==='Game'&&!operation.modal&&!orientation.portrait&&!document.hidden,
+   touchHUD:()=>profile.touch})
+ const mouse=mouseActions(actions,canCombat)
+ window.addEventListener('pointerdown',e=>profile.down(e),{capture:true,signal})
+ for(const name of ['pointerup','pointercancel','lostpointercapture']){
+   window.addEventListener(name,e=>profile.end(e),{capture:true,signal})
  }
- listen(window,'mouseup',e=>{
-   if(!e.sourceCapabilities?.firesTouchEvents)actions.release('mouse:'+e.button)
- })
+ canvas.oncontextmenu=e=>e.preventDefault()
+ listen(canvas,'pointerdown',e=>mouse.down(e))
+ listen(window,'pointerup',e=>mouse.up(e))
+ listen(window,'pointercancel',e=>mouse.cancel(e))
+ listen(window,'lostpointercapture',e=>mouse.cancel(e))
  canvas.onclick=()=>{if(state==='Game'&&!operation.modal)lock()}
- listen(window,'mousemove',e=>{
-  if(e.sourceCapabilities?.firesTouchEvents)return
-  if(state==='Game'&&!operation.modal&&(document.pointerLockElement||e.buttons&3))camera.look(e.movementX,e.movementY,cfg.mouse*(sim.aim?cfg.aimSpeed:1))
+ listen(window,'pointermove',e=>{
+  if(e.pointerType!=='mouse')return
+  mouse.move(e)
+  if(state==='Game'&&!operation.modal&&!orientation.portrait&&(document.pointerLockElement||e.buttons&3))camera.look(e.movementX,e.movementY,cfg.mouse*(sim.aim?cfg.aimSpeed:1))
  })
- listen(document,'pointerlockchange',()=>{if(!document.pointerLockElement&&!chat.opened&&!operation.modal)pause()})
+ listen(document,'pointerlockchange',()=>{
+   if(document.pointerLockElement){expectedUnlock=false;return}
+   if(expectedUnlock){expectedUnlock=false;return}
+   if(!chat.opened&&!operation.modal)pause()
+ })
  listen(window,'blur',()=>{pause();audio.pause()})
  listen(document,'visibilitychange',()=>{if(document.hidden){pause();audio.pause()}})
  listen(canvas,'webglcontextlost',e=>{e.preventDefault();pause();fail(new Error('Graphics context lost'))})
@@ -279,10 +300,16 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
   const rotate=orientation.portrait
   if(rotate!==rotationPaused){
     rotationPaused=rotate
-    if(rotate){actions.clear();keys.clear();touch('');sim.trigger=sim.tap=sim.aim=false;acc=0;audio.pause();platform.playing(false)}
+    if(rotate){neutralizeInput();touch('');unlock();audio.pause();platform.playing(false)}
     else if(state==='Game'&&!document.hidden)audio.start()
   }
+  if(profile.refresh()){
+    touch.clear();mouse.clear();sim.tap=false
+    if(profile.touch)unlock()
+  }
+  escapeTouch()
   if(rotate){trace?.mark('portrait');return}
+  if(!canCombat())mouse.clear()
   const playing=state==='Game'&&!operation.modal&&!document.hidden
   if(trace)trace.mark(document.hidden?'hidden':state!=='Game'?state:operation.modal?'presentation':
     tutorial.active?'tutorial':operation.active?operation.run.def.id:sim.active?'training':'exploration',playing)
@@ -300,9 +327,9 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    const action=sim.active?sim:null
    sim.pitch=camera.pitch;sim.sideSign=camera.side
    while(acc>=1/90){
-    if(missionOn)operation.step(1/90)
+    if(missionOn){operation.step(1/90);if(operation.modal){acc=0;break}}
     else if(!action&&!tutorial.active)explore.update(1/90,hero.p,hud)
-    if(action&&sim.ending)keys.clear()
+    if(action&&sim.ending){neutralizeInput(false);touch('')}
     hero.update(1/90,keys,camera.yaw,audio,action,touch.movement)
     if(action){
       if(missionOn)operation.aim(1/90)
@@ -310,7 +337,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
       kit.update(sim);sim.tick(1/90,hero,v.camera,kit.origin)
     }
     steps++
-    acc-=1/90
+    acc=Math.max(0,acc-1/90)
    }
    if(trace)simulationMs=performance.now()-simStart
    if(action){
@@ -320,7 +347,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
        if(survival&&sim.hp>0&&wave<3){
          if(remix)remixRun.finish(sim,wave)
          const {hp,score,time}=sim
-         wave++;keys.clear();train(true)
+         wave++;neutralizeInput();train(true)
          Object.assign(sim,{hp,score,time})
        }else{if(remix)remixRun.finish(sim,wave);else records.finish(sim,wave);ui.show(sim.ending)}
      }
@@ -349,7 +376,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
   const switchReady=!!switchTarget
   const hubReady=lanternNear(hero,freeExplore&&!explore.journal.racing)
   const roleOption=insightOption(freeExplore);insight.tick(freeExplore?dt:0,roleOption)
-  touch(state!=='Game'?'':tutorial.active?'tutorial':operation.filming?'film':operation.modal?'':sim.active?(missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption,hubReady,operation.coordinatorAvailable)
+  touch(state!=='Game'?'':tutorial.active?'tutorial':operation.filming?'film':operation.modal?'':sim.active?(sim.ending?'':missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption,hubReady,operation.coordinatorAvailable)
   if(freeExplore||authoredScope){
     switchNotice=Math.max(0,switchNotice-dt)
     const swapped=crewControl.id!=='wren'

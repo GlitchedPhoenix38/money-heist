@@ -35,7 +35,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    nav.append(el);return el
  }
  function options(){
-  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Adaptive resolution','adaptive',['Off','On']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
+  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Adaptive resolution','adaptive',['Off','On']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Control mode','controlProfile',['Auto','Touch','Keyboard & mouse']],['Touch aim mode','touchAimMode',['Hold','Toggle']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
    let label=document.createElement('label')
    label.textContent=text
    let select=typeof items?.[0]==='string'
@@ -44,9 +44,20 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    else if(items)Object.assign(e,{type:'range',min:items[0],max:items[1],step:items[2]})
    else {e.type='checkbox';e.checked=platform.screenActive}
    e.dataset.setting=k;e.setAttribute('aria-label',text)
+   const inputPreference=k==='controlProfile'||k==='touchAimMode'
+   if(inputPreference){
+     // Full-width rows keep the longest option readable and these new
+     // controls easy to tap, including on a coarse/fine hybrid.
+     label.style.gridColumn='1 / -1';label.style.minHeight='48px'
+     e.style.minHeight='48px';e.style.width='min(60%, 18rem)'
+     e.id='setting-'+k;label.htmlFor=e.id
+   }
    e.value=cfg[k]
    e.onchange=async()=>{
     if(!items){try{await platform.fullscreen()}catch{label.firstChild.textContent='Fullscreen unavailable'}e.checked=platform.screenActive;return}
+    // Native selects constrain ordinary input. Do not let a missing or
+    // programmatically invalid new choice replace a saved preference.
+    if(inputPreference&&!items.some((_,index)=>String(index)===e.value)){e.value=cfg[k];return}
     cfg[k]=+e.value
     if(k==='quality'){cfg.shadow=cfg.quality;cfg.scale=[.65,.85,1,1.15][cfg.quality];show('Settings','[data-setting=quality]')}
     apply(k)

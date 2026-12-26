@@ -1,6 +1,12 @@
 # Session handoff | The Grand Heist
 
-## H07.1 · Shared input ownership
+## H07.2 · Hybrid input and two-thumb aiming
+
+Base/rollback source master `15f92de1796f4c4c419d6249859d16c1c69bce24`. [Evidence and limitations](docs/H07.md). Three isolated workstreams (runtime, mobile settings, independent QA) integrated by one lead writer. No game branch/PR or manual deploy. Profile and aim settings persisted with old saves unchanged; input ownership, interruption, recovery and stale pointer-lock movement/chord handling verified. 79 regressions, combined public input mobile and hybrid Chromium scenarios, 780/568 touch recovery, actual keyboard/mouse and touch toggle, build and 16 package cases passed. Final package SHA256 `fa72a62f43df942b72a845e2ac138048a319345baaa64a7cc46e902e32854e95`; production nested-path smoke passed with software Low profile and no page/network errors. Physical phones/RTX, full human input matrix remain open.
+
+**Next task** — H08 reachable HUD and menus. Keep 48px targets, safe margins, primary controls accessible, reduced overlap and desktop keyboard/focus. Do not add the new bank campaign or unrelated mechanics. Retain original save/route behavior. The owner requests autonomous, scoped continuation with shared workstream assignment and tested master checkpoints.
+
+## H07.1 · Shared input ownership (historical)
 
 Branch `master`. Last completed substage H07.1. Verified implementation [3c1b60a0a31417f60d6efb2c2a570a40ad2693d1](https://github.com/GlitchedPhoenix38/money-heist/commit/3c1b60a0a31417f60d6efb2c2a570a40ad2693d1). Pre-change rollback commit `0e82238a4ca41d82c84ddbedfa9f6d8ba6d2559e`. The implementation commit is indexed in [version history](VERSION_HISTORY.md).
 
@@ -8,7 +14,7 @@ Keyboard, mouse and touch share first-press and final-release handling. Mission 
 
 Verification passed all 76 regression scripts, the Vite production build, 16 package cases, Chromium touch input fixture and nested-path production smoke. The smoke used public exploration, mission start, film skip and Continue. An emulated touch tutorial used real game controls and physics with redraws suppressed after WebGL boot. Physical phones, Safari, human comfort and the full H07 input matrix remain pending.
 
-**Next task** — Add a user-selectable hybrid touch control override and two-thumb toggle aim. Verify mouse fallback, reset the toggle on interruptions, and test hold/toggle through the public controls before H08. Recommend GPT-6.2 with Medium effort.
+**Historical next task (now superseded by H07.2)** — Add a user-selectable hybrid touch control override and two-thumb toggle aim. Verify mouse fallback, reset the toggle on interruptions, and test hold/toggle through the public controls before H08. Recommend GPT-6.2 with Medium effort.
 
 ## Prior H06 handoff
 

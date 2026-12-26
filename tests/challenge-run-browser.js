@@ -42,7 +42,7 @@ try{
    const read=()=>page.evaluate(()=>({wave:qa.sim.survivalWave,remaining:qa.sim.remaining,hp:qa.sim.hp,score:qa.sim.score,time:qa.sim.time,ammo:qa.sim.ammo[0],state:qa.state,ending:qa.sim.ending}))
    for(let wave=1;wave<=3;wave++){
      await until(({wave,count})=>qa.sim.survivalWave===wave&&qa.sim.remaining===count&&!qa.sim.ending,{wave,count})
-     await page.evaluate(()=>document.querySelector('canvas').dispatchEvent(new MouseEvent('mousedown',{button:2,buttons:2,bubbles:true})))
+     await page.evaluate(()=>document.querySelector('canvas').dispatchEvent(new PointerEvent('pointerdown',{pointerType:'mouse',pointerId:1,button:2,buttons:2,bubbles:true})))
      try{
        await until(()=>qa.camera.aim>.9)
        // Use the actual camera-ray error (read-only) and compensate for
@@ -59,7 +59,7 @@ try{
              const desiredYaw=Math.atan2(-dx,-dz),desiredPitch=Math.atan2(dy,Math.hypot(dx,dz))
              const yaw=Math.atan2(Math.sin(qa.camera.yaw-desiredYaw),Math.cos(qa.camera.yaw-desiredYaw))
              const pitch=desiredPitch-qa.camera.pitch,f=.002*qa.cfg.mouse*qa.cfg.aimSpeed
-             window.dispatchEvent(new MouseEvent('mousemove',{movementX:Math.round(yaw/f),movementY:Math.round(pitch/f),buttons:2}))
+             window.dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',pointerId:1,movementX:Math.round(yaw/f),movementY:Math.round(pitch/f),buttons:2}))
              return Math.hypot(yaw,pitch)
            })
            if(target===null||target<.004)break
@@ -84,8 +84,8 @@ try{
          // mouse button events through the original canvas/window handlers,
          // without changing camera, combat or simulation state.
          await page.evaluate(()=>{
-           document.querySelector('canvas').dispatchEvent(new MouseEvent('mousedown',{button:0,buttons:3,bubbles:true}))
-           window.dispatchEvent(new MouseEvent('mouseup',{button:0,buttons:2}))
+           document.querySelector('canvas').dispatchEvent(new PointerEvent('pointerdown',{pointerType:'mouse',pointerId:1,button:0,buttons:3,bubbles:true}))
+           window.dispatchEvent(new PointerEvent('pointerup',{pointerType:'mouse',pointerId:1,button:0,buttons:2}))
          })
          await until(({ammo,wave})=>qa.sim.ammo[0]<ammo||qa.sim.survivalWave!==wave||qa.sim.ending,{ammo,wave},10000)
          const after=await read()
@@ -95,7 +95,7 @@ try{
        await until(n=>qa.sim.survivalWave>n||qa.state==='Training complete',wave,15000)
        console.log('Public pulses cleared wave',wave,await read())
        if(wave<3)assert.equal(await page.evaluate(()=>localStorage.getItem('meridian.foundry.v1')),null)
-     }finally{await page.evaluate(()=>window.dispatchEvent(new MouseEvent('mouseup',{button:2,buttons:0})))}
+     }finally{await page.evaluate(()=>window.dispatchEvent(new PointerEvent('pointerup',{pointerType:'mouse',pointerId:1,button:2,buttons:0})))}
    }
    await until(()=>qa.state==='Training complete')
    const record=await page.evaluate(()=>JSON.parse(localStorage.getItem('meridian.foundry.v1')).records)
@@ -119,7 +119,7 @@ try{
        await page.evaluate(({x,z})=>{
          const p=qa.hero.p,desired=Math.atan2(p.x-x,p.z-z)
          const delta=qa.camera.yaw-desired
-         window.dispatchEvent(new MouseEvent('mousemove',{movementX:Math.round(Math.atan2(Math.sin(delta),Math.cos(delta))/(.002*qa.cfg.mouse)),buttons:1}))
+         window.dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',pointerId:1,movementX:Math.round(Math.atan2(Math.sin(delta),Math.cos(delta))/(.002*qa.cfg.mouse)),buttons:1}))
        },{x,z})
        const sprint=distance>8
        if(sprint)await page.keyboard.down('Shift')

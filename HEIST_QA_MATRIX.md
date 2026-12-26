@@ -19,6 +19,10 @@ At [b266df7](https://github.com/GlitchedPhoenix38/money-heist/tree/b266df70dc831
 
 **Still open** — full manual campaign timings and endings, unseeded mid-chapter handoffs, browser toolbar and iframe behavior, touch comfort, Safari, Firefox, real GPU stalls, long-run leaks, thermal throttling and battery. The following tests are **requirements**, not results.
 
+## H07 input evidence
+
+[H07.2 implementation and limits](docs/H07.md): 79 deterministic scripts, Vite production build and 16 archive checks; Chrome emulation actual WebGL mobile and fine-primary hybrid public-input routes including hold/toggle, real mouse chords, profile/contact deferral, native capture/rotation/blur, forced-input Pause recovery and exact legacy save preservation. Independent test work confirmed and reproduced touch-only escape overlap/pointer-lock and stale locked mouse movement bugs, fixed and re-verified. Nested-path production smoke on Low software-rendered profile passed without QA hooks or failed/external requests. Physical phone/Safari, full human matrix and comparable RTX timings remain open.
+
 ## H03 progression evidence
 
 [H03 resolver](docs/H03.md): 73 regression scripts, production build, 16 package scenarios, production nested-route smoke, 20 legacy mode round trips, both seeded touch seal routes and selected replay passed. The browser used logic-only redraw suppression after real startup; full human, physical device, durable save and visible result acceptance remain open.

@@ -49,8 +49,8 @@ try{
  const pulse=async down=>{
    if(!logicOnly){if(down)await page.mouse.down();else await page.mouse.up();return}
    await page.evaluate(down=>{
-     if(down)document.querySelector('canvas').dispatchEvent(new MouseEvent('mousedown',{button:0,buttons:1,bubbles:true}))
-     else window.dispatchEvent(new MouseEvent('mouseup',{button:0,buttons:0}))
+     if(down)document.querySelector('canvas').dispatchEvent(new PointerEvent('pointerdown',{pointerType:'mouse',pointerId:1,button:0,buttons:1,bubbles:true}))
+     else window.dispatchEvent(new PointerEvent('pointerup',{pointerType:'mouse',pointerId:1,button:0,buttons:0}))
    },down)
  }
  const current=id=>until(id=>qa.operation.run.current()?.id===id,id)
@@ -70,7 +70,7 @@ try{
  async function north(){
    const angle=await page.evaluate(()=>{
      const yaw=Math.atan2(Math.sin(qa.camera.yaw),Math.cos(qa.camera.yaw))
-     window.dispatchEvent(new MouseEvent('mousemove',{movementX:Math.round(yaw/(.002*qa.cfg.mouse)),buttons:1}))
+     window.dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',pointerId:1,movementX:Math.round(yaw/(.002*qa.cfg.mouse)),buttons:1}))
      return Math.atan2(Math.sin(qa.camera.yaw),Math.cos(qa.camera.yaw))
    })
    assert(Math.abs(angle)<.012,'Could not align the camera through view input: '+angle)
@@ -84,7 +84,7 @@ try{
      if(distance<.65){console.log(label,p.map(v=>+v.toFixed(2)));return}
      await page.evaluate(({x,z})=>{
        const p=qa.hero.p,desired=Math.atan2(p.x-x,p.z-z),delta=qa.camera.yaw-desired
-       window.dispatchEvent(new MouseEvent('mousemove',{movementX:Math.round(Math.atan2(Math.sin(delta),Math.cos(delta))/(.002*qa.cfg.mouse)),buttons:1}))
+       window.dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',pointerId:1,movementX:Math.round(Math.atan2(Math.sin(delta),Math.cos(delta))/(.002*qa.cfg.mouse)),buttons:1}))
      },{x,z})
      const sprint=distance>8,k=sprint?'Shift':'Alt'
      await page.keyboard.down(k)

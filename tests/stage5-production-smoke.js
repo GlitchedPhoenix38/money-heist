@@ -5,7 +5,9 @@ import assert from 'node:assert/strict'
 const args=process.env.PROFILE_SW==='1'?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-zygote']:[]
 const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args}:{channel:'chrome',args})
 const page=await browser.newPage({viewport:{width:640,height:440}})
-page.setDefaultTimeout(60000)
+page.setDefaultTimeout(process.env.PROFILE_SW==='1'?120000:60000)
+// Software rendering is a bounded compatibility smoke, not GPU performance.
+if(process.env.PROFILE_SW==='1')await page.addInitScript(()=>localStorage.setItem('meridian-settings',JSON.stringify({quality:0,scale:.5,adaptive:0,volume:0,density:0,shadow:0})))
 const origin='http://127.0.0.1:'+server.address().port
 const errors=[]
 page.on('pageerror',e=>errors.push(e.message))

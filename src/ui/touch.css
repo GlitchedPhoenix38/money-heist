@@ -62,3 +62,21 @@ main nav.wide{max-height:72cqh;overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:800px),(max-height:450px){
  #performanceStats{top:32%;right:4px;max-width:32cqw;font-size:10px;padding:3px;white-space:normal}
 }
+
+/* Explicit/hybrid touch controls may be visible even with a fine primary
+   pointer. Disable browser gestures on the gameplay canvas only while the
+   virtual controls are active, not on menus or other page controls. */
+body.play #gameRoot:has(>#touchPad:not([hidden]))>canvas,
+body.play:has(>#touchPad:not([hidden]))>canvas{touch-action:none}
+#touchPad button[aria-pressed=true]{background:#80401e;border-color:#ffe0a7}
+#touchPad button{justify-content:center;letter-spacing:0;transform:none}
+
+
+/* Keyboard-only on a touch-capable screen still has a safe way to pause and
+   return to Settings, independent of the full touch HUD and without overlap
+   with the center Fullscreen control or interaction prompt. */
+body.play #screenActions:has(>#touchEscape:not([hidden])){flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:max-content;max-width:calc(100cqw - 16px - var(--safe-left) - var(--safe-right))}
+#screenActions:has(>#touchEscape:not([hidden])) #screenStatus:not(:empty),#screenActions:has(>#touchEscape:not([hidden])) #screenNewTab:not([hidden]){flex-basis:100%;text-align:center}
+#touchEscape{position:static;transform:none;min-width:80px;min-height:48px;justify-content:center;font:600 13px system-ui;color:#fff4da;background:#101622e8;border:1px solid #debc7e88;touch-action:manipulation;letter-spacing:0;padding:0 12px;z-index:4}
+#touchEscape[hidden]{display:none}
+@media(orientation:portrait){#touchEscape{display:none}}

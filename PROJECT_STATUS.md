@@ -1,6 +1,6 @@
 # The Grand Heist | Current status
 
-**26 December 2026 · master · H07.1 shared input ownership**
+**26 December 2026 · master · H07.2 hybrid control and toggle aim**
 
 - **Implemented** — [H01 campaign boundary](docs/H01.md), [H02 diagnostics](docs/perf/README.md), [H03 resolver](docs/H03.md), [H04 save journal and protected replay](docs/H04.md). Meridian completion now journals before scoring, verifies history/rewards and clears only after acknowledgment. Recover interrupted writes on reload. Replay checkpoints separate. The new bank campaign is disabled; its revisioned IndexedDB logical-state contract is tested in fixtures.
 - **Verified H04 implementation** — [e17e3848b9eccd5af29a9c196455ab07f7cc4b1c](https://github.com/GlitchedPhoenix38/money-heist/commit/e17e3848b9eccd5af29a9c196455ab07f7cc4b1c); immutable commit recovery marker (tag tool unavailable).
@@ -10,7 +10,8 @@
 - **H05.2** — Verified implementation `2d11a87fb828a47154a29db4c2537046d39e3168`. Explicit Home, dossier and pause intent routing, replay checkpoint resume and Home epilogue access implemented. Verification is recorded in the handoff.
 - **H06** — Verified implementation [c9cdc4fda556a54426e794b0f207bf717ae2bfa6](https://github.com/GlitchedPhoenix38/money-heist/commit/c9cdc4fda556a54426e794b0f207bf717ae2bfa6); [viewport ownership](docs/H06.md): measured root, canvas/projection/targets, native Fullscreen/Exit/Fit, denied-host fallback and cutout-conscious UI. 75 regressions, locked build, 16 packaging cases, Chromium mobile sweep, denied and permitted embeds, menu/caption accessibility fixture and nested production gameplay smoke and 20 mode/save-preserving round trips passed. Full hardware acceptance remains open. Base master/rollback: `4a47c0eaa0442ce00afd1f2a9f76dd6196ec692d`.
 - **H07.1** — Verified implementation [3c1b60a0a31417f60d6efb2c2a570a40ad2693d1](https://github.com/GlitchedPhoenix38/money-heist/commit/3c1b60a0a31417f60d6efb2c2a570a40ad2693d1). Shared action edges and uninterrupted stick/look across combat transitions verified. See [handoff](HANDOFF.md).
-- **Next** — Add a user-selectable hybrid touch control override and two-thumb toggle aim. Verify mouse fallback, reset the toggle on interruptions, and test hold/toggle through the public controls before H08.
+- **H07.2** — [Bounded input implementation and evidence](docs/H07.md): hybrid Auto/Touch/Keyboard preferences, hold/toggle aim, independent touch/mouse owners, contact-deferral, interrupts, touch-only Pause recovery and native pointer-lock mouse chord fix. 79 regression scripts, real emulated mobile/hybrid input, exact protected saves, Vite build and 16 packaging cases passed. Final nested-path production public-input smoke passed (software Low profile).
+- **Next** — H08 reachable HUD and menus in roadmap order; retain the existing Meridian routes and disabled bank campaign.
 - **Open acceptance** — hardware and full human routes, legacy cross-tab races, H06–08 mobile controls, H11 timing and audio policy remain open.
 
 [Historical status through Stage 72](docs/history/PROJECT_STATUS_STAGE72.md) · [Campaign bible](HEIST_CAMPAIGN_BIBLE.md)

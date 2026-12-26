@@ -38,12 +38,12 @@ import {tideBalanceView} from '../rendering/tide-balance.js'
 import {perspectiveScene,perspectiveReady,workshopBranch} from '../interactions/crew-perspectives.js'
 import './mission.css'
 
-export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show,signal}){
+export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show,signal,interruptInput=()=>{},touchEnabled}){
  const catalog=missionCatalog(definitions),history=operationHistory(definitions)
  catalog.recoverFinishes((run,journal)=>reconcileLegacyFinish(run,journal,rewards,history).ok)
  rewards?.recover(catalog.entries.filter(e=>!e.recoveryPending))
  let run=catalog.selected,lastAward=0,tram=null
- const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
+ const hud=missionHUD(cfg,cast,audio,()=>run,touchEnabled),cam=v.camera
  const props=await collection(v.scene,run.def,cfg)
  if(signal?.aborted){props.dispose();throw signal.reason}
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
@@ -64,7 +64,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function startRide(obj){
    const plan=run.transit
    if(!phys.standingAt(new Vector3(...plan.arrival))){hud.notify('The memory arrival is not clear yet. Try again.');return}
-   ride=memoryRide(run.choices['memory-choice'],run.data.level);rideStatus=ride.state()
+   interruptInput();ride=memoryRide(run.choices['memory-choice'],run.data.level);rideStatus=ride.state()
    tram??=memoryTram(v.scene);rideView??=rideMemory(v.scene)
    rideUI??=ridePanel(side=>ride?.focus(side),()=>closeRide(true))
    tram.start(plan,motionPreference.matches);viewpoint=tram.subject
@@ -90,6 +90,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
  function clearAssembly(){assemblyTask=assemblyStatus=null;assemblyScene?.hide()}
  function clearEclipse(){eclipseTask=eclipseStatus=null;eclipseScene?.hide()}
  function reset(){
+   interruptInput()
    finaleScene?.hide();finaleArt=null;clearEclipse();clearAssembly();clearTide();clearRescue();clearObservatory();closeRide();rideArrival=false;resetClock();crewControl?.reset();lifecycle.reset();lastAward=0;tram?.stop()
    keys.clear();sim.stop();kit.update(sim);board.toggle(false)
    battle.visible=false;fx.reset();props.reset();film.stop();puzzle.close()
@@ -108,7 +109,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    const warning=saveWarning(run.saveStatus,run.recoveryPending);if(warning)hud.notify(warning)
  }
  function movie(name,caption,done){
-   keys.clear();near=null;cinema=name
+   interruptInput();keys.clear();near=null;cinema=name
    if(run.transit?.film===name){tram??=memoryTram(v.scene);tram.start(run.transit,matchMedia('(prefers-reduced-motion: reduce)').matches)}else tram?.stop()
    if(document.pointerLockElement)document.exitPointerLock()
    const actualCaption=missionFilmCaption(run,name)??caption
@@ -132,7 +133,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    Object.assign(sim,{hp:run.data.hp,slot:run.data.slot,ammo:[...run.data.ammo],sideSign:1,pitch:camera.pitch})
    sim.forward=sim.side=0
    board.toggle(true);battle.visible=true;fx.spawn(sim.bots);kit.update(sim)
-   hud.notify('Hold F to focus   •   Left mouse to pulse')
+   hud.notify(touchEnabled?.()?'Hold Focus to focus   •   Pulse':'Hold F to focus   •   Left mouse to pulse')
  }
  function select(id){
    if(active||!catalog.select(id))return false
@@ -252,7 +253,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      if(!perspectiveReady(obj.id,crewControl?.id,hero.p,hero.ground)){
        hud.notify('Switch to '+spec.role+' and approach the marked memory.');return true
      }
-     keys.clear()
+     interruptInput();keys.clear()
      puzzle.showChoice(spec,lifecycle.once(value=>{
        if(active&&run.current()===obj&&value!==null){crewControl.reset();complete(obj);hud.notify(spec.responses[value])}
        keys.clear();lock()
@@ -327,7 +328,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
      if(run.def.runtime.observatoryLink===near.id){hud.notify('Step onto the upper deck to link the stations.');return true}
      if(run.transit?.boarding===near.id){startRide(near);return true}
      if(near.type==='choice'){
-       const obj=near;keys.clear()
+       const obj=near;interruptInput();keys.clear()
        puzzle.showChoice(obj,lifecycle.once(value=>{if(active&&run.current()===obj&&value!==null)complete(obj,value);keys.clear();lock()}))
        if(document.pointerLockElement)document.exitPointerLock()
      }else if(near.type==='puzzle'){
@@ -336,7 +337,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
          clockView??=clockField(v.scene);clockView.update(clockStatus,cfg.fx);props.root.visible=false;near=null
          hud.notify('Step into the light and hold position. Follow it when it moves.');return true
        }
-       keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end,{hasTicket:run.data.done.includes('ticket'),record:run.choices.record,approach:run.choices.clarify,hasRecordClue:run.data.done.includes('catalogue-clue')||run.data.done.includes('letter-clue')})
+       interruptInput();keys.clear();puzzle.show(run.def.runtime.puzzles[near.id],run.data.level,level.rings,near.id===run.def.runtime.timer?.end,{hasTicket:run.data.done.includes('ticket'),record:run.choices.record,approach:run.choices.clarify,hasRecordClue:run.data.done.includes('catalogue-clue')||run.data.done.includes('letter-clue')})
        if(document.pointerLockElement)document.exitPointerLock()
      }else complete(near)
      return true

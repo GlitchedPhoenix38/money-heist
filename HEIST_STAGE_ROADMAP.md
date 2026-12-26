@@ -113,7 +113,7 @@ Create the game root, measurement controller, Fullscreen/Exit/Fit actions and pr
 
 ### H07 · Action ownership
 
-**Partial** — H07.1 shared action ownership and movement/look continuity verified. Hybrid override, toggle aim and full input acceptance remain open.
+**Implemented (bounded H07.1–2)** — Shared action ownership, movement/look continuity, hybrid override, hold/toggle aim, interruption and touch-only escape/mouse recovery verified in emulated browser and deterministic tests; [evidence](docs/H07.md). Full physical and human input acceptance remains open.
 
 **Requires** H06 · **Risk** High · **ChatGPT** GPT-6 / Medium
 

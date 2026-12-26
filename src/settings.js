@@ -8,7 +8,8 @@ const limits={
  mouse:[.2,3],volume:[0,1],music:[0,1],effects:[0,1],ambient:[0,1],dialogue:[0,1],
  aimSpeed:[.15,1.6],shake:[0,1],fov:[48,82,true],fx:[0,2,true],
  difficulty:[0,levels.length-1,true],count:[0,spawnPoints.length,true],
- subtitles:[0,1,true],guides:[0,1,true],missionLevel:[0,levels.length-1,true]
+ subtitles:[0,1,true],guides:[0,1,true],missionLevel:[0,levels.length-1,true],
+ controlProfile:[0,2,true],touchAimMode:[0,1,true]
 }
 function validated(data){
  const out={}
@@ -24,7 +25,7 @@ function validated(data){
 }
 export function defaultSettings(quality){
  if(!Number.isInteger(quality)||quality<0||quality>3)quality=1
- return {adaptive:1,quality,scale:[.65,.85,1,1.15][quality],shadow:quality,density:quality>=2?2:quality===0?0:1,mouse:1,volume:.56,music:.64,effects:.85,ambient:.78,dialogue:.83,aimSpeed:.63,shake:.55,fov:57,fx:Math.min(quality,2),difficulty:1,count:0,subtitles:1,guides:1,missionLevel:1}
+ return {adaptive:1,quality,scale:[.65,.85,1,1.15][quality],shadow:quality,density:quality>=2?2:quality===0?0:1,mouse:1,volume:.56,music:.64,effects:.85,ambient:.78,dialogue:.83,aimSpeed:.63,shake:.55,fov:57,fx:Math.min(quality,2),difficulty:1,count:0,subtitles:1,guides:1,missionLevel:1,controlProfile:0,touchAimMode:0}
 }
 export function loadSettings(quality,storage=()=>globalThis.localStorage){
  const cfg=defaultSettings(quality)

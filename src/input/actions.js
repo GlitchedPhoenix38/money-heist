@@ -12,7 +12,7 @@ export function actionOwners(onPress, onRelease) {
     if (count === 0) onPress(action, event)
   }
 
-  function release(owner) {
+  function release(owner, cancelled=false) {
     if (!byOwner.has(owner)) return
     const action = byOwner.get(owner)
     byOwner.delete(owner)
@@ -21,12 +21,12 @@ export function actionOwners(onPress, onRelease) {
       counts.set(action, remaining)
     } else {
       counts.delete(action)
-      onRelease(action)
+      onRelease(action,cancelled)
     }
   }
 
   function clear() {
-    for (const owner of byOwner.keys()) release(owner)
+    for (const owner of byOwner.keys()) release(owner,true)
   }
 
   return {press, release, clear}

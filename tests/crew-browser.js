@@ -63,7 +63,7 @@ try{
  const notice=text=>until(text=>!document.querySelector('#notice').hidden&&document.querySelector('#notice').textContent.includes(text),text)
  const radio=()=>page.locator('#radio')
  const checkIsolation=async(expected)=>{assert.equal(await page.evaluate(k=>localStorage.getItem(k),otherKey),other);assert.equal(await page.evaluate(k=>localStorage.getItem(k),prefix+'crimson-dawn.best'),best);if(expected!==undefined)assert.equal(await page.evaluate(k=>localStorage.getItem(k),ownKey),expected)}
- const north=async()=>{const angle=await page.evaluate(()=>{const yaw=Math.atan2(Math.sin(qa.camera.yaw),Math.cos(qa.camera.yaw));window.dispatchEvent(new MouseEvent('mousemove',{movementX:Math.round(yaw/(.002*qa.cfg.mouse)),buttons:1}));return Math.atan2(Math.sin(qa.camera.yaw),Math.cos(qa.camera.yaw))});assert(Math.abs(angle)<.012)}
+ const north=async()=>{const angle=await page.evaluate(()=>{const yaw=Math.atan2(Math.sin(qa.camera.yaw),Math.cos(qa.camera.yaw));window.dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',pointerId:1,movementX:Math.round(yaw/(.002*qa.cfg.mouse)),buttons:1}));return Math.atan2(Math.sin(qa.camera.yaw),Math.cos(qa.camera.yaw))});assert(Math.abs(angle)<.012)}
  const hold=async(k,fn,arg)=>{await page.keyboard.down(k);try{await until(fn,arg)}finally{await page.keyboard.up(k)}}
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?test')
  await until(()=>window.qa&&document.querySelector('#load').hidden)

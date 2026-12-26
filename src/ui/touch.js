@@ -3,17 +3,21 @@ import './touch.css'
 import {landscapeQuery} from './device-profile.js'
 import {joystickVector} from './joystick.js'
 
-export function touchControls(canvas,look,actions,signal){
+export function touchControls(canvas,look,actions,signal,options={}){
  const media=matchMedia(landscapeQuery)
+ const enabled=options.enabled??(()=>media.matches)
+ const aimMode=options.aimMode??(()=>0)
  const panel=document.createElement('div')
  panel.id='touchPad';panel.hidden=true
  gameRoot().append(panel)
  const held=new Map()
+ const latchOwner='touch:toggle-aim'
  let mode='',drag=null,stickId=null,stick=null,thumb=null
+ let latched=false,toggle=aimMode()===1
  const movement={x:0,z:0}
  function resetStick(){
-   movement.x=movement.z=0;stickId=null
-   if(thumb)thumb.style.transform='translate(-50%, -50%)'
+   movement.x=0;movement.z=0;stickId=null
+   if(thumb)thumb.style.transform='translate(-50%,-50%)'
    if(stick)stick.dataset.held='false'
  }
  function updateStick(e){
@@ -22,6 +26,9 @@ export function touchControls(canvas,look,actions,signal){
    movement.x=v.x;movement.z=v.z
    thumb.style.transform='translate(calc(-50% + '+v.thumbX+'px), calc(-50% + '+v.thumbZ+'px))'
  }
+ function releaseCapture(el,id){
+   if(el?.hasPointerCapture(id))el.releasePointerCapture(id)
+ }
  function joystick(){
    const cluster=document.createElement('div');cluster.className='joystickCluster'
    stick=document.createElement('div');stick.className='virtualJoystick';stick.dataset.control='move';stick.dataset.held='false';stick.setAttribute('role','group');stick.setAttribute('aria-label','Movement joystick')
@@ -29,39 +36,56 @@ export function touchControls(canvas,look,actions,signal){
    stick.append(thumb);cluster.append(stick)
    const current=stick
    current.onpointerdown=e=>{
-     if(stickId!==null)return
+     if(!enabled()||current!==stick||stickId!==null||held.has(e.pointerId)||drag?.pointerId===e.pointerId)return
      e.preventDefault();current.setPointerCapture(e.pointerId);stickId=e.pointerId;current.dataset.held='true';updateStick(e)
    }
-   current.onpointermove=e=>{if(e.pointerId===stickId){e.preventDefault();updateStick(e)}}
-   current.onpointerup=current.onpointercancel=current.onlostpointercapture=e=>{if(e.pointerId===stickId)resetStick()}
+   current.onpointermove=e=>{if(current===stick&&e.pointerId===stickId){e.preventDefault();updateStick(e)}}
+   current.onpointerup=current.onpointercancel=current.onlostpointercapture=e=>{if(current===stick&&e.pointerId===stickId)resetStick()}
    const movementActions=document.createElement('div');movementActions.className='movementActions'
    button(movementActions,'Run','ShiftLeft');button(movementActions,'Jump','Space')
    cluster.append(movementActions);panel.append(cluster)
  }
- function release(id){
+ function setLatch(on){
+   if(latched!==on){
+     latched=on
+     if(on)actions.press(latchOwner,'aim')
+     else actions.release(latchOwner,true)
+   }
+   const el=panel.querySelector('[data-control=aim]')
+   if(toggle&&el)el.setAttribute('aria-pressed',String(latched))
+ }
+ function release(id,cancelled=false,expected){
    const contact=held.get(id)
-   if(!contact)return
+   if(!contact||expected&&expected!==contact.button)return
    held.delete(id)
-   actions.release('touch:'+id)
-   if(contact.button.hasPointerCapture(id))contact.button.releasePointerCapture(id)
+   if(contact.toggle){
+     // A toggle is deliberate only on a completed contact. Cancellation
+     // cannot latch aim, and an interrupted aim tap resets its own latch
+     // without disturbing other fingers or the physical mouse's aim owner.
+     setLatch(cancelled||!enabled()?false:!latched)
+   }else actions.release('touch:'+id,cancelled)
+   releaseCapture(contact.button,id)
  }
  function clear(){
-   for(const id of held.keys())release(id)
-   if(drag&&canvas.hasPointerCapture(drag.pointerId))canvas.releasePointerCapture(drag.pointerId)
-   if(stickId!==null&&stick?.hasPointerCapture(stickId))stick.releasePointerCapture(stickId)
-   drag=null;resetStick()
+   for(const id of held.keys())release(id,true)
+   setLatch(false)
+   if(drag){const id=drag.pointerId;drag=null;releaseCapture(canvas,id)}
+   if(stickId!==null){const id=stickId;resetStick();releaseCapture(stick,id)}
+   else resetStick()
  }
  function button(parent,label,code){
    const b=document.createElement('button')
    b.textContent=label;b.dataset.control=code
+   if(code==='aim'&&toggle){b.setAttribute('aria-pressed',String(latched));b.title='Tap to toggle aim'}
    b.onpointerdown=e=>{
-     e.preventDefault()
-     if(held.has(e.pointerId))return
-     b.setPointerCapture(e.pointerId)
-     held.set(e.pointerId,{code,button:b})
-     actions.press('touch:'+e.pointerId,code)
+     if(!enabled()||!panel.contains(b)||held.has(e.pointerId)||stickId===e.pointerId||drag?.pointerId===e.pointerId)return
+     e.preventDefault();b.setPointerCapture(e.pointerId)
+     const toggleAim=code==='aim'&&toggle
+     held.set(e.pointerId,{code,button:b,toggle:toggleAim})
+     if(!toggleAim)actions.press('touch:'+e.pointerId,code)
    }
-   b.onlostpointercapture=b.onpointerup=b.onpointercancel=e=>release(e.pointerId)
+   b.onpointerup=e=>release(e.pointerId,false,b)
+   b.onpointercancel=b.onlostpointercapture=e=>release(e.pointerId,true,b)
    parent.append(b)
  }
  function row(items){
@@ -70,7 +94,7 @@ export function touchControls(canvas,look,actions,signal){
    panel.append(group)
  }
  canvas.addEventListener('pointerdown',e=>{
-   if(mode&&mode!=='film'&&e.pointerType==='touch'&&!drag){
+   if(enabled()&&mode&&mode!=='film'&&e.pointerType==='touch'&&!drag&&stickId!==e.pointerId&&!held.has(e.pointerId)){
      // A view gesture is look-only; suppress compatibility mouse button events.
      e.preventDefault()
      canvas.setPointerCapture(e.pointerId)
@@ -92,12 +116,15 @@ export function touchControls(canvas,look,actions,signal){
  function availableButton(code,available){
    const button=panel.querySelector('[data-control='+code+']')
    if(!button||button.hidden===!available)return
-   if(!available)for(const [id,contact] of held)if(contact.code===code)release(id)
+   if(!available)for(const [id,contact] of held)if(contact.code===code)release(id,true)
    button.hidden=!available
  }
  function update(next,escort=false,crew=false,insight=false,hub=false,link=false){
-   if(!media.matches)next=''
-   if(mode===next){
+   if(!enabled())next=''
+   const newToggle=aimMode()===1
+   const changeAim=newToggle!==toggle&&(!held.size&&!drag&&stickId===null||!next)
+   if(changeAim){setLatch(false);toggle=newToggle}
+   if(mode===next&&!changeAim){
      if(mode==='mission'){availableButton('KeyV',escort);availableButton('KeyX',crew);availableButton('KeyT',link)}
      if(mode==='tour'){availableButton('KeyX',crew);availableButton('KeyG',insight);availableButton('KeyB',hub)}
      return
@@ -106,7 +133,8 @@ export function touchControls(canvas,look,actions,signal){
    const keepMovement=stick&&next&&next!=='film'
    if(keepMovement){
      const row=panel.lastElementChild
-     for(const [id,contact] of held)if(row.contains(contact.button))release(id)
+     for(const [id,contact] of held)if(row.contains(contact.button))release(id,true)
+     setLatch(false)
      row.remove()
    }else{
      clear();stick=thumb=null;panel.replaceChildren()
@@ -124,5 +152,6 @@ export function touchControls(canvas,look,actions,signal){
    if(mode==='tour'){availableButton('KeyX',crew);availableButton('KeyG',insight);availableButton('KeyB',hub)}
  }
  update.movement=movement
+ update.clear=clear
  return update
 }
