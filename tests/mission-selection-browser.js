@@ -21,8 +21,9 @@ try{
      const {kits}=await import('/src/training/config.js')
      const {operationHistory}=await import('/src/missions/operation-history.js'),{campaignArchive}=await import('/src/missions/epilogue.js'),{finishAndReward}=await import('/src/missions/rewards.js')
      await import('/src/missions/mission.css');await import('/src/ui/touch.css')
-     const catalog=missionCatalog(definitions),history=operationHistory(definitions)
-     const mission={get score(){return catalog.selected.stats()},get run(){return catalog.selected},get entries(){return catalog.entries},get archive(){return campaignArchive(catalog.entries,history)},select:id=>catalog.select(id),get hasResume(){return !!catalog.resume}}
+     let catalog=missionCatalog(definitions),history=operationHistory(definitions)
+     const {storyProgress}=await import('/src/missions/story-flow.js')
+     const mission={get storyProgress(){return storyProgress(catalog.entries)},get score(){return catalog.selected.stats()},get run(){return catalog.selected},get entries(){return catalog.entries},get archive(){return campaignArchive(catalog.entries,history)},select:id=>catalog.select(id),get hasResume(){return !!catalog.resume}}
      const audio={start(){},click(){}},cfg={missionLevel:1}
      window.ui=menu(cfg,()=>{},audio,()=>{},{ending:''},mission)
      window.finishDawn=()=>{
@@ -30,6 +31,7 @@ try{
        while(r.current()){const o=r.current();o.type==='choice'?r.choose(o.id,o.options[0]):r.emit(o.type,o.id)}finishAndReward(r,null,history)
        ui.show('Mission selection')
      }
+     window.reopenCatalog=()=>{catalog=missionCatalog(definitions);ui.show('Home')}
      ui.show('Mission selection')
    })
    const choice=name=>page.getByRole('button',{name,exact:true})
@@ -124,6 +126,10 @@ try{
    await choice('View epilogue').click()
    assert.equal(await page.locator('.campaignArchive article').count(),12)
    assert.match(await page.locator('.campaignArchive>p').innerText(),/12 \/ 12 operations completed.*A city of art/)
+   await page.evaluate(()=>reopenCatalog())
+   assert(await choice('View epilogue').isVisible())
+   await choice('View epilogue').click()
+   assert.match(await page.locator('.campaignArchive>p').innerText(),/A city of art/)
    await page.evaluate(()=>ui.show('Mission selection'))
    await choice('01 · CRIMSON DAWN').click()
    assert.match(await page.locator('nav>small').first().textContent(),/Completed.*Best [1-9]/)

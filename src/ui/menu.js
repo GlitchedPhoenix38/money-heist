@@ -77,6 +77,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
        button(story.completed||story.next.saved?'Continue story':'Play story',()=>tutorial?.needs()?tutorial.start(true):mission.startStory(cfg.missionLevel),true)
        const note=document.createElement('small');note.className='story-progress';note.textContent=tutorial?.needs()?'First play · guided tutorial before Crimson Dawn':story.completed+' / '+story.total+' story chapters completed · '+story.next.def.menu.name;nav.append(note)
      }
+     if(story?.finished)button('View epilogue',()=>show('Campaign archive'),true)
      const warning=mission.entries?.find(e=>e.recoveryPending)||mission.entries?.find(e=>e.saveStatus&&e.saveStatus!=='saved')
      if(warning)appendSaveWarning(nav,warning.saveStatus,warning.recoveryPending)
      button('Continue',()=>mission.resume(),!story?.next&&saved).disabled=!saved
@@ -90,8 +91,8 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
      button('Resume',()=>show('Game'),true)
      if(mission.active){
        appendSaveWarning(nav,mission.run.saveStatus,mission.run.recoveryPending)
-       button('Retry checkpoint',()=>mission.begin(null,true)).disabled=!mission.run.saved
-       button('Restart mission',()=>mission.begin(mission.run.data.level))
+       button('Retry checkpoint',()=>mission.retry()).disabled=!mission.run.saved
+       button('Restart mission',()=>mission.retry(true))
        button('Cancel mission',()=>{mission.run.cancel();show('Home')})
      }else if(tutorial?.active){button('Restart tutorial',()=>tutorial.restart());button('Skip tutorial',()=>tutorial.skip())}else button('Restart',()=>{change('Reset');show('Game')})
     }
@@ -134,11 +135,11 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
          note.textContent='Complete '+prerequisite.def.menu.name+' to unlock '+entry.def.menu.name+'.'+(locked.length>1?' '+locked.length+' operations locked in sequence.':'')
          choices.append(note)
        }
-       if(mission.run.mainSaved??mission.run.saved)button('Resume checkpoint',()=>mission.begin(null,true,false,false,false))
-       if(mission.run.replaySaved)button('Resume replay',()=>mission.begin(null,true,false,false,true))
+       if(mission.run.mainSaved??mission.run.saved)button('Resume checkpoint',()=>mission.launch('standalone',{resume:true}))
+       if(mission.run.replaySaved)button('Resume replay',()=>mission.launch('replay',{resume:true}))
      }
      appendSaveWarning(nav,mission.run.saveStatus,mission.run.recoveryPending)
-     button('Start mission',()=>mission.begin(cfg.missionLevel,false,false),true)
+     button(best?'Replay mission':'Start mission',()=>mission.launch(best?'replay':'standalone',{difficulty:cfg.missionLevel}),true)
      const hint=document.createElement('small')
      hint.textContent='Field assignments · Choose Free exploration from Home and press J.'
      nav.append(hint)
@@ -180,10 +181,10 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
      if(win){
        if(target?.kind==='operation')button('Continue story',()=>mission.startStory(run.data.level),true)
        if(ending)button('View epilogue',()=>show('Campaign archive'),true)
-       if(durable)button('Replay mission',()=>mission.begin(run.data.level,false,false,false,true))
+       if(durable)button('Replay mission',()=>mission.launch('replay',{difficulty:run.data.level}))
      }else{
-       if(run.saved)button('Retry checkpoint',()=>mission.begin(null,true),true)
-       button('Restart mission',()=>mission.begin(run.data.level,false,mission.continuous,false,run.replaying),!run.saved)
+       if(run.saved)button('Retry checkpoint',()=>mission.retry(),true)
+       button('Restart mission',()=>mission.retry(true),!run.saved)
      }
      button('Main menu',()=>show('Home'),win&&!durable)
      if(win){

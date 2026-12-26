@@ -163,3 +163,7 @@ for(const intent of ['story','standalone']){
  console.log('Seal path',intent,'->',definitions[1].id,'(resolver target; UI unchanged)')
 }
 console.log('PASS H03: 19 invalid graphs, 18 two-chapter sessions, 36 legacy operations, gaps, retry/replay, no resolver writes and both seal paths')
+
+const replayEntry={def:{id:'test'},available:true,best:42,saved:true,replaySaved:true}
+assert.equal(resolveLegacyStart([replayEntry],{intent:'replay',selectedId:'test',resume:true}).resume,true)
+assert.equal(resolveLegacyStart([{...replayEntry,replaySaved:false}],{intent:'replay',selectedId:'test',resume:true}).kind,'blocked')

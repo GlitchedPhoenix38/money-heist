@@ -73,6 +73,17 @@ try{
          await button('Replay mission').tap()
          await wait(()=>qa.state==='Game'&&qa.operation.run.def.id==='crimson-dawn'&&!qa.operation.continuous&&qa.operation.run.replaying&&qa.operation.filming)
          assert.equal(await page.evaluate(()=>qa.operation.run.data.level),0)
+         await page.keyboard.press('Escape')
+         await button('Restart mission').tap()
+         assert(await page.evaluate(()=>qa.operation.run.replaying&&!qa.operation.continuous))
+         await page.keyboard.press('Escape')
+         await button('Main menu').tap()
+         await page.reload()
+         await wait(()=>window.qa&&document.querySelector('#load').hidden)
+         if(process.env.STORY_ACCEPTANCE_LOGIC_ONLY==='1')await page.evaluate(()=>{qa.v.renderer.render=()=>{};qa.cast.photo=()=>''})
+         await button('Mission selection').tap()
+         await button('Resume replay').tap()
+         assert(await page.evaluate(()=>qa.operation.run.replaying&&!qa.operation.continuous&&qa.operation.run.data.level===0))
          console.log('PASS touch Continue -> standalone result -> selected Crimson Dawn replay; Lantern Echo unlocked')
        }
      }

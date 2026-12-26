@@ -19,11 +19,12 @@ export function resolveLegacyStart(entries,{intent='story',selectedId=null,diffi
  const entry=entries.find(e=>e.def.id===selectedId)
  if(!entry?.available)return blocked(intent,'unavailable-operation')
  if(intent==='replay'){
-   if(!(entry.best>0)||resume)return blocked(intent,'invalid-replay')
+   if(!(entry.best>0))return blocked(intent,'invalid-replay')
    // H04 keeps replay checkpoints in a separate slot. H05 will expose
    // the explicit intent/continue controls. A pending finish still blocks it.
    if(entry.recoveryPending)return blocked(intent,'recovery-pending')
-   return operation(entry,intent,difficulty,false)
+   if(resume&&!entry.replaySaved)return blocked(intent,'missing-checkpoint')
+   return operation(entry,intent,difficulty,!!resume)
  }
  if(resume&&!entry.saved)return blocked(intent,'missing-checkpoint')
  return operation(entry,intent,difficulty,!!resume)

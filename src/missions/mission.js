@@ -4,6 +4,7 @@ import {missionCatalog} from './catalog.js'
 import {storyChapter,storyProgress,linkedBriefing,chapterCaption,linkedGreeting} from './story-flow.js'
 import {definitions} from './definitions.js'
 import {finishAndReward,reconcileLegacyFinish} from './rewards.js'
+import {resolveLegacyStart} from '../story/legacy.js'
 import {saveWarning} from '../ui/recovery.js'
 import {decisionLine,missionFilmFrames,missionFilmName,missionFilmCaption} from './choice-presentation.js'
 import {memoryTram} from './transit.js'
@@ -160,14 +161,27 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    }
    show('Game')
  }
- function startStory(index){
-   const target=storyChapter(catalog.entries)
-   if(!target)return false
+ function launch(intent,{selectedId=run.def.id,difficulty=run.data?.level??1,resume=false}={}){
+   const target=resolveLegacyStart(catalog.entries,{intent,selectedId,difficulty,resume})
+   if(target.kind!=='operation')return false
    reset()
-   if(!select(target.def.id))return false
-   begin(index,target.saved,true,!!target.def.after&&!target.saved)
+   if(!select(target.operationId))return false
+   begin(target.difficulty,target.resume,intent==='story',intent==='story'&&!target.resume&&!!run.def.after,intent==='replay')
    return true
  }
+ function retry(restart=false){
+   const intent=continuous?'story':run.replaying?'replay':'standalone'
+   // Retrying an active story must target its current chapter even if its
+   // completion has already been recorded during the exit film.
+   const target=resolveLegacyStart(catalog.entries,{
+     intent:intent==='story'?'standalone':intent,selectedId:run.def.id,
+     difficulty:run.data.level,resume:!restart
+   })
+   if(target.kind!=='operation')return false
+   begin(target.difficulty,target.resume,intent==='story',false,intent==='replay')
+   return true
+ }
+ function startStory(index){return launch('story',{difficulty:index})}
  function continueStory(finishedId,difficulty){
    const target=storyChapter(catalog.entries,finishedId)
    if(!target)return false
@@ -467,7 +481,8 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    document.body.classList.toggle('solving',puzzle.open||!!ride)
  }
  return {get run(){return run},get entries(){return catalog.entries},get hasResume(){return !!catalog.resume},
-   resume(){const saved=catalog.resume;if(saved){reset();select(saved.def.id);begin(null,true,false,false,false)}},
+   resume(){const saved=catalog.resume;return saved?launch('standalone',{selectedId:saved.def.id,resume:true}):false},
+   launch,retry,
    select,reset,begin,startStory,get storyProgress(){return storyProgress(catalog.entries)},get continuous(){return continuous},get finaleArtwork(){return finaleArt?structuredClone(finaleArt):null},get eclipsePath(){return eclipseStatus?structuredClone(eclipseStatus):null},get researchAssembly(){return assemblyStatus?structuredClone(assemblyStatus):null},get tideBalance(){return tideStatus?structuredClone(tideStatus):null},get rescueMemories(){return rescueStatus?structuredClone(rescueStatus):null},get perspectiveActive(){return !!run.def.runtime.perspectiveScenes?.includes(run.current()?.id)},get observatoryLink(){return observatoryTask?.state()??null},get memoryJourney(){return rideStatus?{...rideStatus}:null},get clockChallenge(){return clockStatus?{...clockStatus,at:clockStatus.at?.slice()}:null},update,key,aim,renderMode,dispose(){finaleScene?.dispose();finaleScene=finaleArt=null;eclipseScene?.dispose();eclipseScene=eclipseTask=eclipseStatus=null;assemblyScene?.dispose();assemblyScene=assemblyTask=assemblyStatus=null;tideScene?.dispose();tideScene=tideTask=tideStatus=null;rescueScene?.dispose();rescueScene=rescueTask=rescueStatus=null;observatoryScene?.dispose();observatoryScene=observatoryTask=null;rideUI?.dispose();rideView?.dispose();rideUI=rideView=ride=null;clockView?.dispose();clockView=null;clockTask=clockStatus=null;tram?.dispose();tram=null;props.dispose()},
    get coordinatorAvailable(){return !!outsideReport(run,active&&!ride&&!film.active&&!puzzle.open&&!sim.active&&(!crewControl||crewControl.id==='wren'))},
    get switchScope(){return active&&!ride&&!film.active&&!puzzle.open&&!sim.active?run.crewScope:null},
