@@ -22,3 +22,5 @@ Changed files are `src/story/legacy.js`, `src/missions/mission.js`, `src/ui/menu
 Next in roadmap order is H06 viewport ownership. Recommend GPT-6 / High. Inspect current root sizing and fullscreen lifecycle before changing them. H05 full-render human and physical-device acceptance remains open.
 
 H05.2 verification passed all 74 regression scripts, build, 16 package cases, production nested-path smoke, both seal entry routes, once-only forward action, replay restart and reload/resume at the saved difficulty, and desktop/touch dossier and epilogue UI. Seal tests suppress redraws after boot. The current renderer sizes from innerWidth/innerHeight and fullscreen targets documentElement. H06 should establish root bounds and fullscreen/fit ownership together. No H06 runtime edits have begun.
+
+Verified H05.2 implementation on remote master is `2d11a87fb828a47154a29db4c2537046d39e3168`. Final retry and reconstructed-catalog epilogue tests passed.
