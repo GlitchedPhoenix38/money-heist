@@ -12,7 +12,7 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 
 ## H09 locomotion checkpoint
 
-Verified implementation [639bd94dfc9466187f3fe11f136608d45e2f4002](https://github.com/GlitchedPhoenix38/money-heist/commit/639bd94dfc9466187f3fe11f136608d45e2f4002). Pre-H09 master recovery source `60dcb61e00d73803cad5ddce890e6b2427f04cc7`. 82 regression scripts, 15 independent Rapier metrics, 16 archive checks, production build, actual emulated desktop/mobile interruption and actual valid/blocked mission restores verified. [Evidence](docs/H09.md). Full nested-path rendered production attempt timed out at Start mission with zero page/network errors on shared software rendering; isolated keyboard compatibility retry pending. Physical device/human acceptance remains open. H10 paused because owner redirected team to portfolio.
+Verified implementation [639bd94dfc9466187f3fe11f136608d45e2f4002](https://github.com/GlitchedPhoenix38/money-heist/commit/639bd94dfc9466187f3fe11f136608d45e2f4002). Pre-H09 master recovery source `60dcb61e00d73803cad5ddce890e6b2427f04cc7`. 82 regression scripts, 15 independent Rapier metrics, 16 archive checks, production build, actual emulated desktop/mobile interruption and actual valid/blocked mission restores verified. [Evidence](docs/H09.md). Full nested-path production click attempt timed out at Start mission with zero page/network errors under shared software graphics; final exact-build keyboard smoke passed exploration, mission start/skip/continue, no QA hooks or external requests, and zero errors. Software rendering is compatibility evidence, not FPS proof. Physical device/human acceptance remains open. H10 paused because owner redirected team to portfolio.
 
 ## H08 reachable HUD checkpoint
 
