@@ -17,7 +17,6 @@ try{
    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/__h08_result')
    await page.evaluate(async({textScale,hasTouch})=>{
     const {menu}=await import('/src/ui/menu.js'),{defaultSettings}=await import('/src/settings.js'),{definitions}=await import('/src/missions/definitions.js')
-    await import('/src/ui/touch.css')
     await import('/src/missions/mission.css')
     const root=document.querySelector('#gameRoot');document.querySelector('#load').hidden=true
     if(hasTouch)for(const [side,n] of [['top',6],['bottom',12],['left',24],['right',16]])root.style.setProperty('--safe-'+side,n+'px')

@@ -58,14 +58,8 @@ body:not(.play) :is(#radio,#film,#challenge),.rolling #hud,.solving :is(#hud,#ra
 .dossier .missionChoices button[aria-pressed="true"]{border-color:#ff6375;background:#461622}
 .dossier .missionChoices button:disabled{background:#151821;color:#a4a5a9}
 .dossier .missionChoices small{flex-basis:100%;margin:.25cqh 0;color:#c3c4cd;letter-spacing:.06em;text-transform:none}
-@media(any-pointer:coarse){.dossier .missionChoices button{min-height:44px;font-size:14px}}
-@media(any-pointer:coarse) and (orientation:landscape){
- .dossier nav.wide{width:min(76cqw,32rem)}
- .dossier p{font-size:14px}
- .dossier .plan{font-size:13px}
- .dossier #brief,.dossier nav>small,.dossier .missionChoices small{font-size:11px}
- .dossier nav>button{min-height:44px}
-}
+
+
 
 /* Short viewports retain readable mission text and usable puzzle controls. */
 @media(max-height:480px){
@@ -117,7 +111,7 @@ body:not(.play) :is(#radio,#film,#challenge),.rolling #hud,.solving :is(#hud,#ra
 .results strong{position:relative;display:block;min-height:clamp(32px,5.6cqh,52px)}
 .results strong>.pixel-achievement{position:absolute;inset:auto 0 auto auto;top:50%;transform:translateY(-50%);width:min(70%,260px);height:auto;aspect-ratio:220/72;filter:none;pointer-events:none}
 
-/* Results remain usable on short mobile displays; content scrolls rather than shrinking to unreadable text. */
+/* Results remain usable on short desktop windows; content scrolls rather than shrinking to unreadable text. */
 body.result-page main{overflow-y:auto;justify-content:safe center;padding-block:clamp(12px,3cqh,28px);overscroll-behavior:contain}
 body.result-page nav.results{flex-shrink:0;width:min(84cqw,34rem)}
 .results strong{font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:700}
@@ -178,14 +172,14 @@ body:not(.play) #memoryRide{display:none}
 /* Opening guidance fits the objective instead of adding another modal. */
 #storyHint{font-size:clamp(10px,1.7cqh,14px);font-weight:500;color:#ffdbab;line-height:1.3;margin-top:.45em;letter-spacing:0;text-transform:none;white-space:normal}
 #hud:has(#storyHint:not([hidden])) #bonus{top:19cqh}
-@media(any-pointer:coarse) and (orientation:landscape){#storyHint{font-size:11px;max-width:50cqw}}
+
 
 .results details{width:100%;text-align:left}
 .results summary{cursor:pointer;padding:.75em 0;color:#ffce8c}
 
 /* Compact authored captions and brief mission cues stay legible while
-   leaving the thumb action groups and world center available. */
-@media(any-pointer:coarse),(max-height:450px){
+   leaving the world center available. */
+@media(max-height:450px){
  #radio div{font-size:calc(13px * var(--ui-text-scale,1));line-height:1.3;overflow-wrap:anywhere;padding:6px 8px}
  #radio small{font-size:calc(10px * var(--ui-text-scale,1))}
  #radio{max-width:min(45cqw,25rem)}
@@ -195,17 +189,6 @@ body:not(.play) #memoryRide{display:none}
  #bonus,#reserve{white-space:normal;overflow-wrap:anywhere;font-size:calc(11px * var(--ui-text-scale,1));line-height:1.25;max-width:28cqw}
  #storyHint{font-size:calc(11px * var(--ui-text-scale,1))}
 }
-@media(any-pointer:coarse) and (max-height:340px){#radio img{display:none}}
-/* In touch play, persistent metadata stays above the lower thumb zones.
-   Readout keeps the original desktop placement when no touch pad is shown. */
-#gameRoot:has(#touchPad:not([hidden])) :is(#reserve,#readout){bottom:auto;top:calc(max(52px,14cqh) + var(--safe-top,0px));right:calc(8px + var(--safe-right,0px));max-width:27cqw}
-#gameRoot:has(#touchPad:not([hidden])) #radio{left:50%;right:auto;top:calc(8px + var(--safe-top,0px));bottom:auto;transform:translateX(-50%);max-width:min(40cqw,25rem)}
-#gameRoot:has(#touchPad:not([hidden])) #readout{min-width:0;padding:6px 8px}
-#gameRoot:has(#touchPad:not([hidden])) #readout small{font-size:calc(10px * var(--ui-text-scale,1))}
-#gameRoot:has(#touchPad:not([hidden])) #readout strong{font-size:calc(18px * var(--ui-text-scale,1))}
-#gameRoot:has(#touchPad:not([hidden])) #readout span{font-size:calc(11px * var(--ui-text-scale,1))}
-#gameRoot:has(#touchPad:not([hidden])) #bonus{top:calc(13.6cqh + var(--safe-top,0px))}
-#gameRoot:has(#touchPad:not([hidden])) #hint{bottom:auto;top:calc(8px + var(--safe-top,0px));font-size:calc(10px * var(--ui-text-scale,1));max-width:40cqw;white-space:normal;text-align:center;line-height:1.25}
 
 /* Result navigation remains reachable while a long recap scrolls. The
    action wrapper also scrolls if 200% labels exceed its reserved height.

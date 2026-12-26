@@ -1,5 +1,13 @@
 # AI development instructions — The Grand Heist
 
+## Current owner direction — PC only / Steam (2026-12-26)
+
+- The shipping target is now a standalone Windows x64 desktop game for Steam, not a public browser game. PC01 supersedes all active mobile/touch/rotation/joystick goals and historical mobile acceptance criteria. Do not restore touch controls or build mobile-specific UI; preserve keyboard/mouse, accessibility, window resizing and save contracts.
+- Preserve the original campaign and existing recoverable checkpoints. Three.js remains the real-time renderer inside the bundled desktop runtime; no engine rewrite is implied. Prioritize GPU quality, PBR, procedural instancing, planar reflections, HDR bloom, atmospheric scattering, cinematic grading and performance. Low/Medium remain desktop performance fallbacks.
+- Ship an offline portable Windows directory, not a web ZIP. Steamworks app ID, Steam Pipe/depot upload, pricing, store page, content review and publication are future owner-authorized steps. Do not manually deploy to web hosting or submit to Steam. Keep dev-only Vite assets relative and tests working.
+- Desktop data uses a dedicated persistent profile with unchanged save schemas; do not read/copy arbitrary browser data. Browser-origin save migration requires explicit import and backup.
+- Coordinate independent graphics and performance contributors with isolated patches; one lead alone integrates and updates master. Actual GPU/hardware acceptance is distinct from build/unit checks.
+
 ## Campaign planning and scope
 - Read the current [status](PROJECT_STATUS.md) and [handoff](HANDOFF.md) before resuming. [P1](HEIST_MASTER_PLAN.md) is the new planning reference. Use the [stage list](HEIST_STAGE_ROADMAP.md) with current status to distinguish completed work from future proposals. H01 extracted [the legacy adapter](src/game/legacy.js) from the application shell. Never infer a gameplay rewrite from the planning request.
 - Keep the legacy Meridian route, original records, exploration and training accessible. New story content must follow the [original campaign and rights gate](HEIST_CAMPAIGN_BIBLE.md). Historical expansion and redesign files describe legacy work only.
@@ -27,13 +35,13 @@
 - Protect previously working exploration, training, Crimson Dawn, local saves, graphics/accessibility options and packaging. No broad rewrite just to implement a small feature.
 
 ## Technical orientation
-- Three.js + Rapier; vanilla JS ES modules, Vite, desktop WebGL 2. Blender Python tools export original GLB assets.
+- Three.js + Rapier; vanilla JS ES modules, Vite, desktop WebGL 2 inside Electron. Blender Python tools export original GLB assets.
 - src/main.js owns startup and page lifecycle, src/game/modes.js owns mode registration, frame scheduling and disposal, src/game/legacy.js coordinates the Meridian simulation; src/missions contains mission state, definition, puzzles, HUD and cinematic director; src/training owns reusable drone combat; src/environment, src/rendering, src/physics, src/player, src/camera, src/cast, src/interactions, src/ui and src/audio contain the corresponding systems.
 - src/platform/index.js is a standalone lifecycle boundary, not an implemented publisher SDK. Keep production assets self-contained and relative-path hosting working.
 - Preserve versioned local checkpoints and best scores; any intentional schema change needs compatibility/fallback tests. Maintain clear separation between test-only QA hooks and production.
 
 ## Run and verify
-- Fresh checkout: install locked dependencies with `npm ci`. Windows: Play Game.bat starts/reuses the local server; Stop Game.bat stops it; Build Game.bat builds dist and packages it when Python is available. Alternatively use `npm run dev` and `npm run build`. The managed dev server uses loopback port 5197.
+- Fresh checkout: install locked dependencies with `npm ci`. Windows: Play Game.bat launches the desktop game, Build Game.bat packages a standalone Windows x64 folder, Quit game closes it. For development-only tests use `npm run dev` and `npm run build`. The managed dev server uses loopback port 5197.
 - `npm test` runs tests/play.js only, not the full suite. Use installed Chrome and Playwright Core.
 - Against the running dev server as applicable: `node tests/play.js`, `node tests/options.js`, `node tests/living.js`, `node tests/walk.js`, `node tests/training.js`, `node tests/mission-state.js`.
 - After a build, as applicable: `node tests/publish.js`, `node tests/arena-publish.js`, `node tests/dawn.js` (optional --quick tests cinematic skips).

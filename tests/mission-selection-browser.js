@@ -20,7 +20,7 @@ try{
      const {definitions}=await import('/src/missions/definitions.js')
      const {kits}=await import('/src/training/config.js')
      const {operationHistory}=await import('/src/missions/operation-history.js'),{campaignArchive}=await import('/src/missions/epilogue.js'),{finishAndReward}=await import('/src/missions/rewards.js')
-     await import('/src/missions/mission.css');await import('/src/ui/touch.css')
+     await import('/src/missions/mission.css')
      let catalog=missionCatalog(definitions),history=operationHistory(definitions)
      const {storyProgress}=await import('/src/missions/story-flow.js')
      const mission={get storyProgress(){return storyProgress(catalog.entries)},get score(){return catalog.selected.stats()},get run(){return catalog.selected},get entries(){return catalog.entries},get archive(){return campaignArchive(catalog.entries,history)},select:id=>catalog.select(id),get hasResume(){return !!catalog.resume}}

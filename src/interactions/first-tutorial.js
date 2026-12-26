@@ -32,18 +32,12 @@ export function tutorialLesson(yaw,pitch){
    }
  }
 }
-export function tutorialInstruction(step,touch){
- return (touch?[
-   'Drag the scene to look around.',
-   'Move the joystick toward the gold light.',
-   'Tap Use near the light.',
-   'Tap Jump, then land safely.',
-   'Return to the light and tap Use.'
- ]:[
+export function tutorialInstruction(step){
+ return [
    'Move your mouse to look around. Or use the left/right arrow keys.',
    'Use W A S D to approach the gold light.',
    'Press E near the light.',
    'Press Space to jump, then land safely.',
    'Return to the light and press E.'
- ])[step]??''
+ ][step]??''
 }

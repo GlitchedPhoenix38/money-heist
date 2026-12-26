@@ -1,8 +1,8 @@
 import * as T from 'three'
-import {environmentLOD} from '../rendering/environment-lod.js'
-import {spatialBatches} from '../rendering/spatial-batches.js'
+import {environmentLOD,triangleCount} from '../rendering/environment-lod.js'
+import {spatialBatches,instanceTint} from '../rendering/spatial-batches.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {materials,canvas,rand} from '../rendering/materials.js'
+import {materials,canvas,rand,instanceSurfaceUV} from '../rendering/materials.js'
 export function builder(scene,physics){
  const m=materials(), batches=new Map(),dummy=new T.Object3D()
  const cube=new T.BoxGeometry(),round=new RoundedBoxGeometry(1,1,1,2,.12),cyl=new T.CylinderGeometry(.5,.5,1,32),ball=new T.IcosahedronGeometry(.5,1),plane=new T.PlaneGeometry()
@@ -51,9 +51,26 @@ export function builder(scene,physics){
  }
  function finish(){
    for(let {geo,mat,group,ms} of batches.values()){
-    for(const cell of spatialBatches(ms)){
+    // Three's Material.clone copies userData but not onBeforeCompile;
+    // restore the standard world UV transform for such authored clones.
+    if(mat.userData.worldSurfaceUV&&mat.onBeforeCompile===T.Material.prototype.onBeforeCompile)mat.onBeforeCompile=instanceSurfaceUV
+    // Dense tiny opaque boxes are much cheaper per instance than extra draw
+    // calls. Keep them in coarser neighborhoods, and reserve sparse splits
+    // for geometry/foliage expensive enough to benefit from tighter bounds.
+    const triangles=triangleCount(geo)
+    const cheap=triangles<=12&&!mat.transparent&&mat.alphaTest===0
+    for(const cell of spatialBatches(ms,cheap?36:24,cheap?144:96,triangles>=64||mat.alphaTest>0)){
      const o=new T.InstancedMesh(geo,mat,cell.length)
-     cell.forEach((v,i)=>o.setMatrixAt(i,v))
+     // Preserve authored transforms/colliders; static material variation
+     // stays within this one instanced draw instead of singleton material IDs.
+     const tint=mat.userData.instanceTint??0
+     const color=tint?new T.Color():null
+     cell.forEach((v,i)=>{
+       o.setMatrixAt(i,v)
+       if(color){const shade=instanceTint(v,tint);o.setColorAt(i,color.setRGB(shade,shade,shade))}
+     })
+     o.instanceMatrix.needsUpdate=true
+     if(o.instanceColor)o.instanceColor.needsUpdate=true
      if(lods.has(geo))o.userData.environmentLOD={full:geo,low:lods.get(geo)}
      o.computeBoundingSphere()
      o.castShadow=!mat.transparent&&!mat.isMeshBasicMaterial;o.receiveShadow=true;group.add(o)

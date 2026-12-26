@@ -4,7 +4,6 @@ import {initialQuality,pixelScale,frameBudget} from '../src/rendering/frame-budg
 import {spatialBatches} from '../src/rendering/spatial-batches.js'
 import {defaultSettings} from '../src/settings.js'
 assert.equal(initialQuality('RTX 4050'),2)
-assert.equal(initialQuality('RTX 4050',true),0)
 assert.equal(initialQuality('SwiftShader'),0)
 assert.equal(initialQuality('Unknown renderer'),1)
 assert.equal(defaultSettings(0).shadow,0)
@@ -36,4 +35,4 @@ const camera=new T.PerspectiveCamera(55,1,.1,100);camera.position.set(0,2,-8);ca
 const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
 assert(frustum.intersectsObject(original))
 assert(split.filter(m=>frustum.intersectsObject(m)).reduce((n,m)=>n+m.count,0)<original.count)
-console.log('PASS bounded adaptive resolution, safe mobile defaults, hysteresis, exact instance preservation and offscreen culling')
+console.log('PASS bounded adaptive resolution, desktop GPU defaults, hysteresis, exact instance preservation and offscreen culling')

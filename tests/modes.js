@@ -8,7 +8,6 @@ import {assignments} from '../src/missions/assignments.js'
 import {storyLedger} from '../src/interactions/story-ledger.js'
 import {tutorialPreference} from '../src/interactions/first-tutorial.js'
 import {foundryRecords} from '../src/training/records.js'
-import {waitForLandscape} from '../src/ui/orientation-gate.js'
 import {loadSettings} from '../src/settings.js'
 
 // Pin the actual v1 read surface including all per-operation keys.
@@ -93,18 +92,4 @@ for(const fault of ['load','frame']){
  assert.equal(releases.filter(r=>r===fault).length,1)
  assert.equal(queue.size,0)
 }
-const rotationListeners=new Set()
-const portrait={matches:true,addEventListener:(key,f)=>rotationListeners.add(f),removeEventListener:(key,f)=>rotationListeners.delete(f)}
-const waiting=gameModes(async({signal})=>{
- await waitForLandscape(portrait,signal)
- signal.throwIfAborted()
- throw Error('unexpected boot')
-},clock)
-const gate=waiting.start('legacy')
-await Promise.resolve()
-assert.equal(rotationListeners.size,1)
-waiting.dispose()
-assert.equal(await gate,false)
-assert.equal(rotationListeners.size,0)
-assert.equal(queue.size,0)
 console.log('PASS mode registry, disabled story, single boot/loop, partial failure, late cleanup and 33 protected legacy keys')

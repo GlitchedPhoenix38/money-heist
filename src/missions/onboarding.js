@@ -10,19 +10,8 @@ const desktop={
  echo:'F focuses · Mouse pulses · R recharges',
  seal:'Follow the gold marker to finish this chapter'
 }
-const touch={
- vale:'Joystick to move · Drag to look · Use to speak',
- atrium:'Follow Vale to the doors · Vale asks them to wait',
- prism:'Tap Use · Match the shapes in order',
- tide:'Tap Use · The countdown is only a bonus',
- gallery:'Follow the marked stairs to the lower gallery',
- notes:'Approach a glowing memory · Tap Use to collect',
- sun:'Tap Use to restore dawn · Echoes appear next',
- echo:'Use Focus, Aim, Pulse and Load',
- seal:'Follow the gold marker to finish this chapter'
-}
-export function openingHint(mission,id,coarse=false,guides=true){
- return mission==='crimson-dawn'&&guides?(coarse?touch:desktop)[id]??'':''
+export function openingHint(mission,id,guides=true){
+ return mission==='crimson-dawn'&&guides?desktop[id]??'':''
 }
 export function compactOpening(path){
  if(!Array.isArray(path)||path.length!==4)return path

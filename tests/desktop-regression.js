@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict'
+import {desktopSupported} from '../src/platform/desktop.js'
+import {defaultSettings,loadSettings,saveSettings} from '../src/settings.js'
+const match=(coarse,fine)=>q=>({matches:q.includes('any-pointer')?fine:coarse})
+assert(desktopSupported({userAgent:'Windows NT 10.0'},match(false,true)))
+assert(desktopSupported({userAgent:'Windows NT 10.0',maxTouchPoints:10},match(true,true)))
+assert(!desktopSupported({userAgent:'Android'},match(false,true)))
+assert(!desktopSupported({userAgent:'iPhone'},match(true,false)))
+assert(!desktopSupported({userAgent:'Macintosh',maxTouchPoints:5},match(true,true)))
+assert(!desktopSupported({userAgent:'generic'},match(true,false)))
+assert(desktopSupported({userAgent:'Linux'},match(false,false)))
+const key='meridian-settings',campaign='meridian.field.v1',map=new Map([[key,JSON.stringify({controlProfile:1,touchAimMode:1,leftHanded:1,mouse:2,textScale:150})],[campaign,'preserve bytes']])
+const storage=()=>({getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)})
+const cfg=loadSettings(2,storage)
+assert.equal(cfg.mouse,2);assert.equal(cfg.textScale,150)
+for(const k of ['controlProfile','touchAimMode','leftHanded'])assert(!Object.hasOwn(cfg,k))
+saveSettings(cfg,storage)
+assert.equal(map.get(campaign),'preserve bytes')
+assert.equal(defaultSettings(2).quality,2)
+console.log('PASS desktop eligibility, touchscreen laptop, mobile exclusion, old settings clean migration and save isolation')

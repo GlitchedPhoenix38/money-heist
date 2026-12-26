@@ -25,7 +25,7 @@ try{
      const {foundryRecords}=await import('/src/training/records.js')
      const {assignments}=await import('/src/missions/assignments.js')
      const {social}=await import('/src/interactions/social.js')
-     await import('/src/ui/touch.css');await import('/src/ui/fieldBook.css');await import('/src/ui/social.css')
+     await import('/src/ui/fieldBook.css');await import('/src/ui/social.css')
      const audio={start(){},click(){}},cfg={difficulty:1,count:0}
      const records=foundryRecords()
      for(const [mode,score,time,wave] of [['training',1250,35.8,1],['survival',4725,134.2,3]]){

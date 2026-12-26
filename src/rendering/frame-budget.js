@@ -1,10 +1,10 @@
 // Resolution is a session-only ceiling adjustment; do not rewrite saved graphics preferences.
-export function initialQuality(gpu,coarse=false){
- return coarse||/SwiftShader|llvmpipe|software rasterizer/i.test(gpu)?0:/RTX|Radeon RX/i.test(gpu)?2:1
+export function initialQuality(gpu){
+ return /SwiftShader|llvmpipe|software rasterizer/i.test(gpu)?0:/RTX|Radeon RX/i.test(gpu)?2:1
 }
-export function pixelScale(requested,width,height,adaptive=true,coarse=false){
+export function pixelScale(requested,width,height,adaptive=true){
  if(!adaptive)return requested
- const budget=coarse?750000:2211840
+ const budget=2211840
  return Math.min(requested,Math.sqrt(budget/Math.max(1,width*height)))
 }
 export function frameBudget(){

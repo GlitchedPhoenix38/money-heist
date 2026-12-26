@@ -23,7 +23,7 @@ try{
      const {missionHUD}=await import('/src/missions/hud.js')
      const {missionCatalog}=await import('/src/missions/catalog.js'),{definitions}=await import('/src/missions/definitions.js')
      const {kits}=await import('/src/training/config.js')
-     await import('/src/missions/mission.css');await import('/src/ui/social.css');await import('/src/ui/touch.css')
+     await import('/src/missions/mission.css');await import('/src/ui/social.css')
      document.querySelector('#load').hidden=true
      const cfg=defaultSettings(0),audio={start(){},click(){},chime(){},line(){}},catalog=missionCatalog(definitions)
      const completed=catalog.selected

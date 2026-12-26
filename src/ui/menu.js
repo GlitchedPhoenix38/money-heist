@@ -37,7 +37,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    parent.append(el);return el
  }
  function options(){
-  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Adaptive resolution','adaptive',['Off','On']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Control mode','controlProfile',['Auto','Touch','Keyboard & mouse']],['Touch aim mode','touchAimMode',['Hold','Toggle']],['Left-handed controls','leftHanded',['Right-handed','Left-handed']],['Text scale','textScale',['100%','125%','150%','200%']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
+  for(let [text,k,items] of [['Graphics','quality',['Low','Medium','High','Ultra']],['Resolution','scale',[.5,1.5,.05]],['Shadows','shadow',['Off','Medium','High','Ultra']],['Adaptive resolution','adaptive',['Off','On']],['Mouse sensitivity','mouse',[.2,3,.1]],['Master volume','volume',[0,1,.01]],['Music','music',[0,1,.01]],['Crowd density','density',['Light','Regular','Busy']],['Fullscreen','full'],['Field of view','fov',[48,82,1]],['Aim sensitivity','aimSpeed',[.15,1.6,.05]],['Camera shake','shake',[0,1,.05]],['Mission subtitles','subtitles',['Off','On']],['Objective markers','guides',['Off','On']],['Text scale','textScale',['100%','125%','150%','200%']],['Effects','fx',['Low','Medium','High']],['Sound effects','effects',[0,1,.01]],['Dialogue','dialogue',[0,1,.01]],['Ambient','ambient',[0,1,.01]]]){
    let label=document.createElement('label')
    label.textContent=text
    let select=typeof items?.[0]==='string'
@@ -47,7 +47,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    else if(items)Object.assign(e,{type:'range',min:items[0],max:items[1],step:items[2]})
    else {e.type='checkbox';e.checked=platform.screenActive}
    e.dataset.setting=k;e.setAttribute('aria-label',text)
-   const inputPreference=['controlProfile','touchAimMode','leftHanded','textScale'].includes(k)
+   const inputPreference=k==='textScale'
    e.id='setting-'+k;label.htmlFor=e.id
    if(inputPreference)label.classList.add('layoutPreference')
    e.value=cfg[k]
@@ -57,15 +57,14 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
     // programmatically invalid new choice replace a saved preference.
     if(inputPreference&&!values.some(value=>String(value)===e.value)){e.value=cfg[k];return}
     cfg[k]=+e.value
-    if(k==='leftHanded'||k==='textScale'){applyUISettings(cfg);e.scrollIntoView?.({block:'nearest',inline:'nearest'})}
+    if(k==='textScale'){applyUISettings(cfg);e.scrollIntoView?.({block:'nearest',inline:'nearest'})}
     if(k==='quality'){cfg.shadow=cfg.quality;cfg.scale=[.65,.85,1,1.15][cfg.quality];show('Settings','[data-setting=quality]')}
     apply(k)
    }
    label.append(e);nav.append(label);if(!items)syncScreen()
   }
   button('Reset layout',()=>{
-    cfg.leftHanded=0;cfg.textScale=100;applyUISettings(cfg)
-    nav.querySelector('[data-setting=leftHanded]').value=0
+    cfg.textScale=100;applyUISettings(cfg)
     nav.querySelector('[data-setting=textScale]').value=100
     apply('textScale')
   })
@@ -124,6 +123,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
     if(home){
      button('Controls',()=>show('Controls'))
      button('Credits',()=>show('Credits'))
+     if(globalThis.grandHeistDesktop)button('Quit game',()=>globalThis.grandHeistDesktop.quit())
     }else button('Main menu',()=>show('Home'))
     return
    }

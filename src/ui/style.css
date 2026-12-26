@@ -99,7 +99,7 @@ body:not(.rolling) #gameRoot #radio{right:calc(3cqw + var(--safe-right))}
 #gameRoot #reserve,#gameRoot #readout{right:calc(3cqw + var(--safe-right));bottom:calc(5cqh + var(--safe-bottom))}
 #gameRoot #bonus{left:calc(3cqw + var(--safe-left))}
 #gameRoot #crewHint{right:calc(3cqw + var(--safe-right))}
-#gameRoot main,#gameRoot #rotationNotice{scroll-padding-block:calc(8px + var(--safe-top)) calc(8px + var(--safe-bottom))}
+#gameRoot main{scroll-padding-block:calc(8px + var(--safe-top)) calc(8px + var(--safe-bottom))}
 #screenActions{position:absolute;z-index:40;top:calc(8px + var(--safe-top));right:calc(8px + var(--safe-right));display:flex;flex-direction:column;align-items:flex-end;max-width:min(230px,42cqw);gap:4px}
 #screenActions[data-visible=false],body.rolling #screenActions,body.solving #screenActions,body.conversation #screenActions{display:none}
 body.play #screenActions{top:auto;bottom:calc(8px + var(--safe-bottom));right:50%;transform:translateX(50%);max-width:min(230px,42cqw)}
@@ -110,7 +110,7 @@ body.play #screenActions{top:auto;bottom:calc(8px + var(--safe-bottom));right:50
 body.play #screenStatus,body.play #screenNewTab{display:none}
 #screenNewTab{font:12px/1.3 system-ui;color:#ffe0a2;text-align:right;background:#101622ed;padding:8px;text-decoration:underline}
 #gameRoot main{padding-top:var(--safe-top);padding-bottom:var(--safe-bottom)}
-@media(pointer:coarse) and (orientation:landscape){#gameRoot main{padding-block:calc(1rem + var(--safe-top)) calc(1rem + var(--safe-bottom))}}
+
 body.home #gameRoot main{padding-block:calc(1.2cqh + var(--safe-top)) calc(5cqh + var(--safe-bottom))}
 body.result-page #gameRoot main{padding-block:calc(clamp(12px,3cqh,28px) + var(--safe-top)) calc(clamp(12px,3cqh,28px) + var(--safe-bottom))}
 #gameRoot :is(#social,#challenge){padding-inline:calc(4cqw + var(--safe-left)) calc(4cqw + var(--safe-right));padding-bottom:calc(6cqh + var(--safe-bottom))}

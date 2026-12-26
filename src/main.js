@@ -1,5 +1,5 @@
 import {browserTrace} from './rendering/performance-report.js'
-import {orientationGate} from './ui/orientation-gate.js'
+import {desktopSupported} from './platform/desktop.js'
 import {viewportController,gameRoot} from './platform/viewport.js'
 import {platform} from './platform/index.js'
 import {gameModes} from './game/modes.js'
@@ -25,10 +25,7 @@ const game=gameModes(async scope=>{
  }
  const viewport=scope.own(viewportController())
  scope.own(platform.attachScreen(gameRoot(),viewport))
- const orientation=scope.own(orientationGate())
- await orientation.ready(scope.signal)
- scope.signal.throwIfAborted()
- return bootLegacy({...scope,trace,orientation,viewport,progress,fail})
+ return bootLegacy({...scope,trace,viewport,progress,fail})
 })
 
 addEventListener('pagehide',event=>{
@@ -37,7 +34,10 @@ addEventListener('pagehide',event=>{
  if(!event.persisted)game.dispose()
 },{signal:game.signal})
 
-game.start('legacy').then(ready=>{
+if(!desktopSupported()){
+ $('#status').textContent='The Grand Heist is a PC game. Use a Windows desktop or laptop with keyboard and mouse.'
+ $('progress').hidden=true
+}else game.start('legacy').then(ready=>{
  if(!ready)return
  $('#load').hidden=true
  $('#screenActions').hidden=false

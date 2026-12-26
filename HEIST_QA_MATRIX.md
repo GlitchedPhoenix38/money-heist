@@ -1,3 +1,5 @@
+> **Historical planning:** 2026-12-26 owner direction makes the shipping target standalone Windows PC for Steam. Mobile/touch requirements and checks are superseded, not active release criteria. Refer to [PC01](docs/PC01.md).
+
 # Verification ledger and acceptance matrix | P1
 
 ## Measured baseline only

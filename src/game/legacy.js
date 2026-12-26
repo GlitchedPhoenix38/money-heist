@@ -1,11 +1,8 @@
 import {actionOwners} from '../input/actions.js'
-import {inputProfile} from '../input/profile.js'
 import {mouseActions} from '../input/mouse.js'
 import {performanceReport} from '../rendering/performance-report.js'
 import {architectureDetails} from '../environment/architecture-detail.js'
 import {firstTutorial} from '../ui/first-tutorial.js'
-import {touchControls} from '../ui/touch.js'
-import {touchEscape} from '../ui/touch-escape.js'
 import '../ui/fieldBook.css'
 import '../ui/lattice.css'
 import {meridian} from '../environment/meridian.js'
@@ -57,7 +54,7 @@ import {loadSettings,saveSettings} from '../settings.js'
 
 // Meridian owns all its existing routes, HUD and simulation. The shell owns
 // scheduling and the lifetime shared by both boot and the running game.
-export async function bootLegacy({own,signal,trace,orientation,viewport,progress,fail}){
+export async function bootLegacy({own,signal,trace,viewport,progress,fail}){
  const listen=(target,type,handler)=>target.addEventListener(type,handler,{signal})
  await progress(12,'Lighting Meridian Square')
  const v=own(view(viewport)),canvas=v.renderer.domElement
@@ -65,7 +62,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    canvas.onclick=canvas.oncontextmenu=canvas.onmousedown=null
    canvas.remove()
    $('nav').replaceChildren()
-   for(const id of ['performanceStats','combat','social','operation','radio','storyHint','film','challenge','touchPad','touchEscape']){
+   for(const id of ['performanceStats','combat','social','operation','radio','storyHint','film','challenge']){
      document.getElementById(id)?.remove()
    }
  }})
@@ -76,8 +73,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    perfPanel.snapshot=()=>({...trace.read(),longTasksSupported:trace.longTasksSupported,
      gpu:v.gpu,viewport:[viewport.bounds.width,viewport.bounds.height],projection:v.viewportReport(),quality:cfg.quality,summary:perf.snapshot()})
  }
- const cfg=loadSettings(v.quality),profile=inputProfile(cfg)
- const touchEnabled=()=>profile.touch&&!orientation.portrait
+ const cfg=loadSettings(v.quality)
  preloadVisuals(cfg)
  v.configure(cfg)
  await progress(27,'Loading crew and physics')
@@ -114,7 +110,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  const fx=effects(battle,cfg),remixRun=foundryRemix()
  let remix=false
  const sim=combat(phys,foundry.blocks,(type,a,b,visual)=>{fx.event(type,a,b,sim,visual);audio.event(type,sim);if(remix)remixRun.note(type)})
- const drawBots=drones(battle,sim,b.m,cfg),board=dashboard(sim,phys,touchEnabled)
+ const drawBots=drones(battle,sim,b.m,cfg),board=dashboard(sim,phys)
  let survival=false,wave=1
  const records=foundryRecords()
  function beginTraining(){
@@ -145,13 +141,13 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  function unlock(){
    if(document.pointerLockElement){expectedUnlock=true;document.exitPointerLock?.()}
  }
- function lock(){if(operation.modal||profile.touch||orientation.portrait||profile.lastPointerType==='touch')return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
+ function lock(){if(operation.modal)return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function neutralizeInput(resetClock=true){
-   touch.clear();mouse.clear();actions.clear();keys.clear();profile.clear();hero.interrupt()
+   mouse.clear();actions.clear();keys.clear();hero.interrupt()
    sim.aim=sim.tap=sim.trigger=false;if(resetClock)acc=0
  }
  function change(page,back){
-  neutralizeInput();touch('');insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
+  neutralizeInput();insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection'){crewControl.reset();cast.direct(true)}
   if(page==='Training')v.prepareHall(hall)
@@ -185,8 +181,8 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
   else{state='Game';lock()}
  },explore.study,()=>!explore.journal.racing)
  await progress(90,'Opening the dream archive')
- const operation=own(await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,signal,interruptInput:neutralizeInput,touchEnabled,show:page=>ui.show(page)}))
- const tutorial=own(firstTutorial({scene:v.scene,hero,camera,keys,hud,touchEnabled,finish:launch=>{if(launch)operation.startStory(cfg.missionLevel);else ui.show('Home')}}))
+ const operation=own(await mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,signal,interruptInput:neutralizeInput,show:page=>ui.show(page)}))
+ const tutorial=own(firstTutorial({scene:v.scene,hero,camera,keys,hud,finish:launch=>{if(launch)operation.startStory(cfg.missionLevel);else ui.show('Home')}}))
  function startTutorial(launch){ui.show('Home');tutorial.start(launch);ui.show('Game')}
  const ui=menu(cfg,change,audio,k=>{
   audio.mix()
@@ -209,7 +205,6 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  function backLantern(){cast.direct(false);cast.configure();ui.show('Game');openLantern()}
  const pause=()=>{neutralizeInput();chat.blur();if(state==='Game')ui.show('Paused')}
  function keyDown(e){
-   if(rotationPaused||orientation.portrait)return
    if(chat.opened){chat.key(e);return}
    if(e.repeat)return
    if(state==='Game'&&tutorial.active&&tutorial.key(e))return
@@ -244,7 +239,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
     }
    }
  }
- const canCombat=()=>state==='Game'&&sim.active&&!sim.ending&&!operation.modal&&!orientation.portrait&&!document.hidden
+ const canCombat=()=>state==='Game'&&sim.active&&!sim.ending&&!operation.modal&&!document.hidden
  const actions=actionOwners((action,event)=>{
    if(action==='aim'){if(canCombat())sim.aim=true;return}
    if(action==='fire'){if(canCombat()){sim.trigger=true;sim.tap=!sim.charge&&!sim.swap}return}
@@ -255,45 +250,11 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    else if(action!=='Space')keys.delete(action)
  })
  listen(window,'keydown',e=>{
-   if(rotationPaused||orientation.portrait)return
    if(e.repeat||chat.opened||state!=='Game'){keyDown(e);return}
    actions.press('keyboard:'+e.code,e.code,e)
  })
  listen(window,'keyup',e=>actions.release('keyboard:'+e.code))
- let rotationPaused=false,rotationFocus=null,rotationInert=[]
- function focusRotation(){
-   rotationFocus=document.activeElement
-   const notice=document.getElementById('rotationNotice')
-   rotationInert=[...document.querySelectorAll('main,#social,#challenge,#memoryRide,#touchPad,#screenActions')]
-     .map(el=>[el,el.inert])
-   for(const [el] of rotationInert)el.inert=true
-   if(notice){notice.tabIndex=-1;notice.focus({preventScroll:true})}
- }
- function restoreRotation(){
-   for(const [el,inert] of rotationInert)if(el.isConnected)el.inert=inert
-   rotationInert=[]
-   const notice=document.getElementById('rotationNotice')
-   if(rotationFocus!==document.body&&rotationFocus?.isConnected&&!rotationFocus.closest('[hidden]')&&rotationFocus.getClientRects().length&&!rotationFocus.disabled)
-     rotationFocus.focus({preventScroll:true})
-   else if(document.activeElement===notice)notice.blur()
-   rotationFocus=null
- }
- // Do not let a native keyboard activation reach controls behind the portrait
- // notice while waiting for the frame to make the underlying surface inert.
- window.addEventListener('keydown',e=>{
-   if(orientation.portrait&&['Enter','Space'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation()}
- },{capture:true,signal})
- const touch=touchControls(canvas,
-   (dx,dy)=>{if(state==='Game'&&!operation.modal)camera.look(dx,dy,cfg.mouse*(sim.aim?cfg.aimSpeed:1))},
-   actions,signal,{enabled:touchEnabled,aimMode:()=>cfg.touchAimMode??0})
- const escapeTouch=touchEscape({root:document.getElementById('screenActions')??document.getElementById('gameRoot')??document.body,signal,pause,
-   playing:()=>state==='Game'&&!operation.modal&&!orientation.portrait&&!document.hidden,
-   touchHUD:()=>profile.touch})
  const mouse=mouseActions(actions,canCombat)
- window.addEventListener('pointerdown',e=>profile.down(e),{capture:true,signal})
- for(const name of ['pointerup','pointercancel','lostpointercapture']){
-   window.addEventListener(name,e=>profile.end(e),{capture:true,signal})
- }
  canvas.oncontextmenu=e=>e.preventDefault()
  listen(canvas,'pointerdown',e=>mouse.down(e))
  listen(window,'pointerup',e=>mouse.up(e))
@@ -303,7 +264,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  listen(window,'pointermove',e=>{
   if(e.pointerType!=='mouse')return
   mouse.move(e)
-  if(state==='Game'&&!operation.modal&&!orientation.portrait&&(document.pointerLockElement||e.buttons&3))camera.look(e.movementX,e.movementY,cfg.mouse*(sim.aim?cfg.aimSpeed:1))
+  if(state==='Game'&&!operation.modal&&(document.pointerLockElement||e.buttons&3))camera.look(e.movementX,e.movementY,cfg.mouse*(sim.aim?cfg.aimSpeed:1))
  })
  listen(document,'pointerlockchange',()=>{
    if(document.pointerLockElement){expectedUnlock=false;return}
@@ -319,18 +280,6 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
   const frameStart=perf?performance.now():0
   const gap=now-last;last=now
   const dt=Math.min(.1,Math.max(0,gap/1000))
-  const rotate=orientation.portrait
-  if(rotate!==rotationPaused){
-    rotationPaused=rotate
-    if(rotate){neutralizeInput();touch('');focusRotation();unlock();audio.pause();platform.playing(false)}
-    else{restoreRotation();if(state==='Game'&&!document.hidden)audio.start()}
-  }
-  if(profile.refresh()){
-    touch.clear();mouse.clear();actions.clear();keys.clear();hero.interrupt();sim.tap=false
-    if(profile.touch)unlock()
-  }
-  escapeTouch()
-  if(rotate){trace?.mark('portrait');return}
   if(!canCombat())mouse.clear()
   const playing=state==='Game'&&!operation.modal&&!document.hidden
   if(trace)trace.mark(document.hidden?'hidden':state!=='Game'?state:operation.modal?'presentation':
@@ -352,8 +301,8 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    while(acc>=1/90){
     if(missionOn){operation.step(1/90);if(operation.modal){acc=0;break}}
     else if(!action&&!tutorial.active)explore.update(1/90,hero.p,hud)
-    if(action&&sim.ending){neutralizeInput(false);touch('')}
-    hero.update(1/90,keys,camera.yaw,audio,action,touch.movement)
+    if(action&&sim.ending)neutralizeInput(false)
+    hero.update(1/90,keys,camera.yaw,audio,action)
     if(action){
       if(missionOn)operation.aim(1/90)
       camera.update(1/90,hero,sim,cfg)
@@ -399,17 +348,16 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
   const switchReady=!!switchTarget
   const hubReady=lanternNear(hero,freeExplore&&!explore.journal.racing)
   const roleOption=insightOption(freeExplore);insight.tick(freeExplore?dt:0,roleOption)
-  touch(state!=='Game'?'':tutorial.active?'tutorial':operation.filming?'film':operation.modal?'':sim.active?(sim.ending?'':missionOn?'mission-combat':'combat'):missionOn?'mission':'tour',operation.escorting,switchReady,!!roleOption,hubReady,operation.coordinatorAvailable)
   if(freeExplore||authoredScope){
     switchNotice=Math.max(0,switchNotice-dt)
     const swapped=crewControl.id!=='wren'
     crewHint.hidden=!hubReady&&!switchReady&&!swapped&&!switchNotice&&(hero.p.z<2||hero.p.z>16||hero.p.x>8)
     const label=switchReady||swapped||switchNotice?'PLAYING AS '+crewControl.name.toUpperCase():'CREW   /   THE LANTERN'
     const hint=switchNotice?(explore.journal.racing?'Finish or leave the relay to switch':'Stand on clear ground near '+(switchTarget?.d.name||(swapped?'Wren':'a crew member'))):
-      insight.message||(switchReady?(touchEnabled()?'More · Crew  ':'[ X ]  ')+switchTarget.d.name:roleOption?(touchEnabled()?'More · Role  ':'[ G ] ')+roleOption.label:swapped?(operation.perspectiveActive?'Approach the marked perspective memory':operation.observatoryLink?'Align the orrery as Lumen':operation.researchAssembly?'Carry your piece to the marked display':authoredScope?'Return to Wren to continue':'Return to Wren at the Lantern'):
+      insight.message||(switchReady?'[ X ]  '+switchTarget.d.name:roleOption?'[ G ] '+roleOption.label:swapped?(operation.perspectiveActive?'Approach the marked perspective memory':operation.observatoryLink?'Align the orrery as Lumen':operation.researchAssembly?'Carry your piece to the marked display':authoredScope?'Return to Wren to continue':'Return to Wren at the Lantern'):
       Math.round(Math.hypot(12-hero.p.x,10.6-hero.p.z))+' m')
     if(crewLabel.textContent!==label)crewLabel.textContent=label
-    const display=hint+(hubReady?(touchEnabled()?' · More · Hub':' · [ B ] Safehouse'):'')
+    const display=hint+(hubReady?' · [ B ] Safehouse':'')
     if(crewDistance.textContent!==display)crewDistance.textContent=display
   }else crewHint.hidden=true
   attentionHUD.update(freeExplore?cast.attention():null)

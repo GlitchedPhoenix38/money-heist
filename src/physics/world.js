@@ -17,6 +17,17 @@ export async function physics(){
  const probe=new R.Ball(.16)
  const identity={x:0,y:0,z:0,w:1}
  const coordinates=p=>({x:p.x,y:p.y,z:p.z})
+ const scenery=c=>!people.has(c.handle)
+ const footOrigin={x:0,y:0,z:0},footRay=new R.Ray(footOrigin,{x:0,y:-1,z:0})
+ const nextKinematic={x:0,y:0,z:0}
+ function footCast(p,max,filter){
+   footOrigin.x=p.x;footOrigin.y=p.y+.15;footOrigin.z=p.z
+   return world.castRay(footRay,max,true,undefined,undefined,capsule,undefined,filter)
+ }
+ function rememberClear(p){
+   if(lastClear){lastClear.x=p.x;lastClear.y=p.y;lastClear.z=p.z}
+   else lastClear=coordinates(p)
+ }
  const finite=p=>p&&[p.x,p.y,p.z].every(Number.isFinite)
  // A tiny query margin avoids counting the floor beneath feet as overhead
  // clearance. Ignore only the player's own capsule; other occupants block.
@@ -26,8 +37,7 @@ export async function physics(){
  }
  function fit(p){return clearAt(p,1.78)?1.78:clearAt(p,1.39)?1.39:0}
  function floorAt(p){
-   return !!world.castRay(new R.Ray({x:p.x,y:p.y+.15,z:p.z},{x:0,y:-1,z:0}),
-     .23,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))
+   return !!footCast(p,.23,scenery)
  }
  function put(p,h){
    height=h;capsule.setHalfHeight(h/2-.32)
@@ -75,7 +85,7 @@ export async function physics(){
    }
    put(p,h)
    const grounded=floorAt(p)
-   if(grounded)lastClear=coordinates(p)
+   if(grounded)rememberClear(p)
    return {accepted,crouched:h===1.39,grounded,fallback,local:accepted||fallback==='nearby'||finite(requested)&&Math.hypot(p.x-requested.x,p.z-requested.z)<=2.001&&Math.abs(p.y-requested.y)<=.25}
  },
  get height(){return height},
@@ -92,7 +102,7 @@ export async function physics(){
    return c
  },
  range(origin,direction,max){
-   return world.castRay(new R.Ray(origin,direction),max,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))?.toi??max
+   return world.castRay(new R.Ray(origin,direction),max,true,undefined,undefined,capsule,undefined,scenery)?.toi??max
  },
  addNPC(p,seated){
    const c=world.createCollider(R.ColliderDesc.capsule(seated?.34:.51,.29).setTranslation(p.x,p.y+.85,p.z))
@@ -107,24 +117,26 @@ export async function physics(){
    return clearAt(p,1.78,ignore)&&floorAt(p)
  },
  blocked(x,y,z){
-   return !!world.intersectionWithShape({x,y:y+.85,z},identity,walker,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))
+   return !!world.intersectionWithShape({x,y:y+.85,z},identity,walker,undefined,undefined,capsule,undefined,scenery)
  },
  line(a,b){
    const dir={x:b.x-a.x,y:b.y-a.y,z:b.z-a.z}
-   return !world.castRay(new R.Ray({x:a.x,y:a.y+1.34,z:a.z},dir),1,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))
+   return !world.castRay(new R.Ray({x:a.x,y:a.y+1.34,z:a.z},dir),1,true,undefined,undefined,capsule,undefined,scenery)
  },
  move(p,delta){
    controller.computeColliderMovement(capsule,delta)
    p.add(controller.computedMovement())
-   body.setNextKinematicTranslation({x:p.x,y:p.y+height/2,z:p.z})
+   nextKinematic.x=p.x;nextKinematic.y=p.y+height/2;nextKinematic.z=p.z
+   body.setNextKinematicTranslation(nextKinematic)
    world.step()
-   const footRay=new R.Ray({x:p.x,y:p.y+.15,z:p.z},{x:0,y:-1,z:0})
-   const grounded=delta.y<=0&&(controller.computedGrounded()||!!world.castRay(footRay,.21,true,undefined,undefined,capsule))
-   if(grounded)lastClear=coordinates(p)
+   // The common grounded case skips a redundant ray. The rare fallback
+   // reuses its query vector and ray without changing the physics step.
+   const grounded=delta.y<=0&&(controller.computedGrounded()||!!footCast(p,.21))
+   if(grounded)rememberClear(p)
    return grounded
  },
  clearance(origin,dir){
-   return world.castShape(origin,identity,dir,probe,1,true,undefined,undefined,capsule,undefined,c=>!people.has(c.handle))?.toi??1
+   return world.castShape(origin,identity,dir,probe,1,true,undefined,undefined,capsule,undefined,scenery)?.toi??1
  },
  dispose(){world.free()}
  }

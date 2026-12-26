@@ -5,18 +5,20 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
 import {FXAAPass} from 'three/addons/postprocessing/FXAAPass.js'
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
-import {touchFirst} from '../ui/device-profile.js'
+import {cinematicProfile} from './cinematic-profile.js'
+import {cinematicTarget,DepthVolumePass,cinemaGrade} from './cinematic-passes.js'
+import {planarReflections} from './planar-reflections.js'
 import {setEnvironmentLOD} from './environment-lod.js'
 import {initialQuality,pixelScale,frameBudget} from './frame-budget.js'
 import {sky} from './materials.js'
 export function view(viewport){
- const coarse=touchFirst()
- const renderer=new T.WebGLRenderer({antialias:!coarse,powerPreference:'high-performance'})
+ const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
  gameRoot().prepend(renderer.domElement)
  renderer.setPixelRatio(1)
  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info')
  const gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):''
- const quality=initialQuality(gpu,coarse)
+ const quality=initialQuality(gpu)
+ const hdr=renderer.extensions.has('EXT_color_buffer_float')
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(57,1,.038,172)
  scene.background=scene.environment=sky()
  scene.fog=new T.FogExp2(0xb6bec6,.015)
@@ -34,15 +36,22 @@ export function view(viewport){
  const district=new T.Group()
  scene.add(district)
  const skyMap=scene.background,night=new T.Color(0x152032)
- let composer,bloom,output,fxaa
+ const reflections=planarReflections(scene)
+ let composer,bloom,output,fxaa,volume,grade
  renderer.info.autoReset=false
  function ensureComposer(){
    if(composer)return
-   composer=new EffectComposer(renderer)
+   composer=new EffectComposer(renderer,cinematicTarget())
    composer.addPass(new RenderPass(scene,camera))
-   bloom=new UnrealBloomPass(new T.Vector2(512,256),.14,.34,1.28)
-   output=new OutputPass();fxaa=new FXAAPass()
-   composer.addPass(bloom);composer.addPass(output);composer.addPass(fxaa)
+   volume=new DepthVolumePass(camera);composer.addPass(volume)
+   bloom=new UnrealBloomPass(new T.Vector2(512,256),.24,.36,1.3)
+   grade=cinemaGrade();output=new OutputPass();fxaa=new FXAAPass()
+   composer.addPass(bloom);composer.addPass(grade);composer.addPass(output);composer.addPass(fxaa)
+ }
+ function releaseComposer(){
+   if(!composer)return
+   volume.dispose();bloom.dispose();grade.dispose();output.dispose();fxaa.dispose();composer.dispose()
+   composer=volume=bloom=grade=output=fxaa=null
  }
  const budget=frameBudget()
  let cfg,groups,blend=0,depth=0,ceiling=1,renderScale=1,w=0,h=0,shadowPreset=-1,qualityPreset=-1,lastHall=null,shadowElapsed=0
@@ -66,6 +75,7 @@ export function view(viewport){
    const width=Math.max(1,Math.floor(w*renderScale)),height=Math.max(1,Math.floor(h*renderScale))
    if(renderer.domElement.width!==width||renderer.domElement.height!==height)renderer.setSize(width,height,false)
    if(composer&&(composer.readBuffer.width!==width||composer.readBuffer.height!==height))composer.setSize(width,height)
+   reflections.resize(width,height)
  }
  function resize(){
    if(!cfg)return
@@ -74,7 +84,7 @@ export function view(viewport){
    if(width===w&&height===h)return
    w=width;h=height
    camera.aspect=w/h;camera.updateProjectionMatrix()
-   ceiling=pixelScale(cfg.scale,w,h,cfg.adaptive!==0,coarse)
+   ceiling=pixelScale(cfg.scale,w,h,cfg.adaptive!==0)
    budget.reset(ceiling);renderScale=ceiling;sizeTargets()
  }
  const unsubscribe=viewport.subscribe(resize)
@@ -89,8 +99,13 @@ export function view(viewport){
    }
    if(qualityPreset!==cfg.quality){qualityPreset=cfg.quality;renderer.shadowMap.needsUpdate=true}
    renderer.shadowMap.autoUpdate=false
-   if(cfg.quality>=2){ensureComposer();bloom.strength=cfg.quality===3?.175:.12}
-   else if(composer){bloom.dispose();output.dispose();fxaa.dispose();composer.dispose();composer=bloom=output=fxaa=null}
+   const profile=cinematicProfile(cfg.quality,hdr)
+   reflections.configure(profile)
+   if(profile.steps){
+     ensureComposer();volume.configure(profile)
+     bloom.strength=profile.bloom;bloom.radius=profile.bloomRadius;bloom.threshold=profile.threshold
+     grade.uniforms.strength.value=profile.grade
+   }else releaseComposer()
    applyQuality()
    w=h=0;resize()
  }
@@ -108,7 +123,7 @@ export function view(viewport){
    try{
      lights.forEach(l=>l.visible=false);district.visible=false
      hall.removeFromParent();hall.visible=true
-     if(cfg.quality>=2)renderer.setRenderTarget(composer.readBuffer)
+     if(composer)renderer.setRenderTarget(composer.readBuffer)
      renderer.compileAsync(hall,camera,scene).catch(e=>console.warn('Hall shader warmup',e))
      warmKey=key
    }finally{
@@ -116,6 +131,15 @@ export function view(viewport){
      hall.visible=false;scene.add(hall);district.visible=true
      lights.forEach((l,i)=>l.visible=enabled[i])
    }
+ }
+ function renderFrame(dt,hall,menu,warmth=0,interior=0){
+   reflections.update(camera,hall,menu)
+   if(composer){
+     volume.select(hall,menu)
+     grade.uniforms.warmth.value=warmth
+     grade.uniforms.interior.value=interior
+     composer.render(dt)
+   }else renderer.render(scene,camera)
  }
  function render(menu,t,player,dt=1/60,hall=false,phase=-1,selection=false,action=false){
    renderer.info.reset()
@@ -141,8 +165,7 @@ export function view(viewport){
      hemi.intensity=1.08;scene.environmentIntensity=.38
      sun.intensity=1.37;scene.fog.density=.021
      renderer.toneMappingExposure=1.025
-     if(cfg.quality>=2)composer.render()
-     else renderer.render(scene,camera)
+     renderFrame(dt,true,false,-.65,1)
      return
    }
    const p=player.p
@@ -188,8 +211,7 @@ export function view(viewport){
        renderer.toneMappingExposure=.81
      }
    }
-   if(cfg.quality>=2)composer.render()
-   else renderer.render(scene,camera)
+   renderFrame(dt,false,menu||selection,phase===5?1:depth>.4?.22:menu?.35:.04,Math.max(blend,depth))
  }
  function viewportReport(){
    camera.updateMatrixWorld()
@@ -203,6 +225,7 @@ export function view(viewport){
    return {...viewport.snapshot(),canvas:{left:box.left,top:box.top,width:box.width,height:box.height},
      buffer:[renderer.domElement.width,renderer.domElement.height],scale:renderScale,aspect:camera.aspect,dpr:devicePixelRatio,centerRay:camera.getWorldDirection(new T.Vector3()).toArray(),samples}
  }
- return {scene,district,camera,renderer,quality,gpu,frameTime,viewportReport,get renderScale(){return renderScale},prepareHall,configure,resize,render,setGroups,
- dispose(){unsubscribe();bloom?.dispose();output?.dispose();fxaa?.dispose();composer?.dispose();renderer.dispose()}}
+ function cinematicReport(){return {hdr,postprocessing:!!composer,depthVolume:volume?.enabled?volume.zone:null,steps:volume?.uniforms.stepCount.value??0,reflection:reflections.report(),bloom:bloom?{strength:bloom.strength,radius:bloom.radius,threshold:bloom.threshold}:null,grade:grade?.uniforms.strength.value??0}}
+ return {scene,district,camera,renderer,quality,gpu,frameTime,viewportReport,cinematicReport,get renderScale(){return renderScale},prepareHall,configure,resize,render,setGroups,
+ dispose(){unsubscribe();reflections.dispose();releaseComposer();renderer.dispose()}}
 }

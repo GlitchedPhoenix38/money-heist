@@ -1,3 +1,5 @@
+> **Historical planning:** 2026-12-26 owner direction makes the shipping target standalone Windows PC for Steam. Mobile/touch requirements and checks are superseded, not active release criteria. Refer to [PC01](docs/PC01.md).
+
 # The Flood Dividend | Campaign master plan P1
 
 **Planning baseline · master · 25 December 2026.** The audit below describes Stage 72 at planning time. For subsequent implementation, scope and acceptance see [live status](PROJECT_STATUS.md).

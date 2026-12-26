@@ -1,3 +1,5 @@
+> **Owner change (2026-12-26):** Steam-target Windows PC only. The mobile input and acceptance stages below are historical. PC01 desktop/graphics takes precedence; resume later story work only after PC01 checkpoint. See [PC01](docs/PC01.md).
+
 # Production roadmap P1 | 44 proposed stages
 
 **P1 baseline** — Stage 72 was the runtime at planning time. [Live status](PROJECT_STATUS.md) tracks implementation and authorization. H numbers and C chapter IDs are separate from the historical stage index. Follow the order below, even where dependencies would allow earlier work. A dependency is the minimum verified input. All stages require the current owner-approved scope, a clean understanding of master and the common checks below.

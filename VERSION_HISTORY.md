@@ -1,3 +1,7 @@
+## PC01 Windows desktop direction (26 December 2026)
+
+The last verified pre-conversion rollback point is `4cedc5faed0dc0a3c1c85c3ea338c640f0ceda0e`. PC01 replaces ship-target mobile/web work with standalone Windows x64 and cinematic effects. See [PC01](docs/PC01.md). No history rewrite.
+
 # Version checkpoints and rollback
 
 ## Planning track

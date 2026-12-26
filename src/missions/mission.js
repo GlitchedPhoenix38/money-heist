@@ -38,12 +38,12 @@ import {tideBalanceView} from '../rendering/tide-balance.js'
 import {perspectiveScene,perspectiveReady,workshopBranch} from '../interactions/crew-perspectives.js'
 import './mission.css'
 
-export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show,signal,interruptInput=()=>{},touchEnabled}){
+export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,sim,kit,board,battle,fx,keys,crewControl,rewards,lock,show,signal,interruptInput=()=>{}}){
  const catalog=missionCatalog(definitions),history=operationHistory(definitions)
  catalog.recoverFinishes((run,journal)=>reconcileLegacyFinish(run,journal,rewards,history).ok)
  rewards?.recover(catalog.entries.filter(e=>!e.recoveryPending))
  let run=catalog.selected,lastAward=0,tram=null
- const hud=missionHUD(cfg,cast,audio,()=>run,touchEnabled),cam=v.camera
+ const hud=missionHUD(cfg,cast,audio,()=>run),cam=v.camera
  const props=await collection(v.scene,run.def,cfg)
  if(signal?.aborted){props.dispose();throw signal.reason}
  const film=director(cam,hud.say,cfg),lifecycle=phaseLifecycle(transition)
@@ -146,7 +146,7 @@ export async function mission({v,cfg,hero,actor,camera,cast,audio,explore,phys,s
    Object.assign(sim,{hp:run.data.hp,slot:run.data.slot,ammo:[...run.data.ammo],sideSign:1,pitch:camera.pitch})
    sim.forward=sim.side=0
    board.toggle(true);battle.visible=true;fx.spawn(sim.bots);kit.update(sim)
-   hud.notify(touchEnabled?.()?'Hold Focus to focus   •   Pulse':'Hold F to focus   •   Left mouse to pulse')
+   hud.notify('Hold F to focus   •   Left mouse to pulse')
    return true
  }
  function select(id){

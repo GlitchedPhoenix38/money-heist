@@ -1,5 +1,7 @@
 # The Grand Heist | Current status
 
+**PC01 · 26 December 2026 — Windows PC-only Steam target.** Owner explicitly replaced mobile/web goals. Cinematic graphics, PBR/instancing and conservative physics upgrades integrated; 82 regressions, actual integrated software WebGL shader/game checks and verified standalone Windows x64 package passed. Windows launch and real RTX acceptance remain open. [PC01 scope, test evidence and release gates](docs/PC01.md). H10 paused until the desktop graphics baseline is accepted. Rollback source: `4cedc5faed0dc0a3c1c85c3ea338c640f0ceda0e`. The reports below are historical.
+
 **26 December 2026 · master · H09 locomotion states and safe placement**
 
 - **Implemented** — [H01 campaign boundary](docs/H01.md), [H02 diagnostics](docs/perf/README.md), [H03 resolver](docs/H03.md), [H04 save journal and protected replay](docs/H04.md). Meridian completion now journals before scoring, verifies history/rewards and clears only after acknowledgment. Recover interrupted writes on reload. Replay checkpoints separate. The new bank campaign is disabled; its revisioned IndexedDB logical-state contract is tested in fixtures.

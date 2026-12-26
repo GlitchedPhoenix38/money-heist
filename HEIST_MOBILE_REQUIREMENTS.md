@@ -1,3 +1,5 @@
+> **Historical planning:** 2026-12-26 owner direction makes the shipping target standalone Windows PC for Steam. Mobile/touch requirements and checks are superseded, not active release criteria. Refer to [PC01](docs/PC01.md).
+
 # Mobile and browser contract | P1
 
 Proposed H05–08 and H42 acceptance. See the [master audit](HEIST_MASTER_PLAN.md) for Stage 72 evidence. Design for a WebGL2 browser running standalone or in a host that may deny fullscreen. An unsupported browser gets a readable compatibility screen with retry, help and access to save export where storage works.

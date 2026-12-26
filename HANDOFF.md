@@ -1,5 +1,9 @@
 # Session handoff | The Grand Heist
 
+## PC01 · Steam-target PC-only graphics
+
+[Current scope and evidence](docs/PC01.md). Owner explicitly retired mobile/touch, and browser release is no longer targeted. Preserve campaign, versioned saves and rollback point `4cedc5faed0dc0a3c1c85c3ea338c640f0ceda0e`. Two isolated internal collaborators delivered effects and PBR/performance patches; lead integrated and verified. Next exact action: run the Windows x64 package on the owner’s RTX 4050 laptop and collect hardware acceptance (High then Ultra). No Steam upload or new bank campaign. Model recommendation: strong coding model, High effort for GPU profiling. Previous stages below are historical.
+
 ## H09 · Locomotion states and safe placement
 
 [Implementation and verified evidence](docs/H09.md). Pre-H09 master and rollback `60dcb61e00d73803cad5ddce890e6b2427f04cc7`. Controller now has bounded movement states, fixed direct step, safe low-ceiling restore, neutral interruption and atomic mission/safehouse placement. Blocked checkpoints expose retry without overwriting saved bytes. 82 regressions, 15 independent metric cases, 16 archive checks, actual desktop/mobile interruption and actual valid/blocked mission restore probes passed. Package SHA256 `42965dd18c46872c4717378019a18dbb835cfbd78e06b355f35fe0a0792122eb`.

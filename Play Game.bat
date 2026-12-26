@@ -1,29 +1,17 @@
 @echo off
 setlocal
-title THE GRAND HEIST - Stage 4 - Local preview
+title THE GRAND HEIST - Windows PC
 cd /d "%~dp0" || goto fail
-where node >nul 2>&1 || (
- echo Node.js is missing. The local development tools require Node.js on PATH.
- goto fail
+if exist "desktop-dist\The Grand Heist-win32-x64\The Grand Heist.exe" (
+ start "" "desktop-dist\The Grand Heist-win32-x64\The Grand Heist.exe"
+ exit /b 0
 )
-if not exist "package.json" (
- echo Project files missing beside this launcher.
- goto fail
-)
-where npm.cmd >nul 2>&1 || (
- echo npm is missing. Check the local Node.js installation.
- goto fail
-)
-call npm.cmd ls --all --logs-max=0 >nul 2>&1
-if errorlevel 1 (
- echo Installing project dependencies...
- call npm.cmd install --no-fund --no-audit || goto fail
-)
-echo Checking the local Meridian preview on port 5197...
-node tools\serve.js play || goto fail
-
+where node >nul 2>&1 || goto fail
+where npm.cmd >nul 2>&1 || goto fail
+if not exist "node_modules\.bin\electron.cmd" call npm.cmd ci || goto fail
+call npm.cmd run start:desktop || goto fail
 exit /b 0
 :fail
-echo Play failed. Check Node.js, npm, dependencies, port 5197 and the error above.
+echo Launch failed. Use a complete Windows package or install Node.js for development.
 pause
 exit /b 1
