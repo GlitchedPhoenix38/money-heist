@@ -19,6 +19,10 @@ At [b266df7](https://github.com/GlitchedPhoenix38/money-heist/tree/b266df70dc831
 
 **Still open** — full manual campaign timings and endings, unseeded mid-chapter handoffs, browser toolbar and iframe behavior, touch comfort, Safari, Firefox, real GPU stalls, long-run leaks, thermal throttling and battery. The following tests are **requirements**, not results.
 
+## H03 progression evidence
+
+[H03 resolver](docs/H03.md): 73 regression scripts, production build, 16 package scenarios, production nested-route smoke, both seeded touch seal routes and selected replay passed. The browser used logic-only redraw suppression after real startup; full human, physical device, durable save and visible result acceptance remain open.
+
 ## Repeatable checks for future stages
 
 Use a new profile plus a preserved Stage 72 profile. Record SHA, device, OS, browser build, host/iframe, renderer, viewport, DPR, scale, preset, route, initial save revision, seed, inputs, warm-up and actual vs expected. Record video or screenshots at the fault and attach sanitized logs, trace timestamps and repro rate. Include keyboard-only, mouse drag without lock, touch-only, sound off, 200% text, reduced motion and guides off.

@@ -1,13 +1,11 @@
 # The Grand Heist | Current status
 
-**25 December 2026 · master · H02 baseline traces**
+**26 December 2026 · master · H03 story and result resolver**
 
-- **Implemented** — [H01 campaign boundary](docs/H01.md) and [H02 opt-in local diagnostics](docs/perf/README.md). The new bank campaign is still disabled. Existing missions, saves and physics are unchanged in H02.
-**Verified H02 implementation** — [e37f8df14f298ab6527c86eb169c96494131f1f9](https://github.com/GlitchedPhoenix38/money-heist/commit/e37f8df14f298ab6527c86eb169c96494131f1f9), tag `heist-h02`. The following index commit also clarifies the step distribution.
-
-- **Recovery** — pre-H02 master `638d08bbe605a5c31bda82272669d4f970e022ce`. See [version history](VERSION_HISTORY.md). No PR or manual deployment.
-- **Checks** — Vite build, 72 regression scripts, 16 package cases, 20 diagnostics-off route round trips and a ten-minute automated production mission trace passed. Compact panel cleared tutorial at 680×410. SwiftShader recorded 459 one-second-or-longer gaps in 472 mission intervals. No physical GPU conclusion. See [raw evidence](docs/perf/h02-swiftshader.json).
-- **Open** — the legacy result routing, below-fold actions and best-write failure remain scheduled for H03–05. Verify small viewport, fullscreen and touch reports on hardware. Trace the physical GPU stalls and check timing in H11. Neither hardware performance nor the whole campaign has been accepted. Audio policy remains undecided.
-- **Next** — [H03 story and result resolver](HEIST_STAGE_ROADMAP.md) is proposed. No further stage underway. See [continuation prompt](UNIVERSAL_CONTINUE_PROMPT.md) and [QA matrix](HEIST_QA_MATRIX.md).
+- **Implemented** — [H01 campaign boundary](docs/H01.md), [H02 opt-in local diagnostics](docs/perf/README.md), [H03 graph, session and legacy target resolver](docs/H03.md). New bank campaign remains disabled. H03 corrects earlier eligible story gaps and defines explicit story/standalone/replay targets and once-only completion. Existing v1 schema, save writers and visible UI unchanged.
+- **Recovery** — pre-H03 master `6f8cbcec640185f607a80d3825af51632af1d25d`. Exact recovery commits in [version history](VERSION_HISTORY.md). No new branch, PR or manual deployment.
+- **Checks** — 73 regression scripts (36 legacy operation/difficulty combinations; 19 invalid graph cases; 18 inert session paths), Vite production build and 16 package cases passed. Production nested-route smoke and both real seeded touch seal routes and selected replay passed with post-boot redraw suppression; no physical-device or full rendered acceptance. [H03 evidence](docs/H03.md).
+- **Open** — unsafe best-write ordering/replay save protection (H04), missing result forward action/below-fold controls (H05), physical fullscreen/touch (H06–08), physical GPU and timing attribution (H11). [H02 evidence](docs/perf/README.md) is a software trace, not an RTX diagnosis. Audio policy undecided.
+- **Next** — H04 durable saves in the [roadmap](HEIST_STAGE_ROADMAP.md). No further stage underway. Read [handoff](HANDOFF.md) and [continuation prompt](UNIVERSAL_CONTINUE_PROMPT.md).
 
 [Historical status through Stage 72](docs/history/PROJECT_STATUS_STAGE72.md) · [Campaign bible](HEIST_CAMPAIGN_BIBLE.md)

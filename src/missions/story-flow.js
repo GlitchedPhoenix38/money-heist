@@ -1,9 +1,10 @@
-// Story continuity is derived from the existing first-completion records.
-// No separate progress counter, no changes to v1 checkpoint shapes.
+import {resolveLegacyStart,resolveLegacyResult} from '../story/legacy.js'
+
+// Preserve the existing storyChapter entry API. The resolver owns selection,
+// including older profiles with gaps, rather than treating menu order as a cursor.
 export function storyChapter(entries,after=null){
- const start=after===null?0:entries.findIndex(e=>e.def.id===after)+1
- if(after!==null&&start===0)return null
- return entries.slice(start).find(e=>e.available&&e.best===0)??null
+ const target=after===null?resolveLegacyStart(entries):resolveLegacyResult(entries,{finishedId:after})
+ return target.kind==='operation'?entries.find(e=>e.def.id===target.operationId):null
 }
 export function storyProgress(entries){
  const completed=entries.filter(e=>e.best>0).length

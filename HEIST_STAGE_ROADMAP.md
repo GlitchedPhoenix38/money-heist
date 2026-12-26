@@ -59,7 +59,7 @@ Capture cold start, first control, mission, pause and replay traces. Add opt-in 
 
 ### H03 · Story and result resolver
 
-**Requires** H01,H02 · **Risk** High · **ChatGPT** GPT-6 / High
+**Implemented** [H03 evidence and scope](docs/H03.md) · **Requires** H01,H02 · **Risk** High · **ChatGPT** GPT-6 / High
 
 Define story, standalone and replay intents, stable beat graph validator, completion event reducer and a legacy next-target adapter. Use inert two-chapter fixtures.
 

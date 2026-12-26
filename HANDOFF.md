@@ -1,19 +1,19 @@
 # Session handoff | The Grand Heist
 
-**Stop point** — H02 implemented on existing master. [Status](PROJECT_STATUS.md) and [version index](VERSION_HISTORY.md) distinguish the implementation from its subsequent documentation checkpoint. No active stage, PR, deployment or publisher submission.
-
-**Verified H02 implementation** — [e37f8df14f298ab6527c86eb169c96494131f1f9](https://github.com/GlitchedPhoenix38/money-heist/commit/e37f8df14f298ab6527c86eb169c96494131f1f9), tag `heist-h02`. The following index commit also clarifies the step distribution.
+**Stop point** — H03 implemented and tested on existing master. See [status](PROJECT_STATUS.md), [H03 evidence](docs/H03.md) and [version index](VERSION_HISTORY.md). No active stage, PR, deployment or publisher submission.
 
 ## Findings
 
-[H02 trace guide and results](docs/perf/README.md) covers the opt-in recorder in `src/rendering/performance-report.js`, boot marks in `src/main.js`, frame probes in `src/game/legacy.js` and production route in `tests/performance-route.js`. The 10-minute automated SwiftShader run passed the capture checks and missed performance targets. The RTX laptop, physical phones, manual run and paired overhead measurements remain pending. Keep the callback outlier at 62.896 s separate from long presentation gaps. The compact overlay fixes the observed H01 tutorial overlap.
+- `src/story/graph.js` compiles finite chapter/beat graphs with explicit outcomes, effects, actor gates and joins. `session.js` owns immutable in-memory completion and pending-result acknowledgment. `legacy.js` provides read-only start/result targets; `missions/story-flow.js` uses them for existing story routing, including earlier available gaps.
+- 73 regression scripts, build, 16 package cases, production nested-route smoke and both seeded touch seal routes with selected replay passed. Browser redrawing was disabled after real startup for logic checks; no physical device or manual full-campaign test.
+- H03 did not change visible results, localStorage writers or replay launch controls. Inert chapter fixtures are not new bank content. [H02 traces](docs/perf/README.md) still need physical GPU comparison; the callback outlier is distinct from presentation gaps.
 
 ## Next proposed stage
 
-H03 · Story and result resolver. Recommend GPT-6 / High for state and compatibility decisions. Inspect `src/missions/story-flow.js`, `catalog.js`, `mission.js` and `src/ui/menu.js`. Define explicit story, standalone and replay intents, stable graph validation, once-only completion and a legacy next-target adapter in `src/story/`. Start with two inert chapters and test the twelve existing operations at all difficulties. Recheck both seeded seal paths and selected replay. Save durability belongs to H04 and visible results to H05.
+H04 · Durable saves. Recommend GPT-6.2 / High for revisioned snapshots and recovery invariants. Start with `src/story/session.js`, `src/story/legacy.js`, `src/missions/campaign.js`, `rewards.js`, `operation-history.js`, save inventory in [H01](docs/H01.md), and the [architecture](HEIST_TECHNICAL_ARCHITECTURE.md) storage contract. Build revisioned snapshots/prior generation, protected replay copies, validated import/export, recoverable legacy finish journal and narrowly scoped session-only warning state. Inject failures at each write, check stale-tap/reload and preserve existing v1 bytes. Preserve pre-stage SHA and keep the new campaign disabled. H05 owns the visible unified result/menu routing and Next action.
 
 ## Open work
 
-The [baseline audit](HEIST_MASTER_PLAN.md) and [QA ledger](HEIST_QA_MATRIX.md) refer to b266df7. Use H03–05 for the Home Continue split, missing result action and unsafe best write. Keep the existing timestep until H11 testing. Physical phones, actual browser cache behavior, sustained GPU work, full playthrough and audio policy remain open. Do not deploy or submit a release.
+Physical phones, real browser cache/iframe behavior, sustained GPU work, full playthrough and audio policy remain open. Keep existing timestep until H11 testing. Do not deploy or submit a release.
 
 [Next-session prompt](UNIVERSAL_CONTINUE_PROMPT.md) · [Archived handoffs through Stage 72](docs/history/HANDOFF_STAGE72.md)
