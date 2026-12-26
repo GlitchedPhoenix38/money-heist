@@ -21,7 +21,7 @@ At [b266df7](https://github.com/GlitchedPhoenix38/money-heist/tree/b266df70dc831
 
 ## H03 progression evidence
 
-[H03 resolver](docs/H03.md): 73 regression scripts, production build, 16 package scenarios, production nested-route smoke, both seeded touch seal routes and selected replay passed. The browser used logic-only redraw suppression after real startup; full human, physical device, durable save and visible result acceptance remain open.
+[H03 resolver](docs/H03.md): 73 regression scripts, production build, 16 package scenarios, production nested-route smoke, 20 legacy mode round trips, both seeded touch seal routes and selected replay passed. The browser used logic-only redraw suppression after real startup; full human, physical device, durable save and visible result acceptance remain open.
 
 ## Repeatable checks for future stages
 

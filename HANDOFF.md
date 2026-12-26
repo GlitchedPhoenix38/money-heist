@@ -2,10 +2,12 @@
 
 **Stop point** — H03 implemented and tested on existing master. See [status](PROJECT_STATUS.md), [H03 evidence](docs/H03.md) and [version index](VERSION_HISTORY.md). No active stage, PR, deployment or publisher submission.
 
+**Verified H03 implementation** — [0e017d687264d202c4ed65bec5c700f89eddd115](https://github.com/GlitchedPhoenix38/money-heist/commit/0e017d687264d202c4ed65bec5c700f89eddd115), indexed in the version history (tag creation unavailable).
+
 ## Findings
 
 - `src/story/graph.js` compiles finite chapter/beat graphs with explicit outcomes, effects, actor gates and joins. `session.js` owns immutable in-memory completion and pending-result acknowledgment. `legacy.js` provides read-only start/result targets; `missions/story-flow.js` uses them for existing story routing, including earlier available gaps.
-- 73 regression scripts, build, 16 package cases, production nested-route smoke and both seeded touch seal routes with selected replay passed. Browser redrawing was disabled after real startup for logic checks; no physical device or manual full-campaign test.
+- 73 regression scripts, build, 16 package cases, production nested-route smoke, 20 legacy mode round trips and both seeded touch seal routes with selected replay passed. Browser redrawing was disabled after real startup for logic checks; no physical device or manual full-campaign test.
 - H03 did not change visible results, localStorage writers or replay launch controls. Inert chapter fixtures are not new bank content. [H02 traces](docs/perf/README.md) still need physical GPU comparison; the callback outlier is distinct from presentation gaps.
 
 ## Next proposed stage
