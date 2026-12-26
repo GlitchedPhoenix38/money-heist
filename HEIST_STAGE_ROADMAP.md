@@ -83,6 +83,8 @@ Implement revisioned snapshots, prior generation, safe legacy finish journal, pr
 
 ### H05 · Result and resume UI
 
+**Partial · H05.1** Meridian result actions and collapsible recap. Home/dossier/pause intent routing, ending rediscovery and manual acceptance remain. [Handoff](HANDOFF.md).
+
 **Requires** H03,H04 · **Risk** High · **ChatGPT** GPT-6 / Medium
 
 Unify Home, selection, pause and win routing. Add focused Continue Story, protected replay, retry, Main Menu, pending ending and collapsible recap.

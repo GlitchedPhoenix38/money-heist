@@ -118,6 +118,7 @@ try{
  if(!quick){await wait(4000);await snap('sunrise')}
  await see('h1:has-text("MISSION COMPLETED")',13000)
  report.measurements=await f.evaluate(()=>window.measure())
+ await f.locator('nav summary').click()
  report.results=await f.locator('nav').innerText()
  await snap('complete')
  assert.match(report.results,/6400/);assert.match(report.results,/12 \/ 12/);assert.match(report.results,/2 \/ 2/)

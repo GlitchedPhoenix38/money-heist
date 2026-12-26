@@ -21,7 +21,7 @@ try{
  await server.listen()
  browser=await chromium.launch({...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'}),
    args:['--mute-audio','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-zygote']})
- for(const intent of ['story','standalone']){
+ for(const intent of ['story','standalone','replay']){
    const page=await browser.newPage({viewport:{width:780,height:390},deviceScaleFactor:2,hasTouch:true,isMobile:true,reducedMotion:'reduce'})
    try{
      page.setDefaultTimeout(90000)
@@ -48,13 +48,33 @@ try{
      }else{
        await wait(()=>qa.state==='Mission completed'&&qa.operation.run.def.id==='crimson-dawn'&&!qa.operation.continuous)
        assert(await page.evaluate(()=>qa.operation.entries.find(e=>e.def.id==='lantern-echo').available))
-       // H05 still owns the missing visible next action. Replaying the
-       // completed selected operation is intentionally not auto-continuation.
-       await button('Replay mission').scrollIntoViewIfNeeded()
-       await button('Replay mission').tap()
-       await wait(()=>qa.state==='Game'&&qa.operation.run.def.id==='crimson-dawn'&&!qa.operation.continuous&&qa.operation.filming)
-       assert.equal(await page.evaluate(()=>qa.operation.run.data.level),0)
-       console.log('PASS touch Continue -> standalone result -> selected Crimson Dawn replay; Lantern Echo unlocked')
+       const forward=button('Continue story')
+       assert(await forward.evaluate(el=>el===document.activeElement))
+       for(const action of [forward,button('Replay mission'),button('Main menu')]){
+         const box=await action.boundingBox()
+         assert(box&&box.y>=0&&box.y+box.height<=390,'result action above fold')
+       }
+       assert.equal(await page.locator('nav details').evaluate(el=>el.open),false)
+       await page.locator('nav summary').tap()
+       assert.match(await page.locator('nav details').innerText(),/Personal best/)
+       if(intent==='standalone'){
+         const starts=await forward.evaluate(el=>{
+           let calls=0
+           const start=qa.operation.startStory
+           qa.operation.startStory=(...args)=>{calls++;return start(...args)}
+           try{el.click();el.click();return calls}finally{qa.operation.startStory=start}
+         })
+         assert.equal(starts,1,'repeated activation launches exactly one chapter')
+         await wait(()=>qa.state==='Game'&&qa.operation.run.def.id==='lantern-echo'&&qa.operation.continuous)
+         assert.equal(await page.evaluate(()=>qa.operation.run.data.level),0)
+         console.log('PASS standalone result -> focused Continue story -> Lantern Echo')
+       }else{
+         await button('Replay mission').scrollIntoViewIfNeeded()
+         await button('Replay mission').tap()
+         await wait(()=>qa.state==='Game'&&qa.operation.run.def.id==='crimson-dawn'&&!qa.operation.continuous&&qa.operation.run.replaying&&qa.operation.filming)
+         assert.equal(await page.evaluate(()=>qa.operation.run.data.level),0)
+         console.log('PASS touch Continue -> standalone result -> selected Crimson Dawn replay; Lantern Echo unlocked')
+       }
      }
      assert.deepEqual(errors,[])
    }finally{await page.close()}

@@ -3,6 +3,7 @@ import {briefing,clock} from './training.js'
 import {platform} from '../platform/index.js'
 import {recordTime} from '../training/records.js'
 import {effectSettings,resultFX} from '../rendering/film-effects.js'
+import {resolveLegacyResult} from '../story/legacy.js'
 import {appendSaveWarning} from './recovery.js'
 const icons={
  Training:'M12 1V6M12 18V23M1 12H6M18 12H23M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12ZM10 12H14',
@@ -25,7 +26,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
    const el=document.createElement('button')
    el.className=primary?'primary':''
    el.innerHTML='<svg viewBox="0 0 24 24" fill="'+(title==='Play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7"><path d="'+(icons[title]||'M5 12H19M12 5L19 12L12 19')+'"/></svg>'+title
-   el.onclick=()=>{audio.start();audio.click();fn()}
+   el.onclick=()=>{if(!nav.contains(el))return;audio.start();audio.click();fn()}
    nav.append(el);return el
  }
  function options(){
@@ -166,23 +167,45 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
      const {run,score:s}=mission
      const win=page==='Mission completed'
      nav.classList.add('results')
-     nav.innerHTML='<small>'+run.def.title+'    /    '+run.def.levels[run.data.level].name+(win&&mission.continuous&&!run.recoveryPending&&(!run.saveStatus||run.saveStatus==='saved')&&(!mission.storyProgress||mission.storyProgress.finished)?'    /    STORY COMPLETE':'')+'</small>'
+     const durable=run.saveStatus==='saved'&&!run.recoveryPending
+     const target=win&&durable?resolveLegacyResult(mission.entries,{
+       finishedId:run.def.id,difficulty:run.data.level,
+       intent:mission.continuous?'story':run.replaying?'replay':'standalone'
+     }):null
+     const ending=target?.kind==='ending'
+     const title=document.createElement('small')
+     title.textContent=[run.def.title,run.def.levels[run.data.level].name,...(ending?['STORY COMPLETE']:[])].join('    /    ')
+     nav.append(title)
      appendSaveWarning(nav,run.saveStatus,run.recoveryPending)
      if(win){
-       for(const [name,value] of [['Loot score',s.loot],['Objectives',s.count+' / '+s.required],['Optional goals',s.opts+' / '+s.optional],['Completion time',clock(run.data.elapsed)],['Arcade score',run.data.arcade],['Bonus points',s.opts*run.def.bonus],['Total points',s.total],[run.saveStatus&&run.saveStatus!=='saved'?'Session best':'Personal best',run.best]]){
-         nav.innerHTML+='<div class="row">'+name+'<b>'+value+'</b></div>'
-       }
-       nav.innerHTML+='<strong>'+s.rating+'</strong>'
-       if(mission.rewards){const reward=document.createElement('p');reward.textContent=(mission.lastAward?'Earned '+mission.lastAward+' archive seals · ':'')+mission.rewards.tokens+' seals available';nav.append(reward)}
+       if(target?.kind==='operation')button('Continue story',()=>mission.startStory(run.data.level),true)
+       if(ending)button('View epilogue',()=>show('Campaign archive'),true)
+       if(durable)button('Replay mission',()=>mission.begin(run.data.level,false,false,false,true))
      }else{
-       nav.innerHTML+='<p>The swarm exhausted Wren’s energy. Your fragments are safe at the checkpoint.</p>'
-       button('Retry checkpoint',()=>mission.begin(null,true),true)
+       if(run.saved)button('Retry checkpoint',()=>mission.begin(null,true),true)
+       button('Restart mission',()=>mission.begin(run.data.level,false,mission.continuous,false,run.replaying),!run.saved)
      }
-     if(win&&mission.archive)button('Campaign archive',()=>show('Campaign archive'))
-     button(win?'Replay mission':'Restart mission',()=>mission.begin(run.data.level,false,win?false:mission.continuous),win)
+     button('Main menu',()=>show('Home'),win&&!durable)
+     if(win){
+       const recap=document.createElement('details'),summary=document.createElement('summary')
+       summary.textContent='Score recap · '+s.total+' pts'
+       recap.append(summary)
+       const grade=document.createElement('strong')
+       grade.textContent=s.rating;recap.append(grade)
+       for(const [name,value] of [['Loot score',s.loot],['Objectives',s.count+' / '+s.required],['Optional goals',s.opts+' / '+s.optional],['Completion time',clock(run.data.elapsed)],['Arcade score',run.data.arcade],['Bonus points',s.opts*run.def.bonus],['Total points',s.total],[durable?'Personal best':'Session best',run.best]]){
+         const row=document.createElement('div'),amount=document.createElement('b')
+         row.className='row';amount.textContent=value;row.append(name,amount);recap.append(row)
+       }
+       if(mission.rewards){const reward=document.createElement('p');reward.textContent=(mission.lastAward?'Earned '+mission.lastAward+' archive seals · ':'')+mission.rewards.tokens+' seals available';recap.append(reward)}
+       nav.append(recap)
+       if(!ending&&mission.archive)button('Campaign archive',()=>show('Campaign archive'))
+       if(effectSettings(cfg,motion.matches))resultAnimation=resultFX(grade)
+     }else{
+       const note=document.createElement('p')
+       note.textContent='The swarm exhausted Wren’s energy.'+(run.saved?' Your fragments are safe at the checkpoint.':'')
+       nav.append(note)
+     }
      if(hub)button('Return to Lantern',()=>hub.visit())
-     button('Main menu',()=>show('Home'))
-     if(win&&effectSettings(cfg,motion.matches))resultAnimation=resultFX(nav.querySelector('strong'))
      return
    }
    if(page==='Training'){
