@@ -22,7 +22,11 @@ try{
    window.events=[]
    for(const type of ['mousedown','mouseup'])canvas.addEventListener(type,e=>events.push([type,e.button]))
    for(const type of ['keydown','keyup'])window.addEventListener(type,e=>events.push([type,e.code]))
-   window.changeTouch=touchControls(canvas,(dx,dy)=>events.push(['look',dx,dy]),down=>events.push(['fire',down]),down=>events.push(['aim',down]))
+   const {actionOwners}=await import('/src/input/actions.js')
+   const record=(code,down)=>events.push(['fire','aim'].includes(code)?[code,down]:[down?'keydown':'keyup',code])
+   const owners=actionOwners(code=>record(code,true),code=>record(code,false))
+   window.changeTouch=touchControls(canvas,(dx,dy)=>events.push(['look',dx,dy]),owners)
+   window.movement=changeTouch.movement
    changeTouch('combat')
  })
  const read=()=>page.evaluate(()=>events.splice(0))
@@ -80,14 +84,26 @@ try{
  await vale.tap()
  assert.deepEqual(await read(),[['keydown','KeyV'],['keyup','KeyV']])
  // A held movement pointer must survive the escort objective ending.
- const move=await page.getByRole('button',{name:'↑',exact:true}).boundingBox()
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:move.x+move.width/2,y:move.y+move.height/2,id:1}]})
+ const move=await page.locator('.virtualJoystick').boundingBox()
+ const point={x:move.x+move.width/2,y:move.y+move.height/2,id:1}
+ const lookPoint={x:320,y:110,id:2}
+ const send=(type,points)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points})
+ await send('touchStart',[point,lookPoint])
+ point.y-=move.height*.3
+ await send('touchMove',[point,lookPoint])
  await page.evaluate(()=>changeTouch('mission',false))
- assert.deepEqual(await read(),[['keydown','KeyW']])
  assert(!(await vale.isVisible()))
- await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
- assert.deepEqual(await read(),[['keyup','KeyW']])
+ const heldMove=await page.evaluate(()=>({...movement}))
+ assert(Math.abs(heldMove.z)>.1)
  await page.evaluate(()=>changeTouch('mission-combat'))
+ assert.deepEqual(await page.evaluate(()=>({...movement})),heldMove)
+ await read()
+ lookPoint.x+=15
+ await send('touchMove',[point,lookPoint])
+ await page.waitForFunction(()=>events.some(e=>e[0]==='look'&&Math.abs(e[1]-15)<.1))
+ await read()
+ await send('touchEnd',[])
+ assert.deepEqual(await page.evaluate(()=>({...movement})),{x:0,z:0})
  await page.getByRole('button',{name:'Focus',exact:true}).tap()
  assert.deepEqual(await read(),[['keydown','KeyF'],['keyup','KeyF']])
  await page.getByRole('button',{name:'Radio',exact:true}).tap()

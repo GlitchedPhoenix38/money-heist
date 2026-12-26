@@ -1,5 +1,18 @@
 # Session handoff | The Grand Heist
 
+## H07.1 · Shared input ownership
+
+Branch `master`. Last completed substage H07.1. Pre-change rollback commit `0e82238a4ca41d82c84ddbedfa9f6d8ba6d2559e`. The implementation commit is indexed in [version history](VERSION_HISTORY.md).
+
+Keyboard, mouse and touch share first-press and final-release handling. Mission movement and camera drag survive the change to combat while unavailable action buttons release their owners. Changes cover `src/input/actions.js`, `src/game/legacy.js`, `src/ui/touch.js`, `tests/action-owners.js`, `tests/touch-browser.js`, the package regression script and the four checkpoint documents.
+
+Verification passed all 76 regression scripts, the Vite production build, 16 package cases, Chromium touch input fixture and nested-path production smoke. The smoke used public exploration, mission start, film skip and Continue. An emulated touch tutorial used real game controls and physics with redraws suppressed after WebGL boot. Physical phones, Safari, human comfort and the full H07 input matrix remain pending.
+
+**Next task** — Add a user-selectable hybrid touch control override and two-thumb toggle aim. Verify mouse fallback, reset the toggle on interruptions, and test hold/toggle through the public controls before H08. Recommend GPT-6.2 with Medium effort.
+
+## Prior H06 handoff
+
+
 **Branch:** `master`. Previous verified head and rollback source: `4a47c0eaa0442ce00afd1f2a9f76dd6196ec692d`. H06 viewport ownership implementation is delivered; full hardware/human acceptance remains open. Verified GitHub implementation and recovery point: [c9cdc4fda556a54426e794b0f207bf717ae2bfa6](https://github.com/GlitchedPhoenix38/money-heist/commit/c9cdc4fda556a54426e794b0f207bf717ae2bfa6). The remote tree was verified by both the GitHub API and native Git fetch. No tag was created because the Git CLI lacks write authentication and the connector has no tag endpoint. The docs-only index follows this verified implementation.
 
 **Changes:** `index.html`, `src/main.js`, `src/platform/{index,viewport,fullscreen}.js`, `src/rendering/view.js`, `src/game/legacy.js`, DOM overlay mount sites, `src/ui/menu.js`, root-relative CSS and safe anchors. Dedicated tests `tests/viewport-{regression,browser,embed-browser}.js`; previous canvas selectors updated to root ownership. No story/save schema/difficulty/audio or dependency version changes. See [H06 technical evidence](docs/H06.md).

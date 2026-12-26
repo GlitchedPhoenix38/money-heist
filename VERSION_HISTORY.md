@@ -10,6 +10,10 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 | --- | --- | --- | --- |
 | [heist-plan-p1](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-plan-p1) | [6152dcb8f5b618c9d537ae10321a60baeaa211b0](https://github.com/GlitchedPhoenix38/money-heist/commit/6152dcb8f5b618c9d537ae10321a60baeaa211b0) | Verified master push and matching remote tag. 15 Markdown files, 44 stage contracts, 16 phases, nine chapters, 340 target minutes, 147 relative links and historical status/handoff text checked. [Runtime evidence](HEIST_QA_MATRIX.md). | Planning only. No H stage implemented, no new game release. |
 
+## H07.1 input checkpoint
+
+Shared keyboard, mouse and touch ownership. Pre-change rollback on master: `0e82238a4ca41d82c84ddbedfa9f6d8ba6d2559e`. Test results and remaining H07 tasks are recorded in [HANDOFF.md](HANDOFF.md).
+
 ## Heist implementation checkpoints
 
 | Version | Verified commit | Acceptance | Remaining |

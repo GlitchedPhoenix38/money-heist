@@ -3,7 +3,7 @@ import './touch.css'
 import {landscapeQuery} from './device-profile.js'
 import {joystickVector} from './joystick.js'
 
-export function touchControls(canvas,look,fire,aim,signal){
+export function touchControls(canvas,look,actions,signal){
  const media=matchMedia(landscapeQuery)
  const panel=document.createElement('div')
  panel.id='touchPad';panel.hidden=true
@@ -39,15 +39,16 @@ export function touchControls(canvas,look,fire,aim,signal){
    cluster.append(movementActions);panel.append(cluster)
  }
  function release(id){
-   const code=held.get(id)
-   if(!code)return
+   const contact=held.get(id)
+   if(!contact)return
    held.delete(id)
-   if(code==='fire')fire(false)
-   else if(code==='aim')aim(false)
-   else window.dispatchEvent(new KeyboardEvent('keyup',{code}))
+   actions.release('touch:'+id)
+   if(contact.button.hasPointerCapture(id))contact.button.releasePointerCapture(id)
  }
  function clear(){
    for(const id of held.keys())release(id)
+   if(drag&&canvas.hasPointerCapture(drag.pointerId))canvas.releasePointerCapture(drag.pointerId)
+   if(stickId!==null&&stick?.hasPointerCapture(stickId))stick.releasePointerCapture(stickId)
    drag=null;resetStick()
  }
  function button(parent,label,code){
@@ -55,12 +56,10 @@ export function touchControls(canvas,look,fire,aim,signal){
    b.textContent=label;b.dataset.control=code
    b.onpointerdown=e=>{
      e.preventDefault()
-     if([...held.values()].includes(code))return
+     if(held.has(e.pointerId))return
      b.setPointerCapture(e.pointerId)
-     held.set(e.pointerId,code)
-     if(code==='fire')fire(true)
-     else if(code==='aim')aim(true)
-     else window.dispatchEvent(new KeyboardEvent('keydown',{code,cancelable:true}))
+     held.set(e.pointerId,{code,button:b})
+     actions.press('touch:'+e.pointerId,code)
    }
    b.onlostpointercapture=b.onpointerup=b.onpointercancel=e=>release(e.pointerId)
    parent.append(b)
@@ -88,10 +87,12 @@ export function touchControls(canvas,look,fire,aim,signal){
    canvas.addEventListener(event,e=>{if(e.pointerId===drag?.pointerId)drag=null},{signal})
  }
  window.addEventListener('blur',clear,{signal})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()},{signal})
+ signal?.addEventListener('abort',clear,{once:true})
  function availableButton(code,available){
    const button=panel.querySelector('[data-control='+code+']')
    if(!button||button.hidden===!available)return
-   if(!available)for(const [id,heldCode] of held)if(heldCode===code)release(id)
+   if(!available)for(const [id,contact] of held)if(contact.code===code)release(id)
    button.hidden=!available
  }
  function update(next,escort=false,crew=false,insight=false,hub=false,link=false){
@@ -101,10 +102,19 @@ export function touchControls(canvas,look,fire,aim,signal){
      if(mode==='tour'){availableButton('KeyX',crew);availableButton('KeyG',insight);availableButton('KeyB',hub)}
      return
    }
-   clear();stick=thumb=null;mode=next;panel.dataset.mode=mode;panel.replaceChildren();panel.hidden=!mode
+   // Movement and look stay owned while the action row changes in play.
+   const keepMovement=stick&&next&&next!=='film'
+   if(keepMovement){
+     const row=panel.lastElementChild
+     for(const [id,contact] of held)if(row.contains(contact.button))release(id)
+     row.remove()
+   }else{
+     clear();stick=thumb=null;panel.replaceChildren()
+   }
+   mode=next;panel.dataset.mode=mode;panel.hidden=!mode
    if(!mode)return
    if(mode==='film'){row([['Skip','Enter']]);return}
-   joystick()
+   if(!keepMovement)joystick()
    const combat=mode==='combat'||mode==='mission-combat'
    const actions=mode==='tutorial'?[['Use','KeyE'],['Duck','KeyC']]:combat?
      [['Aim','aim'],['Pulse','fire'],['Load','KeyR'],['1','Digit1'],['2','Digit2'],['3','Digit3'],...(mode==='mission-combat'?[['Focus','KeyF'],['Radio','KeyH']]:[])]:

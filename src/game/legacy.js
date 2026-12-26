@@ -1,3 +1,4 @@
+import {actionOwners} from '../input/actions.js'
 import {touchFirst} from '../ui/device-profile.js'
 import {performanceReport} from '../rendering/performance-report.js'
 import {architectureDetails} from '../environment/architecture-detail.js'
@@ -139,7 +140,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
  let state='Home',front=true,t=0,last=performance.now(),acc=0,frames=0
  function lock(){if(operation.modal||touchFirst())return;try{canvas.requestPointerLock()?.catch(()=>{})}catch{}}
  function change(page,back){
-  keys.clear();touch('');insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
+  actions.clear();keys.clear();touch('');insight.reset();attentionHUD.update(null);notebookHUD.update(null);studyCue.update(false)
   sim.aim=sim.tap=sim.trigger=false
   if(page==='Mission selection'){crewControl.reset();cast.direct(true)}
   if(page==='Training')v.prepareHall(hall)
@@ -195,8 +196,8 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
    ui.show('Game');if(point)openLantern()
  }
  function backLantern(){cast.direct(false);cast.configure();ui.show('Game');openLantern()}
- const pause=()=>{keys.clear();chat.blur();if(state==='Game')ui.show('Paused')}
- listen(window,'keydown',e=>{
+ const pause=()=>{actions.clear();keys.clear();chat.blur();if(state==='Game')ui.show('Paused')}
+ function keyDown(e){
    if(rotationPaused)return
    if(chat.opened){chat.key(e);return}
    if(e.repeat)return
@@ -231,24 +232,34 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
       if(explore.interact(hero.p)==='study')chat.openStudy()
     }
    }
+ }
+ const actions=actionOwners((action,event)=>{
+   if(action==='aim'){sim.aim=true;return}
+   if(action==='fire'){sim.trigger=true;sim.tap=!sim.charge&&!sim.swap;return}
+   keyDown(event??{code:action,preventDefault(){}})
+ },action=>{
+   if(action==='aim')sim.aim=false
+   else if(action==='fire')sim.trigger=false
+   else if(action!=='Space')keys.delete(action)
  })
- listen(window,'keyup',e=>{if(e.code!=='Space')keys.delete(e.code)})
+ listen(window,'keydown',e=>{
+   if(rotationPaused)return
+   if(e.repeat||chat.opened||state!=='Game'){keyDown(e);return}
+   actions.press('keyboard:'+e.code,e.code,e)
+ })
+ listen(window,'keyup',e=>actions.release('keyboard:'+e.code))
  let rotationPaused=false
  const touch=touchControls(canvas,
    (dx,dy)=>{if(state==='Game'&&!operation.modal)camera.look(dx,dy,cfg.mouse*(sim.aim?cfg.aimSpeed:1))},
-   down=>{sim.trigger=down;if(down)sim.tap=!sim.charge&&!sim.swap},
-   down=>{sim.aim=down},signal)
+   actions,signal)
  canvas.oncontextmenu=e=>e.preventDefault()
  canvas.onmousedown=e=>{
-   if(e.sourceCapabilities?.firesTouchEvents)return
-   if(state!=='Game'||!sim.active||sim.ending)return
-   if(e.button===2)sim.aim=true
-   if(e.button===0){sim.trigger=true;sim.tap=!sim.charge&&!sim.swap}
+   if(e.sourceCapabilities?.firesTouchEvents||state!=='Game'||!sim.active||sim.ending)return
+   if(e.button===2)actions.press('mouse:2','aim')
+   if(e.button===0)actions.press('mouse:0','fire')
  }
  listen(window,'mouseup',e=>{
-   if(e.sourceCapabilities?.firesTouchEvents)return
-   if(e.button===2)sim.aim=false
-   if(e.button===0)sim.trigger=false
+   if(!e.sourceCapabilities?.firesTouchEvents)actions.release('mouse:'+e.button)
  })
  canvas.onclick=()=>{if(state==='Game'&&!operation.modal)lock()}
  listen(window,'mousemove',e=>{
@@ -268,7 +279,7 @@ export async function bootLegacy({own,signal,trace,orientation,viewport,progress
   const rotate=orientation.portrait
   if(rotate!==rotationPaused){
     rotationPaused=rotate
-    if(rotate){keys.clear();touch('');sim.trigger=sim.tap=sim.aim=false;acc=0;audio.pause();platform.playing(false)}
+    if(rotate){actions.clear();keys.clear();touch('');sim.trigger=sim.tap=sim.aim=false;acc=0;audio.pause();platform.playing(false)}
     else if(state==='Game'&&!document.hidden)audio.start()
   }
   if(rotate){trace?.mark('portrait');return}
