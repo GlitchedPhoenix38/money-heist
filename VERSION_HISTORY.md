@@ -10,6 +10,10 @@ Owner-approved delivery policy (2026-12-25). Every coherent verified change must
 | --- | --- | --- | --- |
 | [heist-plan-p1](https://github.com/GlitchedPhoenix38/money-heist/tree/heist-plan-p1) | [6152dcb8f5b618c9d537ae10321a60baeaa211b0](https://github.com/GlitchedPhoenix38/money-heist/commit/6152dcb8f5b618c9d537ae10321a60baeaa211b0) | Verified master push and matching remote tag. 15 Markdown files, 44 stage contracts, 16 phases, nine chapters, 340 target minutes, 147 relative links and historical status/handoff text checked. [Runtime evidence](HEIST_QA_MATRIX.md). | Planning only. No H stage implemented, no new game release. |
 
+## H09 locomotion checkpoint
+
+Verified implementation [639bd94dfc9466187f3fe11f136608d45e2f4002](https://github.com/GlitchedPhoenix38/money-heist/commit/639bd94dfc9466187f3fe11f136608d45e2f4002). Pre-H09 master recovery source `60dcb61e00d73803cad5ddce890e6b2427f04cc7`. 82 regression scripts, 15 independent Rapier metrics, 16 archive checks, production build, actual emulated desktop/mobile interruption and actual valid/blocked mission restores verified. [Evidence](docs/H09.md). Full nested-path rendered production attempt timed out at Start mission with zero page/network errors on shared software rendering; isolated keyboard compatibility retry pending. Physical device/human acceptance remains open. H10 paused because owner redirected team to portfolio.
+
 ## H08 reachable HUD checkpoint
 
 Verified implementation [b14ca1bf15198647d9de0ff482d756e35b88425a](https://github.com/GlitchedPhoenix38/money-heist/commit/b14ca1bf15198647d9de0ff482d756e35b88425a). Pre-H08 master rollback source `56fec8b193e2de72e55c863208fecf8f6d1d8dd3`. 80 regressions, 108 native touch layouts, 16 archive checks, seeded story result routes and final nested production smoke passed. [Evidence](docs/H08.md). Physical devices and full human acceptance remain open. H09 next proposed stage.
