@@ -48,6 +48,9 @@
 @media(prefers-reduced-motion:reduce){.flood-mosaic-ring i{transition:none}}
 
 /* Six Seats: visible non-colour-only matching state and keyboard order. */
+.flood-dialog:has(> .flood-seat-scroll){display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6px;max-height:88cqh}
+.flood-seat-scroll{overflow:auto;overscroll-behavior:contain;padding:3px;scroll-padding:3px}
+.flood-seat-scroll + [role=status]{margin:0;min-height:2.5em;line-height:1.25;font-size:calc(clamp(14px,1.7cqh,20px)*var(--ui-text-scale,1));display:flex;align-items:center}
 .flood-seat-board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin:12px 0}
 .flood-seat-column{display:flex;flex-direction:column;gap:6px;min-width:0}
 .flood-seat-column h4{margin:0 0 3px;color:#e5c78d;font-size:.8em;letter-spacing:.1em}

@@ -379,7 +379,10 @@ export async function bootFlood({own,signal,viewport,progress}){
   })
   grid.append(people,symbols)
   const actions=dialog.querySelector('.flood-choices'),confirm=actions.firstElementChild
-  dialog.insertBefore(grid,actions);dialog.insertBefore(notice,actions)
+  // Keep the live result and Confirm in view while focus moves through the cards.
+  const scroll=el('div','flood-seat-scroll')
+  scroll.append(dialog.querySelector('h3'),grid)
+  actions.before(scroll,notice)
   function paint(message){
    for(const [i,b] of cardButtons.entries()){
     const c=cards[i],matched=board.matched.includes(c.id)
