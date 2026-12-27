@@ -1,12 +1,13 @@
 import {compileStoryGraph} from './graph.js'
+import {sixGroupIds} from './flood-six.js'
 
 /** First playable vertical slice, independent of Meridian's legacy saves.
  * No real-world criminal methods. The fictional venue and rescue rehearsal
  * are about people and consequences, not access or security techniques. */
 export const floodGraph=compileStoryGraph({
- id:'flood-dividend-signature',version:7,actors:['nell','tamsin','ivo','ada'],
- chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'},{id:'c06-signature',entry:'signature-call'}],
- endings:['public-admission','closed-review'],
+ id:'flood-dividend-six-seats',version:8,actors:['nell','tamsin','ivo','ada'],
+ chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'},{id:'c06-signature',entry:'signature-call'},{id:'c07-six-seats',entry:'six-call'}],
+ endings:['six-received'],
  beats:[
   {id:'claim',chapter:'c01',actors:['nell'],outcomes:[{id:'read',next:'ivo',effects:[{id:'claim-read',value:true}]}]},
   {id:'ivo',chapter:'c01',actors:['nell'],outcomes:[{id:'agree',next:'rescue-kit'}]},
@@ -93,9 +94,25 @@ export const floodGraph=compileStoryGraph({
   {id:'closed-record',chapter:'c06-signature',actors:['nell'],outcomes:[{id:'confirm',next:'ada-review'}]},
   {id:'ada-review',chapter:'c06-signature',actors:['ada'],outcomes:[{id:'authenticate',next:'witness-secure',effects:[{id:'ada-authenticated',value:true}]}]},
   {id:'witness-secure',chapter:'c06-signature',actors:['ada'],outcomes:[
-   {id:'public',ending:'public-admission',effects:[{id:'public-witness-record',value:true}]},
-   {id:'closed',ending:'closed-review',effects:[{id:'sealed-witness-record',value:true}]}
-  ]}
+   {id:'public',next:'six-call',effects:[{id:'public-witness-record',value:true}]},
+   {id:'closed',next:'six-call',effects:[{id:'sealed-witness-record',value:true}]}
+  ]},
+  {id:'six-call',chapter:'c07-six-seats',actors:['ada'],outcomes:[{id:'listen',next:'six-priority'}]},
+  {id:'six-priority',chapter:'c07-six-seats',actors:['ada'],outcomes:[{id:'confirm',next:'six-sena-offer',effects:[{id:'six-priority-reconfirmed',value:true}]}]},
+  {id:'six-sena-offer',chapter:'c07-six-seats',actors:['tamsin'],outcomes:[{id:'hear',next:'six-omi-offer',effects:[{id:'six-sena-heard',value:true}]}]},
+  {id:'six-omi-offer',chapter:'c07-six-seats',actors:['tamsin'],outcomes:[{id:'hear',next:'six-group-choice',effects:[{id:'six-omi-heard',value:true}]}]},
+  {id:'six-group-choice',chapter:'c07-six-seats',actors:['tamsin'],join:'six-manifest',outcomes:[
+   {id:'sena',next:'six-sena-privacy',effects:[{id:'six-sena-selected',value:true},{id:'six-sena-consent-ids',value:sixGroupIds('sena').join('/')}]},
+   {id:'omi',next:'six-omi-privacy',effects:[{id:'six-omi-selected',value:true},{id:'six-omi-consent-ids',value:sixGroupIds('omi').join('/')}]}
+  ]},
+  {id:'six-sena-privacy',chapter:'c07-six-seats',actors:['tamsin'],join:'six-manifest',outcomes:[{id:'sealed',next:'six-manifest',effects:[{id:'six-sena-sealed',value:true}]},{id:'request',next:'six-sena-consent'}]},
+  {id:'six-omi-privacy',chapter:'c07-six-seats',actors:['tamsin'],join:'six-manifest',outcomes:[{id:'sealed',next:'six-manifest',effects:[{id:'six-omi-sealed',value:true}]},{id:'request',next:'six-omi-refusal'}]},
+  {id:'six-sena-consent',chapter:'c07-six-seats',actors:['tamsin'],outcomes:[{id:'respect',next:'six-manifest',effects:[{id:'six-statement-consented',value:true}]}]},
+  {id:'six-omi-refusal',chapter:'c07-six-seats',actors:['tamsin'],outcomes:[{id:'respect',next:'six-manifest',effects:[{id:'six-statement-refused',value:true}]}]},
+  {id:'six-manifest',chapter:'c07-six-seats',actors:['tamsin'],outcomes:[{id:'matched',next:'six-pier',effects:[{id:'six-manifest-verified',value:true}]}]},
+  {id:'six-pier',chapter:'c07-six-seats',actors:['tamsin'],outcomes:[{id:'handover',next:'six-receipt',effects:[{id:'six-handover',value:true}]}]},
+  {id:'six-receipt',chapter:'c07-six-seats',actors:['ada'],outcomes:[{id:'acknowledge',next:'six-roll-call',effects:[{id:'six-receipts-verified',value:true},{id:'six-total-received',value:11}]}]},
+  {id:'six-roll-call',chapter:'c07-six-seats',actors:['ada'],outcomes:[{id:'verify',ending:'six-received',effects:[{id:'six-roll-call-verified',value:true}]}]}
  ]
 })
 export const beatPresentation=Object.freeze({
@@ -165,7 +182,20 @@ export const beatPresentation=Object.freeze({
  'public-record':{target:'admission-choice',goal:'Confirm the terms of the public statement.',speaker:'NELL ORIS',line:'Put my admission on the record. Do not include Birn’s personal information, and do not claim I knew something you cannot prove.',choices:[['Confirm the public admission','confirm']]},
  'closed-record':{target:'admission-choice',goal:'Confirm independent custody of the record.',speaker:'SENA MOSS / RADIO',line:'I accept custody for an independent review. I will not hide the signature, and the witness can decide whether his details become public.',choices:[['Confirm independent custody','confirm']]},
  'ada-review':{target:'ada-review',goal:'As Ada at the outside dispatch desk, verify the signed account against the established record.',speaker:'ADA VENN',line:'The original signature and Birn’s statement are distinct pieces of evidence. We can preserve them both without exposing a private witness.',choices:[['Authenticate the two distinct records','authenticate']]},
- 'witness-secure':{target:'rusk',goal:'Walk to Rusk’s hearing window. Confirm the witness is protected and the evidence is retained.',speaker:'RUSK',line:'The record will be retained. The witness remains sheltered by choice, away from public argument. No person is exchanged for a statement.',choices:[['Confirm the public record','public'],['Confirm the sealed review','closed']]}
+ 'witness-secure':{target:'rusk',goal:'Walk to Rusk’s hearing window. Confirm the witness is protected and the evidence is retained.',speaker:'RUSK',line:'The record will be retained. The witness remains sheltered by choice, away from public argument. No person is exchanged for a statement.',choices:[['Confirm the public record','public'],['Confirm the sealed review','closed']]},
+ 'six-call':{target:'rusk',goal:'Return to Rusk’s window. Hear the new request for six voluntary places.',speaker:'RUSK',line:'The care agreement stands. Six more places are available. No one is to be pressured into leaving or sharing a statement. The five earlier arrivals must remain separately acknowledged.',choices:[['Keep the earlier receipts distinct','listen']]},
+ 'six-priority':{target:'receipt-review',goal:'Walk to the original receiving desk. Reconfirm all five prior arrivals.',speaker:'ADA VENN',line:'Five people have already been received. We keep their receipts, then ask the thirteen remaining people what they want. The next six are not substitutions.',choices:[['Confirm the five prior receipts','confirm']]},
+ 'six-sena-offer':{target:'six-sena-offer',goal:'As Tamsin, walk through the west clinic doorway to Sena’s listening point.',speaker:'SENA MOSS',line:'Five others and I freely offer to leave as one group. Birn has asked to leave under the same witness protection; his account remains private. Omi would stay with the remaining six. Nobody has promised their story to the public.',choices:[['Hear Sena’s voluntary offer','hear']]},
+ 'six-omi-offer':{target:'six-omi-offer',goal:'Walk to the second listening point and hear Omi before choosing.',speaker:'OMI RELL',line:'Five different volunteers and I also offer to leave together. Sena would stay with the others, including Birn in the protected records lounge. I want to see my family, but I will not put anyone’s private story on a notice.',choices:[['Hear Omi’s voluntary offer','hear']]},
+ 'six-group-choice':{target:'six-group-choice',goal:'At the shared waiting-room board, choose one of the two freely offered groups.',speaker:'TAMSIN BRECK',line:'Both offers are voluntary and each contains six distinct people. The unchosen group stays with Cal, with their needs and privacy respected. We cannot take both groups.',choices:[['Accept Sena’s six; Omi stays','sena'],['Accept Omi’s six; Sena stays','omi']]},
+ 'six-sena-privacy':{target:'six-group-choice',goal:'Ask Sena about testimony, separately from her choice to leave.',speaker:'SENA MOSS',line:'Our departure is not conditional on a statement. You may keep all testimony sealed, or ask if I am comfortable sharing one short statement without identifying details.',choices:[['Keep testimony sealed','sealed'],['Ask for a redacted statement','request']]},
+ 'six-omi-privacy':{target:'six-group-choice',goal:'Ask Omi about testimony, separately from his choice to leave.',speaker:'OMI RELL',line:'Our departure is not conditional on a statement. You may keep all testimony sealed, or ask if I would be comfortable with a limited statement.',choices:[['Keep testimony sealed','sealed'],['Ask for a redacted statement','request']]},
+ 'six-sena-consent':{target:'six-group-choice',goal:'Hear Sena’s exact limits and record only what she permits.',speaker:'SENA MOSS',line:'You may share only this: Six people are leaving by their own choice. Nothing else. Keep all personal accounts sealed.',choices:[['Respect that limited consent','respect']]},
+ 'six-omi-refusal':{target:'six-group-choice',goal:'Hear Omi’s refusal and preserve his voluntary departure.',speaker:'OMI RELL',line:'No. Please keep my account sealed. I still want to leave with the group.',choices:[['Respect refusal; keep testimony sealed','respect']]},
+ 'six-manifest':{target:'six-manifest',goal:'Match each of the six voluntary cards to its chosen emblem at the waiting-room board.',speaker:'SIX SEATS',line:'Each person chose an emblem. Match all six cards before confirming the group.',choices:[['Confirm all six matches','matched']]},
+ 'six-pier':{target:'six-pier',goal:'Walk along the connected relief bridge to the waiting pier. Confirm the six are there.',speaker:'TAMSIN BRECK',line:'The six have gathered by choice. The receiving team will handle the crossing away from our view. We make no claims of arrival until Ada meets them.',choices:[['Leave the crossing to the receiving team','handover']]},
+ 'six-receipt':{target:'six-receipt',goal:'As Ada, walk to the new receiving room and review the six individual arrival receipts.',speaker:'ADA VENN',line:'The six are here. Their receipts confirm arrival, not consent to publish personal information.',choices:[['Acknowledge six independent receipts','acknowledge']]},
+ 'six-roll-call':{target:'six-roll-call',goal:'Walk to the final receiving board and verify the full conserved count.',speaker:'ADA VENN',line:'Five previously acknowledged and six newly acknowledged: eleven received; seven still sheltered. The original eighteen are accounted for.',choices:[['Verify all eighteen people','verify']]}
 })
 export const hasEffect=(state,id)=>state.effects.some(x=>x.id===id&&x.value===true)
 export function endingForPledge(state){return hasEffect(state,'public-first')?'public':'crew'}
@@ -183,13 +213,17 @@ export const storyAnchors=Object.freeze({
  'receipt-review':[0,.03,-132.6],'family-reunion':[5.1,.03,-136.3], 'issue-call':[0,1.03,-84.2],'issue-register':[4.8,1.03,-86],
  'issue-operator':[12,1.03,-84.4],'issue-align':[15,1.03,-82.6],'issue-seal':[16.6,1.03,-82.6],'issue-display':[20.1,1.03,-86.1],'issue-choice':[20.1,1.03,-86.1],
  'signature-call':[20.1,1.03,-86.1],'lift-crossing':[26.1,1.03,-82.4],'ramp-crossing':[29.5,2.33,-87.35],
- 'witness-listen':[36.4,2.33,-85.4],'signed-order':[39.15,2.33,-83.5],'admission-choice':[39.15,2.33,-83.5], 'ada-review':[-4.8,.03,-117]
+ 'witness-listen':[36.4,2.33,-85.4],'signed-order':[39.15,2.33,-83.5],'admission-choice':[39.15,2.33,-83.5], 'ada-review':[-4.8,.03,-117],
+ 'six-sena-offer':[-12,1.03,-84.5],'six-omi-offer':[-15,1.03,-84.5],'six-group-choice':[-17.8,1.03,-84.5],'six-manifest':[-21,1.03,-84.5],'six-pier':[-30,1.03,-84.5],'six-receipt':[0,.03,-146.5],'six-roll-call':[0,.03,-149]
 })
 
 // Resume near an authored interaction, never at the legacy spawn (outside
 // the club). The controller still validates the physical capsule placement.
 export function floodSpawn(state){
  const target=storyTarget(state)
+ if(target==='six-sena-offer')return [-6.7,1.03,-84.5]
+ if(target==='six-receipt')return [0,.03,-142.5]
+ if(!target&&state.chapterId==='c07-six-seats')return [0,.03,-147.7]
  if(target==='signature-call')return [20.1,1.03,-84.8]
  if(target==='signed-order'||target==='admission-choice')return [39.15,2.33,-84.7]
  if(target==='ramp-crossing')return [29.5,2.33,-87.9]
@@ -210,7 +244,7 @@ export function floodSpawn(state){
 }
 
 export function activeFloodActor(state){
- return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c06-signature'?'ada':state.chapterId==='c05-issue'?'nell':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
+ return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:['c06-signature','c07-six-seats'].includes(state.chapterId)?'ada':state.chapterId==='c05-issue'?'nell':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
 }
 export function endingForSpeaker(state){return hasEffect(state,'cal-floor')?'cal':'nell'}
 export function occupancyCount(state){return state.effects.find(x=>x.id==='occupants-accounted')?.value??0}

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import {floodGraph,beatPresentation,hasEffect,endingForPledge,storyTarget,storyAnchors,floodSpawn,activeFloodActor,endingForSpeaker,occupancyCount,endingForBoard,clinicCount} from '../src/story/flood-dividend.js'
 import {floodPreviewGraph} from '../src/story/flood-preview-v1.js'
+import {floodPreviewGraphV7} from '../src/story/flood-preview-v7.js'
+import {sixCards,sixGroupIds,sixGroup,sixPrivacy,sixPhase,createSeatBoard,stepSeatBoard} from '../src/story/flood-six.js'
 import {floodPreviewGraphV6} from '../src/story/flood-preview-v6.js'
 import {signatureRoute,signatureOutcome,witnessStep,witnessDuration,witnessPosition} from '../src/story/flood-signature.js'
 import {floodPreviewGraphV5} from '../src/story/flood-preview-v5.js'
@@ -15,37 +17,47 @@ import {createStorySession,completionEvent,completeStoryBeat,consumeStoryResult}
 import {validateStoryState} from '../src/story/saves.js'
 import {gameModes} from '../src/game/modes.js'
 
-for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(const board of ['sena','nell'])for(const disclosure of ['disclose','observer'])for(const lots of ['one','two'])for(const admission of ['public','closed']){
- let state=createStorySession(floodGraph,{runId:'test-'+pledge+'-'+speaker+'-'+board+'-'+disclosure+'-'+lots+'-'+admission})
+for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(const board of ['sena','nell'])for(const disclosure of ['disclose','observer'])for(const lots of ['one','two'])for(const admission of ['public','closed'])for(const group of ['sena','omi'])for(const privacy of ['sealed','request']){
+ let state=createStorySession(floodGraph,{runId:'test-'+pledge+'-'+speaker+'-'+board+'-'+disclosure+'-'+lots+'-'+admission+'-'+group+'-'+privacy})
  let transitions=0
  while(state.status!=='ended'){
   assert.deepEqual(validateStoryState(floodGraph,structuredClone(state)),state)
-  const spawn=floodSpawn(state);assert(spawn.every(Number.isFinite));assert(spawn[0]>-9&&spawn[0]<44&&spawn[2]<=6&&spawn[2]>=-140)
+  const spawn=floodSpawn(state);assert(spawn.every(Number.isFinite));assert(spawn[0]>-34&&spawn[0]<44&&spawn[2]<=6&&spawn[2]>=-151)
   if(state.status==='result'){
    assert.equal(consumeStoryResult(floodGraph,state,'wrong-key').applied,false)
    state=consumeStoryResult(floodGraph,state,state.pending.key).state;continue
+  }
+  if(state.chapterId==='c07-six-seats'){
+   const loc=occupantPositions(state),phase=sixPhase(state)
+   assert.equal(loc.length,18);assert.equal(new Set(loc.map(p=>p.id)).size,18)
+   assert.deepEqual(loc.filter(p=>releaseList.some(r=>r.id===p.id)).map(p=>p.position),clinicRoster.filter(p=>releaseList.some(r=>r.id===p.id)).map(p=>releaseList.find(r=>r.id===p.id).destination))
+   assert.equal(loc.filter(p=>p.location==='reception').length,['pending','received'].includes(phase)?11:5)
+   assert.equal(loc.filter(p=>p.location==='pier').length,phase==='staged'?6:0)
+   assert.equal(insideCount(state),phase==='received'?7:13)
+   assert.equal(insideCount(state)+releasedCount(state),18)
+   assert.equal(releasedCount(state),phase==='received'?11:5)
   }
   const beat=floodGraph.beat(state.beatId),entry=beatPresentation[state.beatId]
   assert(entry);assert.deepEqual(storyAnchors[storyTarget(state)],storyAnchors[entry.target])
   if(entry.direct)assert(beat.outcomes.some(o=>o.id===entry.direct))
   else assert.deepEqual(entry.choices.map(x=>x[1]),beat.outcomes.map(o=>o.id))
   const outcome=state.beatId==='pledge'?pledge+'-first':state.beatId==='ferry-arrival'?endingForPledge(state):
-   state.beatId==='speaker-choice'?speaker:state.beatId==='hall-stabilized'?endingForSpeaker(state):state.beatId==='board-choice'?board:state.beatId==='discovery'?endingForBoard(state):state.beatId==='rusk'||state.beatId==='medical-agreement'?disclosure:state.beatId==='issue-register'?pledge:state.beatId==='issue-choice'?lots:state.beatId==='signature-call'?signatureRoute(state):state.beatId==='admission-choice'||state.beatId==='witness-secure'?admission:beat.outcomes[0].id
+   state.beatId==='speaker-choice'?speaker:state.beatId==='hall-stabilized'?endingForSpeaker(state):state.beatId==='board-choice'?board:state.beatId==='discovery'?endingForBoard(state):state.beatId==='rusk'||state.beatId==='medical-agreement'?disclosure:state.beatId==='issue-register'?pledge:state.beatId==='issue-choice'?lots:state.beatId==='signature-call'?signatureRoute(state):state.beatId==='admission-choice'||state.beatId==='witness-secure'?admission:state.beatId==='six-group-choice'?group:state.beatId.endsWith('-privacy')?privacy:beat.outcomes[0].id
   const event=completionEvent(state,activeFloodActor(state),outcome),result=completeStoryBeat(floodGraph,state,event)
   assert(result.applied);state=result.state
   assert.equal(completeStoryBeat(floodGraph,state,event).reason,'duplicate')
   transitions++
  }
- assert.equal(transitions,61)
- assert.equal(state.ending,admission==='public'?'public-admission':'closed-review');assert.equal(clinicCount(state),18)
+ assert.equal(transitions,71+(privacy==='request'?1:0))
+ assert.equal(state.ending,'six-received');assert.equal(clinicCount(state),18)
  assert.equal(occupancyCount(state),18)
  assert.deepEqual(issueResult(state),{lots:lots==='one'?1:2,lift:lots==='one'?'available':'idle',ivo:lots==='one'&&pledge==='crew'?'withdraws':'helps'})
- assert.equal(releasedCount(state),5);assert.equal(insideCount(state),13)
+ assert.equal(releasedCount(state),11);assert.equal(insideCount(state),7);assert.equal(sixGroup(state),group);assert.equal(sixPhase(state),'received');assert.equal(sixPrivacy(state),group==='sena'&&privacy==='request'?'redacted':'sealed');assert.equal(state.effects.find(e=>e.id==='six-'+group+'-consent-ids').value,sixGroupIds(group).join('/'));assert(!state.effects.some(e=>e.id==='six-'+(group==='sena'?'omi':'sena')+'-consent-ids'))
  assert.deepEqual(signatureOutcome(state),{review:admission,route:lots==='one'?'lift':'ramp',ivo:lots==='one'&&pledge==='crew'?'withdraws':'helps',observer:disclosure==='observer'})
- const locations=occupantPositions(state);assert.deepEqual(locations.find(p=>p.id==='birn').position,witnessPosition);assert.equal(locations.length,18);assert.equal(new Set(locations.map(p=>p.id)).size,18)
- assert.deepEqual(locations.filter(p=>p.location==='reception').map(p=>p.id).sort(),releaseList.map(p=>p.id).sort())
+ const locations=occupantPositions(state);assert.deepEqual(locations.find(p=>p.id==='birn').position,group==='sena'?sixCards(group).find(c=>c.id==='birn').destination:witnessPosition);assert.equal(locations.length,18);assert.equal(new Set(locations.map(p=>p.id)).size,18)
+ assert.deepEqual(locations.filter(p=>p.location==='reception').map(p=>p.id).sort(),[...releaseList.map(p=>p.id),...sixGroupIds(group)].sort())
  assert.equal(state.effects.find(e=>e.id==='medical-receipts').value,releaseIds)
- assert.deepEqual(state.completedChapters,['c01','c02-opening','c03-clinic','c04-dispatch','c05-issue','c06-signature'])
+ assert.deepEqual(state.completedChapters,['c01','c02-opening','c03-clinic','c04-dispatch','c05-issue','c06-signature','c07-six-seats'])
  for(const id of ['claim-read','helped-volunteer','safe-stop',pledge+'-first','delegation-reunited','delegation-in-hall','partition-safe','nell-returned',speaker==='cal'?'cal-floor':'nell-account','employer-heard','worker-heard','accounts-reconciled','pair-consented',board+'-board','ivo-lead','directors-mark-seen','account-verified','family-heard','false-report-seen','dispatch-order-seen',disclosure==='disclose'?'ada-disclosed':'observer-required'])assert(hasEffect(state,id))
  assert(!hasEffect(state,(pledge==='public'?'crew':'public')+'-first'))
  assert.deepEqual(validateStoryState(floodGraph,structuredClone(state)),state)
@@ -148,6 +160,39 @@ for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(co
  }
  assert.equal(old.status,'ended')
 }
+// Exhaustively preserve v7 at every authentic checkpoint.
+for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(const board of ['sena','nell'])for(const disclosure of ['disclose','observer'])for(const lots of ['one','two'])for(const admission of ['public','closed']){
+ let old=createStorySession(floodPreviewGraphV7,{runId:'v7-'+pledge+'-'+speaker+'-'+board+'-'+disclosure+'-'+lots+'-'+admission})
+ for(let i=0;i<90;i++){
+  const copy=structuredClone(old),next=migrateFloodPreview(copy)
+  assert(next);assert.deepEqual(copy,old);assert.deepEqual(migrateFloodPreview(copy),next)
+  assert.deepEqual(next.effects,old.effects)
+  if(old.status==='ended'){assert.equal(next.beatId,'six-call');assert.equal(activeFloodActor(next),'ada');assert.equal(insideCount(next),13);assert.equal(releasedCount(next),5);break}
+  if(old.status==='result'){old=consumeStoryResult(floodPreviewGraphV7,old,old.pending.key).state;continue}
+  const beat=floodPreviewGraphV7.beat(old.beatId)
+  const outcome=old.beatId==='pledge'?pledge+'-first':old.beatId==='ferry-arrival'?pledge:old.beatId==='speaker-choice'||old.beatId==='hall-stabilized'?speaker:old.beatId==='board-choice'||old.beatId==='discovery'?board:old.beatId==='rusk'||old.beatId==='medical-agreement'?disclosure:old.beatId==='issue-register'?pledge:old.beatId==='issue-choice'?lots:old.beatId==='signature-call'?signatureRoute(old):old.beatId==='admission-choice'||old.beatId==='witness-secure'?admission:beat.outcomes[0].id
+  old=completeStoryBeat(floodPreviewGraphV7,old,completionEvent(old,beat.actors[0],outcome)).state
+ }
+ assert.equal(old.status,'ended')
+}
+assert.deepEqual([...sixGroupIds('sena'),...sixGroupIds('omi')].sort(),clinicRoster.map(p=>p.id).filter(id=>id!=='cal'&&!releaseList.some(r=>r.id===id)).sort())
+assert(!sixGroupIds('sena').some(id=>sixGroupIds('omi').includes(id)));assert(sixGroupIds('sena').includes('birn'));assert(!sixGroupIds('omi').includes('birn'))
+for(const group of ['sena','omi']){
+ const cards=sixCards(group),ids=sixGroupIds(group)
+ assert.equal(cards.length,6);assert.equal(new Set(ids).size,6);assert.equal(new Set(cards.map(c=>c.symbol)).size,6)
+ assert(!ids.some(id=>releaseList.some(r=>r.id===id)))
+ let board=createSeatBoard(group)
+ assert.equal(stepSeatBoard(board,{type:'confirm'}).solved,false)
+ board=stepSeatBoard(board,{type:'select',id:cards[0].id})
+ board=stepSeatBoard(board,{type:'match',symbol:cards[1].symbol})
+ assert.equal(board.matched.length,0);assert.equal(board.attempts,1)
+ for(const c of [...cards].reverse()){
+  board=stepSeatBoard(board,{type:'select',id:c.id})
+  board=stepSeatBoard(board,{type:'match',symbol:c.symbol})
+ }
+ assert.equal(board.matched.length,6);assert.equal(board.solved,false)
+ assert.equal(stepSeatBoard(board,{type:'confirm'}).solved,true)
+}
 let time=0
 for(let i=0;i<30;i++)time=witnessStep(time,.05,true,true)
 assert(Math.abs(time-1.5)<.0001);assert.equal(witnessStep(time,.05,false,true),time);assert.equal(witnessStep(time,.05,true,false),time)
@@ -174,4 +219,4 @@ const game=gameModes(async()=>{legacy++;return ()=>{}},clock,async ({own})=>{
 assert(await game.start('story'));assert.equal(story,1);assert.equal(legacy,0);assert.equal(frames,1)
 await assert.rejects(game.start('legacy'),/already active/)
 game.dispose();assert.equal(disposed,1);assert.equal(queued.size,0)
-console.log('PASS Flood Dividend C01–C06 64 paths, v1–v6 migrations, witness timing, mosaic and conserved receipts, convoy identity/capacity, save validation, safe spawns, duplicate recovery and isolated mode')
+console.log('PASS Flood Dividend C01–C07 256 paths, v1–v7 migrations, witness timing, mosaic and conserved receipts, convoy identity/capacity, save validation, safe spawns, duplicate recovery and isolated mode')

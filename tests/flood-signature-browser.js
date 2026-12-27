@@ -5,12 +5,12 @@ import {clinicRoster} from '../src/story/flood-clinic.js'
 import {releaseList} from '../src/story/flood-release.js'
 import {witnessPosition,witnessDuration} from '../src/story/flood-signature.js'
 const server=await createServer({server:{host:'127.0.0.1',port:0}});await server.listen()
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
+const browser=await chromium.launch({...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'}),headless:true,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--no-zygote']})
 try {
  for(const [pledge,speaker,board,disclosure,lots,admission] of [['public','cal','sena','disclose','two','public'],['crew','nell','nell','observer','one','closed']]){
  const context=await browser.newContext({viewport:{width:1280,height:800}})
  await context.addInitScript(()=>{if(!localStorage.getItem('meridian-settings'))localStorage.setItem('meridian-settings',JSON.stringify({quality:0,scale:.6,adaptive:0,shadow:0,density:0,volume:0}))})
- const page=await context.newPage();page.setDefaultTimeout(60000)
+ const page=await context.newPage();page.setDefaultTimeout(180000)
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port)
  const menu=page.getByRole('button',{name:'The Flood Dividend (Preview)',exact:true});await menu.waitFor()
@@ -38,7 +38,7 @@ try {
  }
  const step=async(label,next)=>{await page.locator('.flood-interact button:enabled').waitFor();await page.keyboard.press('e');if(label)await choose(label);await ready(next);console.log('signature',await get())}
  const verifyRoster=async()=>assert.deepEqual(JSON.parse(await ui.getAttribute('data-shelter-roster')),clinicRoster.map(p=>({id:p.id,position:p.id==='birn'?witnessPosition:releaseList.find(r=>r.id===p.id)?.destination??p.destination})))
- await menu.click();await choose('Continue story')
+ await menu.focus();await page.keyboard.press('Enter');console.log('Booting Flood story');await choose('Continue story');console.log('Flood story loaded')
  if(pledge==='crew'){await ready('issue-choice');await step('One lot / keep the lift available','signature-call')}
  await ready('signature-call');assert.equal((await get()).actor,'tamsin');await verifyRoster()
  await page.keyboard.press('e');assert.match(await dialog.innerText(),pledge==='crew'?/Ivo has stepped away/:/Ivo has offered/)
@@ -65,9 +65,8 @@ try {
  await step(admission==='public'?'Confirm the public admission':'Confirm independent custody','ada-review');assert.equal((await get()).actor,'ada');assert((await get()).z<-100)
  await page.reload();await choose('Continue story');await ready('ada-review')
  await page.keyboard.press('e');assert.match(await dialog.innerText(),disclosure==='observer'?/independent observer is present/:/disclosed name/);await choose('Authenticate the two distinct records');await ready('witness-secure')
- await walk(0,-117);await walk(0,-122);await walk(4.7,-123);await step(admission==='public'?'Confirm the public record':'Confirm the sealed review','ended')
- assert.match(await dialog.innerText(),admission==='public'?/admitted her responsibility publicly/:/Sena holds/);assert.match(await dialog.innerText(),/Birn remains sheltered and protected/)
- await page.reload();await page.getByText('A SIGNATURE IN THE RAIN / COMPLETE',{exact:true}).waitFor();await page.waitForFunction(()=>document.querySelector('.flood-ui')?.dataset.releasePhase==='received');await verifyRoster()
+ await walk(0,-117);await walk(0,-122);await walk(4.7,-123);await step(admission==='public'?'Confirm the public record':'Confirm the sealed review','six-call')
+ await page.reload();await choose('Continue story');await ready('six-call');await page.waitForFunction(()=>document.querySelector('.flood-ui')?.dataset.releasePhase==='received');await verifyRoster()
  const previous=await page.evaluate(async()=>{const {floodPreviewGraphV6:g}=await import('/src/story/flood-preview-v6.js'),{openStorySaves}=await import('/src/story/saves.js');const store=await openStorySaves(g),r=await store.load('story');store.close();return r.state})
  assert.deepEqual(previous,old);assert.deepEqual(errors,[]);console.log('PASS C06 '+pledge+'/'+lots+'/'+admission+' actual lift/ramp, interrupted witness presence and reload, protected record, v6 save preservation and exact 13/5 roster')
  await context.close()

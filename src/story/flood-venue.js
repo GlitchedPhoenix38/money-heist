@@ -142,14 +142,13 @@ export function floodVenue(scene,phys){
  }
  b.solid(m.marble,0,.8,-80.1,18,.4,18.8)
  for(const x of [-9,9]){
-  if(x<0)b.solid(wall,x,4.2,-80.1,.45,6.4,18.8)
-  else{
+  {
    b.solid(wall,x,4.2,-76.5,.45,6.4,11.6)
    b.solid(wall,x,4.2,-88.35,.45,6.4,2.3)
    b.box(wall,x,6.0,-84.55,.45,2.8,4.5)
   }
   for(const z of [-73.5,-78.3,-83.2,-87.5]){
-   if(x>0&&(z===-83.2||z===-87.5))continue
+   if(z===-83.2||z===-87.5)continue
    b.box(m.wood,x-Math.sign(x)*.28,1.85,z,.13,1.65,3.8)
    b.box(m.facade,x-Math.sign(x)*.31,3.9,z,.12,2.0,3.55)
    b.box(m.bronze,x-Math.sign(x)*.42,3.9,z,.075,2.2,.09)
@@ -171,7 +170,7 @@ export function floodVenue(scene,phys){
   b.sign(label,x,2.7,z-1.25,3.9,.31)
  }
  for(const x of [-8.1,8.1])for(const z of [-76.5,-80.4,-84]){
-  if(x>0&&z===-84)continue
+  if(z===-84)continue
   b.solid(m.wood,x,1.36,z,.65,.72,2.3)
   b.box(m.sofa,x,1.82,z,.69,.13,2.3)
  }
@@ -191,8 +190,8 @@ export function floodVenue(scene,phys){
  b.solid(m.stone,0,-.2,-113.5,18,.4,29)
  for(const x of [-9,9])b.solid(wall,x,3,-113.5,.45,6,29)
  b.solid(wall,0,3,-99,18,6,.45)
- for(const x of [-6,6])b.solid(wall,x,3,-128,6,6,.45)
- b.box(wall,0,5.1,-128,6,1.8,.45)
+ for(const x of [-6.5,6.5])b.solid(wall,x,3,-128,5,6,.45)
+ b.box(wall,0,5.1,-128,8,1.8,.45)
  b.box(m.onyx,0,6.25,-113.5,18,.3,29)
  for(const z of [-102,-108,-114,-120,-125]){
   b.box(m.black,0,5.8,z,7,.2,.27)
@@ -232,7 +231,8 @@ export function floodVenue(scene,phys){
  b.zone('receiving')
  b.solid(m.stone,0,-.2,-134,18,.4,12)
  for(const x of [-9,9])b.solid(wall,x,2.8,-134,.45,5.6,12)
- b.solid(wall,0,2.8,-140,18,5.6,.45)
+ for(const x of [-5.75,5.75])b.solid(wall,x,2.8,-140,6.5,5.6,.45)
+ b.box(wall,0,4.85,-140,5,1.5,.45)
  b.box(m.onyx,0,5.8,-134,18,.22,12)
  for(const z of [-131,-137]){
   b.box(m.black,0,5.48,z,8,.22,.3)
@@ -244,8 +244,8 @@ export function floodVenue(scene,phys){
   b.box(m.sofa,x,.87,-135.85,1.7,.14,.72)
   b.box(m.detailBronze,x,.012,-134.65,1.8,.02,.09)
  }
- b.sign('RECEIVING / FAMILY WAITING',0,3.7,-139.65,10,.52)
- b.sign('INDIVIDUAL RECEIPTS',0,2.7,-138.9,6,.37)
+ b.sign('RECEIVING / FAMILY WAITING',0,4.7,-139.65,5,.42)
+ b.sign('INDIVIDUAL RECEIPTS',-5.75,2.7,-139.65,5.6,.37)
  b.solid(m.wood,7.05,.42,-137,1.9,.84,2.2)
  b.box(m.sofa,7.05,.9,-137,1.9,.14,2.2)
  // Quiet read-only record displays in the existing clinic gallery.
@@ -314,6 +314,48 @@ export function floodVenue(scene,phys){
  b.solid(m.wood,39.15,2.85,-82.65,2.9,1.1,.7)
  b.box(m.ivory,39.15,3.43,-82.65,.6,.035,.48)
  b.sign('ORIGINAL SIGNED RECORD',39.15,4.5,-82.05,4.2,.36,Math.PI)
+ // C07: connected west waiting room, relief bridge, and receiving room.
+ // The crossing is off-camera; these are original civic spaces.
+ b.zone('six-waiting')
+ b.solid(m.marble,-16.5,.8,-84.5,15,.4,9)
+ for(const z of [-89,-80])b.solid(wall,-16.5,3.7,z,15,5.4,.3)
+ for(const z of [-88,-81])b.solid(wall,-24,3.7,z,.3,5.4,2)
+ b.box(m.onyx,-16.5,6.5,-84.5,15,.22,9)
+ for(const x of [-12,-15,-17.8,-21]){
+  b.box(m.detailBronze,x,1.012,-84.5,1.6,.022,.11)
+  b.solid(m.wood,x,1.53,-87.8,1.8,1.05,.65)
+  b.box(m.ivory,x,2.1,-87.8,1.45,.08,.5)
+ }
+ b.sign('SENA / LISTEN',-12,3.2,-88.78,2.6,.32)
+ b.sign('OMI / LISTEN',-15,3.2,-88.78,2.6,.32)
+ b.sign('CHOOSE FREELY',-17.8,3.2,-88.78,2.8,.32)
+ b.sign('SIX SEATS / EMBLEMS',-21,3.2,-88.78,3.5,.32)
+ b.sign('RELIEF PIER',-23.5,4.5,-84.5,4,.4,Math.PI/2)
+ b.zone('six-pier')
+ b.solid(m.stone,-28.5,.8,-84.5,9,.4,9)
+ for(const z of [-89,-80]){
+  b.solid(m.black,-28.5,1.55,z,9,1.1,.16)
+  b.box(m.bronze,-28.5,2.15,z,9,.12,.24)
+ }
+ b.solid(m.black,-33,1.55,-84.5,.16,1.1,9)
+ b.box(m.bronze,-33,2.15,-84.5,.24,.12,9)
+ for(const x of [-27,-28.8,-30.6])for(const z of [-87.6,-81.4]){
+  b.box(m.detailBronze,x,1.012,z,1.2,.022,1.2)
+  b.box(m.sofa,x,1.032,z,1.02,.025,1.02)
+ }
+ b.sign('SIX VOLUNTARY PLACES',-32.75,3,-84.5,5.5,.42,Math.PI/2)
+ b.zone('six-receiving')
+ b.solid(m.stone,0,-.2,-145.5,18,.4,11)
+ for(const x of [-9,9])b.solid(wall,x,2.8,-145.5,.45,5.6,11)
+ b.solid(wall,0,2.8,-151,18,5.6,.45)
+ b.box(m.onyx,0,5.8,-145.5,18,.22,11)
+ for(const x of [-5.2,5.2])for(const z of [-143.5,-145.9,-148.3]){
+  b.box(m.detailBronze,x,.012,z,1.4,.022,1.4)
+  b.box(m.sofa,x,.032,z,1.22,.025,1.22)
+ }
+ b.sign('SIX INDIVIDUAL RECEIPTS',0,3.2,-150.65,7,.42)
+ b.sign('18 PEOPLE / ONE ACCOUNT',0,4.3,-150.65,8,.52)
+ b.box(m.wood,0,.48,-150.2,2.5,.96,.55)
  // Exterior flood cue (visual only) is tied to the authored conclusion.
  const floodScreen=new T.Mesh(new T.BoxGeometry(5.5,3.6,.15),m.steel)
  floodScreen.position.set(0,5,-39.1);scene.add(floodScreen)
@@ -330,6 +372,7 @@ export function floodVenue(scene,phys){
  for(const z of [-102,-110,-118,-124,-132,-138])light(0xc1d8f3,34,12,0,4.7,z)
  light(0xeabf88,38,13,15.7,5.65,-84.5);light(0xc1d8f3,24,9,20.1,4.8,-87)
  light(0xc9d8e7,36,12,28,5.9,-84.5);light(0xeacb9c,42,13,38,6.8,-86)
+ light(0xeacb9c,38,12,-16.5,5.7,-84.5);light(0xb1d6ff,26,10,-28.5,4.8,-84.5);light(0xc1d8f3,38,12,0,4.7,-145.5)
  const box=new T.Mesh(new T.BoxGeometry(.52,.31,.38),m.wood)
  box.position.set(-6.75,1.08,-4.45);box.castShadow=true;box.receiveShadow=true;scene.add(box)
  const strip=new T.Mesh(new T.BoxGeometry(.56,.035,.4),m.bronze);strip.position.y=.17;box.add(strip)

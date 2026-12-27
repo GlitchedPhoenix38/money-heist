@@ -13,6 +13,8 @@ import {createStorySession,completionEvent,completeStoryBeat,consumeStoryResult}
 import {floodGraph,beatPresentation,storyTarget,hasEffect,endingForPledge,floodSpawn,activeFloodActor,endingForSpeaker,occupancyCount,endingForBoard,clinicCount} from './flood-dividend.js'
 import {migrateFloodPreview} from './flood-migration.js'
 import {floodPreviewGraph} from './flood-preview-v1.js'
+import {floodPreviewGraphV7} from './flood-preview-v7.js'
+import {sixCards,sixGroup,sixPhase,sixPrivacy,sixStatement,sixSymbols,createSeatBoard,stepSeatBoard} from './flood-six.js'
 import {floodPreviewGraphV6} from './flood-preview-v6.js'
 import {signatureRoute,witnessLines,witnessDuration,witnessStep,signatureOutcome} from './flood-signature.js'
 import {floodPreviewGraphV5} from './flood-preview-v5.js'
@@ -77,7 +79,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  function settleDelegation(){delegation.forEach((m,i)=>setMember(m,assemblyPositions[i]))}
  const member=id=>occupants[clinicRoster.findIndex(p=>p.id===id)]
  function prepareClinicCast(state){
-  if(!['c03-clinic','c04-dispatch','c05-issue','c06-signature'].includes(state.chapterId))return
+  if(!['c03-clinic','c04-dispatch','c05-issue','c06-signature','c07-six-seats'].includes(state.chapterId))return
   setMember(clubIvo,[5.8,1.03,-79.85])
   if(clinicCount(state)===18){
    occupants.forEach((m,i)=>setMember(m,occupantPositions(state)[i].position))
@@ -105,7 +107,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  // preview slot, including a prior-generation recovery.
  if(loaded?.ok&&loaded.kind==='empty'){
   // Prefer the newest protected generation. Fall back only if empty.
-  for(const priorGraph of [floodPreviewGraphV6,floodPreviewGraphV5,floodPreviewGraphV4,floodPreviewGraphV3,floodPreviewGraphV2,floodPreviewGraph]){
+  for(const priorGraph of [floodPreviewGraphV7,floodPreviewGraphV6,floodPreviewGraphV5,floodPreviewGraphV4,floodPreviewGraphV3,floodPreviewGraphV2,floodPreviewGraph]){
    const old=await openStorySaves(priorGraph)
    try{
     const prior=old.available?await old.load('story'):null
@@ -138,11 +140,11 @@ export async function bootFlood({own,signal,viewport,progress}){
  function syncActor(){
   const next=activeFloodActor(state)
   if(next===playingActor)return
-  const cut=['dispatch-call','release-intake','receipt-review','issue-call','ada-review'].includes(state.beatId)
+  const cut=['dispatch-call','release-intake','receipt-review','issue-call','ada-review','six-sena-offer','six-receipt'].includes(state.beatId)
   hero.transfer(next==='tamsin'?tamsinActor:next==='ivo'?ivoActor:next==='ada'?adaActor:actor,cut?new T.Vector3(...floodSpawn(state)):hero.p.clone(),hero.rig.rotation.y)
   if(cut)camera.reset()
   playingActor=next;clubTamsin.collider.setEnabled(next!=='tamsin');nellWaiting.collider.setEnabled(next!=='nell');clubIvo.collider.setEnabled(next!=='ivo')
-  if(next==='nell'&&hasEffect(state,'nell-returned')&&!['c05-issue','c06-signature'].includes(state.chapterId))setMember(clubTamsin,[3.85,.03,-57.15])
+  if(next==='nell'&&hasEffect(state,'nell-returned')&&!['c05-issue','c06-signature','c07-six-seats'].includes(state.chapterId))setMember(clubTamsin,[3.85,.03,-57.15])
   if(next==='ivo')setMember(nellWaiting,[3.7,1.03,-79.7])
  }
  syncActor()
@@ -197,16 +199,21 @@ export async function bootFlood({own,signal,viewport,progress}){
  function setText(node,value){if(node.textContent!==value)node.textContent=value}
  function nearTarget(point){return Boolean(point&&Math.abs(hero.p.y-point.y)<1.2&&distance(hero.p,point)<1.85)}
  function escortReady(){return delegation.every(m=>distance(m.g.position,hero.p)<3.1)}
+ function c07CountText(){
+  if(sixPhase(state)==='pending')return '13 NOT YET ACKNOWLEDGED / 7 IN SHELTER + 6 AWAITING RECEIPTS / 5 RECEIVED / I ROSTER'
+  if(sixPhase(state)==='staged')return '13 PROTECTED / 7 IN SHELTER + 6 AT PIER / 5 RECEIVED / I ROSTER'
+  return insideCount(state)+' IN SHELTER / '+releasedCount(state)+' RECEIVED / I ROSTER'
+ }
  function updateUI(){
-  setText(kicker,state.chapterId==='c01'?'01 / A ROOM ABOVE THE TIDE':state.chapterId==='c02-opening'?'02 / CLOSING BELL':state.chapterId==='c04-dispatch'?'04 / AN OPEN LINE':state.chapterId==='c05-issue'?'05 / THE SECOND ISSUE':state.chapterId==='c06-signature'?'06 / A SIGNATURE IN THE RAIN':'03 / SOMEONE ELSE’S KEYS')
-  setText(goal,state.status==='playing'?beatPresentation[state.beatId].goal:'The witness and record are protected. The next chapter awaits.')
-  setText(actorLabel,'PLAYING AS '+(playingActor==='nell'?'NELL ORIS':playingActor==='tamsin'?'TAMSIN BRECK':playingActor==='ada'?'ADA VENN':'IVO PELL'));setText(roster,['c04-dispatch','c05-issue','c06-signature'].includes(state.chapterId)?(releasePhase(state)==='shelter'?'PUBLIC ACCOUNT / L TRANSCRIPT':insideCount(state)+' IN SHELTER / '+(releasedCount(state)?'5 RECEIVED':'5 AWAITING RECEIPTS')+' / I ROSTER'):state.chapterId==='c03-clinic'?(clinicCount(state)?'18 / 18 IN SHELTER':state.beatId==='clinic-arrival'?convoyArrived+' / 18 ARRIVED · '+(convoy?.capacity===2?'TWO ESCORT TEAMS':'ONE ESCORT TEAM'):'18 / 18 PEOPLE ACCOUNTED FOR · I ROSTER'):state.chapterId==='c01'?'':occupancyCount(state)?'18 / 18 PEOPLE ACCOUNTED FOR':'DELEGATION '+(hasEffect(state,'delegation-in-hall')?'TOGETHER':'CHECK IN'))
+  setText(kicker,state.chapterId==='c01'?'01 / A ROOM ABOVE THE TIDE':state.chapterId==='c02-opening'?'02 / CLOSING BELL':state.chapterId==='c04-dispatch'?'04 / AN OPEN LINE':state.chapterId==='c05-issue'?'05 / THE SECOND ISSUE':state.chapterId==='c07-six-seats'?'07 / SIX SEATS':state.chapterId==='c06-signature'?'06 / A SIGNATURE IN THE RAIN':'03 / SOMEONE ELSE’S KEYS')
+  setText(goal,state.status==='playing'?beatPresentation[state.beatId].goal:'Eleven people received; seven sheltered. The next chapter awaits.')
+  setText(actorLabel,'PLAYING AS '+(playingActor==='nell'?'NELL ORIS':playingActor==='tamsin'?'TAMSIN BRECK':playingActor==='ada'?'ADA VENN':'IVO PELL'));setText(roster,state.chapterId==='c07-six-seats'?c07CountText():['c04-dispatch','c05-issue','c06-signature'].includes(state.chapterId)?(releasePhase(state)==='shelter'?'PUBLIC ACCOUNT / L TRANSCRIPT':insideCount(state)+' IN SHELTER / '+(releasePhase(state)==='pending'?'5 AWAITING RECEIPTS':releasedCount(state)+' RECEIVED'+(sixPhase(state)==='pending'?' / 6 AWAITING RECEIPTS':''))+' / I ROSTER'):state.chapterId==='c03-clinic'?(clinicCount(state)?'18 / 18 IN SHELTER':state.beatId==='clinic-arrival'?convoyArrived+' / 18 ARRIVED · '+(convoy?.capacity===2?'TWO ESCORT TEAMS':'ONE ESCORT TEAM'):'18 / 18 PEOPLE ACCOUNTED FOR · I ROSTER'):state.chapterId==='c01'?'':occupancyCount(state)?'18 / 18 PEOPLE ACCOUNTED FOR':'DELEGATION '+(hasEffect(state,'delegation-in-hall')?'TOGETHER':'CHECK IN'))
   setText(status,saveNotice)
   fill.style.width=Math.round(hero.stamina*100)+'%'
   ui.dataset.beat=state.beatId??'ended'
   ui.dataset.chapter=state.chapterId;ui.dataset.busy=String(busy)
   if(import.meta.env.DEV){ui.dataset.x=hero.p.x.toFixed(3);ui.dataset.z=hero.p.z.toFixed(3);ui.dataset.supply=venue.box.position.toArray().map(x=>x.toFixed(2)).join(',');ui.dataset.actor=playingActor;ui.dataset.occupants=String(occupancyCount(state));ui.dataset.brace=braceTime.toFixed(2);ui.dataset.tamsin=clubTamsin.g.position.toArray().map(x=>x.toFixed(2)).join(',');ui.dataset.clinic=String(clinicCount(state));ui.dataset.arrived=String(convoyArrived);ui.dataset.capacity=String(convoy?.capacity??convoyCapacity(hasEffect(state,'cal-floor')));ui.dataset.y=hero.p.y.toFixed(3);ui.dataset.convoyTime=convoyTime.toFixed(2);ui.dataset.convoyDuration=String(convoy?.duration??0);ui.dataset.convoyBlocked=String(convoyBlocked)}
-  if(import.meta.env.DEV&&clinicCount(state)===18&&ui.dataset.rosterKey!==state.chapterId+'-'+releasePhase(state)){ui.dataset.rosterKey=state.chapterId+'-'+releasePhase(state);ui.dataset.releasePhase=releasePhase(state);ui.dataset.shelterRoster=JSON.stringify(occupants.map((m,i)=>({id:clinicRoster[i].id,position:m.g.position.toArray()})))}
+  if(import.meta.env.DEV&&clinicCount(state)===18&&ui.dataset.rosterKey!==state.chapterId+'-'+releasePhase(state)+'-'+sixPhase(state)+'-'+sixGroup(state)+'-'+(state.chapterId==='c07-six-seats'?state.beatId:'')){ui.dataset.rosterKey=state.chapterId+'-'+releasePhase(state)+'-'+sixPhase(state)+'-'+sixGroup(state)+'-'+(state.chapterId==='c07-six-seats'?state.beatId:'');ui.dataset.releasePhase=releasePhase(state);ui.dataset.sixPhase=sixPhase(state);ui.dataset.shelterRoster=JSON.stringify(occupants.map((m,i)=>({id:clinicRoster[i].id,position:m.g.position.toArray()})))}
   const target=storyTarget(state),point=venue.point(target),near=nearTarget(point)
   const wait=state.beatId==='drill-stop'&&drillTime<2.1
   const escortWait=state.beatId==='escort'&&!escortReady()
@@ -230,6 +237,10 @@ export async function bootFlood({own,signal,viewport,progress}){
   if(state.beatId==='drill-stop'&&!wait)setText(prompt,'TAMSIN: STOP! • E')
  }
  function completedLine(){
+  if(state.chapterId==='c07-six-seats'){
+   const who=sixGroup(state)==='sena'?'Sena':'Omi',other=sixGroup(state)==='sena'?'Omi':'Sena'
+   return who+' and five others chose to leave. '+other+' remains with the six others in shelter. Five earlier receipts and six new receipts account for eleven received; seven remain sheltered. '+(sixPrivacy(state)==='redacted'?'Consented statement: '+sixStatement:'Testimony remains sealed.')+' '+(hasEffect(state,'nell-public-admission')?'Nell’s public admission remains on the record.':'Sena’s independent closed review remains on the record.')+(sixGroup(state)==='sena'?' Birn chose reception; his witness account remains protected.':' Birn remains sheltered and protected.')
+  }
   if(state.chapterId==='c06-signature'){
    const r=signatureOutcome(state)
    return (r.review==='public'?'Nell admitted her responsibility publicly.':'Sena holds the original evidence for a closed independent review.')+' '+(r.route==='lift'?'The available lift brought Tamsin upstairs.':'Tamsin reached the balcony by the ramp.')+' '+(r.ivo==='helps'?'Ivo remains available to help.':'Ivo has withdrawn from the crew’s next duty.')+' '+(r.observer?'The independent observer has authenticated the public record.':'Ada’s disclosed identity remains on the authenticated record.')+' Birn remains sheltered and protected. Five people remain in care; thirteen remain inside.'
@@ -248,10 +259,10 @@ export async function bootFlood({own,signal,viewport,progress}){
  function showRoster(){
   const owner=hasEffect(state,'sena-board')?'Sena':hasEffect(state,'nell-board')?'Nell':'Not assigned'
   const arrived=clinicCount(state)||convoyArrived
-  showDialog('OCCUPANCY ROSTER','18 unique occupants. Roster holder: '+owner+'. '+(releasePhase(state)==='shelter'?'Shelter arrivals: '+arrived+' / 18. Escort teams: '+convoyCapacity(hasEffect(state,'cal-floor'))+'.':insideCount(state)+' in shelter; '+(releasedCount(state)?'5 received and acknowledged.':'5 in receiving annex awaiting acknowledgment.')),[['Close roster',()=>{closeDialog();updateUI()}]],'story')
+  showDialog('OCCUPANCY ROSTER','18 unique occupants. Roster holder: '+owner+'. '+(releasePhase(state)==='shelter'?'Shelter arrivals: '+arrived+' / 18. Escort teams: '+convoyCapacity(hasEffect(state,'cal-floor'))+'.':(state.chapterId==='c07-six-seats'&&['pending','staged'].includes(sixPhase(state))?insideCount(state)+' not yet acknowledged; 7 in shelter; ':insideCount(state)+' in shelter; ')+(releasePhase(state)==='pending'?'5 in receiving annex awaiting acknowledgment.':releasedCount(state)+' received and acknowledged.'+(sixPhase(state)==='pending'?' Six further arrivals await acknowledgment.':sixPhase(state)==='staged'?' Six volunteers wait at the pier.':''))),[['Close roster',()=>{closeDialog();updateUI()}]],'story')
   const list=el('div','flood-roster-list')
   for(const group of shelterGroups){
-   const card=el('section','flood-roster-card'),title=el('h4','',group.label+' / 6'),names=el('p','',clinicRoster.filter(p=>p.group===group.id).map(p=>p.name+(releasePhase(state)!=='shelter'&&releaseList.some(r=>r.id===p.id)?' [reception]':state.chapterId==='c06-signature'&&p.id==='birn'?' [records balcony]':'')).join(' · '))
+   const card=el('section','flood-roster-card'),title=el('h4','',group.label+' / 6'),names=el('p','',clinicRoster.filter(p=>p.group===group.id).map(p=>p.name+(occupantPositions(state).find(r=>r.id===p.id)?.location==='reception'?' [reception]':occupantPositions(state).find(r=>r.id===p.id)?.location==='pier'?' [relief pier]':['c06-signature','c07-six-seats'].includes(state.chapterId)&&p.id==='birn'?' [records balcony]':'')).join(' · '))
    card.append(title,names);list.append(card)
   }
   dialog.insertBefore(list,dialog.querySelector('.flood-choices'))
@@ -261,6 +272,8 @@ export async function bootFlood({own,signal,viewport,progress}){
   const known=['family-heard','false-report-seen','dispatch-order-seen'].map((id,i)=>hasEffect(state,id)?lines[i]:null).filter(Boolean)
   if(hasEffect(state,'witness-heard'))known.push(...witnessLines.map(l=>l.text))
   if(hasEffect(state,'nell-signature-seen'))known.push('Original record: Nell signed before the flood; motive is not established.')
+  if(sixPrivacy(state)==='redacted')known.push('Consented statement: '+sixStatement)
+  else if(sixPrivacy(state)==='sealed')known.push('Further testimony retained under seal.')
   showDialog('TRANSCRIPT',known.length?known.join(' / '):'No evidence recorded yet.',[['Close transcript',()=>{closeDialog();updateUI()}]],'story')
  }
  function reviewAccount(index=0){
@@ -280,8 +293,9 @@ export async function bootFlood({own,signal,viewport,progress}){
   const options=index%2?[[p.answer,correct],[p.wrong,incorrect]]:[[p.wrong,incorrect],[p.answer,correct]]
   showDialog(p.name.toUpperCase(),p.line,options,'story')
  }
- function showReceipts(){
-  showDialog('INDIVIDUAL RECEIPTS','The five people are physically present. Which account can Ada share publicly?',[
+ function showReceipts(priority=false){
+  if(priority)showDialog('FIVE PRIOR RECEIPTS','These five acknowledged arrivals remain separate from the next group.',[['Confirm the five prior receipts',()=>void advance('confirm')]],'story')
+  else showDialog('INDIVIDUAL RECEIPTS','The five people are physically present. Which account can Ada share publicly?',[
    ['Publish private reasons for care',()=>showDialog('PROTECTED DETAILS','Share arrival status, not personal medical details.',[['Review the receipts',()=>showReceipts()]],'story')],
    ['Acknowledge receipt and protect private details',()=>void advance('acknowledge')]
   ],'story')
@@ -321,6 +335,65 @@ export async function bootFlood({own,signal,viewport,progress}){
   }
   dialog.insertBefore(board,dialog.querySelector('.flood-choices'));dialog.insertBefore(notice,dialog.querySelector('.flood-choices'));paintMosaic('')
  }
+ function showSixOffer(group,compare=false){
+  const x=beatPresentation[state.beatId]
+  showDialog(x.speaker,x.line,x.choices.map(([label,outcome])=>[label,()=>void advance(outcome)]),'story')
+  const list=el('div','flood-roster-list')
+  for(const g of compare?['sena','omi']:[group]){
+   const card=el('section','flood-roster-card')
+   card.append(el('h4','',(g==='sena'?'SENA':'OMI')+' / SIX VOLUNTARY OFFERS'),el('p','',sixCards(g).map(c=>c.name).join(' · ')))
+   list.append(card)
+  }
+  dialog.insertBefore(list,dialog.querySelector('.flood-choices'))
+ }
+ function showSeatBoard(){
+  let board=createSeatBoard(sixGroup(state))
+  const cards=sixCards(board.group)
+  showDialog('SIX SEATS / VOLUNTARY EMBLEMS','Select a person and match their own emblem. All six must be matched before you confirm.',[['Confirm all six matches',()=>act({type:'confirm'})]],'six-board')
+  const grid=el('div','flood-seat-board'),people=el('section','flood-seat-column'),symbols=el('section','flood-seat-column'),notice=el('p','flood-mosaic-note')
+  notice.setAttribute('role','status');people.append(el('h4','','VOLUNTEERS'));symbols.append(el('h4','','EMBLEMS'))
+  const cardButtons=cards.map(c=>{
+   const b=button('Choose '+c.name+' / '+c.symbol,()=>act({type:'select',id:c.id}))
+   const row=el('div','flood-seat-person'),line=el('small','',c.consent)
+   row.append(b,line);people.append(row);return b
+  })
+  const order=[2,5,1,4,0,3]
+  const symbolButtons=order.map(i=>{
+   const b=button('Match '+sixSymbols[i],()=>act({type:'match',symbol:sixSymbols[i]}))
+   symbols.append(b);return b
+  })
+  grid.append(people,symbols)
+  const actions=dialog.querySelector('.flood-choices'),confirm=actions.firstElementChild
+  dialog.insertBefore(grid,actions);dialog.insertBefore(notice,actions)
+  function paint(message){
+   for(const [i,b] of cardButtons.entries()){
+    const c=cards[i],matched=board.matched.includes(c.id)
+    b.disabled=matched;b.dataset.matched=String(matched);b.setAttribute('aria-pressed',String(board.selected===c.id))
+    b.textContent=(matched?'Matched ':'Choose ')+c.name+' / '+c.symbol
+   }
+   for(const b of symbolButtons)b.disabled=!board.selected
+   confirm.disabled=board.matched.length!==6
+   notice.textContent=message||board.matched.length+' / 6 matched. '+(board.selected?'Choose the selected person’s emblem.':'Choose an unmatched volunteer.')
+  }
+  function act(action){
+   if(dialogKind!=='six-board'||busy)return
+   const old=board;board=stepSeatBoard(board,action)
+   if(board.solved){void advance('matched');return}
+   const wrong=action.type==='match'&&board.attempts>old.attempts&&board.matched.length===old.matched.length
+   paint(wrong?'That emblem does not match. Try again. '+board.matched.length+' / 6 matched.':'')
+   if(action.type==='select')symbolButtons.find(b=>!b.disabled)?.focus()
+   if(action.type==='match'&&!wrong){(cardButtons.find(b=>!b.disabled)??confirm).focus()}
+  }
+  paint('');cardButtons[0]?.focus()
+ }
+ function showSixReceipts(){
+  showDialog('SIX NEW RECEIPTS','All six volunteers are physically present. Confirm arrival status without revealing private accounts.',[['Acknowledge six independent receipts',()=>void advance('acknowledge')]],'story')
+  const list=el('div','flood-roster-list')
+  for(const c of sixCards(sixGroup(state))){
+   const row=el('section','flood-roster-card');row.append(el('h4','',c.name),el('p','',c.id==='birn'?'Arrived by his own choice. His witness account remains protected.':'Arrived by their own choice. Personal details remain private.'));list.append(row)
+  }
+  dialog.insertBefore(list,dialog.querySelector('.flood-choices'))
+ }
  function routeGroup(index){
   const group=shelterGroups[index]
   if(!group){void advance('approved');return}
@@ -339,7 +412,7 @@ export async function bootFlood({own,signal,viewport,progress}){
   if(beat==='lift-crossing'){hero.place(floodSpawn(state));camera.reset()}
   if(beat==='lift-crossing'||beat==='ramp-crossing')listenTime=0
   if(beat==='routing')startConvoy()
-  if(['medical-agreement','release-consent','release-board','receipt-review'].includes(beat))prepareClinicCast(state)
+  if(['medical-agreement','release-consent','release-board','receipt-review','six-priority','six-manifest','six-pier','six-receipt'].includes(beat))prepareClinicCast(state)
   if(state.status==='playing')syncActor()
   if(beat==='rescue-delivery')venue.restoreSupply(true)
   if(beat==='drill-start')drillTime=0
@@ -351,7 +424,7 @@ export async function bootFlood({own,signal,viewport,progress}){
   busy=false
   if(state.status==='ended'){
    started=false
-   showDialog('A SIGNATURE IN THE RAIN / COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
+   showDialog('SIX SEATS / COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
   }else if(['public-reply','crew-reply','cal-reply','nell-reply','sena-board-reply','nell-board-reply'].includes(state.beatId))interact()
   updateUI()
  }
@@ -390,6 +463,11 @@ export async function bootFlood({own,signal,viewport,progress}){
   if(state.beatId==='release-consent'){showConsent();return}
   if(state.beatId==='issue-align'){showMosaic();return}
   if(state.beatId==='receipt-review'){showReceipts();return}
+  if(state.beatId==='six-priority'){showReceipts(true);return}
+  if(state.beatId==='six-sena-offer'||state.beatId==='six-omi-offer'){showSixOffer(state.beatId==='six-sena-offer'?'sena':'omi');return}
+  if(state.beatId==='six-group-choice'){showSixOffer(null,true);return}
+  if(state.beatId==='six-manifest'){showSeatBoard();return}
+  if(state.beatId==='six-receipt'){showSixReceipts();return}
   const choices=state.beatId==='ferry-arrival'?[['Continue into Orra',endingForPledge(state)]]:
    state.beatId==='hall-stabilized'?[['Continue to the clinic',endingForSpeaker(state)]]:
    state.beatId==='discovery'?[['Open the outside line',endingForBoard(state)]]:state.beatId==='medical-agreement'?[['Confirm the medical agreement',hasEffect(state,'ada-disclosed')?'disclose':'observer']]:state.beatId==='issue-register'?[[hasEffect(state,'public-first')?'Remember the public-first pledge':'Remember the crew-first pledge',endingForPledge(state)]]:state.beatId==='signature-call'?[[signatureRoute(state)==='lift'?'Continue by the available lift':'Continue by the upper ramp',signatureRoute(state)]]:state.beatId==='witness-secure'?[[hasEffect(state,'nell-public-admission')?'Confirm the public record':'Confirm the sealed review',hasEffect(state,'nell-public-admission')?'public':'closed']]:x.choices
@@ -409,14 +487,14 @@ export async function bootFlood({own,signal,viewport,progress}){
    ...(globalThis.grandHeistDesktop?[['Quit game',()=>globalThis.grandHeistDesktop.quit()]]:[])
   ],'pause')
  }
- if(state.status==='ended')showDialog('A SIGNATURE IN THE RAIN / COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
+ if(state.status==='ended')showDialog('SIX SEATS / COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
  else if(loaded?.kind==='previous')showDialog('CHECKPOINT RECOVERY','A prior valid generation was found. Continue in this session without changing the protected save, or return to the old campaign.',[['Continue session only',start],['Return to legacy Meridian',leave]])
- else showDialog('THE FLOOD DIVIDEND • CAMPAIGN PREVIEW',loaded?.state||migrated?'Continue your saved story in Orra.':'Orra, the last evening before the Reserve closes. Help the crew, make your promise, catch the ferry and reach the public hearing. This preview continues through Closing Bell, the raised clinic, dispatch office, The Second Issue and A Signature in the Rain.',[[loaded?.state||migrated?'Continue story':'Begin story',start],['Return to legacy Meridian',leave]])
+ else showDialog('THE FLOOD DIVIDEND • CAMPAIGN PREVIEW',loaded?.state||migrated?'Continue your saved story in Orra.':'Orra, the last evening before the Reserve closes. Help the crew, make your promise, catch the ferry and reach the public hearing. This preview continues through Closing Bell, the raised clinic, dispatch office, The Second Issue, A Signature in the Rain and Six Seats.',[[loaded?.state||migrated?'Continue story':'Begin story',start],['Return to legacy Meridian',leave]])
  const on=(target,event,fn)=>target.addEventListener(event,fn,{signal})
  on(window,'keydown',e=>{
   if(e.code==='Escape'){
    e.preventDefault()
-   if(['story','mosaic'].includes(dialogKind)&&!busy){closeDialog();updateUI()}
+   if(['story','mosaic','six-board'].includes(dialogKind)&&!busy){closeDialog();updateUI()}
    else if(dialogKind==='pause')resume()
    else if(!modal&&!paused)pause()
    return
@@ -432,8 +510,8 @@ export async function bootFlood({own,signal,viewport,progress}){
    return
   }
   if(modal||paused||!started||busy)return
-  if(e.code==='KeyL'&&['c04-dispatch','c05-issue','c06-signature'].includes(state.chapterId)){e.preventDefault();if(!e.repeat)showTranscript();return}
-  if(e.code==='KeyI'&&['c03-clinic','c04-dispatch','c05-issue','c06-signature'].includes(state.chapterId)){e.preventDefault();if(!e.repeat)showRoster();return}
+  if(e.code==='KeyL'&&['c04-dispatch','c05-issue','c06-signature','c07-six-seats'].includes(state.chapterId)){e.preventDefault();if(!e.repeat)showTranscript();return}
+  if(e.code==='KeyI'&&['c03-clinic','c04-dispatch','c05-issue','c06-signature','c07-six-seats'].includes(state.chapterId)){e.preventDefault();if(!e.repeat)showRoster();return}
   if(e.code==='KeyG'&&state.beatId==='routing'){e.preventDefault();if(!e.repeat)interact();return}
   if(e.code==='KeyE'){e.preventDefault();if(state.beatId==='brace'){if(!e.repeat)braceHeld=true}else if(!e.repeat)interact();return}
   if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyC','Space','ControlLeft','ControlRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}
@@ -489,7 +567,7 @@ export async function bootFlood({own,signal,viewport,progress}){
   }
   venue.update(storyTarget(state),t,carry,hero,state.beatId==='drill-stop',drillTime,drillTime>=2.1,hasEffect(state,'safe-stop'),Math.min(1,braceTime/2.4),hasEffect(state,'partition-safe'),hasEffect(state,'partition-safe'))
   venue.updateIssue(state,hero,t)
-  if(import.meta.env.DEV&&['c05-issue','c06-signature'].includes(state.chapterId)){ui.dataset.seal=venue.seal.position.toArray().map(x=>x.toFixed(3)).join(',');ui.dataset.secondSeal=String(venue.secondSeal.visible)}
+  if(import.meta.env.DEV&&['c05-issue','c06-signature','c07-six-seats'].includes(state.chapterId)){ui.dataset.seal=venue.seal.position.toArray().map(x=>x.toFixed(3)).join(',');ui.dataset.secondSeal=String(venue.secondSeal.visible)}
   const hidden=!started||modal||paused
   v.renderStory(dt,hero.p.z<-22&&hero.p.z>-46,hidden)
   if(!hidden)v.frameTime(dt*1000,true)

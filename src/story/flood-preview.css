@@ -46,3 +46,15 @@
 .flood-mosaic-card strong{font-size:clamp(11px,1.4cqh,16px);letter-spacing:.06em;text-align:center}
 .flood-mosaic-note{color:#f2d9a9;min-height:1.5em}
 @media(prefers-reduced-motion:reduce){.flood-mosaic-ring i{transition:none}}
+
+/* Six Seats: visible non-colour-only matching state and keyboard order. */
+.flood-seat-board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin:12px 0}
+.flood-seat-column{display:flex;flex-direction:column;gap:6px;min-width:0}
+.flood-seat-column h4{margin:0 0 3px;color:#e5c78d;font-size:.8em;letter-spacing:.1em}
+.flood-seat-column button{min-height:42px;padding:6px 10px;font-size:calc(clamp(15px,1.8cqh,21px)*var(--ui-text-scale,1));white-space:normal;text-align:left}
+.flood-seat-column button[aria-pressed=true]{outline:2px solid #e5c78d;outline-offset:-2px}
+.flood-seat-column button[data-matched=true]{color:#b8e7cf;opacity:.85}
+@media(max-width:480px){.flood-seat-board{grid-template-columns:1fr}}
+
+.flood-seat-person{display:flex;flex-direction:column;gap:2px}
+.flood-seat-person small{font-size:calc(clamp(12px,1.5cqh,16px)*var(--ui-text-scale,1));line-height:1.35;color:#cbd9d7}
