@@ -98,7 +98,10 @@ export function floodVenue(scene,phys){
    b.box(m.warm,x-Math.sign(x)*.48,2.52,z,.085,.07,2.55)
   }
  }
- b.solid(wall,0,3.3,-65,18,6.6,.45)
+ // Open arch in the rear of the customer hall, leading to the raised
+ // clinic. The adjacent walls remain solid.
+ for(const x of [-5.75,5.75])b.solid(wall,x,3.3,-65,6.5,6.6,.45)
+ b.box(wall,0,5.5,-65,5,2.2,.45)
  b.box(m.onyx,0,6.65,-55.4,18,.25,18.6)
  for(const x of [-7.5,7.5]){
   b.solid(wall,x,2.1,-39.1,3,4.2,.4)
@@ -126,6 +129,53 @@ export function floodVenue(scene,phys){
  b.box(m.detailInk,0,.009,-63.1,4,.012,1.8)
  b.sign('SAFE WAITING AREA',0,2.5,-64.7,4.5,.5,Math.PI)
  b.sign('FIND THE DELEGATION',-5,2.8,-44,4,.4)
+ // C03: real inclined civic passage, raised shelter and observation
+ // gallery. All three are connected to the existing hall.
+ b.zone('clinic')
+ const rise=1,run=6,angle=Math.atan2(rise,run),length=Math.hypot(rise,run)
+ b.box(m.stone,0,.43,-67.7,4.7,.14,length,0,angle)
+ phys.box(0,.43,-67.7,4.7,.14,length,angle)
+ for(const x of [-2.45,2.45]){
+  b.box(m.black,x,1.06,-67.7,.12,1.12,length,0,angle)
+  phys.box(x,1.06,-67.7,.12,1.12,length,angle)
+  b.box(m.bronze,x,1.63,-67.7,.18,.08,length,0,angle)
+ }
+ b.solid(m.marble,0,.8,-80.1,18,.4,18.8)
+ for(const x of [-9,9]){
+  b.solid(wall,x,4.2,-80.1,.45,6.4,18.8)
+  for(const z of [-73.5,-78.3,-83.2,-87.5]){
+   b.box(m.wood,x-Math.sign(x)*.28,1.85,z,.13,1.65,3.8)
+   b.box(m.facade,x-Math.sign(x)*.31,3.9,z,.12,2.0,3.55)
+   b.box(m.bronze,x-Math.sign(x)*.42,3.9,z,.075,2.2,.09)
+   b.box(m.warm,x-Math.sign(x)*.42,2.82,z,.065,.06,3.55)
+  }
+ }
+ b.solid(wall,0,4.2,-89.5,18,6.4,.45);b.box(m.onyx,0,7.45,-80.1,18,.24,18.8)
+ for(const x of [-5.75,5.75])b.solid(wall,x,4.1,-70.8,6.5,6.2,.45)
+ b.box(m.onyx,0,5.2,-70.8,5,1.0,.45)
+ b.sign('UPPER SHELTER  /  ALL WELCOME',0,5.1,-70.55,5.8,.52)
+ for(const z of [-73,-78,-83,-87]){
+  b.box(m.black,0,7.06,z,5.4,.2,.24);b.box(m.warm,0,6.93,z,5.1,.14,.24)
+  b.box(m.detailBronze,0,1.009,z,3.25,.012,.075)
+ }
+ // Open bays use furniture along wall edges. The central route remains
+ // clear and all eighteen authored standing positions are unobstructed.
+ for(const [x,z,label] of [[-6.5,-76.3,'TOGETHER BENCHES'],[6.5,-76.3,'MEETING TABLE'],[-6.5,-80.8,'QUIET SEATS']]){
+  b.box(m.onyx,x,1.012,z,4.1,.012,.09)
+  b.sign(label,x,2.7,z-1.25,3.9,.31)
+ }
+ for(const x of [-8.1,8.1])for(const z of [-76.5,-80.4,-84]){
+  b.solid(m.wood,x,1.36,z,.65,.72,2.3)
+  b.box(m.sofa,x,1.82,z,.69,.13,2.3)
+ }
+ b.sign('CLINIC INTAKE  /  18',0,2.65,-76.75,3.9,.32)
+ // A symbolic display beyond a safety railing, no working machinery.
+ b.solid(m.black,0,1.55,-88.5,11.3,1.1,.15)
+ b.box(m.onyx,0,3.95,-89.2,11.5,4.75,.12)
+ b.box(m.facade,0,3.8,-89.05,10.8,3.9,.09)
+ b.sign('PUBLIC ISSUE  /  RECORDED BEFORE THE BELL',0,4.7,-88.95,9.7,.52)
+ b.sign('DIRECTORS’ MARK',0,3.55,-88.93,6.4,.58)
+ for(const x of [-4.5,4.5])b.box(m.warm,x,3.2,-88.91,.22,2.1,.09)
  // Exterior flood cue (visual only) is tied to the authored conclusion.
  const floodScreen=new T.Mesh(new T.BoxGeometry(5.5,3.6,.15),m.steel)
  floodScreen.position.set(0,5,-39.1);scene.add(floodScreen)
@@ -138,6 +188,7 @@ export function floodVenue(scene,phys){
  for(let z=-19;z<6;z+=6)light(0xffc58e,28,11,0,4.7,z)
  light(0xb1d6ff,30,13,0,3.5,-25)
  for(const z of [-42,-49,-57,-63])light(0xdcc8a4,32,11,0,4.8,z)
+ for(const z of [-74,-81,-87])light(0xdbe8dc,36,12,0,5.9,z)
  const box=new T.Mesh(new T.BoxGeometry(.52,.31,.38),m.wood)
  box.position.set(-6.75,1.08,-4.45);box.castShadow=true;box.receiveShadow=true;scene.add(box)
  const strip=new T.Mesh(new T.BoxGeometry(.56,.035,.4),m.bronze);strip.position.y=.17;box.add(strip)

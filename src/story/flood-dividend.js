@@ -4,9 +4,9 @@ import {compileStoryGraph} from './graph.js'
  * No real-world criminal methods. The fictional venue and rescue rehearsal
  * are about people and consequences, not access or security techniques. */
 export const floodGraph=compileStoryGraph({
- id:'flood-dividend-campaign',version:2,actors:['nell','tamsin'],
- chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'}],
- endings:['cal-safe','nell-safe'],
+ id:'flood-dividend-clinic',version:3,actors:['nell','tamsin','ivo'],
+ chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'}],
+ endings:['sena-shelter','nell-shelter'],
  beats:[
   {id:'claim',chapter:'c01',actors:['nell'],outcomes:[{id:'read',next:'ivo',effects:[{id:'claim-read',value:true}]}]},
   {id:'ivo',chapter:'c01',actors:['nell'],outcomes:[{id:'agree',next:'rescue-kit'}]},
@@ -36,7 +36,23 @@ export const floodGraph=compileStoryGraph({
   ]},
   {id:'cal-reply',chapter:'c02-opening',actors:['nell'],outcomes:[{id:'acknowledge',next:'hall-stabilized'}]},
   {id:'nell-reply',chapter:'c02-opening',actors:['nell'],outcomes:[{id:'acknowledge',next:'hall-stabilized'}]},
-  {id:'hall-stabilized',chapter:'c02-opening',actors:['nell'],outcomes:[{id:'cal',ending:'cal-safe'},{id:'nell',ending:'nell-safe'}]}
+  {id:'hall-stabilized',chapter:'c02-opening',actors:['nell'],outcomes:[{id:'cal',next:'clinic-intake'},{id:'nell',next:'clinic-intake'}]},
+  {id:'clinic-intake',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'listen',next:'employer-account'}]},
+  {id:'employer-account',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'record',next:'worker-account',effects:[{id:'employer-heard',value:true}]}]},
+  {id:'worker-account',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'record',next:'reconcile',effects:[{id:'worker-heard',value:true}]}]},
+  {id:'reconcile',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'compare',next:'pair',effects:[{id:'accounts-reconciled',value:true}]}]},
+  {id:'pair',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'together',next:'board-choice',effects:[{id:'pair-consented',value:true}]}]},
+  {id:'board-choice',chapter:'c03-clinic',actors:['nell'],join:'routing',outcomes:[
+   {id:'sena',next:'sena-board-reply',effects:[{id:'sena-board',value:true}]},
+   {id:'nell',next:'nell-board-reply',effects:[{id:'nell-board',value:true}]}
+  ]},
+  {id:'sena-board-reply',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'acknowledge',next:'routing'}]},
+  {id:'nell-board-reply',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'acknowledge',next:'routing'}]},
+  {id:'routing',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'approved',next:'clinic-arrival',effects:[{id:'clinic-plan',value:'claimants-benches/workers-table/visitors-quiet'}]}]},
+  {id:'clinic-arrival',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'verify',next:'ivo-handoff',effects:[{id:'clinic-verified',value:18}]}]},
+  {id:'ivo-handoff',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'ivo',next:'overlook',effects:[{id:'ivo-lead',value:true}]}]},
+  {id:'overlook',chapter:'c03-clinic',actors:['ivo'],outcomes:[{id:'observe',next:'discovery',effects:[{id:'directors-mark-seen',value:true}]}]},
+  {id:'discovery',chapter:'c03-clinic',actors:['ivo'],outcomes:[{id:'sena',ending:'sena-shelter'},{id:'nell',ending:'nell-shelter'}]}
  ]
 })
 export const beatPresentation=Object.freeze({
@@ -62,7 +78,20 @@ export const beatPresentation=Object.freeze({
  'speaker-choice':{target:'spokesperson',goal:'Decide who will address the room before the bell.',speaker:'NELL ORIS',line:'No one came here for another closed door. Cal knows the people and the flood. I know why we came and what we promised. Who should speak first?',choices:[['Give Cal the floor','cal'],['Nell admits why she came','nell']]},
  'cal-reply':{target:'spokesperson',goal:'Hear Cal’s public commitment.',speaker:'CAL DEY',line:'I will explain the danger and help the night shift get upstairs. I am doing this for the people in this room, not endorsing anyone’s plan.',choices:[['We accept your help.','acknowledge']]},
  'nell-reply':{target:'spokesperson',goal:'Give Ada a clear, honest statement.',speaker:'ADA VENN / RADIO',line:'I heard every word, Nell. No false account, no anonymous accusation. I can repeat your promise to the families outside.',choices:[['Tell them exactly what I said.','acknowledge']]},
- 'hall-stabilized':{target:'balcony',goal:'Walk to the safe hearing area. The closing bell has stopped the crowd.',speaker:'SENA MOSS',line:'Eighteen people. No one was left behind. The flood has cut off the lower arcade, and the night shift needs shelter. We face the next decision together.',choices:[['Continue to the next chapter preview boundary','cal'],['Continue to the next chapter preview boundary','nell']]}
+ 'hall-stabilized':{target:'balcony',goal:'Walk to the safe hearing area. The closing bell has stopped the crowd.',speaker:'SENA MOSS',line:'Eighteen people. No one was left behind. The flood has cut off the lower arcade, and the night shift needs shelter. We face the next decision together.',choices:[['Continue to the clinic','cal'],['Continue to the clinic','nell']]},
+ 'clinic-intake':{target:'clinic-intake',goal:'Listen to Sena at the hall exit before planning shelter.',speaker:'SENA MOSS',line:'We are not guests, Nell. People are afraid and cannot go home. I will help them find shelter, but I will not pretend they chose this situation.',choices:[['You are right. Let us listen first.','listen']]},
+ 'employer-account':{target:'employer',goal:'Record Director Lute’s account separately.',speaker:'LUTE ARVEN',line:'The missing district was an administrative mistake. I was told the list was closed after the flood. I cannot explain why it was missing before today.',choices:[['Record that account without changing it.','record']]},
+ 'worker-account':{target:'worker',goal:'Ask night-shift worker Birn what was recorded before the flood.',speaker:'BIRN WALE',line:'I saw the district missing from the printed public roster yesterday, before the river rose. The directors’ mark was already there. I can only tell you what I saw.',choices:[['Record the worker’s account.','record']]},
+ reconcile:{target:'clinic-board',goal:'Compare the two accounts before making a public claim.',speaker:'NELL ORIS',line:'The accounts disagree about when the district was omitted. We need a statement that preserves what each person actually knows.',choices:[['The worker saw the omission before the flood; the director claims it was accidental.','compare']]},
+ pair:{target:'pair',goal:'Ask Mara and Eli whether they consent to move upstairs.',speaker:'MARA DOSS',line:'Eli has not spoken since the doors closed. We will move if we can stay together. Please do not send us to different groups.',choices:[['Stay together; you decide when to move.','together']]},
+ 'board-choice':{target:'clinic-board',goal:'Choose who takes responsibility for the shelter roster.',speaker:'SENA MOSS',line:'I know the night shift. I can hold the roster and confirm each arrival, or you can keep it and take responsibility yourself.',choices:[['Give Sena the roster','sena'],['Nell keeps the roster','nell']]},
+ 'sena-board-reply':{target:'clinic-board',goal:'Accept Sena’s independent responsibility.',speaker:'SENA MOSS',line:'I will keep the names and report each arrival. If someone changes their mind, I ask them first.',choices:[['You have the floor.','acknowledge']]},
+ 'nell-board-reply':{target:'clinic-board',goal:'Accept personal responsibility for each arrival.',speaker:'NELL ORIS',line:'I will keep the roster and personally confirm all eighteen. No person becomes a number we can forget.',choices:[['I will account for everyone.','acknowledge']]},
+ routing:{target:'clinic-board',goal:'Assign the three consenting groups to appropriate shelter areas. Press E or G at the board.',speaker:'SHELTER ROSTER',line:'Listen to each group and choose the area that meets its stated need.',choices:[['Approve all three shelter groups','approved']]},
+ 'clinic-arrival':{target:'clinic-check',goal:'Walk to the raised clinic. Wait for every group and verify the roster.',direct:'verify'},
+ 'ivo-handoff':{target:'ivo-clinic',goal:'Meet Ivo near the clinic’s observation passage.',speaker:'IVO PELL',line:'All eighteen are sheltered. I heard a strange rhythm from the overlooking window. We should see what the night shift had already recorded.',choices:[['Switch to Ivo','ivo']]},
+ overlook:{target:'overlook',goal:'As Ivo, walk to the overlook and read the symbolic public-issue display.',speaker:'IVO PELL',line:'There is the directors’ mark on the display. Birn was right: the night shift had started an issue before Nell addressed the hall. We should tell Ada only what we observed.',choices:[['Record the directors’ mark','observe']]},
+ discovery:{target:'discovery',goal:'Report the observation at the upper window. The shelter remains accounted for.',speaker:'ADA VENN / RADIO',line:'I hear you, Ivo. The shelter count and your observation are separate facts. When the families ask, we must keep both accurate.',choices:[['Finish the clinic chapter','sena'],['Finish the clinic chapter','nell']]}
 })
 export const hasEffect=(state,id)=>state.effects.some(x=>x.id===id&&x.value===true)
 export function endingForPledge(state){return hasEffect(state,'public-first')?'public':'crew'}
@@ -71,13 +100,17 @@ export const storyAnchors=Object.freeze({
  letter:[-3.7,0.03,5.5],ivo:[4.7,.03,-5.1],kit:[-6.6,.03,-3.1],volunteer:[-5.5,.03,-10],tamsin:[-3.7,.03,-10.8],
  radio:[4.05,.03,-10.8],press:[4.9,.03,-5.6],exit:[0,.03,-17.2],landing:[0,.03,-26.5],
  delegation:[0,.03,-39.5],sena:[-5,.03,-43.3],assembly:[0,.03,-48.5],partition:[4.7,.03,-53.5],
- roster:[-5,.03,-57.8],handoff:[3,.03,-57],spokesperson:[0,.03,-59.2],balcony:[0,.03,-63.1]
+ roster:[-5,.03,-57.8],handoff:[3,.03,-57],spokesperson:[0,.03,-59.2],balcony:[0,.03,-63.1],
+ 'clinic-intake':[-3,.03,-63.3],employer:[4.7,.03,-62.6],worker:[-4.4,.03,-60.5],
+ 'clinic-board':[-5,.03,-57.8],pair:[3.7,.03,-55.8],
+ 'clinic-check':[0,1.03,-76], 'ivo-clinic':[4.3,1.03,-79.7],overlook:[0,1.03,-85.4],discovery:[0,1.03,-87.2]
 })
 
 // Resume near an authored interaction, never at the legacy spawn (outside
 // the club). The controller still validates the physical capsule placement.
 export function floodSpawn(state){
  const target=storyTarget(state)
+ if(!target&&state.chapterId==='c03-clinic')return [0,1.03,-86]
  if(!target&&state.chapterId==='c02-opening')return [0,.03,-62.1]
  if(!target||target==='letter')return [0,.03,4.7]
  const [x,y,z]=storyAnchors[target]
@@ -85,7 +118,10 @@ export function floodSpawn(state){
 }
 
 export function activeFloodActor(state){
- return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:'nell'
+ return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c03-clinic'?'ivo':'nell'
 }
 export function endingForSpeaker(state){return hasEffect(state,'cal-floor')?'cal':'nell'}
 export function occupancyCount(state){return state.effects.find(x=>x.id==='occupants-accounted')?.value??0}
+
+export function endingForBoard(state){return hasEffect(state,'sena-board')?'sena':'nell'}
+export function clinicCount(state){return state.effects.find(x=>x.id==='clinic-verified')?.value??0}

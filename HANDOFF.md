@@ -1,5 +1,10 @@
 # Session handoff | The Grand Heist
 
+## FLOOD03 - connected clinic and shift meeting
+
+Current PC candidate extends through bounded C03: actual raised clinic, evidence/consent decisions, roster authority, distinct one/two-team convoy, exact 18 restored identities/positions and Ivo discovery. Two actual migrated C03 keyboard routes, eight logical combinations, exact v1/v2 graph migrations, real IndexedDB old-slot preservation, all 83 regressions, High cold-restore and isolated actual packaged Windows smoke passed. [FLOOD03 evidence](docs/FLOOD03.md). Play Game.bat selects the new candidate; FLOOD01/02 portable backups remain. Full planned H29 and human/RTX acceptance open. C04 dispatch/medical-release chapter is future separately scoped work; preserve v1/v2/v3 and individual roster continuity. Pre-FLOOD03 recovery 3e01e5d63edf14d8a73d2ed0c89853bb31bc892f. No Steam submission.
+
+
 ## FLOOD02 - connected Closing Bell campaign slice
 
 Verified implementation [8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5](https://github.com/GlitchedPhoenix38/money-heist/commit/8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5).

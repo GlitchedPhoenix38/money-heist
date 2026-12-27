@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict'
-import {floodGraph,beatPresentation,hasEffect,endingForPledge,storyTarget,storyAnchors,floodSpawn,activeFloodActor,endingForSpeaker,occupancyCount} from '../src/story/flood-dividend.js'
+import {floodGraph,beatPresentation,hasEffect,endingForPledge,storyTarget,storyAnchors,floodSpawn,activeFloodActor,endingForSpeaker,occupancyCount,endingForBoard,clinicCount} from '../src/story/flood-dividend.js'
 import {floodPreviewGraph} from '../src/story/flood-preview-v1.js'
+import {floodPreviewGraphV2} from '../src/story/flood-preview-v2.js'
+import {clinicRoster,shelterGroups,assignmentCorrect,makeClinicConvoy,convoySample} from '../src/story/flood-clinic.js'
 import {migrateFloodPreview} from '../src/story/flood-migration.js'
 import {createStorySession,completionEvent,completeStoryBeat,consumeStoryResult} from '../src/story/session.js'
 import {validateStoryState} from '../src/story/saves.js'
 import {gameModes} from '../src/game/modes.js'
 
-for(const pledge of ['public','crew'])for(const speaker of ['cal','nell']){
- let state=createStorySession(floodGraph,{runId:'test-'+pledge+'-'+speaker})
+for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(const board of ['sena','nell']){
+ let state=createStorySession(floodGraph,{runId:'test-'+pledge+'-'+speaker+'-'+board})
  let transitions=0
  while(state.status!=='ended'){
   assert.deepEqual(validateStoryState(floodGraph,structuredClone(state)),state)
-  const spawn=floodSpawn(state);assert(spawn.every(Number.isFinite));assert(spawn[0]>-9&&spawn[0]<9&&spawn[2]<=6&&spawn[2]>=-66)
+  const spawn=floodSpawn(state);assert(spawn.every(Number.isFinite));assert(spawn[0]>-9&&spawn[0]<9&&spawn[2]<=6&&spawn[2]>=-90)
   if(state.status==='result'){
    assert.equal(consumeStoryResult(floodGraph,state,'wrong-key').applied,false)
    state=consumeStoryResult(floodGraph,state,state.pending.key).state;continue
@@ -21,17 +23,17 @@ for(const pledge of ['public','crew'])for(const speaker of ['cal','nell']){
   if(entry.direct)assert(beat.outcomes.some(o=>o.id===entry.direct))
   else assert.deepEqual(entry.choices.map(x=>x[1]),beat.outcomes.map(o=>o.id))
   const outcome=state.beatId==='pledge'?pledge+'-first':state.beatId==='ferry-arrival'?endingForPledge(state):
-   state.beatId==='speaker-choice'?speaker:state.beatId==='hall-stabilized'?endingForSpeaker(state):beat.outcomes[0].id
+   state.beatId==='speaker-choice'?speaker:state.beatId==='hall-stabilized'?endingForSpeaker(state):state.beatId==='board-choice'?board:state.beatId==='discovery'?endingForBoard(state):beat.outcomes[0].id
   const event=completionEvent(state,activeFloodActor(state),outcome),result=completeStoryBeat(floodGraph,state,event)
   assert(result.applied);state=result.state
   assert.equal(completeStoryBeat(floodGraph,state,event).reason,'duplicate')
   transitions++
  }
- assert.equal(transitions,21)
- assert.equal(state.ending,speaker+'-safe')
+ assert.equal(transitions,33)
+ assert.equal(state.ending,board+'-shelter');assert.equal(clinicCount(state),18)
  assert.equal(occupancyCount(state),18)
- assert.deepEqual(state.completedChapters,['c01','c02-opening'])
- for(const id of ['claim-read','helped-volunteer','safe-stop',pledge+'-first','delegation-reunited','delegation-in-hall','partition-safe','nell-returned',speaker==='cal'?'cal-floor':'nell-account'])assert(hasEffect(state,id))
+ assert.deepEqual(state.completedChapters,['c01','c02-opening','c03-clinic'])
+ for(const id of ['claim-read','helped-volunteer','safe-stop',pledge+'-first','delegation-reunited','delegation-in-hall','partition-safe','nell-returned',speaker==='cal'?'cal-floor':'nell-account','employer-heard','worker-heard','accounts-reconciled','pair-consented',board+'-board','ivo-lead','directors-mark-seen'])assert(hasEffect(state,id))
  assert(!hasEffect(state,(pledge==='public'?'crew':'public')+'-first'))
  assert.deepEqual(validateStoryState(floodGraph,structuredClone(state)),state)
  assert.equal(validateStoryState(floodGraph,{...state,ending:'forged'}),null)
@@ -54,6 +56,35 @@ for(const pledge of ['public','crew']){
  }
  assert.equal(old.status,'ended');assert.equal(migrateFloodPreview({...old,ending:'forged'}),null)
 }
+// Both earlier versions retain their exact independent save namespace.
+for(const pledge of ['public','crew'])for(const speaker of ['cal','nell']){
+ let old=createStorySession(floodPreviewGraphV2,{runId:'v2-'+pledge+'-'+speaker})
+ for(let i=0;i<30;i++){
+  const copy=structuredClone(old),next=migrateFloodPreview(copy)
+  assert(next);assert.deepEqual(copy,old);assert.deepEqual(migrateFloodPreview(copy),next)
+  assert.deepEqual(validateStoryState(floodGraph,structuredClone(next)),next)
+  if(old.status==='ended'){
+   assert.equal(next.beatId,'clinic-intake');assert.equal(next.status,'playing');assert(hasEffect(next,pledge+'-first'));assert(hasEffect(next,speaker==='cal'?'cal-floor':'nell-account'));break
+  }
+  if(old.status==='result'){old=consumeStoryResult(floodPreviewGraphV2,old,old.pending.key).state;continue}
+  const beat=floodPreviewGraphV2.beat(old.beatId),outcome=old.beatId==='pledge'?pledge+'-first':old.beatId==='ferry-arrival'?pledge:old.beatId==='speaker-choice'||old.beatId==='hall-stabilized'?speaker:beat.outcomes[0].id
+  old=completeStoryBeat(floodPreviewGraphV2,old,completionEvent(old,beat.actors[0],outcome)).state
+ }
+ assert.equal(old.status,'ended')
+}
+assert.equal(clinicRoster.length,18);assert.equal(new Set(clinicRoster.map(p=>p.id)).size,18)
+for(const group of shelterGroups){assert.equal(clinicRoster.filter(p=>p.group===group.id).length,6);assert(assignmentCorrect(group.id,group.bay))}
+const positions=clinicRoster.map((p,i)=>[(i%2?-1:1)*5,.03,-48-i*.6])
+const one=makeClinicConvoy(positions,false),two=makeClinicConvoy(positions,true)
+assert(two.duration<one.duration);assert.equal(one.capacity,1);assert.equal(two.capacity,2)
+for(const plan of [one,two]){
+ const final=convoySample(plan,plan.duration)
+ assert.equal(final.filter(p=>p.arrived).length,18)
+ assert.deepEqual(final.map(p=>p.id),clinicRoster.map(p=>p.id))
+ assert.deepEqual(final.map(p=>p.position),clinicRoster.map(p=>p.destination))
+ assert.deepEqual(convoySample(plan,2.25),convoySample(plan,2.25))
+ for(let t=0;t<plan.duration;t+=.25)for(const p of convoySample(plan,t))assert(p.position.every(Number.isFinite))
+}
 let legacy=0,story=0,disposed=0,frames=0
 const queued=new Map(),clock={requestAnimationFrame(fn){queued.set(1,fn);return 1},cancelAnimationFrame(id){queued.delete(id)}}
 const game=gameModes(async()=>{legacy++;return ()=>{}},clock,async ({own})=>{
@@ -62,4 +93,4 @@ const game=gameModes(async()=>{legacy++;return ()=>{}},clock,async ({own})=>{
 assert(await game.start('story'));assert.equal(story,1);assert.equal(legacy,0);assert.equal(frames,1)
 await assert.rejects(game.start('legacy'),/already active/)
 game.dispose();assert.equal(disposed,1);assert.equal(queued.size,0)
-console.log('PASS Flood Dividend C01/C02 all four pledge/speaker paths, v1 migration of every checkpoint, save validation, safe spawns, duplicate recovery and isolated mode')
+console.log('PASS Flood Dividend C01–C03 all eight pledge/speaker/board paths, v1/v2 migrations, convoy identity/capacity, save validation, safe spawns, duplicate recovery and isolated mode')

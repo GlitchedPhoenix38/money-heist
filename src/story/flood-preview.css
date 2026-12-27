@@ -28,3 +28,8 @@
 .flood-actor,.flood-roster{display:block;margin-top:.5em;font-size:clamp(11px,1.4cqh,17px);font-weight:700;color:#d8c6a0}
 .flood-brace{position:absolute;bottom:14cqh;left:50%;transform:translateX(-50%);width:min(30cqw,320px);height:10px;background:#17222b;border:1px solid #e1b46a}
 .flood-brace div{height:100%;background:linear-gradient(90deg,#e0a449,#a4dcb3)}
+.flood-roster-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.2cqh 0 2cqh}
+.flood-roster-card{padding:10px 12px;border:1px solid #d6af6350;background:#17242de8}
+.flood-roster-card h4{margin:0 0 8px;color:#e2c58d;font-size:clamp(13px,1.7cqh,18px);letter-spacing:.06em}
+.flood-roster-card p{margin:0;font-size:calc(clamp(12px,1.5cqh,16px)*var(--ui-text-scale,1));line-height:1.55;color:#e8e3d7}
+@media(max-width:720px){.flood-roster-list{grid-template-columns:1fr}}
