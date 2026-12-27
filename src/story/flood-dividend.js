@@ -4,9 +4,9 @@ import {compileStoryGraph} from './graph.js'
  * No real-world criminal methods. The fictional venue and rescue rehearsal
  * are about people and consequences, not access or security techniques. */
 export const floodGraph=compileStoryGraph({
- id:'flood-dividend-receipts',version:5,actors:['nell','tamsin','ivo','ada'],
+ id:'flood-dividend-issue',version:6,actors:['nell','tamsin','ivo','ada'],
  chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'}],
- endings:['public-pledge','crew-pledge'],
+ endings:['one-lot','two-lots'],
  beats:[
   {id:'claim',chapter:'c01',actors:['nell'],outcomes:[{id:'read',next:'ivo',effects:[{id:'claim-read',value:true}]}]},
   {id:'ivo',chapter:'c01',actors:['nell'],outcomes:[{id:'agree',next:'rescue-kit'}]},
@@ -71,7 +71,12 @@ export const floodGraph=compileStoryGraph({
   {id:'receipt-review',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'acknowledge',next:'family-reunion',effects:[{id:'medical-receipts',value:'mara/eli/claimant-3/worker-2/visitor-2'},{id:'released-count',value:5}]}]},
   {id:'family-reunion',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'listen',next:'issue-call',effects:[{id:'families-informed',value:true}]}]},
   {id:'issue-call',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'read',next:'issue-register',effects:[{id:'issue-opened',value:true}]}]},
-  {id:'issue-register',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'public',ending:'public-pledge',effects:[{id:'public-pledge-recalled',value:true}]},{id:'crew',ending:'crew-pledge',effects:[{id:'crew-pledge-recalled',value:true}]}]}
+  {id:'issue-register',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'public',next:'issue-operator',effects:[{id:'public-pledge-recalled',value:true}]},{id:'crew',next:'issue-operator',effects:[{id:'crew-pledge-recalled',value:true}]}]},
+  {id:'issue-operator',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'listen',next:'issue-align',effects:[{id:'operator-volunteered',value:true}]}]},
+  {id:'issue-align',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'aligned',next:'issue-seal',effects:[{id:'issue-pattern-aligned',value:true}]}]},
+  {id:'issue-seal',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'lift',next:'issue-display',effects:[{id:'issue-seal-lifted',value:true}]}]},
+  {id:'issue-display',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'place',next:'issue-choice',effects:[{id:'first-lot-displayed',value:true}]}]},
+  {id:'issue-choice',chapter:'c05-issue',actors:['nell'],outcomes:[{id:'one',ending:'one-lot',effects:[{id:'single-lot',value:true},{id:'lift-available',value:true}]},{id:'two',ending:'two-lots',effects:[{id:'double-lot',value:true},{id:'lift-idle',value:true}]}]}
  ]
 })
 export const beatPresentation=Object.freeze({
@@ -126,7 +131,12 @@ export const beatPresentation=Object.freeze({
  'receipt-review':{target:'receipt-review',goal:'As Ada, meet the five people in the receiving annex. Review their individual receipt statements.',speaker:'ADA VENN',line:'Here they are. We have five independent statements from the people who arrived, not an estimate from inside.',choices:[['Acknowledge the five receipts','acknowledge']]},
  'family-reunion':{target:'family-reunion',goal:'Walk to the family waiting bench. Share the corrected public account without private details.',speaker:'MAELIN RELL',line:'Thank you for telling us precisely what you know. Omi is still inside; at least I know that now. Please don’t forget the thirteen who are still waiting.',choices:[['Keep the line open','listen']]},
  'issue-call':{target:'issue-call',goal:'Return as Ivo to the upper observation gallery. Read the reopened public-issue display.',speaker:'IVO PELL',line:'The others reached care. The hall is quieter now. But the missing district was excluded before tonight. The record has to matter more than this empty display.',choices:[['Inspect the earlier record','read']]},
- 'issue-register':{target:'issue-register',goal:'Compare the original rejected claim with the symbolic register in the gallery.',speaker:'IVO PELL',line:'The exclusion predates the flood. The public issue is not a solution unless somebody accepts responsibility for the people who were left out.',choices:[['Remember the public-first pledge','public'],['Remember the crew-first pledge','crew']]}
+ 'issue-register':{target:'issue-register',goal:'Compare the original rejected claim with the symbolic register in the gallery.',speaker:'IVO PELL',line:'The exclusion predates the flood. The public issue is not a solution unless somebody accepts responsibility for the people who were left out.',choices:[['Remember the public-first pledge','public'],['Remember the crew-first pledge','crew']]},
+ 'issue-operator':{target:'issue-operator',goal:'Walk through the gallery door to the symbolic exhibition. Listen to the operator’s recorded offer.',speaker:'BIRN WALE / RECORDED',line:'The old exhibition’s three rings tell the story of a promise. You can bring its symbols into alignment. I will share the reference, but I will not decide who gets the next issue. That choice belongs to you.',choices:[['Accept the symbolic reference','listen']]},
+ 'issue-align':{target:'issue-align',goal:'Align the three rings of the fictional promise mosaic. E opens the interactive display.',speaker:'PROMISE MOSAIC',line:'Bring the three symbols to match the reference. Each ring can be turned independently.',choices:[['Complete the reference','aligned']]},
+ 'issue-seal':{target:'issue-seal',goal:'Collect the completed symbolic seal.',direct:'lift'},
+ 'issue-display':{target:'issue-display',goal:'Carry the glowing exhibition seal around the display furniture to the presentation stand.',direct:'place'},
+ 'issue-choice':{target:'issue-choice',goal:'As Nell, choose the future of the second issue at the gallery model.',speaker:'NELL ORIS',line:'One lot preserves the available lift. A second lot honors a larger share but leaves the lift idle. These are commitments in our story, not an instruction to run any machinery.',choices:[['One lot / keep the lift available','one'],['Two lots / accept the idle lift','two']]}
 })
 export const hasEffect=(state,id)=>state.effects.some(x=>x.id===id&&x.value===true)
 export function endingForPledge(state){return hasEffect(state,'public-first')?'public':'crew'}
@@ -141,7 +151,8 @@ export const storyAnchors=Object.freeze({
  'clinic-check':[0,1.03,-76], 'ivo-clinic':[4.3,1.03,-79.7],overlook:[0,1.03,-85.4],discovery:[0,1.03,-87.2],
  'dispatch-call':[0,.03,-101], 'empty-chair':[5.4,.03,-104.5], 'dispatch-notice':[-5.6,.03,-110.3], 'dispatch-log':[4.8,.03,-117.4], 'transcript-table':[-4.8,.03,-117],rusk:[4.7,.03,-123], 'medical-window':[0,.03,-125.3],
  'release-intake':[0,1.03,-74.7],'release-consent':[0,1.03,-79.2],'release-board':[0,1.03,-83.2],
- 'receipt-review':[0,.03,-132.6],'family-reunion':[5.1,.03,-136.3], 'issue-call':[0,1.03,-84.2],'issue-register':[4.8,1.03,-86]
+ 'receipt-review':[0,.03,-132.6],'family-reunion':[5.1,.03,-136.3], 'issue-call':[0,1.03,-84.2],'issue-register':[4.8,1.03,-86],
+ 'issue-operator':[12,1.03,-84.4],'issue-align':[15,1.03,-82.6],'issue-seal':[16.6,1.03,-82.6],'issue-display':[20.1,1.03,-86.1],'issue-choice':[20.1,1.03,-86.1]
 })
 
 // Resume near an authored interaction, never at the legacy spawn (outside
@@ -151,7 +162,7 @@ export function floodSpawn(state){
  if(target==='release-intake')return [0,1.03,-73.6]
  if(target==='receipt-review')return [0,.03,-131.5]
  if(target==='issue-call')return [0,1.03,-83.7]
- if(!target&&state.chapterId==='c05-issue')return [4.8,1.03,-84.7]
+ if(!target&&state.chapterId==='c05-issue')return [20.1,1.03,-84.8]
  if(target==='dispatch-call')return [0,.03,-102.35]
  if(!target&&state.chapterId==='c04-dispatch')return [0,.03,-124]
  if(!target&&state.chapterId==='c03-clinic')return [0,1.03,-86]
@@ -162,7 +173,7 @@ export function floodSpawn(state){
 }
 
 export function activeFloodActor(state){
- return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c05-issue'?'ivo':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
+ return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c05-issue'?'nell':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
 }
 export function endingForSpeaker(state){return hasEffect(state,'cal-floor')?'cal':'nell'}
 export function occupancyCount(state){return state.effects.find(x=>x.id==='occupants-accounted')?.value??0}

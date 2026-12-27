@@ -33,3 +33,16 @@
 .flood-roster-card h4{margin:0 0 8px;color:#e2c58d;font-size:clamp(13px,1.7cqh,18px);letter-spacing:.06em}
 .flood-roster-card p{margin:0;font-size:calc(clamp(12px,1.5cqh,16px)*var(--ui-text-scale,1));line-height:1.55;color:#e8e3d7}
 @media(max-width:720px){.flood-roster-list{grid-template-columns:1fr}}
+
+.flood-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.flood-mosaic-card{display:grid;justify-items:center;gap:.7rem;padding:1rem .4rem;border:1px solid #d6af6350;background:#15252e}
+.flood-mosaic-card[data-selected=true]{outline:2px solid #edc783;background:#253440}
+.flood-mosaic-card[data-match=true] .flood-mosaic-reference{color:#a3e3bd}
+.flood-mosaic-reference{color:#e4c68e;text-align:center;font-size:clamp(11px,1.4cqh,16px)}
+.flood-mosaic-ring{width:clamp(60px,11cqh,112px);aspect-ratio:1;border-radius:50%;border:3px double #9a7847;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#233a45,#101b26)}
+.flood-mosaic-ring i{position:absolute;inset:4px;transform:rotate(var(--ring-turn));transition:transform .15s ease}
+.flood-mosaic-ring i::before{content:'';display:block;position:absolute;top:-7px;left:calc(50% - 4px);width:8px;height:16px;background:#e8c487;border-radius:4px}
+.flood-mosaic-mark{font-size:clamp(25px,5cqh,48px);color:#f6dba8;line-height:1}
+.flood-mosaic-card strong{font-size:clamp(11px,1.4cqh,16px);letter-spacing:.06em;text-align:center}
+.flood-mosaic-note{color:#f2d9a9;min-height:1.5em}
+@media(prefers-reduced-motion:reduce){.flood-mosaic-ring i{transition:none}}

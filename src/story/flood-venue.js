@@ -142,8 +142,14 @@ export function floodVenue(scene,phys){
  }
  b.solid(m.marble,0,.8,-80.1,18,.4,18.8)
  for(const x of [-9,9]){
-  b.solid(wall,x,4.2,-80.1,.45,6.4,18.8)
+  if(x<0)b.solid(wall,x,4.2,-80.1,.45,6.4,18.8)
+  else{
+   b.solid(wall,x,4.2,-76.5,.45,6.4,11.6)
+   b.solid(wall,x,4.2,-88.35,.45,6.4,2.3)
+   b.box(wall,x,6.0,-84.55,.45,2.8,4.5)
+  }
   for(const z of [-73.5,-78.3,-83.2,-87.5]){
+   if(x>0&&(z===-83.2||z===-87.5))continue
    b.box(m.wood,x-Math.sign(x)*.28,1.85,z,.13,1.65,3.8)
    b.box(m.facade,x-Math.sign(x)*.31,3.9,z,.12,2.0,3.55)
    b.box(m.bronze,x-Math.sign(x)*.42,3.9,z,.075,2.2,.09)
@@ -165,6 +171,7 @@ export function floodVenue(scene,phys){
   b.sign(label,x,2.7,z-1.25,3.9,.31)
  }
  for(const x of [-8.1,8.1])for(const z of [-76.5,-80.4,-84]){
+  if(x>0&&z===-84)continue
   b.solid(m.wood,x,1.36,z,.65,.72,2.3)
   b.box(m.sofa,x,1.82,z,.69,.13,2.3)
  }
@@ -245,6 +252,27 @@ export function floodVenue(scene,phys){
  b.box(m.black,5.3,2.45,-87.5,2.3,1.85,.16)
  b.box(m.ivory,5.3,2.45,-87.39,2.03,1.6,.06)
  b.sign('EARLIER REGISTER',5.3,3.55,-87.34,2.5,.29)
+ // C05 symbolic art gallery. A real wide doorway joins the clinic
+ // on the same floor, with no actual press or industrial equipment.
+ b.zone('issue-gallery')
+ b.solid(m.marble,16,.8,-84.5,14,.4,10)
+ for(const z of [-79.5,-89.5])b.solid(wall,16,4.2,z,14,6.4,.45)
+ b.solid(wall,23,4.2,-84.5,.45,6.4,10)
+ b.box(m.onyx,16,7.4,-84.5,14,.24,10)
+ b.sign('THE SECOND ISSUE',15.9,4.9,-89.2,7,.65)
+ for(const x of [11.5,16,20.7]){
+  b.box(m.black,x,6.75,-84.5,.23,.2,8)
+  b.box(m.warm,x,6.58,-84.5,.24,.14,7.8)
+  b.box(m.detailBronze,x,1.012,-84.5,.075,.02,8.7)
+ }
+ // Central display furniture makes carrying a physical route, not a menu.
+ b.solid(m.wood,15.7,1.52,-85.25,3.25,1.04,1.65)
+ b.box(m.bronze,15.7,2.11,-85.25,3.4,.14,1.79)
+ b.sign('PROMISE MOSAIC',15.7,3.4,-85.3,3.8,.37)
+ b.solid(m.wood,20.1,1.52,-87.7,3.5,1.04,1.35)
+ b.box(m.bronze,20.1,2.1,-87.7,3.65,.14,1.45)
+ b.sign('ISSUE / LIFT CHOICE',20.1,3.25,-88.55,4.5,.32)
+ b.sign('A PROMISE IS NOT A PERSON',16,2.7,-89.1,7.5,.36)
  // Exterior flood cue (visual only) is tied to the authored conclusion.
  const floodScreen=new T.Mesh(new T.BoxGeometry(5.5,3.6,.15),m.steel)
  floodScreen.position.set(0,5,-39.1);scene.add(floodScreen)
@@ -259,6 +287,7 @@ export function floodVenue(scene,phys){
  for(const z of [-42,-49,-57,-63])light(0xdcc8a4,32,11,0,4.8,z)
  for(const z of [-74,-81,-87])light(0xdbe8dc,36,12,0,5.9,z)
  for(const z of [-102,-110,-118,-124,-132,-138])light(0xc1d8f3,34,12,0,4.7,z)
+ light(0xeabf88,38,13,15.7,5.65,-84.5);light(0xc1d8f3,24,9,20.1,4.8,-87)
  const box=new T.Mesh(new T.BoxGeometry(.52,.31,.38),m.wood)
  box.position.set(-6.75,1.08,-4.45);box.castShadow=true;box.receiveShadow=true;scene.add(box)
  const strip=new T.Mesh(new T.BoxGeometry(.56,.035,.4),m.bronze);strip.position.y=.17;box.add(strip)
@@ -281,6 +310,35 @@ export function floodVenue(scene,phys){
  ring.rotation.x=-Math.PI/2;marker.add(ring)
  const gem=new T.Mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:0xffd481}))
  gem.position.y=1.42;marker.add(gem);scene.add(marker)
+ // Animated exhibition rings and a large abstract seal; no mechanism.
+ const mosaic=new T.Group(),seal=new T.Group(),secondSeal=new T.Group()
+ const mosaicMat=new T.MeshBasicMaterial({color:0xe0ba74})
+ const litMat=new T.MeshBasicMaterial({color:0x95dfca})
+ const sealMat=new T.MeshBasicMaterial({color:0xffcf79})
+ const ringGeo=new T.TorusGeometry(.45,.055,8,40)
+ const rings=[]
+ for(let i=0;i<3;i++){
+  const holder=new T.Group(),r=new T.Mesh(ringGeo,mosaicMat),tip=new T.Mesh(new T.OctahedronGeometry(.12),litMat)
+  tip.position.y=.45;holder.add(r,tip);holder.position.x=(i-1)*1.03;mosaic.add(holder);rings.push(holder)
+ }
+ mosaic.position.set(15.7,2.55,-85.12);scene.add(mosaic)
+ for(const group of [seal,secondSeal]){
+  const mesh=new T.Mesh(new T.OctahedronGeometry(.26),sealMat)
+  group.add(mesh);scene.add(group);group.visible=false
+ }
+ const carryOffset=new T.Vector3()
+ function updateIssue(state,hero,t){
+  const aligned=state.effects.some(e=>e.id==='issue-pattern-aligned')
+  const carried=state.beatId==='issue-display',placed=state.effects.some(e=>e.id==='first-lot-displayed')
+  const two=state.effects.some(e=>e.id==='double-lot')
+  mosaicMat.color.setHex(aligned?0x95dfca:0xe0ba74)
+  for(let i=0;i<rings.length;i++)rings[i].rotation.z=aligned?0:Math.sin(t*.7+i)*.16
+  seal.visible=aligned
+  if(carried){carryOffset.set(0,1.02,.55).applyAxisAngle(T.Object3D.DEFAULT_UP,hero.rig.rotation.y);seal.position.copy(hero.p).add(carryOffset)}
+  else seal.position.set(placed?19.45:16.6,placed?2.43:1.68,placed?-87.7:-83.15)
+  seal.rotation.y=t*.9
+  secondSeal.visible=two;secondSeal.position.set(20.75,2.43,-87.7);secondSeal.rotation.y=t*.8
+ }
  const pos=new T.Vector3()
  function point(id){const a=storyAnchors[id];return a?pos.fromArray(a):null}
  function restoreSupply(delivered){
@@ -303,5 +361,5 @@ export function floodVenue(scene,phys){
    box.position.copy(hero.p).add(v);box.rotation.y=hero.rig.rotation.y
   }
  }
- return {groups,point,update,restoreSupply,box,marker,dispose(){for(const l of lights)l.removeFromParent();for(const group of [marker,practice,panel,braceLamp,floodScreen]){group.removeFromParent();group.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material===ring.material||o.material===gem.material||o.material===practiceFace.material||o.material===indicator.material||o.material===braceLamp.material)o.material.dispose()}})}}}
+ return {groups,point,update,updateIssue,restoreSupply,box,marker,seal,secondSeal,dispose(){mosaic.removeFromParent();seal.removeFromParent();secondSeal.removeFromParent();ringGeo.dispose();mosaicMat.dispose();litMat.dispose();sealMat.dispose();for(const root of [mosaic,seal,secondSeal])root.traverse(o=>{if(o.isMesh&&o.geometry!==ringGeo)o.geometry.dispose()});for(const l of lights)l.removeFromParent();for(const group of [marker,practice,panel,braceLamp,floodScreen]){group.removeFromParent();group.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material===ring.material||o.material===gem.material||o.material===practiceFace.material||o.material===indicator.material||o.material===braceLamp.material)o.material.dispose()}})}}}
 }

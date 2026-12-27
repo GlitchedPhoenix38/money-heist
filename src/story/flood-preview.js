@@ -13,6 +13,8 @@ import {createStorySession,completionEvent,completeStoryBeat,consumeStoryResult}
 import {floodGraph,beatPresentation,storyTarget,hasEffect,endingForPledge,floodSpawn,activeFloodActor,endingForSpeaker,occupancyCount,endingForBoard,clinicCount} from './flood-dividend.js'
 import {migrateFloodPreview} from './flood-migration.js'
 import {floodPreviewGraph} from './flood-preview-v1.js'
+import {floodPreviewGraphV5} from './flood-preview-v5.js'
+import {issueSymbols,createIssueMosaic,stepIssueMosaic,issueResult} from './flood-issue.js'
 import {floodPreviewGraphV4} from './flood-preview-v4.js'
 import {releaseList,releasePhase,occupantPositions,insideCount,releasedCount} from './flood-release.js'
 import {floodPreviewGraphV3} from './flood-preview-v3.js'
@@ -101,7 +103,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  // preview slot, including a prior-generation recovery.
  if(loaded?.ok&&loaded.kind==='empty'){
   // Prefer the newest protected generation. Fall back only if empty.
-  for(const priorGraph of [floodPreviewGraphV4,floodPreviewGraphV3,floodPreviewGraphV2,floodPreviewGraph]){
+  for(const priorGraph of [floodPreviewGraphV5,floodPreviewGraphV4,floodPreviewGraphV3,floodPreviewGraphV2,floodPreviewGraph]){
    const old=await openStorySaves(priorGraph)
    try{
     const prior=old.available?await old.load('story'):null
@@ -113,6 +115,7 @@ export async function bootFlood({own,signal,viewport,progress}){
   }
  }
  let saveNotice=persist?'':'Save unavailable or protected • session only'
+ let mosaicState=null,paintMosaic=null
  let busy=false,modal=false,paused=false,started=false,t=0,last=performance.now(),drillTime=0,dialogKind='',dialogSpeaker='',wasLocked=false,graphicsLost=false,braceTime=0,braceHeld=false,braceToggle=false,convoy=null,convoyTime=0,convoyArrived=0,convoyBlocked=false
  // Explicit recovery does not overwrite unknown generations. A fresh preview never mutates legacy saves.
  async function save(){
@@ -194,7 +197,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  function escortReady(){return delegation.every(m=>distance(m.g.position,hero.p)<3.1)}
  function updateUI(){
   setText(kicker,state.chapterId==='c01'?'01 / A ROOM ABOVE THE TIDE':state.chapterId==='c02-opening'?'02 / CLOSING BELL':state.chapterId==='c04-dispatch'?'04 / AN OPEN LINE':state.chapterId==='c05-issue'?'05 / THE SECOND ISSUE':'03 / SOMEONE ELSE’S KEYS')
-  setText(goal,state.status==='playing'?beatPresentation[state.beatId].goal:'Five people received care. The next issue awaits.')
+  setText(goal,state.status==='playing'?beatPresentation[state.beatId].goal:'The issue decision is recorded. The next chapter awaits.')
   setText(actorLabel,'PLAYING AS '+(playingActor==='nell'?'NELL ORIS':playingActor==='tamsin'?'TAMSIN BRECK':playingActor==='ada'?'ADA VENN':'IVO PELL'));setText(roster,['c04-dispatch','c05-issue'].includes(state.chapterId)?(releasePhase(state)==='shelter'?'PUBLIC ACCOUNT / L TRANSCRIPT':insideCount(state)+' IN SHELTER / '+(releasedCount(state)?'5 RECEIVED':'5 AWAITING RECEIPTS')+' / I ROSTER'):state.chapterId==='c03-clinic'?(clinicCount(state)?'18 / 18 IN SHELTER':state.beatId==='clinic-arrival'?convoyArrived+' / 18 ARRIVED · '+(convoy?.capacity===2?'TWO ESCORT TEAMS':'ONE ESCORT TEAM'):'18 / 18 PEOPLE ACCOUNTED FOR · I ROSTER'):state.chapterId==='c01'?'':occupancyCount(state)?'18 / 18 PEOPLE ACCOUNTED FOR':'DELEGATION '+(hasEffect(state,'delegation-in-hall')?'TOGETHER':'CHECK IN'))
   setText(status,saveNotice)
   fill.style.width=Math.round(hero.stamina*100)+'%'
@@ -219,6 +222,10 @@ export async function bootFlood({own,signal,viewport,progress}){
   if(state.beatId==='drill-stop'&&!wait)setText(prompt,'TAMSIN: STOP! • E')
  }
  function completedLine(){
+  if(state.chapterId==='c05-issue'&&issueResult(state).lots){
+   const r=issueResult(state)
+   return (r.lots===1?'One symbolic lot displayed; the lift remains available.':'Two symbolic lots displayed; the lift is idle.')+' '+(r.ivo==='helps'?'Ivo will help Nell in the next chapter.':'Ivo steps away; Nell must continue without his help.')+' Five acknowledged people are receiving care; thirteen remain sheltered. '+(hasEffect(state,'ada-disclosed')?'Ada’s disclosure remains public.':'The independent observer remains on the record.')
+  }
   if(state.chapterId==='c05-issue')return 'Five independently acknowledged people are receiving care; thirteen remain sheltered. '+(hasEffect(state,'ada-disclosed')?'Ada’s disclosure remains public.':'The independent observer remains on the record.')+' '+(hasEffect(state,'public-first')?'Ivo remembers the public-first pledge and offers to help.':'Ivo remembers the crew-first pledge and asks Nell to keep it.')+' The omitted district is still on the register. The next issue has not begun.'
 
   if(state.chapterId==='c04-dispatch')return (hasEffect(state,'ada-disclosed')?'Ada disclosed her role; the longer medical pause is recorded.':'An independent observer will attend the next hearing.')+' '+(hasEffect(state,'nell-account')?'Nell’s frank earlier statement corroborated the account.':'Cal’s earlier hearing established the danger; Ada heard the family directly.')+' '+(hasEffect(state,'sena-board')?'Sena independently verified the shelter record.':'Nell remains responsible for the shelter record.')+' '+(hasEffect(state,'public-first')?'Public-first pledge retained.':'Crew-first pledge retained.')+' All eighteen remain sheltered; no crossing has been claimed.'
@@ -267,6 +274,38 @@ export async function bootFlood({own,signal,viewport,progress}){
   for(const p of releaseList){const row=el('section','flood-roster-card');row.append(el('h4','',p.name),el('p','',p.receipt));list.append(row)}
   dialog.insertBefore(list,dialog.querySelector('.flood-choices'))
  }
+ function handleMosaic(action){
+  if(dialogKind!=='mosaic'||!mosaicState||busy)return
+  mosaicState=stepIssueMosaic(mosaicState,action)
+  if(mosaicState.solved){void advance('aligned');return}
+  paintMosaic?.(action==='check'?'The symbols do not match. Turn the selected ring and try again.':'')
+ }
+ function showMosaic(){
+  mosaicState=createIssueMosaic(hasEffect(state,'public-first'))
+  showDialog('PROMISE MOSAIC','Match the three reference symbols. Left/right select a ring; up/down rotate it. Enter checks the pattern.',[
+   ['Previous ring',()=>handleMosaic('left')],['Next ring',()=>handleMosaic('right')],
+   ['Rotate backward',()=>handleMosaic('down')],['Rotate forward',()=>handleMosaic('up')],['Check pattern',()=>handleMosaic('check')]
+  ],'mosaic')
+  const board=el('div','flood-mosaic'),notice=el('p','flood-mosaic-note','');notice.setAttribute('aria-live','polite')
+  const tiles=mosaicState.rings.map((_,i)=>{
+   const card=el('section','flood-mosaic-card'),target=el('span','flood-mosaic-reference',''),dial=el('div','flood-mosaic-ring'),mark=el('span','flood-mosaic-mark',''),pointer=el('i',''),label=el('strong','','')
+   dial.append(pointer,mark);card.append(target,dial,label);board.append(card);return {card,target,dial,mark,label}
+  })
+  const icons=['≈','◇','▱','✦']
+  paintMosaic=message=>{
+   for(const [i,t] of tiles.entries()){
+    const value=mosaicState.rings[i],target=mosaicState.target[i]
+    t.card.dataset.selected=String(i===mosaicState.selected)
+    t.card.dataset.match=String(value===target)
+    t.target.textContent='REFERENCE: '+issueSymbols[target]+' '+icons[target]
+    t.mark.textContent=icons[value];t.label.textContent='RING '+(i+1)+' / '+issueSymbols[value]
+    t.dial.style.setProperty('--ring-turn',value*90+'deg')
+   }
+   notice.textContent=message||'Selected ring '+(mosaicState.selected+1)+' of 3'
+   if(import.meta.env.DEV)dialog.dataset.mosaic=JSON.stringify(mosaicState)
+  }
+  dialog.insertBefore(board,dialog.querySelector('.flood-choices'));dialog.insertBefore(notice,dialog.querySelector('.flood-choices'));paintMosaic('')
+ }
  function routeGroup(index){
   const group=shelterGroups[index]
   if(!group){void advance('approved');return}
@@ -295,7 +334,7 @@ export async function bootFlood({own,signal,viewport,progress}){
   busy=false
   if(state.status==='ended'){
    started=false
-   showDialog('THE SECOND ISSUE / OPENING COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
+   showDialog('THE SECOND ISSUE / CHAPTER COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
   }else if(['public-reply','crew-reply','cal-reply','nell-reply','sena-board-reply','nell-board-reply'].includes(state.beatId))interact()
   updateUI()
  }
@@ -331,11 +370,12 @@ export async function bootFlood({own,signal,viewport,progress}){
   if(state.beatId==='routing'){routeGroup(0);return}
   if(state.beatId==='transcript-review'){reviewAccount();return}
   if(state.beatId==='release-consent'){showConsent();return}
+  if(state.beatId==='issue-align'){showMosaic();return}
   if(state.beatId==='receipt-review'){showReceipts();return}
   const choices=state.beatId==='ferry-arrival'?[['Continue into Orra',endingForPledge(state)]]:
    state.beatId==='hall-stabilized'?[['Continue to the clinic',endingForSpeaker(state)]]:
    state.beatId==='discovery'?[['Open the outside line',endingForBoard(state)]]:state.beatId==='medical-agreement'?[['Confirm the medical agreement',hasEffect(state,'ada-disclosed')?'disclose':'observer']]:state.beatId==='issue-register'?[[hasEffect(state,'public-first')?'Remember the public-first pledge':'Remember the crew-first pledge',endingForPledge(state)]]:x.choices
-  const line=state.beatId==='speaker-choice'?x.line+' '+(hasEffect(state,'public-first')?'The neighborhood comes first, as you promised.':'The crew expects you to keep their promised share.'):state.beatId==='rusk'?x.line+' '+(hasEffect(state,'nell-account')?'Nell’s frank statement was already on record.':'Cal described the immediate danger; Maelin supplies the direct testimony.')+' '+(hasEffect(state,'sena-board')?'Sena independently confirmed the shelter record.':'Nell personally confirmed the shelter record.'):state.beatId==='issue-register'?x.line+' '+(hasEffect(state,'public-first')?'You chose the public issue first; I will help you honor it.':'You promised the crew a share first; I need you to remember us too.'):state.beatId==='release-intake'?x.line+' '+(hasEffect(state,'sena-board')?'Sena independently checked the consent ledger.':'Nell brings her personal roster to the care desk.'):state.beatId==='family-reunion'?x.line+' '+(hasEffect(state,'ada-disclosed')?'Your public name is now on the agreement.':'The independent witness has signed the public account.'):x.line
+  const line=state.beatId==='speaker-choice'?x.line+' '+(hasEffect(state,'public-first')?'The neighborhood comes first, as you promised.':'The crew expects you to keep their promised share.'):state.beatId==='rusk'?x.line+' '+(hasEffect(state,'nell-account')?'Nell’s frank statement was already on record.':'Cal described the immediate danger; Maelin supplies the direct testimony.')+' '+(hasEffect(state,'sena-board')?'Sena independently confirmed the shelter record.':'Nell personally confirmed the shelter record.'):state.beatId==='issue-register'?x.line+' '+(hasEffect(state,'public-first')?'You chose the public issue first; I will help you honor it.':'You promised the crew a share first; I need you to remember us too.'):state.beatId==='release-intake'?x.line+' '+(hasEffect(state,'sena-board')?'Sena independently checked the consent ledger.':'Nell brings her personal roster to the care desk.'):state.beatId==='family-reunion'?x.line+' '+(hasEffect(state,'ada-disclosed')?'Your public name is now on the agreement.':'The independent witness has signed the public account.'):state.beatId==='issue-choice'?x.line+' '+(hasEffect(state,'public-first')?'Your public pledge remains recorded.':'Your earlier crew-first pledge means Ivo may withdraw if you stop at one.'):x.line
   showDialog(x.speaker,line,choices.map(([label,outcome])=>[label,()=>void advance(outcome)]),'story')
  }
  function start(){
@@ -351,17 +391,20 @@ export async function bootFlood({own,signal,viewport,progress}){
    ...(globalThis.grandHeistDesktop?[['Quit game',()=>globalThis.grandHeistDesktop.quit()]]:[])
   ],'pause')
  }
- if(state.status==='ended')showDialog('THE SECOND ISSUE / OPENING COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
+ if(state.status==='ended')showDialog('THE SECOND ISSUE / CHAPTER COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
  else if(loaded?.kind==='previous')showDialog('CHECKPOINT RECOVERY','A prior valid generation was found. Continue in this session without changing the protected save, or return to the old campaign.',[['Continue session only',start],['Return to legacy Meridian',leave]])
- else showDialog('THE FLOOD DIVIDEND • CAMPAIGN PREVIEW',loaded?.state||migrated?'Continue your saved story in Orra.':'Orra, the last evening before the Reserve closes. Help the crew, make your promise, catch the ferry and reach the public hearing. This preview continues through Closing Bell, the raised clinic, dispatch office and opening of The Second Issue.',[[loaded?.state||migrated?'Continue story':'Begin story',start],['Return to legacy Meridian',leave]])
+ else showDialog('THE FLOOD DIVIDEND • CAMPAIGN PREVIEW',loaded?.state||migrated?'Continue your saved story in Orra.':'Orra, the last evening before the Reserve closes. Help the crew, make your promise, catch the ferry and reach the public hearing. This preview continues through Closing Bell, the raised clinic, dispatch office and The Second Issue.',[[loaded?.state||migrated?'Continue story':'Begin story',start],['Return to legacy Meridian',leave]])
  const on=(target,event,fn)=>target.addEventListener(event,fn,{signal})
  on(window,'keydown',e=>{
   if(e.code==='Escape'){
    e.preventDefault()
-   if(dialogKind==='story'&&!busy){closeDialog();updateUI()}
+   if(['story','mosaic'].includes(dialogKind)&&!busy){closeDialog();updateUI()}
    else if(dialogKind==='pause')resume()
    else if(!modal&&!paused)pause()
    return
+  }
+  if(dialogKind==='mosaic'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter'].includes(e.code)){
+   e.preventDefault();if(!e.repeat)handleMosaic(({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'check'})[e.code]);return
   }
   if(modal&&e.code==='Tab'){
    const buttons=[...dialog.querySelectorAll('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1)
@@ -397,7 +440,7 @@ export async function bootFlood({own,signal,viewport,progress}){
   const dt=Math.min(.06,Math.max(0,(now-last)/1000));last=now;t+=dt
   if(graphicsLost){updateUI();return}
   const carry=state.beatId==='rescue-delivery'
-  hero.setCarry(carry)
+  hero.setCarry(carry||state.beatId==='issue-display')
   if(state.beatId==='drill-stop'&&started&&!modal&&!paused&&!busy)drillTime+=dt
   if(started&&!modal&&!paused&&!busy){
    hero.update(dt,keys,camera.yaw,audio,null)
@@ -426,6 +469,8 @@ export async function bootFlood({own,signal,viewport,progress}){
    a.animate(dt,speed, false,true,0,0,false,seated?'sit':speaking?'talk':null);a.face?.update(dt,speaking?'speaking':'idle')
   }
   venue.update(storyTarget(state),t,carry,hero,state.beatId==='drill-stop',drillTime,drillTime>=2.1,hasEffect(state,'safe-stop'),Math.min(1,braceTime/2.4),hasEffect(state,'partition-safe'),hasEffect(state,'partition-safe'))
+  venue.updateIssue(state,hero,t)
+  if(import.meta.env.DEV&&state.chapterId==='c05-issue'){ui.dataset.seal=venue.seal.position.toArray().map(x=>x.toFixed(3)).join(',');ui.dataset.secondSeal=String(venue.secondSeal.visible)}
   const hidden=!started||modal||paused
   v.renderStory(dt,hero.p.z<-22&&hero.p.z>-46,hidden)
   if(!hidden)v.frameTime(dt*1000,true)
