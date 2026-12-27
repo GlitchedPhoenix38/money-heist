@@ -79,6 +79,8 @@ At entry create **18 protected occupants** including Sena, Cal and Omi. Crew are
 
 ## C05 · The second issue — 40 min
 
+**FLOOD05 slice:** C04 medical care resolves five individually consenting receipts (thirteen still sheltered). C05 opens in Ivo’s gallery with the exclusion record and distinct earlier pledge reactions. The fictional press-floor dilemma remains unimplemented. [Evidence](docs/FLOOD05.md).
+
 **Ivo and Nell · press floor, weighing bridge, counting gallery.** Compare the rejected register with the circulating emergency notes. Ivo discovers the grant record closes on dispatch. Ask the operators for help, bring a silent machine section into the shared animation and carry the first sealed tray onto the weighing bridge. Divert electricity between a fictional issue dial and the rising lift as a controlled load demonstration becomes a real failure.
 
 **Decision and set piece.** Finish two cargo lots at the cost of an idle lift, or stop at one and keep the lift available. The first lot can support a grant, the second can pay the crew. If the crew-first pledge is broken by stopping early, Ivo steps away in C06 and Nell must take the witness to safety. If the public pledge is honored he offers help. With two lots he helps under either pledge. No manual for making money is represented. Use oversized fictional seals, staged machine states and a load indicator.

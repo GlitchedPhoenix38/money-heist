@@ -1,5 +1,11 @@
 # Session handoff | The Grand Heist
 
+## FLOOD05 - voluntary care and The Second Issue opening
+
+Verified implementation [dcdf6248abc896f95f4a357596b7be7b2f7d2eed](https://github.com/GlitchedPhoenix38/money-heist/commit/dcdf6248abc896f95f4a357596b7be7b2f7d2eed). FLOOD05 finishes the bounded C04 voluntary medical release and opens C05 The Second Issue: five individual consent statements, private receiving receipts, exact conserved 13/5 physical roster across reload, three perspective transitions, distinct earlier pledge consequence. All 83 regressions, sixteen logical routes, exhaustive v1/v2/v3/v4 migrations, two actual C05-opening routes, both prior C04 keyboard routes, exact production build, Windows x64 package validation and isolated native executable smoke passed. [Evidence](docs/FLOOD05.md). Pre-stage rollback 9a569d4ca710ebb5e1b95dd8f28e2c7a657a7abe.
+
+Next: original C05 symbolic dilemma. Preserve v1–v5. Play Game.bat selects active candidate; FLOOD01–04 backups retained.
+
 ## FLOOD04 - An Open Line
 
 Verified implementation [296b3a740d149c3aeffea6fc50a95cad83c7ef6a](https://github.com/GlitchedPhoenix38/money-heist/commit/296b3a740d149c3aeffea6fc50a95cad83c7ef6a). Playable bounded C04 dispatch investigation: Ada perspective, physical office exploration, three evidence sources, L transcript, unsupported-claim recovery, truthful public account and disclosure/independent observer choices. Earlier hearing and roster authority alter testimony. All eighteen remain sheltered; no medical crossing claimed. All 83 regressions, sixteen logical routes, exhaustive v1/v2/v3 migrations, two actual C04 keyboard/reload routes, old-slot protection, exact build, Windows x64 package validation and isolated native executable checkpoint smoke passed. [Scope and evidence](docs/FLOOD04.md). Pre-FLOOD04 rollback 7b89f1ef3f9a047229bc7e903e984eb9d617366b.
