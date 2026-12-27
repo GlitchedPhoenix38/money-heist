@@ -213,6 +213,20 @@ export function view(viewport){
    }
    renderFrame(dt,false,menu||selection,phase===5?1:depth>.4?.22:menu?.35:.04,Math.max(blend,depth))
  }
+ function renderStory(dt,outside=false,menu=false){
+   renderer.info.reset();shadowElapsed+=dt
+   if(cfg.shadow>0&&shadowElapsed>=1/30){renderer.shadowMap.needsUpdate=true;shadowElapsed=0}
+   district.visible=true;scene.background=night;scene.backgroundIntensity=1
+   scene.fog.color.setHex(0x263948);scene.fog.density=outside?.019:.012
+   sun.position.set(-8,23,-25);sun.target.position.set(0,0,-10);sun.color.setHex(0xc8e0ff);sun.intensity=outside?2.0:.68
+   hemi.color.setHex(0xd1e9ff);hemi.groundColor.setHex(0x63554d);hemi.intensity=outside?.95:.72
+   lights.forEach(l=>l.visible=false);scene.environmentIntensity=outside?.72:.45
+   renderer.toneMappingExposure=1.07;camera.updateProjectionMatrix()
+   // Existing cinematic composer; legacy reflection regions are intentionally excluded.
+   reflections.update(camera,true,true)
+   if(composer){volume.select(true,true);grade.uniforms.warmth.value=outside?-.55:.18;grade.uniforms.interior.value=outside?.15:.9;composer.render(dt)}
+   else renderer.render(scene,camera)
+ }
  function viewportReport(){
    camera.updateMatrixWorld()
    const box=renderer.domElement.getBoundingClientRect()
@@ -226,6 +240,6 @@ export function view(viewport){
      buffer:[renderer.domElement.width,renderer.domElement.height],scale:renderScale,aspect:camera.aspect,dpr:devicePixelRatio,centerRay:camera.getWorldDirection(new T.Vector3()).toArray(),samples}
  }
  function cinematicReport(){return {hdr,postprocessing:!!composer,depthVolume:volume?.enabled?volume.zone:null,steps:volume?.uniforms.stepCount.value??0,reflection:reflections.report(),bloom:bloom?{strength:bloom.strength,radius:bloom.radius,threshold:bloom.threshold}:null,grade:grade?.uniforms.strength.value??0}}
- return {scene,district,camera,renderer,quality,gpu,frameTime,viewportReport,cinematicReport,get renderScale(){return renderScale},prepareHall,configure,resize,render,setGroups,
+ return {scene,district,camera,renderer,quality,gpu,frameTime,viewportReport,cinematicReport,get renderScale(){return renderScale},prepareHall,configure,resize,render,renderStory,setGroups,
  dispose(){unsubscribe();reflections.dispose();releaseComposer();renderer.dispose()}}
 }

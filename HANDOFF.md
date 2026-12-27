@@ -1,5 +1,9 @@
 # Session handoff | The Grand Heist
 
+## FLOOD01 - playable original campaign opening preview
+
+Continue from the PC-only Flood Dividend preview, not the old mobile roadmap. [Status and evidence](docs/FLOOD01.md): both rendered keyboard-driven paths, three reloads per branch, safe practice stop and distinct saved endings verified, 83 active regressions, Vite build, isolated native Windows checkpoint reload and x64 package verification passed. Preview remains explicitly bounded; actual full C01 and C02, human/RTX acceptance and Steam publication are open. Read HEIST_CAMPAIGN_BIBLE.md before authoring the actual successor; retain saved v1 preview state and legacy Meridian. Recovery baseline `290a2bbad66529dea941d20c63232e995701227c`.
+
 **PC01 exact verified implementation recovery checkpoint:** [d0b5fb55c52ae2e4047905de9fafd9205fb7523f](https://github.com/GlitchedPhoenix38/money-heist/commit/d0b5fb55c52ae2e4047905de9fafd9205fb7523f). Windows candidate archive SHA256: `55ace3a3329febb43572a5126d05313ede9055d8664828d75a7b25c74616e8fe` (164,711,185 bytes). Remote implementation tree matched the tested local tree byte-for-byte; Windows physical launch remains open.
 
 ## PC01 · Steam-target PC-only graphics

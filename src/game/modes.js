@@ -1,9 +1,9 @@
 // One top-level game per document. Home, training and mission changes are
 // routes inside the legacy world, never reasons to start another render loop.
-export function gameModes(bootLegacy,clock){
+export function gameModes(bootLegacy,clock,bootStory){
  return modeRegistry([
    {id:'legacy',enabled:true,boot:bootLegacy},
-   {id:'story',enabled:false}
+   {id:'story',enabled:typeof bootStory==='function',boot:bootStory}
  ],clock)
 }
 

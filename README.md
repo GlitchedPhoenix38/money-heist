@@ -177,3 +177,7 @@ Stage 52 adds themed memory dissolve, a mission-completion badge, scrollable sho
 ### Continuous story mode (Stage 53)
 
 Choose **Play story** or **Continue story** on Home. Chapters continue directly from the previous finale, with original bridge narration and the existing saves/decisions. Use Mission selection for optional chapter-specific replay. The [campaign redesign](CAMPAIGN_REDESIGN.md) records the new staged gameplay variety plan.
+
+## The Flood Dividend (opening preview)
+
+Launch the Windows desktop game and select **The Flood Dividend (Preview)** from the main menu. Walk the connected club-to-ferry opening, help the injured volunteer, choose a pledge and continue the fictional rehearsal. The preview uses its own protected story checkpoint and does not change the legacy campaign. WASD moves, E interacts, Enter/Tab navigate dialogue, click the world to look and Escape cancels a dialogue or pauses/resumes. The first C02 ferry beat is the authored stopping point; this is not the full planned campaign. [Development evidence](docs/FLOOD01.md).

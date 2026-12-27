@@ -6,6 +6,7 @@ import {recordTime} from '../training/records.js'
 import {effectSettings,resultFX} from '../rendering/film-effects.js'
 import {resolveLegacyResult} from '../story/legacy.js'
 import {appendSaveWarning} from './recovery.js'
+import {enterFloodPreview} from '../story/flood-route.js'
 const icons={
  Training:'M12 1V6M12 18V23M1 12H6M18 12H23M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12ZM10 12H14',
  Play:'M5 3L20 12L5 21Z',Settings:'M3 6H9M13 6H21M3 12H14M18 12H21M3 18H6M10 18H21M9 4H13V8H9ZM14 10H18V14H14ZM6 16H10V20H6Z',
@@ -110,6 +111,7 @@ export function menu(cfg,change,audio,apply,sim,mission,records,hub,tutorial,sig
      button('Free exploration',()=>show('Game'))
      if(hub)button('Lantern safehouse',()=>hub.visit())
      button('Training facility',()=>show('Training'))
+     if(globalThis.grandHeistDesktop||import.meta.env.DEV)button('The Flood Dividend (Preview)',enterFloodPreview)
     }else{
      button('Resume',()=>show('Game'),true)
      if(mission.active){

@@ -4,6 +4,7 @@ import {viewportController,gameRoot} from './platform/viewport.js'
 import {platform} from './platform/index.js'
 import {gameModes} from './game/modes.js'
 import {bootLegacy} from './game/legacy.js'
+import {shouldStartFlood} from './story/flood-route.js'
 
 const $=selector=>document.querySelector(selector)
 function fail(e){
@@ -18,14 +19,18 @@ async function progress(v,s){
  game.signal.throwIfAborted()
 }
 
-const game=gameModes(async scope=>{
+const boot=bootMode=>async scope=>{
  if(new URLSearchParams(location.search).has('benchmark')){
    trace=browserTrace(scope.signal)
    trace.mark('boot')
  }
  const viewport=scope.own(viewportController())
  scope.own(platform.attachScreen(gameRoot(),viewport))
- return bootLegacy({...scope,trace,viewport,progress,fail})
+ return bootMode({...scope,trace,viewport,progress,fail})
+}
+const game=gameModes(boot(bootLegacy),undefined,async scope=>{
+ const {bootFlood}=await import('./story/flood-preview.js')
+ return boot(bootFlood)(scope)
 })
 
 addEventListener('pagehide',event=>{
@@ -37,7 +42,7 @@ addEventListener('pagehide',event=>{
 if(!desktopSupported()){
  $('#status').textContent='The Grand Heist is a PC game. Use a Windows desktop or laptop with keyboard and mouse.'
  $('progress').hidden=true
-}else game.start('legacy').then(ready=>{
+}else game.start(shouldStartFlood()?'story':'legacy').then(ready=>{
  if(!ready)return
  $('#load').hidden=true
  $('#screenActions').hidden=false

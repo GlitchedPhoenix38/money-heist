@@ -19,12 +19,13 @@ async function walk(root,dir=''){
   const name=path.join(dir,entry.name)
   if(entry.isDirectory())await walk(root,name)
   else{
-   const packaged='dist/'+name.replaceAll('\\','/')
+   const packaged=root+'/'+name.replaceAll('\\','/')
    assert(files.includes(packaged),'missing '+packaged)
-   assert.deepEqual(extractFile(archive,packaged),await fs.readFile(path.join(root,name)),packaged+' bytes differ')
+   assert.deepEqual(extractFile(archive,path.join(root,name)),await fs.readFile(path.join(root,name)),packaged+' bytes differ')
   }
  }
 }
 await walk('dist')
+await walk('desktop')
 assert(!files.some(p=>/(?:^|\/)(?:\.git|node_modules|\.env(?:\.|$)|tests)(?:\/|$)/.test(p)),'unexpected source, test or sensitive directory')
-console.log('PASS Windows x64 PE, bundled runtime, ASAR entrypoints, licenses and byte-identical complete production assets')
+console.log('PASS Windows x64 PE, bundled runtime, ASAR entrypoints, licenses and byte-identical desktop entry and complete production assets')
