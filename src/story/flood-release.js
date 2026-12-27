@@ -1,3 +1,4 @@
+import {witnessPosition} from './flood-signature.js'
 import {clinicRoster} from './flood-clinic.js'
 
 // Fictional authored conversations and durable identity transitions, not
@@ -15,7 +16,7 @@ export function occupantPositions(state){
  const phase=releasePhase(state)
  return clinicRoster.map(p=>{
   const transferred=phase!=='shelter'&&releaseList.find(r=>r.id===p.id)
-  return {id:p.id,position:p.destination,location:transferred?'reception':'shelter'}
+  return {id:p.id,position:p.id==='birn'&&state.chapterId==='c06-signature'?witnessPosition:p.destination,location:transferred?'reception':'shelter'}
  }).map(p=>p.location==='reception'?{...p,position:releaseList.find(r=>r.id===p.id).destination}:p)
 }
 export function releasedCount(state){return releasePhase(state)==='received'?5:0}

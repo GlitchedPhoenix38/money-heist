@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {createServer} from 'vite'
 import {clinicRoster} from '../src/story/flood-clinic.js'
+import {witnessPosition} from '../src/story/flood-signature.js'
 import {releaseList} from '../src/story/flood-release.js'
 const server=await createServer({server:{host:'127.0.0.1',port:0}});await server.listen()
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
@@ -36,7 +37,7 @@ try {
   }throw Error('walk timeout '+JSON.stringify({q:await get(),x,z}))
  }
  const step=async(label,next)=>{await page.locator('.flood-interact button:enabled').waitFor();await page.keyboard.press('e');if(label)await choose(label);await ready(next);console.log('issue',await get())}
- const verifyRoster=async()=>assert.deepEqual(JSON.parse(await ui.getAttribute('data-shelter-roster')),clinicRoster.map(p=>({id:p.id,position:releaseList.find(r=>r.id===p.id)?.destination??p.destination})))
+ const verifyRoster=async(moved=false)=>assert.deepEqual(JSON.parse(await ui.getAttribute('data-shelter-roster')),clinicRoster.map(p=>({id:p.id,position:moved&&p.id==='birn'?witnessPosition:releaseList.find(r=>r.id===p.id)?.destination??p.destination})))
  const verifyCarry=async()=>{const p=await get();assert(p.seal&&Math.hypot(p.x-p.seal[0],p.z-p.seal[2])<.7,'seal follows actual player');assert(p.seal[1]>p.y+.8)}
  await menu.click();await choose('Continue story')
  if(pledge==='crew'){
@@ -59,11 +60,10 @@ try {
  await walk(20.1,-86.1);await step(null,'issue-choice');assert.equal((await get()).actor,'nell')
  assert.deepEqual((await get()).seal,[19.45,2.43,-87.7])
  if(pledge==='public')await page.screenshot({path:'.cache/flood06-gallery.png',timeout:60000})
- await step(lots==='one'?'One lot / keep the lift available':'Two lots / accept the idle lift','ended')
- assert.match(await dialog.innerText(),lots==='one'?/lift remains available/:/lift is idle/)
- assert.match(await dialog.innerText(),pledge==='crew'?/Ivo steps away/:/Ivo will help/)
- await page.reload();await page.getByText('THE SECOND ISSUE / CHAPTER COMPLETE',{exact:true}).waitFor();await page.waitForFunction(()=>document.querySelector('.flood-ui')?.dataset.secondSeal!==undefined)
- assert.equal((await get()).second,String(lots==='two'));assert.deepEqual((await get()).seal,[19.45,2.43,-87.7]);await verifyRoster()
+ await step(lots==='one'?'One lot / keep the lift available':'Two lots / accept the idle lift','signature-call')
+ assert.equal((await get()).actor,'tamsin')
+ await page.reload();await choose('Continue story');await ready('signature-call')
+ assert.equal((await get()).second,String(lots==='two'));assert.deepEqual((await get()).seal,[19.45,2.43,-87.7]);await verifyRoster(true)
  const previous=await page.evaluate(async()=>{const {floodPreviewGraphV5:g}=await import('/src/story/flood-preview-v5.js'),{openStorySaves}=await import('/src/story/saves.js');const store=await openStorySaves(g),r=await store.load('story');store.close();return r.state})
  assert.deepEqual(previous,old);assert.deepEqual(errors,[]);console.log('PASS C05 '+pledge+'/'+lots+' physical gallery, keyboard mosaic error recovery, carried seal reload, durable lot/lift/Ivo outcomes, v5 protection and exact 13/5 roster')
  await context.close()

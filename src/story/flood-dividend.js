@@ -4,9 +4,9 @@ import {compileStoryGraph} from './graph.js'
  * No real-world criminal methods. The fictional venue and rescue rehearsal
  * are about people and consequences, not access or security techniques. */
 export const floodGraph=compileStoryGraph({
- id:'flood-dividend-issue',version:6,actors:['nell','tamsin','ivo','ada'],
- chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'}],
- endings:['one-lot','two-lots'],
+ id:'flood-dividend-signature',version:7,actors:['nell','tamsin','ivo','ada'],
+ chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'},{id:'c06-signature',entry:'signature-call'}],
+ endings:['public-admission','closed-review'],
  beats:[
   {id:'claim',chapter:'c01',actors:['nell'],outcomes:[{id:'read',next:'ivo',effects:[{id:'claim-read',value:true}]}]},
   {id:'ivo',chapter:'c01',actors:['nell'],outcomes:[{id:'agree',next:'rescue-kit'}]},
@@ -76,7 +76,26 @@ export const floodGraph=compileStoryGraph({
   {id:'issue-align',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'aligned',next:'issue-seal',effects:[{id:'issue-pattern-aligned',value:true}]}]},
   {id:'issue-seal',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'lift',next:'issue-display',effects:[{id:'issue-seal-lifted',value:true}]}]},
   {id:'issue-display',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'place',next:'issue-choice',effects:[{id:'first-lot-displayed',value:true}]}]},
-  {id:'issue-choice',chapter:'c05-issue',actors:['nell'],outcomes:[{id:'one',ending:'one-lot',effects:[{id:'single-lot',value:true},{id:'lift-available',value:true}]},{id:'two',ending:'two-lots',effects:[{id:'double-lot',value:true},{id:'lift-idle',value:true}]}]}
+  {id:'issue-choice',chapter:'c05-issue',actors:['nell'],outcomes:[{id:'one',next:'signature-call',effects:[{id:'single-lot',value:true},{id:'lift-available',value:true}]},{id:'two',next:'signature-call',effects:[{id:'double-lot',value:true},{id:'lift-idle',value:true}]}]},
+  {id:'signature-call',chapter:'c06-signature',actors:['tamsin'],join:'witness-listen',outcomes:[
+   {id:'lift',next:'lift-crossing',effects:[{id:'signature-lift-route',value:true}]},
+   {id:'ramp',next:'ramp-crossing',effects:[{id:'signature-ramp-route',value:true}]}
+  ]},
+  {id:'lift-crossing',chapter:'c06-signature',actors:['tamsin'],outcomes:[{id:'arrived',next:'witness-listen',effects:[{id:'lift-arrived',value:true}]}]},
+  {id:'ramp-crossing',chapter:'c06-signature',actors:['tamsin'],outcomes:[{id:'arrived',next:'witness-listen',effects:[{id:'ramp-arrived',value:true}]}]},
+  {id:'witness-listen',chapter:'c06-signature',actors:['tamsin'],outcomes:[{id:'heard',next:'signed-order',effects:[{id:'witness-heard',value:true}]}]},
+  {id:'signed-order',chapter:'c06-signature',actors:['tamsin'],outcomes:[{id:'record',next:'admission-choice',effects:[{id:'nell-signature-seen',value:true}]}]},
+  {id:'admission-choice',chapter:'c06-signature',actors:['nell'],join:'ada-review',outcomes:[
+   {id:'public',next:'public-record',effects:[{id:'nell-public-admission',value:true}]},
+   {id:'closed',next:'closed-record',effects:[{id:'sena-closed-review',value:true}]}
+  ]},
+  {id:'public-record',chapter:'c06-signature',actors:['nell'],outcomes:[{id:'confirm',next:'ada-review'}]},
+  {id:'closed-record',chapter:'c06-signature',actors:['nell'],outcomes:[{id:'confirm',next:'ada-review'}]},
+  {id:'ada-review',chapter:'c06-signature',actors:['ada'],outcomes:[{id:'authenticate',next:'witness-secure',effects:[{id:'ada-authenticated',value:true}]}]},
+  {id:'witness-secure',chapter:'c06-signature',actors:['ada'],outcomes:[
+   {id:'public',ending:'public-admission',effects:[{id:'public-witness-record',value:true}]},
+   {id:'closed',ending:'closed-review',effects:[{id:'sealed-witness-record',value:true}]}
+  ]}
  ]
 })
 export const beatPresentation=Object.freeze({
@@ -136,7 +155,17 @@ export const beatPresentation=Object.freeze({
  'issue-align':{target:'issue-align',goal:'Align the three rings of the fictional promise mosaic. E opens the interactive display.',speaker:'PROMISE MOSAIC',line:'Bring the three symbols to match the reference. Each ring can be turned independently.',choices:[['Complete the reference','aligned']]},
  'issue-seal':{target:'issue-seal',goal:'Collect the completed symbolic seal.',direct:'lift'},
  'issue-display':{target:'issue-display',goal:'Carry the glowing exhibition seal around the display furniture to the presentation stand.',direct:'place'},
- 'issue-choice':{target:'issue-choice',goal:'As Nell, choose the future of the second issue at the gallery model.',speaker:'NELL ORIS',line:'One lot preserves the available lift. A second lot honors a larger share but leaves the lift idle. These are commitments in our story, not an instruction to run any machinery.',choices:[['One lot / keep the lift available','one'],['Two lots / accept the idle lift','two']]}
+ 'issue-choice':{target:'issue-choice',goal:'As Nell, choose the future of the second issue at the gallery model.',speaker:'NELL ORIS',line:'One lot preserves the available lift. A second lot honors a larger share but leaves the lift idle. These are commitments in our story, not an instruction to run any machinery.',choices:[['One lot / keep the lift available','one'],['Two lots / accept the idle lift','two']]},
+ 'signature-call':{target:'signature-call',goal:'As Tamsin, answer the call from the records balcony.',speaker:'TAMSIN BRECK',line:'Arven claims our account is invented. Birn has volunteered to wait in the quiet records lounge. He is not a bargaining piece. We can hear his account and keep him out of the argument.',choices:[['Continue by the available lift','lift'],['Continue by the upper ramp','ramp']]},
+ 'lift-crossing':{target:'lift-crossing',goal:'Walk to the civic lift alcove; the lift remains available from your earlier decision.',direct:'arrived'},
+ 'ramp-crossing':{target:'ramp-crossing',goal:'Walk the long upper ramp to the records balcony; the lift is idle.',direct:'arrived'},
+ 'witness-listen':{target:'witness-listen',goal:'Enter the marked listening circle. Let Birn finish his statement before responding.',speaker:'BIRN WALE',line:'Thank you for waiting. I can explain what I saw, but I cannot say what another person intended.',choices:[['Record his statement accurately','heard']]},
+ 'signed-order':{target:'signed-order',goal:'Walk to the records balcony and examine the original signed exclusion notice.',speaker:'TAMSIN BRECK',line:'The signature is Nell’s. The record was signed before the flood. It shows an earlier decision, but not what she understood when she signed it.',choices:[['Record the signature without inventing a motive','record']]},
+ 'admission-choice':{target:'admission-choice',goal:'As Nell, decide how to acknowledge the signed record.',speaker:'NELL ORIS',line:'That is my name. I thought I was agreeing to a delay. I cannot erase what happened. I can acknowledge my responsibility publicly or give Sena custody for a closed review.',choices:[['Make a public admission','public'],['Give Sena custody for closed review','closed']]},
+ 'public-record':{target:'admission-choice',goal:'Confirm the terms of the public statement.',speaker:'NELL ORIS',line:'Put my admission on the record. Do not include Birn’s personal information, and do not claim I knew something you cannot prove.',choices:[['Confirm the public admission','confirm']]},
+ 'closed-record':{target:'admission-choice',goal:'Confirm independent custody of the record.',speaker:'SENA MOSS / RADIO',line:'I accept custody for an independent review. I will not hide the signature, and the witness can decide whether his details become public.',choices:[['Confirm independent custody','confirm']]},
+ 'ada-review':{target:'ada-review',goal:'As Ada at the outside dispatch desk, verify the signed account against the established record.',speaker:'ADA VENN',line:'The original signature and Birn’s statement are distinct pieces of evidence. We can preserve them both without exposing a private witness.',choices:[['Authenticate the two distinct records','authenticate']]},
+ 'witness-secure':{target:'rusk',goal:'Walk to Rusk’s hearing window. Confirm the witness is protected and the evidence is retained.',speaker:'RUSK',line:'The record will be retained. The witness remains sheltered by choice, away from public argument. No person is exchanged for a statement.',choices:[['Confirm the public record','public'],['Confirm the sealed review','closed']]}
 })
 export const hasEffect=(state,id)=>state.effects.some(x=>x.id===id&&x.value===true)
 export function endingForPledge(state){return hasEffect(state,'public-first')?'public':'crew'}
@@ -152,13 +181,21 @@ export const storyAnchors=Object.freeze({
  'dispatch-call':[0,.03,-101], 'empty-chair':[5.4,.03,-104.5], 'dispatch-notice':[-5.6,.03,-110.3], 'dispatch-log':[4.8,.03,-117.4], 'transcript-table':[-4.8,.03,-117],rusk:[4.7,.03,-123], 'medical-window':[0,.03,-125.3],
  'release-intake':[0,1.03,-74.7],'release-consent':[0,1.03,-79.2],'release-board':[0,1.03,-83.2],
  'receipt-review':[0,.03,-132.6],'family-reunion':[5.1,.03,-136.3], 'issue-call':[0,1.03,-84.2],'issue-register':[4.8,1.03,-86],
- 'issue-operator':[12,1.03,-84.4],'issue-align':[15,1.03,-82.6],'issue-seal':[16.6,1.03,-82.6],'issue-display':[20.1,1.03,-86.1],'issue-choice':[20.1,1.03,-86.1]
+ 'issue-operator':[12,1.03,-84.4],'issue-align':[15,1.03,-82.6],'issue-seal':[16.6,1.03,-82.6],'issue-display':[20.1,1.03,-86.1],'issue-choice':[20.1,1.03,-86.1],
+ 'signature-call':[20.1,1.03,-86.1],'lift-crossing':[26.1,1.03,-82.4],'ramp-crossing':[29.5,2.33,-87.35],
+ 'witness-listen':[36.4,2.33,-85.4],'signed-order':[39.15,2.33,-83.5],'admission-choice':[39.15,2.33,-83.5], 'ada-review':[-4.8,.03,-117]
 })
 
 // Resume near an authored interaction, never at the legacy spawn (outside
 // the club). The controller still validates the physical capsule placement.
 export function floodSpawn(state){
  const target=storyTarget(state)
+ if(target==='signature-call')return [20.1,1.03,-84.8]
+ if(target==='signed-order'||target==='admission-choice')return [39.15,2.33,-84.7]
+ if(target==='ramp-crossing')return [29.5,2.33,-87.9]
+ if(target==='witness-listen')return [35.8,2.33,-84.6]
+ if(target==='ada-review')return [-4.8,.03,-115.7]
+ if(!target&&state.chapterId==='c06-signature')return [4.7,.03,-121.7]
  if(target==='release-intake')return [0,1.03,-73.6]
  if(target==='receipt-review')return [0,.03,-131.5]
  if(target==='issue-call')return [0,1.03,-83.7]
@@ -173,7 +210,7 @@ export function floodSpawn(state){
 }
 
 export function activeFloodActor(state){
- return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c05-issue'?'nell':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
+ return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c06-signature'?'ada':state.chapterId==='c05-issue'?'nell':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
 }
 export function endingForSpeaker(state){return hasEffect(state,'cal-floor')?'cal':'nell'}
 export function occupancyCount(state){return state.effects.find(x=>x.id==='occupants-accounted')?.value??0}
