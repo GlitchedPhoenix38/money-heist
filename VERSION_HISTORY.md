@@ -1,3 +1,7 @@
+## FLOOD01 original campaign opening preview (27 December 2026)
+
+Verified implementation [3fce35982bfe22cadbb5a8a30132d475061c2e0c](https://github.com/GlitchedPhoenix38/money-heist/commit/3fce35982bfe22cadbb5a8a30132d475061c2e0c). Pre-FLOOD01 rollback source `290a2bbad66529dea941d20c63232e995701227c`. Both full rendered keyboard branches, all 83 active regression scripts, exact build, native isolated Windows custom-protocol checkpoint/reload smoke and Windows x64 portable package verification passed. [Scope, evidence, and checksums](docs/FLOOD01.md). This is a playable vertical slice, not completed H27/H28; no Steam submission or web deployment.
+
 ## PC01 Windows desktop direction (26 December 2026)
 
 **PC01 exact verified implementation recovery checkpoint:** [d0b5fb55c52ae2e4047905de9fafd9205fb7523f](https://github.com/GlitchedPhoenix38/money-heist/commit/d0b5fb55c52ae2e4047905de9fafd9205fb7523f). Windows candidate archive SHA256: `55ace3a3329febb43572a5126d05313ede9055d8664828d75a7b25c74616e8fe` (164,711,185 bytes). Remote implementation tree matched the tested local tree byte-for-byte; Windows physical launch remains open.

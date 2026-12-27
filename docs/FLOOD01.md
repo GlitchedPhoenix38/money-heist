@@ -2,6 +2,8 @@
 
 Status: playable vertical slice on the PC-only track, not completed H27/H28 and not a full new campaign. The nine-chapter design in HEIST_CAMPAIGN_BIBLE.md remains the target. No Steam submission or web deployment.
 
+Verified implementation recovery marker: [3fce35982bfe22cadbb5a8a30132d475061c2e0c](https://github.com/GlitchedPhoenix38/money-heist/commit/3fce35982bfe22cadbb5a8a30132d475061c2e0c).
+
 ## Existing source and scope
 
 The owner's Windows checkout contained an uncommitted original Flood Dividend opening. This checkpoint retains that story and venue rather than replacing them: Nell's letter, Ivo's agreement, a supply delivery for an injured volunteer, Tamsin's dialogue, Ada's public-versus-crew pledge, the fictional practice stand, and a connected walk to the ferry landing. Chapter C02 is only its opening; the ending screen explicitly calls this a slice. No real security, robbery, or machinery procedures.
