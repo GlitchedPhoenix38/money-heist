@@ -1,5 +1,7 @@
 # THE GRAND HEIST
 
+**Flood Dividend PC campaign preview:** select The Flood Dividend (Preview) in the desktop menu. Current connected slice includes the club, ferry, clinic and Ada’s dispatch investigation. L opens transcript notes in C04. [Current evidence and limitations](docs/FLOOD04.md).
+
 The Grand Heist is a single-player Windows PC game targeting Steam, using a standalone Electron/Three.js renderer and Rapier physics. It runs offline without a browser or external server. Phone/tablet controls are no longer supported. **Play mission** and **Mission selection** open the operation dossier. Complete Crimson Dawn to unlock Lantern Echo. **Free exploration** opens Meridian City. **Training facility** opens the Foundry.
 
 

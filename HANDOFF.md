@@ -1,5 +1,11 @@
 # Session handoff | The Grand Heist
 
+## FLOOD04 - An Open Line
+
+Verified implementation [296b3a740d149c3aeffea6fc50a95cad83c7ef6a](https://github.com/GlitchedPhoenix38/money-heist/commit/296b3a740d149c3aeffea6fc50a95cad83c7ef6a). Playable bounded C04 dispatch investigation: Ada perspective, physical office exploration, three evidence sources, L transcript, unsupported-claim recovery, truthful public account and disclosure/independent observer choices. Earlier hearing and roster authority alter testimony. All eighteen remain sheltered; no medical crossing claimed. All 83 regressions, sixteen logical routes, exhaustive v1/v2/v3 migrations, two actual C04 keyboard/reload routes, old-slot protection, exact build, Windows x64 package validation and isolated native executable checkpoint smoke passed. [Scope and evidence](docs/FLOOD04.md). Pre-FLOOD04 rollback 7b89f1ef3f9a047229bc7e903e984eb9d617366b.
+
+Next: bounded medical-release arc; preserve v4 and all earlier slots. Play Game.bat selects active portable; FLOOD01–03 backups retained.
+
 ## FLOOD03 - connected clinic and shift meeting
 
 Verified implementation [b09ff552ec14bdcb4e3211de4c98327cd9c5982f](https://github.com/GlitchedPhoenix38/money-heist/commit/b09ff552ec14bdcb4e3211de4c98327cd9c5982f).

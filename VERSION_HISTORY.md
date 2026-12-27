@@ -18,6 +18,10 @@ The last verified pre-conversion rollback point is `4cedc5faed0dc0a3c1c85c3ea338
 
 # Version checkpoints and rollback
 
+## FLOOD04 dispatch investigation
+
+Verified implementation [296b3a740d149c3aeffea6fc50a95cad83c7ef6a](https://github.com/GlitchedPhoenix38/money-heist/commit/296b3a740d149c3aeffea6fc50a95cad83c7ef6a). Playable bounded C04 dispatch investigation: Ada perspective, physical office exploration, three evidence sources, L transcript, unsupported-claim recovery, truthful public account and disclosure/independent observer choices. Earlier hearing and roster authority alter testimony. All eighteen remain sheltered; no medical crossing claimed. All 83 regressions, sixteen logical routes, exhaustive v1/v2/v3 migrations, two actual C04 keyboard/reload routes, old-slot protection, exact build, Windows x64 package validation and isolated native executable checkpoint smoke passed. [Scope and evidence](docs/FLOOD04.md). Pre-FLOOD04 rollback 7b89f1ef3f9a047229bc7e903e984eb9d617366b.
+
 ## Planning track
 
 The [P1 plan](HEIST_MASTER_PLAN.md) is documentation only. Audited master [b266df70dc831e2f77c43c833d7e9e130f4c1477](https://github.com/GlitchedPhoenix38/money-heist/commit/b266df70dc831e2f77c43c833d7e9e130f4c1477) indexes Stage 72. The runtime at P1 was [6d6e558d922fc9e930120c79cd05cbf770ac90d7](https://github.com/GlitchedPhoenix38/money-heist/commit/6d6e558d922fc9e930120c79cd05cbf770ac90d7). Subsequent implementation markers use heist-hNN.

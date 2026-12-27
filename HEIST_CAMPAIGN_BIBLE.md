@@ -65,6 +65,8 @@ At entry create **18 protected occupants** including Sena, Cal and Omi. Crew are
 
 ## C04 · An open line — 40 min
 
+**Playable FLOOD04 slice:** Ada’s outside investigation is implemented, with a physical dispatch office, three independent sources, durable transcript, supported-claim review and disclosure/observer decision. The medical agreement concludes this bounded slice; five actual voluntary transfers remain a separate future stage. Earlier choice consequences and all eighteen sheltered occupants persist. See [verified evidence and limitations](docs/FLOOD04.md).
+
 **Ada, Nell and Tamsin · dispatch office, police cordon, clinic, lift, ambulance bay.** Families hear a false report that the building is empty. Walk Ada between a witness and Rusk, establish a verified count, negotiate a medical pause and switch inside to accompany five occupants into care. The first crossing is interrupted by a broken lift call bell. Tamsin must steady an accessible ramp while Ada confirms the receiving team.
 
 **Decision and set piece.** Ada may identify herself publicly as part of the operation to secure a longer pause, or protect her identity and accept an independent observer. An earlier frank account shortens the verification conversation and opens family testimony. With an observer, a witness must accompany C06 talks. Disclosure gives police grounds to detain Ada after the rescue.
