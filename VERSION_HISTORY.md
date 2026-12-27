@@ -1,5 +1,9 @@
 ## FLOOD03 connected clinic preview (27 December 2026)
 
+## FLOOD09 C07 accessibility follow-up
+
+**FLOOD09 C07 accessibility follow-up — [a44b22ba27fc36ffa2eaa679252d79968a0bb3f1](https://github.com/GlitchedPhoenix38/money-heist/commit/a44b22ba27fc36ffa2eaa679252d79968a0bb3f1).** Fixes clipped Six Seats wrong-emblem status at constrained desktop heights: board/instructions scroll independently while feedback and Confirm remain visible. Both groups × two window heights × two text scales (8/8 actual Chromium DOM/keyboard/IndexedDB, renderer suppressed), 632 pre-confirm save comparisons, 86/86 existing regressions, exact build and isolated Windows x64 cross-package validation pass. No narrative/save/controls changes, 18 IDs and 11/7 preserved. [Evidence and checksums](docs/FLOOD09-C07-ACCESSIBILITY.md). Recovery prior to fix: `eed5a0507b14a97d7e7fe5dec02598b707762cea`. Exact candidate native Windows/RTX/full-rendered and human acceptance remain pending; owner/Atlas candidate unchanged. C08 remains current; no C09 or Atlas integration.
+
 Verified implementation [b09ff552ec14bdcb4e3211de4c98327cd9c5982f](https://github.com/GlitchedPhoenix38/money-heist/commit/b09ff552ec14bdcb4e3211de4c98327cd9c5982f). Pre-stage rollback 3e01e5d63edf14d8a73d2ed0c89853bb31bc892f. All 83 regressions, eight logical branches, two actual C03 browser branches, all prior-version migrations, High rendered exact cold roster restore, isolated actual Windows packaged smoke and x64 package byte verifier passed. [Scope, evidence, and checksums](docs/FLOOD03.md). No complete H29 or Steam-release acceptance.
 
 ## FLOOD02 connected Closing Bell preview (27 December 2026)
