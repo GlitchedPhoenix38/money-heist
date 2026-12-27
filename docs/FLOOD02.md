@@ -2,6 +2,8 @@
 
 The original PC-only Flood Dividend preview continues beyond the ferry opening into a walkable customer hall and an authored Closing Bell conclusion. This is a bounded interactive C02 slice, not a claim that every H27/H28 design requirement or the planned 30-minute pacing is complete. No Steam submission or public web deployment.
 
+Verified implementation recovery marker: [8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5](https://github.com/GlitchedPhoenix38/money-heist/commit/8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5).
+
 ## Continuity and distinct gameplay
 
 - An actual connected club, ferry landing, gangway, public arcade and customer hall; no mission menu reset. Original procedural geometry, PBR assets, warm interior lighting and physical collision. Fictional flood boundary closes only after the rescue interaction.

@@ -1,3 +1,7 @@
+## FLOOD02 connected Closing Bell preview (27 December 2026)
+
+Verified implementation [8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5](https://github.com/GlitchedPhoenix38/money-heist/commit/8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5). Pre-stage rollback e3b021ab6d6f075928a208d324691b9596e192cf. All 83 regressions, both rendered C01/C02 keyboard branches, all four logical combinations, exhaustive v1 save migration plus real IndexedDB old-slot preservation, x64 package verification and isolated packaged Windows checkpoint smoke passed. [Scope, evidence, and package checksums](docs/FLOOD02.md). No full H27/H28 acceptance or Steam submission.
+
 ## FLOOD01 original campaign opening preview (27 December 2026)
 
 Verified implementation [3fce35982bfe22cadbb5a8a30132d475061c2e0c](https://github.com/GlitchedPhoenix38/money-heist/commit/3fce35982bfe22cadbb5a8a30132d475061c2e0c). Pre-FLOOD01 rollback source `290a2bbad66529dea941d20c63232e995701227c`. Both full rendered keyboard branches, all 83 active regression scripts, exact build, native isolated Windows custom-protocol checkpoint/reload smoke and Windows x64 portable package verification passed. [Scope, evidence, and checksums](docs/FLOOD01.md). This is a playable vertical slice, not completed H27/H28; no Steam submission or web deployment.

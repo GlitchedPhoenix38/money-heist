@@ -2,6 +2,8 @@
 
 ## FLOOD02 - connected Closing Bell campaign slice
 
+Verified implementation [8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5](https://github.com/GlitchedPhoenix38/money-heist/commit/8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5).
+
 Current PC checkpoint extends the original campaign from ferry arrival into a real arcade/customer hall. Both actual keyboard routes, all four logical pledge/spokesperson combinations, every old v1 checkpoint migration and real IndexedDB old-slot preservation, 83 active regressions, native packaged Windows checkpoint smoke and package byte verification passed. [FLOOD02 evidence](docs/FLOOD02.md). The active portable candidate is the checkout's desktop-dist/The Grand Heist-win32-x64 folder; FLOOD01 portable backup remains intact. Do not claim complete H27/H28 or Steam-release readiness. Next separately scoped chapter is C03 shelter/shift meeting, with complete C01 and C02 pacing/cinematics still open. Pre-FLOOD02 recovery e3b021ab6d6f075928a208d324691b9596e192cf.
 
 
