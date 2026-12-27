@@ -1,5 +1,6 @@
 import {witnessPosition} from './flood-signature.js'
 import {sixCards,sixGroup,sixPhase} from './flood-six.js'
+import {waterGalleryPositions} from './flood-water.js'
 import {clinicRoster} from './flood-clinic.js'
 
 // Fictional authored conversations and durable identity transitions, not
@@ -14,14 +15,16 @@ export const releaseList=Object.freeze([
 export const releaseIds=releaseList.map(p=>p.id).join('/')
 export const releasePhase=state=>state.effects.some(e=>e.id==='released-count'&&e.value===5)?'received':state.effects.some(e=>e.id==='release-handover'&&e.value===true)?'pending':'shelter'
 export function occupantPositions(state){
- const phase=releasePhase(state),six=sixPhase(state),cards=sixCards(sixGroup(state))
+ const phase=releasePhase(state),six=sixPhase(state),cards=sixCards(sixGroup(state)),gallery=state.chapterId==='c08-water'&&state.effects.some(e=>e.id==='water-lamp-lit'&&e.value===true)?waterGalleryPositions(state):[]
  return clinicRoster.map(p=>{
   const transferred=phase!=='shelter'&&releaseList.find(r=>r.id===p.id)
   const card=cards.find(c=>c.id===p.id)
   if(transferred)return {id:p.id,position:transferred.destination,location:'reception'}
   if(card&&six!=='waiting')return {id:p.id,position:six==='staged'?card.stage:card.destination,location:six==='staged'?'pier':'reception'}
+  const gathered=gallery.find(r=>r.id===p.id)
+  if(gathered)return {id:p.id,position:gathered.position,location:'gallery'}
   if(six==='waiting'&&state.chapterId==='c07-six-seats'&&['six-sena-offer','six-omi-offer','six-group-choice','six-sena-privacy','six-omi-privacy','six-sena-consent','six-omi-refusal','six-manifest'].includes(state.beatId)&&['sena','omi'].includes(p.id))return {id:p.id,position:[p.id==='sena'?-12:-15,1.03,-86.2],location:'shelter'}
-  return {id:p.id,position:p.id==='birn'&&['c06-signature','c07-six-seats'].includes(state.chapterId)?witnessPosition:p.destination,location:'shelter'}
+  return {id:p.id,position:p.id==='birn'&&['c06-signature','c07-six-seats','c08-water'].includes(state.chapterId)?witnessPosition:p.destination,location:'shelter'}
  })
 }
 export function releasedCount(state){return (releasePhase(state)==='received'?5:0)+(sixPhase(state)==='received'?6:0)}

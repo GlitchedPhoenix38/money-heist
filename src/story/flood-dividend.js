@@ -1,13 +1,14 @@
 import {compileStoryGraph} from './graph.js'
 import {sixGroupIds} from './flood-six.js'
+import {waterOutcomeAllowed} from './flood-water.js'
 
 /** First playable vertical slice, independent of Meridian's legacy saves.
  * No real-world criminal methods. The fictional venue and rescue rehearsal
  * are about people and consequences, not access or security techniques. */
 export const floodGraph=compileStoryGraph({
- id:'flood-dividend-six-seats',version:8,actors:['nell','tamsin','ivo','ada'],
- chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'},{id:'c06-signature',entry:'signature-call'},{id:'c07-six-seats',entry:'six-call'}],
- endings:['six-received'],
+ id:'flood-dividend-water',version:9,actors:['nell','tamsin','ivo','ada'],
+ chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'},{id:'c06-signature',entry:'signature-call'},{id:'c07-six-seats',entry:'six-call'},{id:'c08-water',entry:'water-call'}],
+ endings:['water-ready'],
  beats:[
   {id:'claim',chapter:'c01',actors:['nell'],outcomes:[{id:'read',next:'ivo',effects:[{id:'claim-read',value:true}]}]},
   {id:'ivo',chapter:'c01',actors:['nell'],outcomes:[{id:'agree',next:'rescue-kit'}]},
@@ -112,9 +113,20 @@ export const floodGraph=compileStoryGraph({
   {id:'six-manifest',chapter:'c07-six-seats',actors:['tamsin'],outcomes:[{id:'matched',next:'six-pier',effects:[{id:'six-manifest-verified',value:true}]}]},
   {id:'six-pier',chapter:'c07-six-seats',actors:['tamsin'],outcomes:[{id:'handover',next:'six-receipt',effects:[{id:'six-handover',value:true}]}]},
   {id:'six-receipt',chapter:'c07-six-seats',actors:['ada'],outcomes:[{id:'acknowledge',next:'six-roll-call',effects:[{id:'six-receipts-verified',value:true},{id:'six-total-received',value:11}]}]},
-  {id:'six-roll-call',chapter:'c07-six-seats',actors:['ada'],outcomes:[{id:'verify',ending:'six-received',effects:[{id:'six-roll-call-verified',value:true}]}]}
+  {id:'six-roll-call',chapter:'c07-six-seats',actors:['ada'],outcomes:[{id:'verify',next:'water-call',effects:[{id:'six-roll-call-verified',value:true}]}]},
+  {id:'water-call',chapter:'c08-water',actors:['ada'],outcomes:[{id:'listen',next:'water-lamp',effects:[{id:'water-prior-verified',value:true}]}]},
+  {id:'water-lamp',chapter:'c08-water',actors:['ivo'],outcomes:[{id:'glow',next:'water-stripe',effects:[{id:'water-lamp-lit',value:true}]}]},
+  {id:'water-stripe',chapter:'c08-water',actors:['ivo'],outcomes:[{id:'read',next:'water-seven',effects:[{id:'water-stripe-read',value:true}]}]},
+  {id:'water-seven',chapter:'c08-water',actors:['ivo'],outcomes:[{id:'verify',next:'water-allocation',effects:[{id:'water-seven-confirmed',value:true}]}]},
+  {id:'water-allocation',chapter:'c08-water',actors:['nell'],outcomes:[{id:'public',next:'water-restitution',effects:[{id:'water-public-reserved',value:true}]},{id:'crew',next:'water-restitution',effects:[{id:'water-crew-reserved',value:true}]}]},
+  {id:'water-restitution',chapter:'c08-water',actors:['nell'],outcomes:[{id:'apology',next:'water-route-choice',effects:[{id:'water-promise-acknowledged',value:true}]},{id:'transfer',next:'water-route-choice',effects:[{id:'water-share-transferred',value:true}]}]},
+  {id:'water-route-choice',chapter:'c08-water',actors:['nell'],join:'water-terrace',outcomes:[{id:'ramp',next:'water-buddies',effects:[{id:'water-ramp-selected',value:true}]},{id:'lift',next:'water-lift-check',effects:[{id:'water-lift-selected',value:true}]}]},
+  {id:'water-lift-check',chapter:'c08-water',actors:['nell'],join:'water-terrace',outcomes:[{id:'ready',next:'water-terrace',effects:[{id:'water-lift-lot',value:true}]},{id:'defer',next:'water-buddies',effects:[{id:'water-lift-deferred',value:true}]}]},
+  {id:'water-buddies',chapter:'c08-water',actors:['nell'],outcomes:[{id:'confirmed',next:'water-ramp',effects:[{id:'water-buddy-plan',value:true}]}]},
+  {id:'water-ramp',chapter:'c08-water',actors:['nell'],outcomes:[{id:'reached',next:'water-terrace',effects:[{id:'water-ramp-reached',value:true}]}]},
+  {id:'water-terrace',chapter:'c08-water',actors:['nell'],outcomes:[{id:'ready',ending:'water-ready',effects:[{id:'water-plan-ready',value:true}]}]}
  ]
-})
+},{allowOutcome:waterOutcomeAllowed})
 export const beatPresentation=Object.freeze({
  claim:{target:'letter',goal:'Read the rejected claim on the auction table.',speaker:'NELL ORIS',line:'They rejected a whole neighborhood. My neighbors have nowhere left to go. If I can bring this record into the Mutual Reserve, they cannot pretend it never existed.',choices:[['Read the list','read']]},
  ivo:{target:'ivo',goal:'Speak to Ivo near the demonstration press.',speaker:'IVO PELL',line:'The presses are closing. A public issue could help those families, but the crew needs to know what they are risking. Before anything else, someone hurt their leg by the loading bench.',choices:[['I will help first.','agree']]},
@@ -195,7 +207,18 @@ export const beatPresentation=Object.freeze({
  'six-manifest':{target:'six-manifest',goal:'Match each of the six voluntary cards to its chosen emblem at the waiting-room board.',speaker:'SIX SEATS',line:'Each person chose an emblem. Match all six cards before confirming the group.',choices:[['Confirm all six matches','matched']]},
  'six-pier':{target:'six-pier',goal:'Walk along the connected relief bridge to the waiting pier. Confirm the six are there.',speaker:'TAMSIN BRECK',line:'The six have gathered by choice. The receiving team will handle the crossing away from our view. We make no claims of arrival until Ada meets them.',choices:[['Leave the crossing to the receiving team','handover']]},
  'six-receipt':{target:'six-receipt',goal:'As Ada, walk to the new receiving room and review the six individual arrival receipts.',speaker:'ADA VENN',line:'The six are here. Their receipts confirm arrival, not consent to publish personal information.',choices:[['Acknowledge six independent receipts','acknowledge']]},
- 'six-roll-call':{target:'six-roll-call',goal:'Walk to the final receiving board and verify the full conserved count.',speaker:'ADA VENN',line:'Five previously acknowledged and six newly acknowledged: eleven received; seven still sheltered. The original eighteen are accounted for.',choices:[['Verify all eighteen people','verify']]}
+ 'six-roll-call':{target:'six-roll-call',goal:'Walk to the final receiving board and verify the full conserved count.',speaker:'ADA VENN',line:'Five previously acknowledged and six newly acknowledged: eleven received; seven still sheltered. The original eighteen are accounted for.',choices:[['Verify all eighteen people','verify']]},
+ 'water-call':{target:'six-roll-call',goal:'As Ada, reopen the line from the receiving room. Confirm eleven received and seven sheltered.',speaker:'ADA VENN',line:'Eleven people are here. Seven are still inside. The water has overtaken the old delivery floor. Nobody’s departure depends on money. Ivo has offered to light the civic gallery, even if he no longer helps the crew.',choices:[['Keep the seven protected','listen']]},
+ 'water-lamp':{target:'water-lamp',goal:'As Ivo, walk through the waiting-room north doorway and illuminate the gallery’s fictional art lamp.',speaker:'IVO PELL',line:'This is the old flood-stripe artwork. I can light its abstract display so we can see the raised civic gallery. The remaining lead is bringing the volunteers to the gallery under staff care.',choices:[['Light the civic artwork','glow']]},
+ 'water-stripe':{target:'water-stripe',goal:'Inspect the illuminated flood-stripe display from the marked viewing point.',speaker:'IVO PELL',line:'The low painted stripe marks the old delivery floor. The raised line leads to the gallery. The seven can remain sheltered there while we agree on an accessible way out.',choices:[['Record the raised-gallery clue','read']]},
+ 'water-seven':{target:'water-seven',goal:'Walk to the new gallery and confirm the original seven sheltered people.',speaker:'IVO PELL',line:'The other lead and Cal have brought the waiting group to the gallery. Seven original identities, eleven already received. Not one of them is a bargaining token.',choices:[['Confirm all seven original people','verify']]},
+ 'water-allocation':{target:'water-allocation',goal:'As Nell, walk to the issue ledger. Reserve a public claims lot or keep the issue for the crew.',speaker:'NELL ORIS',line:'The water took the easy way out. We can reserve one lot for the neighborhood or keep every lot for the crew. The receiving team will help regardless. We cannot promise a lot twice.',choices:[['Reserve one lot for public claims','public'],['Reserve the issue for the crew','crew']]},
+ 'water-restitution':{target:'water-restitution',goal:'Meet Ivo at the gallery model and acknowledge the earlier boat promise.',speaker:'IVO PELL',line:'You promised we would help my family. Say what you can honestly promise now. If a crew lot remains unassigned, you may transfer it; I will not accept someone else’s reserved lot.',choices:[['Acknowledge the promise without a transfer','apology'],['Apologize and transfer one unassigned lot','transfer']]},
+ 'water-route-choice':{target:'water-route-choice',goal:'At the route ledger, choose the long accessible ramp or, if eligible, the fictional lift commitment.',speaker:'NELL ORIS',line:'The ramp is available to everyone. The civic lift’s fictional display can be restored only if a second lot exists and an unassigned crew lot is still available. No person is exchanged for cargo.',choices:[['Keep the remaining lots; prepare the ramp','ramp'],['Offer one available lot for the civic lift','lift']]},
+ 'water-lift-check':{target:'water-lift-check',goal:'Walk to the abstract civic lift alcove and verify its fictional ready light or choose the safe ramp fallback.',speaker:'NELL ORIS',line:'The lot is still an offer, not spent. We can accept the fictional ready signal and commit it, or decline and use the ramp without losing the lot. We never force a stalled crossing.',choices:[['Accept the ready signal; commit one lot','ready'],['Decline the signal; keep the lot and use ramp','defer']]},
+ 'water-buddies':{target:'water-buddies',goal:'At the ramp board, confirm the two requested companion pairs.',speaker:'NELL ORIS',line:'Two people have asked for a companion. Confirm only the people they requested. The rest remain with staff until a crossing is arranged.',choices:[['Confirm both consenting pairs','confirmed']]},
+ 'water-ramp':{target:'water-ramp',goal:'Walk the actual accessible terrace ramp to its upper landing.',direct:'reached'},
+ 'water-terrace':{target:'water-terrace',goal:'Walk onto the terrace and confirm the reconciled fictional issue and accessible plan.',speaker:'ADA VENN / RADIO',line:'The plan and the allocation are recorded. Eleven received, seven still sheltered. The route is ready, but the final crossing has not begun.',choices:[['Confirm the reconciled plan','ready']]}
 })
 export const hasEffect=(state,id)=>state.effects.some(x=>x.id===id&&x.value===true)
 export function endingForPledge(state){return hasEffect(state,'public-first')?'public':'crew'}
@@ -214,13 +237,18 @@ export const storyAnchors=Object.freeze({
  'issue-operator':[12,1.03,-84.4],'issue-align':[15,1.03,-82.6],'issue-seal':[16.6,1.03,-82.6],'issue-display':[20.1,1.03,-86.1],'issue-choice':[20.1,1.03,-86.1],
  'signature-call':[20.1,1.03,-86.1],'lift-crossing':[26.1,1.03,-82.4],'ramp-crossing':[29.5,2.33,-87.35],
  'witness-listen':[36.4,2.33,-85.4],'signed-order':[39.15,2.33,-83.5],'admission-choice':[39.15,2.33,-83.5], 'ada-review':[-4.8,.03,-117],
- 'six-sena-offer':[-12,1.03,-84.5],'six-omi-offer':[-15,1.03,-84.5],'six-group-choice':[-17.8,1.03,-84.5],'six-manifest':[-21,1.03,-84.5],'six-pier':[-30,1.03,-84.5],'six-receipt':[0,.03,-146.5],'six-roll-call':[0,.03,-149]
+ 'six-sena-offer':[-12,1.03,-84.5],'six-omi-offer':[-15,1.03,-84.5],'six-group-choice':[-17.8,1.03,-84.5],'six-manifest':[-21,1.03,-84.5],'six-pier':[-30,1.03,-84.5],'six-receipt':[0,.03,-146.5],'six-roll-call':[0,.03,-149],
+ 'water-lamp':[-22.7,1.03,-92.8],'water-stripe':[-18.5,1.03,-95],'water-seven':[-19,1.03,-99.6],'water-allocation':[-19,1.03,-102.4],'water-restitution':[-17.1,1.03,-102.4],'water-route-choice':[-19,1.03,-104.1],'water-lift-check':[-15.8,1.03,-104.2],'water-buddies':[-22.25,1.03,-104.1],'water-ramp':[-22.25,2.33,-113.3],'water-terrace':[-19,2.33,-116]
 })
 
 // Resume near an authored interaction, never at the legacy spawn (outside
 // the club). The controller still validates the physical capsule placement.
 export function floodSpawn(state){
  const target=storyTarget(state)
+ if(target==='water-lamp')return [-19.8,1.03,-84.5]
+ if(target==='water-ramp')return [-22.25,2.33,-113.4]
+ if(target==='water-terrace')return state.effects.some(e=>e.id==='water-lift-lot')?[-15.8,2.33,-113.4]:[-19,2.33,-114.7]
+ if(!target&&state.chapterId==='c08-water')return [-19,2.33,-114.7]
  if(target==='six-sena-offer')return [-6.7,1.03,-84.5]
  if(target==='six-receipt')return [0,.03,-142.5]
  if(!target&&state.chapterId==='c07-six-seats')return [0,.03,-147.7]

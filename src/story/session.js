@@ -1,4 +1,4 @@
-import {isStoryGraph,storyId} from './graph.js'
+import {isStoryGraph,storyId,storyOutcomeAllowed} from './graph.js'
 
 // H03 in-memory contract. Persistence, recovery and protected entry snapshots
 // are H04; consuming a result here never starts a renderer or writes a save.
@@ -35,6 +35,7 @@ export function completeStoryBeat(graph,state,event){
  if(!beat||beat.chapter!==state.chapterId||!beat.actors.includes(event.actor))return reject(state,'actor-gate')
  const outcome=beat.outcomes.find(o=>o.id===event.outcome)
  if(!outcome)return reject(state,'invalid-outcome')
+ if(!storyOutcomeAllowed(graph,state,event.outcome))return reject(state,'outcome-guard')
  if(outcome.effects.some(e=>state.effects.some(prior=>prior.id===e.id)))return reject(state,'duplicate-effect')
  const next=outcome.next?graph.beat(outcome.next):null
  const boundary=!next||next.chapter!==state.chapterId

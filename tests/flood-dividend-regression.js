@@ -20,7 +20,7 @@ import {gameModes} from '../src/game/modes.js'
 for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(const board of ['sena','nell'])for(const disclosure of ['disclose','observer'])for(const lots of ['one','two'])for(const admission of ['public','closed'])for(const group of ['sena','omi'])for(const privacy of ['sealed','request']){
  let state=createStorySession(floodGraph,{runId:'test-'+pledge+'-'+speaker+'-'+board+'-'+disclosure+'-'+lots+'-'+admission+'-'+group+'-'+privacy})
  let transitions=0
- while(state.status!=='ended'){
+ while(!(state.status==='playing'&&state.beatId==='water-call')){
   assert.deepEqual(validateStoryState(floodGraph,structuredClone(state)),state)
   const spawn=floodSpawn(state);assert(spawn.every(Number.isFinite));assert(spawn[0]>-34&&spawn[0]<44&&spawn[2]<=6&&spawn[2]>=-151)
   if(state.status==='result'){
@@ -49,7 +49,7 @@ for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(co
   transitions++
  }
  assert.equal(transitions,71+(privacy==='request'?1:0))
- assert.equal(state.ending,'six-received');assert.equal(clinicCount(state),18)
+ assert.equal(state.ending,null);assert.equal(clinicCount(state),18)
  assert.equal(occupancyCount(state),18)
  assert.deepEqual(issueResult(state),{lots:lots==='one'?1:2,lift:lots==='one'?'available':'idle',ivo:lots==='one'&&pledge==='crew'?'withdraws':'helps'})
  assert.equal(releasedCount(state),11);assert.equal(insideCount(state),7);assert.equal(sixGroup(state),group);assert.equal(sixPhase(state),'received');assert.equal(sixPrivacy(state),group==='sena'&&privacy==='request'?'redacted':'sealed');assert.equal(state.effects.find(e=>e.id==='six-'+group+'-consent-ids').value,sixGroupIds(group).join('/'));assert(!state.effects.some(e=>e.id==='six-'+(group==='sena'?'omi':'sena')+'-consent-ids'))

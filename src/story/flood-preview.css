@@ -58,3 +58,7 @@
 
 .flood-seat-person{display:flex;flex-direction:column;gap:2px}
 .flood-seat-person small{font-size:calc(clamp(12px,1.5cqh,16px)*var(--ui-text-scale,1));line-height:1.35;color:#cbd9d7}
+
+/* C08: a readable ledger, never a color-only allocation choice. */
+.flood-water-ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:12px 0}
+.flood-water-ledger strong{display:block;color:#f6e4bb;font-size:calc(clamp(24px,3.8cqh,42px)*var(--ui-text-scale,1));font-variant-numeric:tabular-nums}

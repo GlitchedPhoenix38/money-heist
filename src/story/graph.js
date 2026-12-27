@@ -8,10 +8,16 @@ const unique=(values,name)=>{
  if(values.some(v=>!storyId(v))||new Set(values).size!==values.length)fail(name)
  return new Set(values)
 }
-const compiled=new WeakSet()
+const compiled=new WeakSet(),outcomeGuards=new WeakMap()
 export const isStoryGraph=graph=>compiled.has(graph)
 
-export function compileStoryGraph(source){
+export function storyOutcomeAllowed(graph,state,outcome){
+ const guard=outcomeGuards.get(graph)
+ return !guard||guard(state,outcome)===true
+}
+
+export function compileStoryGraph(source,{allowOutcome}={}){
+ if(allowOutcome!==undefined&&typeof allowOutcome!=='function')fail('outcome guard')
  if(!storyId(source?.id)||!Number.isSafeInteger(source.version)||source.version<1)fail('identity')
  const actors=unique(array(source.actors,'actors'),'actor IDs')
  const chapters=array(source.chapters,'chapters')
@@ -88,5 +94,6 @@ export function compileStoryGraph(source){
    actors:Object.freeze([...actors]),endings:Object.freeze([...endings]),
    beat:id=>byId.get(id),chapter:id=>chapterList[chapterIndex.get(id)]})
  compiled.add(graph)
+ if(allowOutcome)outcomeGuards.set(graph,allowOutcome)
  return graph
 }

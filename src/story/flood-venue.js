@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {builder} from '../environment/builder.js'
 import {storyAnchors} from './flood-dividend.js'
+import {waterLedger} from './flood-water.js'
 
 /** Walkable printworkers' hall and connected waterfront. All authored
  * procedural meshes, using the existing PBR/material and instance pipeline. */
@@ -318,7 +319,9 @@ export function floodVenue(scene,phys){
  // The crossing is off-camera; these are original civic spaces.
  b.zone('six-waiting')
  b.solid(m.marble,-16.5,.8,-84.5,15,.4,9)
- for(const z of [-89,-80])b.solid(wall,-16.5,3.7,z,15,5.4,.3)
+ b.solid(wall,-16.5,3.7,-80,15,5.4,.3)
+ b.solid(wall,-14.75,3.7,-89,11.5,5.4,.3)
+ b.box(wall,-22.25,5.6,-89,3.5,1.6,.3)
  for(const z of [-88,-81])b.solid(wall,-24,3.7,z,.3,5.4,2)
  b.box(m.onyx,-16.5,6.5,-84.5,15,.22,9)
  for(const x of [-12,-15,-17.8,-21]){
@@ -356,6 +359,59 @@ export function floodVenue(scene,phys){
  b.sign('SIX INDIVIDUAL RECEIPTS',0,3.2,-150.65,7,.42)
  b.sign('18 PEOPLE / ONE ACCOUNT',0,4.3,-150.65,8,.52)
  b.box(m.wood,0,.48,-150.2,2.5,.96,.55)
+ // C08: the original dark civic gallery, its abstract flood-stripe art,
+ // and a connected accessible raised terrace. No operating machinery.
+ b.zone('water-gallery')
+ b.solid(m.stone,-19,.8,-97,12,.4,16)
+ for(const x of [-25,-13])b.solid(wall,x,3.7,-97,.3,5.4,16)
+ b.solid(wall,-16.4,3.7,-105,6.8,5.4,.3)
+ b.box(m.onyx,-19,6.5,-97,12,.22,16)
+ for(const z of [-92,-96,-100,-104]){
+  b.box(m.black,-19,5.98,z,11.2,.2,.22)
+  b.box(m.detailBronze,-19,1.012,z,7.4,.022,.07)
+ }
+ // Decorative flood lines, not a real flood-management device.
+ for(const x of [-24.78,-13.22]){
+  b.box(m.steel,x,1.62,-97,.08,.24,14.6)
+  b.box(m.detailBronze,x,2.12,-97,.09,.075,14.6)
+  b.box(m.facade,x,3.7,-95.2,.07,2.5,4)
+ }
+ b.sign('THE WATER TAKES / CIVIC GALLERY',-19,4.7,-89.25,8,.48,Math.PI)
+ b.box(m.black,-13.24,2.5,-95.2,.12,.23,4.45)
+ b.box(m.black,-13.24,3.85,-95.2,.15,.35,1.1)
+ b.box(m.warm,-13.13,3.76,-95.2,.09,.12,.88)
+ b.sign('FLOOD STRIPE / ABOVE THE TIDE',-13.1,3.25,-95.2,4.45,.37,-Math.PI/2)
+ b.sign('SEVEN PEOPLE / STILL SHELTERED',-24.75,3.58,-99,4.5,.37,Math.PI/2)
+ b.sign('ISSUE LEDGER',-13.35,3.65,-102.5,4.3,.4,-Math.PI/2)
+ b.sign('CIVIC LIGHT / ABSTRACT LIFT',-15.8,3.8,-104.75,4.1,.32)
+ for(const x of [-23,-15.4])for(const z of [-97,-99,-101]){
+  b.box(m.detailBronze,x,1.012,z,1.42,.02,1.08)
+  b.box(m.sofa,x,1.032,z,1.24,.025,.9)
+ }
+ b.box(m.detailBronze,-23,1.012,-102.7,1.42,.02,1.08)
+ b.box(m.sofa,-23,1.032,-102.7,1.24,.025,.9)
+ b.sign('QUIET WITNESS SPACE',-24.75,2.9,-102.6,3,.3,Math.PI/2)
+ b.box(m.onyx,-22.25,4.4,-104.95,4.6,.64,.35)
+ b.sign('LONG ACCESSIBLE RAMP',-22.25,4.4,-104.74,4.2,.36)
+ b.zone('water-ramp')
+ const terraceRise=1.3,terraceRun=7.2,terraceAngle=Math.atan2(terraceRise,terraceRun),terraceLength=Math.hypot(terraceRise,terraceRun)
+ b.box(m.stone,-22.35,1.58,-108.5,4.8,.14,terraceLength,0,terraceAngle)
+ phys.box(-22.35,1.58,-108.5,4.8,.14,terraceLength,terraceAngle)
+ for(const x of [-24.75,-19.95]){
+  b.box(m.black,x,2.2,-108.5,.13,1.12,terraceLength,0,terraceAngle)
+  phys.box(x,2.2,-108.5,.13,1.12,terraceLength,terraceAngle)
+  b.box(m.bronze,x,2.78,-108.5,.17,.08,terraceLength,0,terraceAngle)
+ }
+ b.zone('water-terrace')
+ b.solid(m.stone,-19,2.1,-116.1,12,.4,8.2)
+ for(const x of [-25,-13]){b.solid(m.black,x,2.85,-116.1,.18,1.1,8.2);b.box(m.bronze,x,3.45,-116.1,.24,.1,8.2)}
+ b.solid(m.black,-19,2.85,-120.2,12,1.1,.18)
+ b.box(m.bronze,-19,3.45,-120.2,12,.1,.24)
+ b.solid(m.black,-16.4,2.85,-112,6.8,1.1,.18)
+ b.box(m.bronze,-16.4,3.45,-112,6.8,.1,.24)
+ b.sign('TERRACE / CROSSING NOT YET OPEN',-19,4.1,-119.95,8,.48)
+ b.box(m.detailBronze,-19,2.312,-116,4.3,.022,.12)
+ b.box(m.detailBronze,-15.8,2.312,-113.45,2.2,.022,.1)
  // Exterior flood cue (visual only) is tied to the authored conclusion.
  const floodScreen=new T.Mesh(new T.BoxGeometry(5.5,3.6,.15),m.steel)
  floodScreen.position.set(0,5,-39.1);scene.add(floodScreen)
@@ -373,6 +429,8 @@ export function floodVenue(scene,phys){
  light(0xeabf88,38,13,15.7,5.65,-84.5);light(0xc1d8f3,24,9,20.1,4.8,-87)
  light(0xc9d8e7,36,12,28,5.9,-84.5);light(0xeacb9c,42,13,38,6.8,-86)
  light(0xeacb9c,38,12,-16.5,5.7,-84.5);light(0xb1d6ff,26,10,-28.5,4.8,-84.5);light(0xc1d8f3,38,12,0,4.7,-145.5)
+ const waterGlow=new T.PointLight(0xc3d9ea,42,15),terraceGlow=new T.PointLight(0xebbb79,28,12)
+ waterGlow.position.set(-19,5.5,-97);terraceGlow.position.set(-19,4.8,-116);scene.add(waterGlow,terraceGlow);lights.push(waterGlow,terraceGlow);waterGlow.visible=terraceGlow.visible=false
  const box=new T.Mesh(new T.BoxGeometry(.52,.31,.38),m.wood)
  box.position.set(-6.75,1.08,-4.45);box.castShadow=true;box.receiveShadow=true;scene.add(box)
  const strip=new T.Mesh(new T.BoxGeometry(.56,.035,.4),m.bronze);strip.position.y=.17;box.add(strip)
@@ -424,6 +482,32 @@ export function floodVenue(scene,phys){
   seal.rotation.y=t*.9
   secondSeal.visible=two;secondSeal.position.set(20.75,2.43,-87.7);secondSeal.rotation.y=t*.8
  }
+ // Original civic art markers react to durable facts; no machinery is
+ // simulated. Tokens only depict the reconciled fictional ledger.
+ const waterRoot=new T.Group();scene.add(waterRoot)
+ const glowMat=new T.MeshBasicMaterial({color:0x4c6269}),beaconMat=new T.MeshBasicMaterial({color:0xdcb976})
+ const stripe=new T.Mesh(new T.BoxGeometry(.075,.09,4.1),glowMat);stripe.position.set(-13.12,2.5,-95.2);waterRoot.add(stripe)
+ const beacon=new T.Mesh(new T.OctahedronGeometry(.36),beaconMat);beacon.position.set(-19,4,-119.85);waterRoot.add(beacon)
+ const tokenGeo=new T.BoxGeometry(.38,.72,.72),tokenMats=[],tokens=[]
+ for(let i=0;i<2;i++){
+  const mat=new T.MeshBasicMaterial({color:0xcba57b}),mesh=new T.Mesh(tokenGeo,mat);mesh.position.set(-13.48,2.1,-101.6-i*1.35);waterRoot.add(mesh);tokenMats.push(mat);tokens.push(mesh)
+ }
+ let waterFrameState=null,waterActive=false,waterLit=false
+ function updateWater(state,hero,t){
+  // Reconcile visuals only when the immutable story checkpoint changes;
+  // steady gameplay updates only local visibility and beacon rotation.
+  if(state!==waterFrameState){
+   waterFrameState=state;waterActive=state.chapterId==='c08-water'
+   waterLit=waterActive&&state.effects.some(e=>e.id==='water-lamp-lit'&&e.value===true)
+   waterRoot.visible=waterActive;glowMat.color.setHex(waterLit?0x8fe4dc:0x4c6269)
+   if(waterActive){
+    const l=waterLedger(state),colors=[...Array(l.publicLot).fill(0x9ccf97),...Array(l.transfer).fill(0x85b5e2),...Array(l.ballast).fill(0xd7be70),...Array(Math.max(0,l.crew)).fill(0xdf9b68)]
+    tokens.forEach((mesh,i)=>{mesh.visible=i<l.produced;tokenMats[i].color.setHex(colors[i]??0xa4a5a2)})
+   }
+  }
+  waterGlow.visible=waterLit&&hero.p.x<-9&&hero.p.z>-110;terraceGlow.visible=waterActive&&hero.p.x<-9&&hero.p.z<-108
+  if(waterActive)beacon.rotation.y=t*.7
+ }
  const pos=new T.Vector3()
  function point(id){const a=storyAnchors[id];return a?pos.fromArray(a):null}
  function restoreSupply(delivered){
@@ -446,5 +530,5 @@ export function floodVenue(scene,phys){
    box.position.copy(hero.p).add(v);box.rotation.y=hero.rig.rotation.y
   }
  }
- return {groups,point,update,updateIssue,restoreSupply,box,marker,seal,secondSeal,dispose(){mosaic.removeFromParent();seal.removeFromParent();secondSeal.removeFromParent();ringGeo.dispose();mosaicMat.dispose();litMat.dispose();sealMat.dispose();for(const root of [mosaic,seal,secondSeal])root.traverse(o=>{if(o.isMesh&&o.geometry!==ringGeo)o.geometry.dispose()});for(const l of lights)l.removeFromParent();for(const group of [marker,practice,panel,braceLamp,floodScreen]){group.removeFromParent();group.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material===ring.material||o.material===gem.material||o.material===practiceFace.material||o.material===indicator.material||o.material===braceLamp.material)o.material.dispose()}})}}}
+ return {groups,point,update,updateIssue,updateWater,restoreSupply,box,marker,seal,secondSeal,dispose(){waterRoot.removeFromParent();stripe.geometry.dispose();beacon.geometry.dispose();tokenGeo.dispose();glowMat.dispose();beaconMat.dispose();tokenMats.forEach(m=>m.dispose());mosaic.removeFromParent();seal.removeFromParent();secondSeal.removeFromParent();ringGeo.dispose();mosaicMat.dispose();litMat.dispose();sealMat.dispose();for(const root of [mosaic,seal,secondSeal])root.traverse(o=>{if(o.isMesh&&o.geometry!==ringGeo)o.geometry.dispose()});for(const l of lights)l.removeFromParent();for(const group of [marker,practice,panel,braceLamp,floodScreen]){group.removeFromParent();group.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material===ring.material||o.material===gem.material||o.material===practiceFace.material||o.material===indicator.material||o.material===braceLamp.material)o.material.dispose()}})}}}
 }
