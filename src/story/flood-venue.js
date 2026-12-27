@@ -176,6 +176,47 @@ export function floodVenue(scene,phys){
  b.sign('PUBLIC ISSUE  /  RECORDED BEFORE THE BELL',0,4.7,-88.95,9.7,.52)
  b.sign('DIRECTORS’ MARK',0,3.55,-88.93,6.4,.58)
  for(const x of [-4.5,4.5])b.box(m.warm,x,3.2,-88.91,.22,2.1,.09)
+ // C04: across the radio cut, a distinct civic dispatch office.
+ // Wide navigation aisles connect the waiting chairs, notice alcove,
+ // receiving desk and hearing window. Weathered notices and empty
+ // furniture establish the contrast with the populated clinic.
+ b.zone('dispatch')
+ b.solid(m.stone,0,-.2,-113.5,18,.4,29)
+ for(const x of [-9,9])b.solid(wall,x,3,-113.5,.45,6,29)
+ for(const z of [-99,-128])b.solid(wall,0,3,z,18,6,.45)
+ b.box(m.onyx,0,6.25,-113.5,18,.3,29)
+ for(const z of [-102,-108,-114,-120,-125]){
+  b.box(m.black,0,5.8,z,7,.2,.27)
+  b.box(m.warm,0,5.63,z,6.7,.14,.2)
+ }
+ for(const x of [-8.65,8.65])for(const z of [-104,-110,-116,-122]){
+  b.box(m.facade,x,3.6,z,.12,3,3.8)
+  b.box(m.bronze,x-Math.sign(x)*.1,3.6,z,.14,3.2,.13)
+ }
+ b.sign('ORRA / DISPATCH OFFICE',0,4.9,-99.3,8,.65,Math.PI)
+ table(0,-100,2.9,1.1)
+ b.box(m.black,0,1.08,-100,.6,.25,.38)
+ b.box(m.warm,0,1.23,-100,.28,.025,.18)
+ for(const x of [5.7,7.0]){
+  b.solid(m.wood,x,.42,-106,1.05,.84,.95)
+  b.box(m.sofa,x,.89,-106,1.05,.12,.95)
+  b.box(m.sofa,x,1.27,-106.43,1.05,.76,.14)
+ }
+ b.sign('FAMILY WAITING',6.1,2.2,-106,4,.4)
+ b.solid(m.black,-7.9,1.65,-111,.6,3.3,3.5)
+ b.box(m.ivory,-7.54,2,-111,.06,1.9,2.8)
+ b.sign('PUBLIC NOTICE',-5.6,2.72,-111.35,3,.34)
+ b.sign('BUILDING EMPTY?',-5.6,2.15,-111.32,3,.46)
+ table(4.8,-119,3.8,1.5)
+ b.sign('RECEIVING LOG',4.8,1.5,-118.4,3,.35)
+ table(-4.8,-119,3.8,1.6)
+ b.sign('TRANSCRIPT / VERIFIED FACTS',-4.8,1.5,-118.3,3.9,.3)
+ for(const x of [-5.7,-4.8,-3.9,4.1,5.1])b.box(m.ivory,x,.98,-118.8,.52,.035,.66)
+ b.solid(m.wood,5.9,.65,-124.3,3.5,1.3,1.2)
+ b.sign('PUBLIC HEARING',5.9,2.2,-124.25,3.9,.4)
+ b.solid(m.wood,0,.6,-126.7,4,1.2,.85)
+ b.sign('MEDICAL RECEIVING',0,2.4,-126.5,4.3,.4)
+ for(const z of [-102,-110,-118,-124])b.box(m.detailBronze,0,.01,z,5,.02,.08)
  // Exterior flood cue (visual only) is tied to the authored conclusion.
  const floodScreen=new T.Mesh(new T.BoxGeometry(5.5,3.6,.15),m.steel)
  floodScreen.position.set(0,5,-39.1);scene.add(floodScreen)
@@ -189,6 +230,7 @@ export function floodVenue(scene,phys){
  light(0xb1d6ff,30,13,0,3.5,-25)
  for(const z of [-42,-49,-57,-63])light(0xdcc8a4,32,11,0,4.8,z)
  for(const z of [-74,-81,-87])light(0xdbe8dc,36,12,0,5.9,z)
+ for(const z of [-102,-110,-118,-124])light(0xc1d8f3,34,12,0,4.7,z)
  const box=new T.Mesh(new T.BoxGeometry(.52,.31,.38),m.wood)
  box.position.set(-6.75,1.08,-4.45);box.castShadow=true;box.receiveShadow=true;scene.add(box)
  const strip=new T.Mesh(new T.BoxGeometry(.56,.035,.4),m.bronze);strip.position.y=.17;box.add(strip)

@@ -72,15 +72,13 @@ async function runClinic(page,pledge,speaker,board){
  await walk(4.3,-79.7,1);await interact('Switch to Ivo','overlook')
  assert.equal(await ui.getAttribute('data-actor'),'ivo')
  await walk(0,-81,1);await walk(0,-85.4,1);await interact('Record the directors’ mark','discovery')
- await walk(0,-87.2,1);await interact('Finish the clinic chapter','ended')
- let ending=await page.locator('.flood-dialog').innerText()
- assert.match(ending,new RegExp(pledge+'-first pledge'));assert.match(ending,board==='sena'?/Sena holds/:/Nell retains/)
- assert.match(ending,speaker==='cal'?/second escort team/:/single escort team/);assert.match(ending,/eighteen people are sheltered/)
- await page.reload();await page.getByText('CLINIC CHAPTER COMPLETE',{exact:true}).waitFor()
- await page.waitForFunction(()=>document.querySelector('.flood-ui')?.dataset.clinic==='18')
- ending=await page.locator('.flood-dialog').innerText();assert.match(ending,board==='sena'?/Sena holds/:/Nell retains/)
- assert.match(ending,new RegExp(pledge+'-first pledge'))
- console.log('PASS C03 '+pledge+'/'+speaker+'/'+board+' testimony, consent, roster, convoy capacity, raised clinic, Ivo discovery and saved consequence')
+ await walk(0,-87.2,1);await interact('Open the outside line','dispatch-call')
+ assert.equal(await ui.getAttribute('data-actor'),'ada')
+ assert.equal(await ui.getAttribute('data-clinic'),'18')
+ await page.reload();await click('Continue story');await ready('dispatch-call')
+ assert.equal(await ui.getAttribute('data-actor'),'ada')
+ assert.equal(await ui.getAttribute('data-clinic'),'18')
+ console.log('PASS C03 '+pledge+'/'+speaker+'/'+board+' through saved Ada handoff')
 }
 try{
  for(const pledge of process.argv.includes('--migration-only')?[]:process.argv.includes('--crew-only')?['crew']:process.argv.includes('--public-only')?['public']:['public','crew']){

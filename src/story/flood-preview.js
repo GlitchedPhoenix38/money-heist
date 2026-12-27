@@ -13,6 +13,7 @@ import {createStorySession,completionEvent,completeStoryBeat,consumeStoryResult}
 import {floodGraph,beatPresentation,storyTarget,hasEffect,endingForPledge,floodSpawn,activeFloodActor,endingForSpeaker,occupancyCount,endingForBoard,clinicCount} from './flood-dividend.js'
 import {migrateFloodPreview} from './flood-migration.js'
 import {floodPreviewGraph} from './flood-preview-v1.js'
+import {floodPreviewGraphV3} from './flood-preview-v3.js'
 import {floodPreviewGraphV2} from './flood-preview-v2.js'
 import {clinicRoster,shelterGroups,assignmentCorrect,makeClinicConvoy,convoySample,convoyCapacity} from './flood-clinic.js'
 import {floodVenue} from './flood-venue.js'
@@ -34,7 +35,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  const venue=own(floodVenue(v.district,phys));v.setGroups(venue.groups)
  await progress(45,'Opening the printworkers’ club')
  const template=await crew(),factory=own(await wardrobe(template.root))
- const actor=factory.make(profile(6)),tamsinActor=factory.make(profile(2)),ivoActor=factory.make(profile(1,'maintenance'));const hero=player(v.scene,actor,phys,{blob:new T.MeshBasicMaterial({color:0x151a1f,transparent:true,opacity:.22,depthWrite:false})})
+ const actor=factory.make(profile(6)),tamsinActor=factory.make(profile(2)),ivoActor=factory.make(profile(1,'maintenance')),adaActor=factory.make(profile(8,'desk'));const hero=player(v.scene,actor,phys,{blob:new T.MeshBasicMaterial({color:0x151a1f,transparent:true,opacity:.22,depthWrite:false})})
  const camera=follow(v.camera,phys),audio=own(sound(cfg))
  const cast=[]
  function npc(name,pos,style,kind='public',seated=false){
@@ -53,6 +54,9 @@ export async function bootFlood({own,signal,viewport,progress}){
  const nellWaiting=npc('Nell Oris',[4.2,.03,-57.1],6)
  // 18 named/grouped occupants including Omi, Sena and Cal. Crew are
  // deliberately separate from the public count. Clear central aisle.
+ npc('Maelin Rell',[6.8,.03,-104.6],5)
+ npc('Rusk',[6.4,.03,-122.6],3,'desk')
+ npc('Receiving worker',[2.8,.03,-125.4],1,'maintenance')
  const occupants=[omi,sena,cal]
  for(let group=0;group<3;group++)for(let i=0;i<5;i++){
   const side=i%2===0?-1:1,z=-48-group*5.7-Math.floor(i/2)*1.05
@@ -67,7 +71,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  function settleDelegation(){delegation.forEach((m,i)=>setMember(m,assemblyPositions[i]))}
  const member=id=>occupants[clinicRoster.findIndex(p=>p.id===id)]
  function prepareClinicCast(state){
-  if(state.chapterId!=='c03-clinic')return
+  if(!['c03-clinic','c04-dispatch'].includes(state.chapterId))return
   setMember(clubIvo,[5.8,1.03,-79.85])
   if(clinicCount(state)===18){occupants.forEach((m,i)=>setMember(m,clinicRoster[i].destination));return}
   setMember(sena,[-3.8,.03,-63.35])
@@ -78,7 +82,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  }
  own({dispose(){
   for(const {a,g,collider} of cast){phys.removeNPC(collider);g.removeFromParent();a.root.traverse(o=>o.skeleton?.dispose())}
-  for(const a of [actor,tamsinActor,ivoActor])a.root.traverse(o=>o.skeleton?.dispose());template.root.traverse(o=>o.skeleton?.dispose())
+  for(const a of [actor,tamsinActor,ivoActor,adaActor])a.root.traverse(o=>o.skeleton?.dispose());template.root.traverse(o=>o.skeleton?.dispose())
   v.renderer.domElement.remove()
  }})
  const store=await openStorySaves(floodGraph);own({dispose:()=>store.close()})
@@ -89,8 +93,8 @@ export async function bootFlood({own,signal,viewport,progress}){
  // Only when the new namespace is empty. Never write or replace the old
  // preview slot, including a prior-generation recovery.
  if(loaded?.ok&&loaded.kind==='empty'){
-  // Prefer the newer v2 save. Fall back to v1 only if v2 is empty.
-  for(const priorGraph of [floodPreviewGraphV2,floodPreviewGraph]){
+  // Prefer the newest protected generation. Fall back only if empty.
+  for(const priorGraph of [floodPreviewGraphV3,floodPreviewGraphV2,floodPreviewGraph]){
    const old=await openStorySaves(priorGraph)
    try{
     const prior=old.available?await old.load('story'):null
@@ -122,7 +126,8 @@ export async function bootFlood({own,signal,viewport,progress}){
  function syncActor(){
   const next=activeFloodActor(state)
   if(next===playingActor)return
-  hero.transfer(next==='tamsin'?tamsinActor:next==='ivo'?ivoActor:actor,hero.p.clone(),hero.rig.rotation.y)
+  hero.transfer(next==='tamsin'?tamsinActor:next==='ivo'?ivoActor:next==='ada'?adaActor:actor,next==='ada'?new T.Vector3(...floodSpawn(state)):hero.p.clone(),hero.rig.rotation.y)
+  if(next==='ada')camera.reset()
   playingActor=next;clubTamsin.collider.setEnabled(next!=='tamsin');nellWaiting.collider.setEnabled(next!=='nell');clubIvo.collider.setEnabled(next!=='ivo')
   if(next==='nell'&&hasEffect(state,'nell-returned'))setMember(clubTamsin,[3.85,.03,-57.15])
   if(next==='ivo')setMember(nellWaiting,[3.7,1.03,-79.7])
@@ -156,7 +161,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  goal.setAttribute('aria-live','polite');status.setAttribute('role','status');head.append(kicker,heading,goal,status)
  const actorLabel=el('span','flood-actor'),roster=el('span','flood-roster');head.append(actorLabel,roster)
  const footer=el('div','flood-interact'),prompt=el('p','', ''),use=button('E  Interact',()=>interact());footer.append(prompt,use)
- const control=el('div','flood-controls','WASD Move  ·  Click world to look  ·  Shift Run  ·  C Crouch  ·  E Interact  ·  Esc Pause  ·  I Roster  ·  G Assign')
+ const control=el('div','flood-controls','WASD Move  ·  Click world to look  ·  Shift Run  ·  C Crouch  ·  E Interact  ·  Esc Pause  ·  I Roster  ·  G Assign  ·  L Transcript')
  const dialog=el('section','flood-dialog');dialog.hidden=true;dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true')
  const bar=el('div','flood-stamina'),fill=el('div','');bar.append(fill)
  const braceBar=el('div','flood-brace'),braceFill=el('div','');braceBar.append(braceFill);braceBar.hidden=true
@@ -180,9 +185,9 @@ export async function bootFlood({own,signal,viewport,progress}){
  function nearTarget(point){return Boolean(point&&Math.abs(hero.p.y-point.y)<1.2&&distance(hero.p,point)<1.85)}
  function escortReady(){return delegation.every(m=>distance(m.g.position,hero.p)<3.1)}
  function updateUI(){
-  setText(kicker,state.chapterId==='c01'?'01 / A ROOM ABOVE THE TIDE':state.chapterId==='c02-opening'?'02 / CLOSING BELL':'03 / SOMEONE ELSE’S KEYS')
-  setText(goal,state.status==='playing'?beatPresentation[state.beatId].goal:'Shelter verified. The next dispatch chapter is not yet available.')
-  setText(actorLabel,'PLAYING AS '+(playingActor==='nell'?'NELL ORIS':playingActor==='tamsin'?'TAMSIN BRECK':'IVO PELL'));setText(roster,state.chapterId==='c03-clinic'?(clinicCount(state)?'18 / 18 IN SHELTER':state.beatId==='clinic-arrival'?convoyArrived+' / 18 ARRIVED · '+(convoy?.capacity===2?'TWO ESCORT TEAMS':'ONE ESCORT TEAM'):'18 / 18 PEOPLE ACCOUNTED FOR · I ROSTER'):state.chapterId==='c01'?'':occupancyCount(state)?'18 / 18 PEOPLE ACCOUNTED FOR':'DELEGATION '+(hasEffect(state,'delegation-in-hall')?'TOGETHER':'CHECK IN'))
+  setText(kicker,state.chapterId==='c01'?'01 / A ROOM ABOVE THE TIDE':state.chapterId==='c02-opening'?'02 / CLOSING BELL':state.chapterId==='c04-dispatch'?'04 / AN OPEN LINE':'03 / SOMEONE ELSE’S KEYS')
+  setText(goal,state.status==='playing'?beatPresentation[state.beatId].goal:'Medical agreement signed. The crossing remains a future chapter.')
+  setText(actorLabel,'PLAYING AS '+(playingActor==='nell'?'NELL ORIS':playingActor==='tamsin'?'TAMSIN BRECK':playingActor==='ada'?'ADA VENN':'IVO PELL'));setText(roster,state.chapterId==='c04-dispatch'?'PUBLIC ACCOUNT / L TRANSCRIPT':state.chapterId==='c03-clinic'?(clinicCount(state)?'18 / 18 IN SHELTER':state.beatId==='clinic-arrival'?convoyArrived+' / 18 ARRIVED · '+(convoy?.capacity===2?'TWO ESCORT TEAMS':'ONE ESCORT TEAM'):'18 / 18 PEOPLE ACCOUNTED FOR · I ROSTER'):state.chapterId==='c01'?'':occupancyCount(state)?'18 / 18 PEOPLE ACCOUNTED FOR':'DELEGATION '+(hasEffect(state,'delegation-in-hall')?'TOGETHER':'CHECK IN'))
   setText(status,saveNotice)
   fill.style.width=Math.round(hero.stamina*100)+'%'
   ui.dataset.beat=state.beatId??'ended'
@@ -206,6 +211,8 @@ export async function bootFlood({own,signal,viewport,progress}){
   if(state.beatId==='drill-stop'&&!wait)setText(prompt,'TAMSIN: STOP! • E')
  }
  function completedLine(){
+  if(state.chapterId==='c04-dispatch')return (hasEffect(state,'ada-disclosed')?'Ada disclosed her role; the longer medical pause is recorded.':'An independent observer will attend the next hearing.')+' '+(hasEffect(state,'nell-account')?'Nell’s frank earlier statement corroborated the account.':'Cal’s earlier hearing established the danger; Ada heard the family directly.')+' '+(hasEffect(state,'sena-board')?'Sena independently verified the shelter record.':'Nell remains responsible for the shelter record.')+' '+(hasEffect(state,'public-first')?'Public-first pledge retained.':'Crew-first pledge retained.')+' All eighteen remain sheltered; no crossing has been claimed.'
+
   return (state.ending==='sena-shelter'?'Sena holds the verified roster.':'Nell retains responsibility for the verified roster.')+' '+(hasEffect(state,'cal-floor')?'Cal supported a second escort team.':'A staff volunteer helped the single escort team.')+' '+(hasEffect(state,'public-first')?'Your public-first pledge remains on record.':'Your crew-first pledge remains on record.')+' All eighteen people are sheltered. Ivo has recorded the directors’ mark.'
  }
  function showRoster(){
@@ -218,6 +225,21 @@ export async function bootFlood({own,signal,viewport,progress}){
    card.append(title,names);list.append(card)
   }
   dialog.insertBefore(list,dialog.querySelector('.flood-choices'))
+ }
+ function showTranscript(){
+  const lines=['Family: direct voice message, not an arrival.','Notice: plan drafted before the bell, not an observation.','Receiving desk: no signed arrivals, no claim about other locations.']
+  const known=['family-heard','false-report-seen','dispatch-order-seen'].map((id,i)=>hasEffect(state,id)?lines[i]:null).filter(Boolean)
+  showDialog('TRANSCRIPT',known.length?known.join(' / '):'No evidence recorded yet.',[['Close transcript',()=>{closeDialog();updateUI()}]],'story')
+ }
+ function reviewAccount(index=0){
+  const questions=[
+   ['What can Maelin personally verify?',['Omi spoke to her from inside.','Everyone has already departed.','The directors deliberately lied.']],
+   ['What does the notice actually establish?',['The building is proven empty.','A planned departure was printed before the bell.','All eighteen are outside.']],
+   ['What is a supportable public statement?',['The desk proves no one remains inside.','The families should ignore all records.','The shelter record confirms eighteen; no reception arrivals are signed.']]
+  ],answers=[0,1,2]
+  if(index===questions.length){void advance('verified');return}
+  const [question,choices]=questions[index]
+  showDialog('TRANSCRIPT REVIEW '+(index+1)+' / 3',question,choices.map((label,i)=>[label,()=>i===answers[index]?reviewAccount(index+1):showDialog('UNSUPPORTED CLAIM','That conclusion is not supported by the recorded evidence.',[['Review this statement',()=>reviewAccount(index)]],'story')]),'story')
  }
  function routeGroup(index){
   const group=shelterGroups[index]
@@ -246,7 +268,7 @@ export async function bootFlood({own,signal,viewport,progress}){
   busy=false
   if(state.status==='ended'){
    started=false
-   showDialog('CLINIC CHAPTER COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
+   showDialog('DISPATCH CHAPTER COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
   }else if(['public-reply','crew-reply','cal-reply','nell-reply','sena-board-reply','nell-board-reply'].includes(state.beatId))interact()
   updateUI()
  }
@@ -280,10 +302,11 @@ export async function bootFlood({own,signal,viewport,progress}){
    ],'story');return
   }
   if(state.beatId==='routing'){routeGroup(0);return}
+  if(state.beatId==='transcript-review'){reviewAccount();return}
   const choices=state.beatId==='ferry-arrival'?[['Continue into Orra',endingForPledge(state)]]:
    state.beatId==='hall-stabilized'?[['Continue to the clinic',endingForSpeaker(state)]]:
-   state.beatId==='discovery'?[['Finish the clinic chapter',endingForBoard(state)]]:x.choices
-  const line=state.beatId==='speaker-choice'?x.line+' '+(hasEffect(state,'public-first')?'The neighborhood comes first, as you promised.':'The crew expects you to keep their promised share.'):x.line
+   state.beatId==='discovery'?[['Open the outside line',endingForBoard(state)]]:state.beatId==='medical-agreement'?[['Confirm the medical agreement',hasEffect(state,'ada-disclosed')?'disclose':'observer']]:x.choices
+  const line=state.beatId==='speaker-choice'?x.line+' '+(hasEffect(state,'public-first')?'The neighborhood comes first, as you promised.':'The crew expects you to keep their promised share.'):state.beatId==='rusk'?x.line+' '+(hasEffect(state,'nell-account')?'Nell’s frank statement was already on record.':'Cal described the immediate danger; Maelin supplies the direct testimony.')+' '+(hasEffect(state,'sena-board')?'Sena independently confirmed the shelter record.':'Nell personally confirmed the shelter record.'):x.line
   showDialog(x.speaker,line,choices.map(([label,outcome])=>[label,()=>void advance(outcome)]),'story')
  }
  function start(){
@@ -299,9 +322,9 @@ export async function bootFlood({own,signal,viewport,progress}){
    ...(globalThis.grandHeistDesktop?[['Quit game',()=>globalThis.grandHeistDesktop.quit()]]:[])
   ],'pause')
  }
- if(state.status==='ended')showDialog('CLINIC CHAPTER COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
+ if(state.status==='ended')showDialog('DISPATCH CHAPTER COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
  else if(loaded?.kind==='previous')showDialog('CHECKPOINT RECOVERY','A prior valid generation was found. Continue in this session without changing the protected save, or return to the old campaign.',[['Continue session only',start],['Return to legacy Meridian',leave]])
- else showDialog('THE FLOOD DIVIDEND • CAMPAIGN PREVIEW',loaded?.state||migrated?'Continue your saved story in Orra.':'Orra, the last evening before the Reserve closes. Help the crew, make your promise, catch the ferry and reach the public hearing. This preview continues through Closing Bell and the raised clinic.',[[loaded?.state||migrated?'Continue story':'Begin story',start],['Return to legacy Meridian',leave]])
+ else showDialog('THE FLOOD DIVIDEND • CAMPAIGN PREVIEW',loaded?.state||migrated?'Continue your saved story in Orra.':'Orra, the last evening before the Reserve closes. Help the crew, make your promise, catch the ferry and reach the public hearing. This preview continues through Closing Bell, the raised clinic and the dispatch office.',[[loaded?.state||migrated?'Continue story':'Begin story',start],['Return to legacy Meridian',leave]])
  const on=(target,event,fn)=>target.addEventListener(event,fn,{signal})
  on(window,'keydown',e=>{
   if(e.code==='Escape'){
@@ -319,7 +342,8 @@ export async function bootFlood({own,signal,viewport,progress}){
    return
   }
   if(modal||paused||!started||busy)return
-  if(e.code==='KeyI'&&state.chapterId==='c03-clinic'){e.preventDefault();if(!e.repeat)showRoster();return}
+  if(e.code==='KeyL'&&state.chapterId==='c04-dispatch'){e.preventDefault();if(!e.repeat)showTranscript();return}
+  if(e.code==='KeyI'&&['c03-clinic','c04-dispatch'].includes(state.chapterId)){e.preventDefault();if(!e.repeat)showRoster();return}
   if(e.code==='KeyG'&&state.beatId==='routing'){e.preventDefault();if(!e.repeat)interact();return}
   if(e.code==='KeyE'){e.preventDefault();if(state.beatId==='brace'){if(!e.repeat)braceHeld=true}else if(!e.repeat)interact();return}
   if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyC','Space','ControlLeft','ControlRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}

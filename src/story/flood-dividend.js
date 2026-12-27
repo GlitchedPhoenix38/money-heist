@@ -4,9 +4,9 @@ import {compileStoryGraph} from './graph.js'
  * No real-world criminal methods. The fictional venue and rescue rehearsal
  * are about people and consequences, not access or security techniques. */
 export const floodGraph=compileStoryGraph({
- id:'flood-dividend-clinic',version:3,actors:['nell','tamsin','ivo'],
- chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'}],
- endings:['sena-shelter','nell-shelter'],
+ id:'flood-dividend-dispatch',version:4,actors:['nell','tamsin','ivo','ada'],
+ chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'}],
+ endings:['public-account','independent-observer'],
  beats:[
   {id:'claim',chapter:'c01',actors:['nell'],outcomes:[{id:'read',next:'ivo',effects:[{id:'claim-read',value:true}]}]},
   {id:'ivo',chapter:'c01',actors:['nell'],outcomes:[{id:'agree',next:'rescue-kit'}]},
@@ -52,7 +52,19 @@ export const floodGraph=compileStoryGraph({
   {id:'clinic-arrival',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'verify',next:'ivo-handoff',effects:[{id:'clinic-verified',value:18}]}]},
   {id:'ivo-handoff',chapter:'c03-clinic',actors:['nell'],outcomes:[{id:'ivo',next:'overlook',effects:[{id:'ivo-lead',value:true}]}]},
   {id:'overlook',chapter:'c03-clinic',actors:['ivo'],outcomes:[{id:'observe',next:'discovery',effects:[{id:'directors-mark-seen',value:true}]}]},
-  {id:'discovery',chapter:'c03-clinic',actors:['ivo'],outcomes:[{id:'sena',ending:'sena-shelter'},{id:'nell',ending:'nell-shelter'}]}
+  {id:'discovery',chapter:'c03-clinic',actors:['ivo'],outcomes:[{id:'sena',next:'dispatch-call'},{id:'nell',next:'dispatch-call'}]},
+  {id:'dispatch-call',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'listen',next:'empty-chair'}]},
+  {id:'empty-chair',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'record',next:'notice',effects:[{id:'family-heard',value:true}]}]},
+  {id:'notice',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'record',next:'dispatch-log',effects:[{id:'false-report-seen',value:true}]}]},
+  {id:'dispatch-log',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'record',next:'transcript-review',effects:[{id:'dispatch-order-seen',value:true}]}]},
+  {id:'transcript-review',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'verified',next:'rusk',effects:[{id:'account-verified',value:true}]}]},
+  {id:'rusk',chapter:'c04-dispatch',actors:['ada'],join:'medical-agreement',outcomes:[
+   {id:'disclose',next:'disclose-reply',effects:[{id:'ada-disclosed',value:true}]},
+   {id:'observer',next:'observer-reply',effects:[{id:'observer-required',value:true}]}
+  ]},
+  {id:'disclose-reply',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'acknowledge',next:'medical-agreement'}]},
+  {id:'observer-reply',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'acknowledge',next:'medical-agreement'}]},
+  {id:'medical-agreement',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'disclose',ending:'public-account',effects:[{id:'longer-medical-pause',value:true}]},{id:'observer',ending:'independent-observer',effects:[{id:'observed-medical-pause',value:true}]}]}
  ]
 })
 export const beatPresentation=Object.freeze({
@@ -91,7 +103,16 @@ export const beatPresentation=Object.freeze({
  'clinic-arrival':{target:'clinic-check',goal:'Walk to the raised clinic. Wait for every group and verify the roster.',direct:'verify'},
  'ivo-handoff':{target:'ivo-clinic',goal:'Meet Ivo near the clinic’s observation passage.',speaker:'IVO PELL',line:'All eighteen are sheltered. I heard a strange rhythm from the overlooking window. We should see what the night shift had already recorded.',choices:[['Switch to Ivo','ivo']]},
  overlook:{target:'overlook',goal:'As Ivo, walk to the overlook and read the symbolic public-issue display.',speaker:'IVO PELL',line:'There is the directors’ mark on the display. Birn was right: the night shift had started an issue before Nell addressed the hall. We should tell Ada only what we observed.',choices:[['Record the directors’ mark','observe']]},
- discovery:{target:'discovery',goal:'Report the observation at the upper window. The shelter remains accounted for.',speaker:'ADA VENN / RADIO',line:'I hear you, Ivo. The shelter count and your observation are separate facts. When the families ask, we must keep both accurate.',choices:[['Finish the clinic chapter','sena'],['Finish the clinic chapter','nell']]}
+ discovery:{target:'discovery',goal:'Report the observation at the upper window. The shelter remains accounted for.',speaker:'ADA VENN / RADIO',line:'I hear you, Ivo. The shelter count and your observation are separate facts. When the families ask, we must keep both accurate.',choices:[['Open the outside line','sena'],['Open the outside line','nell']]},
+ 'dispatch-call':{target:'dispatch-call',goal:'As Ada, answer Ivo’s call in the dispatch office.',speaker:'ADA VENN',line:'The radio says the Reserve is empty. Ivo says eighteen are sheltered. I will not let the families hear another guess.',choices:[['Investigate the report','listen']]},
+ 'empty-chair':{target:'empty-chair',goal:'Walk to the family waiting area. Hear Maelin’s account beside the empty chair.',speaker:'MAELIN RELL',line:'Omi left this chair for me. His message said he was waiting upstairs. Then the board said the building was empty. I heard his voice, not a departure announcement.',choices:[['Keep her direct testimony','record']]},
+ notice:{target:'dispatch-notice',goal:'Read the public notice in the west alcove.',speaker:'PUBLIC NOTICE',line:'The board reads “building empty.” It cites a planned departure list, not observed arrivals. The footer says the notice was drafted before the closing bell.',choices:[['Record the notice and its source','record']]},
+ 'dispatch-log':{target:'dispatch-log',goal:'Inspect the independent desk record in the north alcove.',speaker:'RECEIVING DESK',line:'No arrivals have been signed in since the bell. This record describes the reception desk only; it does not prove anyone’s location elsewhere.',choices:[['Record the limits of this evidence','record']]},
+ 'transcript-review':{target:'transcript-table',goal:'Build a supportable public account at Ada’s transcript table. Press L to review your evidence.',speaker:'PUBLIC ACCOUNT',line:'Three claims are waiting for correction. Preserve testimony, distinguish plans from observations, and state what is still unknown.',choices:[['Verify the account','verified']]},
+ rusk:{target:'rusk',goal:'Bring the corrected account to Rusk at the hearing window.',speaker:'RUSK',line:'I will accept a medical pause, but the families must know who is speaking. Identify yourself publicly, or ask an independent witness to confirm each statement.',choices:[['Disclose Ada’s role','disclose'],['Accept an independent observer','observer']]},
+ 'disclose-reply':{target:'rusk',goal:'Hear the consequence of Ada’s public disclosure.',speaker:'ADA VENN',line:'My name goes on the record. I accept the risk of detention after people reach care. The longer pause belongs to them, not to us.',choices:[['Keep my name on the record','acknowledge']]},
+ 'observer-reply':{target:'rusk',goal:'Hear the condition attached to independent observation.',speaker:'RUSK',line:'An independent observer will sit in on the next hearing. No private version of these statements. Medical assistance is not conditional on money or promises.',choices:[['Accept the witness','acknowledge']]},
+ 'medical-agreement':{target:'medical-window',goal:'Confirm the written medical agreement at the receiving window.',speaker:'RECEIVING TEAM',line:'The agreement is recorded. Anyone who consents will receive care. Nobody has crossed yet; all eighteen still remain sheltered inside.',choices:[['Confirm the medical agreement','disclose'],['Confirm the medical agreement','observer']]}
 })
 export const hasEffect=(state,id)=>state.effects.some(x=>x.id===id&&x.value===true)
 export function endingForPledge(state){return hasEffect(state,'public-first')?'public':'crew'}
@@ -103,13 +124,16 @@ export const storyAnchors=Object.freeze({
  roster:[-5,.03,-57.8],handoff:[3,.03,-57],spokesperson:[0,.03,-59.2],balcony:[0,.03,-63.1],
  'clinic-intake':[-3,.03,-63.3],employer:[4.7,.03,-62.6],worker:[-4.4,.03,-60.5],
  'clinic-board':[-5,.03,-57.8],pair:[3.7,.03,-55.8],
- 'clinic-check':[0,1.03,-76], 'ivo-clinic':[4.3,1.03,-79.7],overlook:[0,1.03,-85.4],discovery:[0,1.03,-87.2]
+ 'clinic-check':[0,1.03,-76], 'ivo-clinic':[4.3,1.03,-79.7],overlook:[0,1.03,-85.4],discovery:[0,1.03,-87.2],
+ 'dispatch-call':[0,.03,-101], 'empty-chair':[5.4,.03,-104.5], 'dispatch-notice':[-5.6,.03,-110.3], 'dispatch-log':[4.8,.03,-117.4], 'transcript-table':[-4.8,.03,-117],rusk:[4.7,.03,-123], 'medical-window':[0,.03,-125.3]
 })
 
 // Resume near an authored interaction, never at the legacy spawn (outside
 // the club). The controller still validates the physical capsule placement.
 export function floodSpawn(state){
  const target=storyTarget(state)
+ if(target==='dispatch-call')return [0,.03,-102.35]
+ if(!target&&state.chapterId==='c04-dispatch')return [0,.03,-124]
  if(!target&&state.chapterId==='c03-clinic')return [0,1.03,-86]
  if(!target&&state.chapterId==='c02-opening')return [0,.03,-62.1]
  if(!target||target==='letter')return [0,.03,4.7]
@@ -118,7 +142,7 @@ export function floodSpawn(state){
 }
 
 export function activeFloodActor(state){
- return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c03-clinic'?'ivo':'nell'
+ return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
 }
 export function endingForSpeaker(state){return hasEffect(state,'cal-floor')?'cal':'nell'}
 export function occupancyCount(state){return state.effects.find(x=>x.id==='occupants-accounted')?.value??0}
