@@ -77,22 +77,59 @@ export function floodVenue(scene,phys){
  for(const x of [-2.6,2.6])b.solid(m.black,x,.53,-28,.10,1.07,7)
  b.solid(m.stone,-7.8,.43,-26,2.4,.86,4)
  b.solid(m.stone,7.8,.43,-26,2.4,.86,4)
- b.solid(m.black,0,.56,-31.9,5,1.12,.18)
+ // The ferry gangway joins the covered public arcade; no teleport or
+ // disconnected menu between the club, landing and customer hall.
+ b.solid(m.wood,0,-.2,-35.52,5,.4,7.5)
+ for(const x of [-2.6,2.6])b.solid(m.black,x,.56,-35.5,.12,1.12,7.5)
  b.sign('MUTUAL RESERVE',0,1.65,-34,5,.55)
- // distant bank outline, canal and warm windows
- b.box(m.facade,0,-.34,-50,42,.15,42)
- b.box(wall,0,4.25,-42,17,8.5,5)
- b.box(m.bronze,0,8.6,-42,18,.45,5.9)
- for(let x=-6;x<=6;x+=3){
-  b.box(m.warm,x,5.6,-39.42,1.6,2.5,.08)
-  b.box(m.black,x,5.6,-39.31,.08,2.5,.12)
-  b.box(wall,x,2,-39.3,.42,4,.55)
+ // Civic arcade and customer hall: original architecture and clear
+ // walking routes. No security mechanisms or operational access details.
+ b.zone('reserve')
+ b.box(m.facade,0,-.42,-50,42,.15,42)
+ b.solid(m.stone,0,-.2,-42.5,18,.4,7.5)
+ b.solid(m.marble,0,-.2,-55.4,18,.4,18.6)
+ for(const x of [-9,9]){
+  b.solid(wall,x,3.3,-55.4,.44,6.6,18.6)
+  b.solid(m.stone,x,1.15,-42.45,.4,2.3,7.3)
+  for(let z=-46.5;z>-64;z-=4.4){
+   b.box(m.onyx,x-Math.sign(x)*.27,2.8,z,.16,3.6,2.8)
+   b.box(m.facade,x-Math.sign(x)*.39,3.55,z,.11,1.75,2.6)
+   b.box(m.bronze,x-Math.sign(x)*.49,3.55,z,.09,1.9,.08)
+   b.box(m.warm,x-Math.sign(x)*.48,2.52,z,.085,.07,2.55)
+  }
  }
- b.sign('MUTUAL RESERVE',0,7.5,-39.35,10,.65)
- for(const x of [-8,8])for(const z of [-26,-29]){
-  b.box(m.black,x,1.9,z,.13,3.8,.13)
-  b.box(m.warm,x,3.7,z,.42,.38,.42)
+ b.solid(wall,0,3.3,-65,18,6.6,.45)
+ b.box(m.onyx,0,6.65,-55.4,18,.25,18.6)
+ for(const x of [-7.5,7.5]){
+  b.solid(wall,x,2.1,-39.1,3,4.2,.4)
+  for(const z of [-41,-47,-56,-62]){
+   b.solid(wall,x,2.45,z,.56,4.9,.56)
+   b.box(m.bronze,x,.18,z,.78,.36,.78)
+   b.box(m.bronze,x,4.8,z,.85,.2,.85)
+  }
  }
+ b.box(wall,0,5.3,-39.1,12,1.3,.5)
+ b.sign('MUTUAL RESERVE  /  PUBLIC HEARING',0,5.45,-38.8,10,.65)
+ b.sign('ACCOUNTABILITY  /  ALL PERSONS',0,4.9,-64.7,9,.5,Math.PI)
+ for(const z of [-42,-47,-53,-59,-63]){
+  b.box(m.black,0,6.25,z,5,.19,.22)
+  b.box(m.warm,0,6.1,z,4.7,.13,.22)
+  for(const x of [-4.6,4.6])b.box(m.detailBronze,x,.015,z,1.55,.025,.12)
+ }
+ b.box(m.onyx,0,.008,-55,.18,.01,18)
+ // The display stand, informational board and podium are only scenery.
+ table(-5,-59.4,2.5,1.2)
+ b.sign('OCCUPANCY BOARD',-5,2.05,-59.4,2.8,.3)
+ for(let i=0;i<3;i++)b.sign(['CLAIMANTS  6','NIGHT SHIFT  6','VISITORS + STAFF  6'][i],-5,1.8-i*.22,-59.35,2.7,.18)
+ b.solid(m.wood,0,.55,-61,2.6,1.1,.8)
+ b.sign('PUBLIC HEARING',0,1.5,-60.52,2.5,.25,0)
+ b.box(m.detailInk,0,.009,-63.1,4,.012,1.8)
+ b.sign('SAFE WAITING AREA',0,2.5,-64.7,4.5,.5,Math.PI)
+ b.sign('FIND THE DELEGATION',-5,2.8,-44,4,.4)
+ // Exterior flood cue (visual only) is tied to the authored conclusion.
+ const floodScreen=new T.Mesh(new T.BoxGeometry(5.5,3.6,.15),m.steel)
+ floodScreen.position.set(0,5,-39.1);scene.add(floodScreen)
+ const floodBoundary=phys.box(0,5,-39.1,5.5,3.6,.15);let wasClosed=false
  // block running off the dock; colliders are physical railings or exterior walls.
  b.solid(m.black,-9,.6,-25,.25,1.2,6);b.solid(m.black,9,.6,-25,.25,1.2,6)
  const groups=b.finish()
@@ -100,6 +137,7 @@ export function floodVenue(scene,phys){
  function light(c,i,r,x,y,z){const a=new T.PointLight(c,i,r);a.position.set(x,y,z);scene.add(a);lights.push(a)}
  for(let z=-19;z<6;z+=6)light(0xffc58e,28,11,0,4.7,z)
  light(0xb1d6ff,30,13,0,3.5,-25)
+ for(const z of [-42,-49,-57,-63])light(0xdcc8a4,32,11,0,4.8,z)
  const box=new T.Mesh(new T.BoxGeometry(.52,.31,.38),m.wood)
  box.position.set(-6.75,1.08,-4.45);box.castShadow=true;box.receiveShadow=true;scene.add(box)
  const strip=new T.Mesh(new T.BoxGeometry(.56,.035,.4),m.bronze);strip.position.y=.17;box.add(strip)
@@ -110,6 +148,13 @@ export function floodVenue(scene,phys){
  practice.add(practiceFace)
  const indicator=new T.Mesh(new T.BoxGeometry(.62,.075,.075),new T.MeshBasicMaterial({color:0xf9bd58}))
  practice.add(indicator);scene.add(practice)
+ // Fictional spring display panel used for an abstract rescue coordination
+ // interaction. It is not a simulation of structural or rescue technique.
+ const panel=new T.Group();panel.position.set(5.55,.12,-54.2)
+ const panelMesh=new T.Mesh(new T.BoxGeometry(1.35,2.5,.14),m.limestone)
+ panelMesh.position.y=1.25;panel.add(panelMesh);scene.add(panel)
+ const braceLamp=new T.Mesh(new T.SphereGeometry(.14,12,8),new T.MeshBasicMaterial({color:0xf9bd58}))
+ braceLamp.position.set(5.55,2.85,-54.2);scene.add(braceLamp)
  const marker=new T.Group()
  const ring=new T.Mesh(new T.TorusGeometry(.61,.026,8,48),new T.MeshBasicMaterial({color:0xf7c86b}))
  ring.rotation.x=-Math.PI/2;marker.add(ring)
@@ -120,7 +165,12 @@ export function floodVenue(scene,phys){
  function restoreSupply(delivered){
   box.position.set(delivered?-6.2:-6.75,delivered?.9:1.08,delivered?-11.25:-4.45);box.rotation.y=0
  }
- function update(target,t,carry,hero,running=false,drillTime=0,stopCall=false,stopped=false){
+ function update(target,t,carry,hero,running=false,drillTime=0,stopCall=false,stopped=false,brace=0,braced=false,closed=false){
+  panel.rotation.z=braced?0:.34*(1-brace)
+  braceLamp.material.color.setHex(braced?0x80d9ae:brace>0?0xf9bd58:0xf66157)
+  floodScreen.position.y=closed?1.8:5
+  floodScreen.visible=closed
+  if(closed!==wasClosed){floodBoundary.setTranslation({x:0,y:closed?1.8:5,z:-39.1});wasClosed=closed}
   indicator.rotation.z=running?drillTime*3:0
   indicator.material.color.setHex(stopped?0x80d9ae:stopCall?0xf66157:0xf9bd58)
   practiceFace.material.color.setHex(stopped?0x80d9ae:running?0xf4c175:0x7ba4b6)
@@ -132,5 +182,5 @@ export function floodVenue(scene,phys){
    box.position.copy(hero.p).add(v);box.rotation.y=hero.rig.rotation.y
   }
  }
- return {groups,point,update,restoreSupply,box,marker,dispose(){for(const l of lights)l.removeFromParent();for(const group of [marker,practice]){group.removeFromParent();group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})}}}
+ return {groups,point,update,restoreSupply,box,marker,dispose(){for(const l of lights)l.removeFromParent();for(const group of [marker,practice,panel,braceLamp,floodScreen]){group.removeFromParent();group.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material===ring.material||o.material===gem.material||o.material===practiceFace.material||o.material===indicator.material||o.material===braceLamp.material)o.material.dispose()}})}}}
 }

@@ -1,0 +1,22 @@
+import {floodGraph} from './flood-dividend.js'
+import {floodPreviewGraph} from './flood-preview-v1.js'
+import {createStorySession,completeStoryBeat,completionEvent,consumeStoryResult} from './session.js'
+import {validateStoryState} from './saves.js'
+
+// The old completed ferry preview is a valid beginning of the larger
+// chapter. Replay authentic events into the new namespace, never touching
+// the old slot. Graph keys, revisions and effects are reconstructed.
+export function migrateFloodPreview(candidate){
+ const old=validateStoryState(floodPreviewGraph,candidate)
+ if(!old||old.intent!=='story')return null
+ let state=createStorySession(floodGraph,{runId:old.runId,difficulty:old.difficulty})
+ for(const event of old.events){
+  if(state.status==='result')state=consumeStoryResult(floodGraph,state,state.pending.key).state
+  if(state.status!=='playing'||state.beatId!==event.beatId)return null
+  const next=completeStoryBeat(floodGraph,state,completionEvent(state,event.actor,event.outcome))
+  if(!next.applied)return null
+  state=next.state
+ }
+ if(old.status!=='result'&&state.status==='result')state=consumeStoryResult(floodGraph,state,state.pending.key).state
+ return validateStoryState(floodGraph,structuredClone(state))
+}

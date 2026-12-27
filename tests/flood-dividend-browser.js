@@ -7,7 +7,7 @@ const url='http://127.0.0.1:'+server.httpServer.address().port
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
 const errors=[]
 try{
- for(const pledge of ['public','crew']){
+ for(const pledge of process.argv.includes('--crew-only')?['crew']:process.argv.includes('--public-only')?['public']:['public','crew']){
  const context=await browser.newContext({viewport:{width:1280,height:800}})
  await context.addInitScript(()=>{if(!localStorage.getItem('meridian-settings'))localStorage.setItem('meridian-settings',JSON.stringify({quality:0,scale:.6,adaptive:0,shadow:0,density:0,volume:0}))})
  const page=await context.newPage();page.setDefaultTimeout(30000)
@@ -73,11 +73,80 @@ try{
  await page.waitForTimeout(3000);await interact(null,'rooftop')
  await walk(0,-17.2,1);await interact('Continue to the ferry','ferry-arrival')
  await page.reload();await click('Continue story');console.log('ferry reload',await state())
- await walk(0,-26.5,1);await interact('End preview','ended')
- assert.match(await page.locator('.flood-dialog').innerText(),new RegExp(pledge+'-first promise'))
- await page.reload();await page.getByText('PREVIEW COMPLETE',{exact:true}).waitFor()
+ await walk(0,-26.5,1);await interact('Continue into Orra','delegation')
+ assert.equal(await ui.getAttribute('data-actor'),'tamsin')
+ await walk(0,-39.5,1);await interact('We will find her together.','reunion')
+ await walk(-5,-43.3,1);await interact('Stay close. We go together.','escort')
+ await walk(0,-44.5,1);await walk(0,-48.5,1);await interact(null,'brace-intro')
+ await page.reload();await click('Continue story')
+ assert.equal(await ui.getAttribute('data-actor'),'tamsin')
+ await walk(4.7,-53.5,1);await interact('I will hold until everyone is clear.','brace')
+ // Deliberate interruption must leave the checkpoint and permit a retry.
+ await page.keyboard.down('e');await page.waitForTimeout(550);await page.keyboard.up('e')
+ assert.equal((await state()).beat,'brace')
+ await page.keyboard.press('Escape');await page.getByRole('button',{name:'Resume',exact:true}).waitFor()
+ await page.keyboard.press('Escape');await page.locator('.flood-dialog').waitFor({state:'hidden'})
+ await page.keyboard.down('e');await page.waitForTimeout(4500);await page.keyboard.up('e')
+ await page.waitForFunction(()=>{const x=document.querySelector('.flood-ui');return x.dataset.beat==='headcount'&&x.dataset.busy==='false'})
+ console.log('brace complete',await state())
+ await walk(0,-56,1);await walk(-5,-57.8,1)
+ await page.keyboard.press('e');await choose('12 people')
+ assert.equal((await state()).beat,'headcount')
+ await choose('Confirm the full count')
+ await choose('18 people accounted for')
+ await page.waitForFunction(()=>{const x=document.querySelector('.flood-ui');return x.dataset.beat==='handoff'&&x.dataset.busy==='false'})
+ assert.equal(await ui.getAttribute('data-occupants'),'18')
+ await walk(3,-57,1);await interact('Switch to Nell','speaker-choice')
+ assert.equal(await ui.getAttribute('data-actor'),'nell')
+ assert.equal(await ui.getAttribute('data-tamsin'),'3.85,0.03,-57.15','Tamsin stays physically in the hall after handoff')
+ await walk(0,-59.2,1)
+ const speaker=pledge==='public'?'cal':'nell'
+ await interact(speaker==='cal'?'Give Cal the floor':'Nell admits why she came',speaker+'-reply')
+ await choose(speaker==='cal'?'We accept your help.':'Tell them exactly what I said.')
+ await page.waitForFunction(()=>{const x=document.querySelector('.flood-ui');return x.dataset.beat==='hall-stabilized'&&x.dataset.busy==='false'})
+ await walk(-2,-59.6,.6);await walk(-2,-62.5,.6);await walk(0,-63.1,1)
+ await interact('Finish Closing Bell','ended')
+ const ending=await page.locator('.flood-dialog').innerText()
+ assert.match(ending,new RegExp(pledge+'-first pledge'))
+ assert.match(ending,speaker==='cal'?/Cal promised/:/Ada can now/)
+ assert.match(ending,/eighteen people/)
+ await page.reload();await page.getByText('CLOSING BELL COMPLETE',{exact:true}).waitFor()
+ await page.waitForFunction(()=>document.querySelector('.flood-ui')?.dataset.occupants==='18')
+ assert.equal(await ui.getAttribute('data-occupants'),'18')
+ assert.match(await page.locator('.flood-dialog').innerText(),new RegExp(pledge+'-first pledge'))
+ assert.match(await page.locator('.flood-dialog').innerText(),speaker==='cal'?/Cal promised/:/Ada can now/)
  assert.deepEqual(errors,[])
- console.log('PASS full '+pledge+' route, keyboard modal/pause, persistent supplies and checkpoint reloads')
+ console.log('PASS full '+pledge+' pledge / '+speaker+' hearing route, real connected walk, escort, interrupted brace, count, actor handoff and reloads')
  await context.close()
  }
+ const migrationContext=await browser.newContext({viewport:{width:1280,height:800}})
+ await migrationContext.addInitScript(()=>{if(!localStorage.getItem('meridian-settings'))localStorage.setItem('meridian-settings',JSON.stringify({quality:0,scale:.6,adaptive:0,shadow:0,density:0,volume:0}))})
+ const migrationPage=await migrationContext.newPage();migrationPage.setDefaultTimeout(30000)
+ await migrationPage.goto(url)
+ await migrationPage.getByRole('button',{name:'The Flood Dividend (Preview)',exact:true}).waitFor()
+ const original=await migrationPage.evaluate(async()=>{
+  const {floodPreviewGraph:g}=await import('/src/story/flood-preview-v1.js')
+  const {createStorySession,completeStoryBeat,completionEvent,consumeStoryResult}=await import('/src/story/session.js')
+  const {openStorySaves}=await import('/src/story/saves.js')
+  let s=createStorySession(g,{runId:'old-preview-migration'})
+  while(s.status!=='ended'){
+   if(s.status==='result'){s=consumeStoryResult(g,s,s.pending.key).state;continue}
+   const beat=g.beat(s.beatId),outcome=s.beatId==='pledge'?'crew-first':s.beatId==='ferry-arrival'?'crew':beat.outcomes[0].id
+   s=completeStoryBeat(g,s,completionEvent(s,'nell',outcome)).state
+  }
+  const store=await openStorySaves(g),result=await store.save('story',s,null);store.close()
+  if(!result.ok)throw Error(result.reason)
+  return s
+ })
+ await migrationPage.getByRole('button',{name:'The Flood Dividend (Preview)',exact:true}).click()
+ await migrationPage.getByRole('button',{name:'Continue story',exact:true}).click()
+ const migrated=await migrationPage.locator('.flood-ui').evaluate(e=>({beat:e.dataset.beat,actor:e.dataset.actor}))
+ assert.deepEqual(migrated,{beat:'delegation',actor:'tamsin'})
+ const old=await migrationPage.evaluate(async()=>{
+  const {floodPreviewGraph:g}=await import('/src/story/flood-preview-v1.js'),{openStorySaves}=await import('/src/story/saves.js')
+  const store=await openStorySaves(g),result=await store.load('story');store.close();return result.state
+ })
+ assert.deepEqual(old,original,'v1 IndexedDB slot remains untouched')
+ console.log('PASS actual v1 completed save migration into v2, old slot byte-equivalent logical state intact')
+ await migrationContext.close()
 }finally{await browser.close();await server.close()}

@@ -10,7 +10,9 @@ import {gameRoot} from '../platform/viewport.js'
 import {platform} from '../platform/index.js'
 import {openStorySaves} from './saves.js'
 import {createStorySession,completionEvent,completeStoryBeat,consumeStoryResult} from './session.js'
-import {floodGraph,beatPresentation,storyTarget,hasEffect,endingForPledge,floodSpawn} from './flood-dividend.js'
+import {floodGraph,beatPresentation,storyTarget,hasEffect,endingForPledge,floodSpawn,activeFloodActor,endingForSpeaker,occupancyCount} from './flood-dividend.js'
+import {migrateFloodPreview} from './flood-migration.js'
+import {floodPreviewGraph} from './flood-preview-v1.js'
 import {floodVenue} from './flood-venue.js'
 import './flood-preview.css'
 
@@ -30,31 +32,59 @@ export async function bootFlood({own,signal,viewport,progress}){
  const venue=own(floodVenue(v.district,phys));v.setGroups(venue.groups)
  await progress(45,'Opening the printworkers’ club')
  const template=await crew(),factory=own(await wardrobe(template.root))
- const actor=factory.make(profile(6));const hero=player(v.scene,actor,phys,{blob:new T.MeshBasicMaterial({color:0x151a1f,transparent:true,opacity:.22,depthWrite:false})})
+ const actor=factory.make(profile(6)),tamsinActor=factory.make(profile(2));const hero=player(v.scene,actor,phys,{blob:new T.MeshBasicMaterial({color:0x151a1f,transparent:true,opacity:.22,depthWrite:false})})
  const camera=follow(v.camera,phys),audio=own(sound(cfg))
  const cast=[]
  function npc(name,pos,style,kind='public',seated=false){
   const a=factory.make(profile(style,kind)),g=new T.Group()
   g.add(a.root);g.position.fromArray(pos);g.rotation.y=Math.PI*.12;v.scene.add(g)
   const collider=phys.addNPC(g.position,seated)
-  cast.push({name,a,g,collider,seated})
+  const member={name,a,g,collider,seated,home:g.position.clone(),speed:0};cast.push(member);return member
  }
  npc('Ivo Pell',[5.5,.03,-5.0],1,'maintenance')
- npc('Tamsin Breck',[-4.0,.03,-11.5],2)
+ const clubTamsin=npc('Tamsin Breck',[-4.0,.03,-11.5],2)
  npc('Injured volunteer',[-6.5,.75,-11.24],5,'public',true)
  npc('Union delegate',[5.2,.03,-11.0],8,'desk')
+ const omi=npc('Omi Rell',[.9,.03,-39.75],4)
+ const sena=npc('Sena Moss',[-5.7,.03,-43.6],3,'desk')
+ const cal=npc('Cal Dey',[5.9,.03,-53.7],1,'guard')
+ const nellWaiting=npc('Nell Oris',[4.2,.03,-57.1],6)
+ // 18 named/grouped occupants including Omi, Sena and Cal. Crew are
+ // deliberately separate from the public count. Clear central aisle.
+ const occupants=[omi,sena,cal]
+ for(let group=0;group<3;group++)for(let i=0;i<5;i++){
+  const side=i%2===0?-1:1,z=-48-group*5.7-Math.floor(i/2)*1.05
+  occupants.push(npc(['Claimant','Night shift','Visitor'][group]+' '+(i+1),[side*(6.25+(i%3)*.27),.03,z],i+group*5+2,group===1?'maintenance':'public'))
+ }
+ if(occupants.length!==18)throw Error('Occupancy roster mismatch')
+ const delegation=[omi,sena],assemblyPositions=[[-3,.03,-49.6],[-4.2,.03,-49.6]]
+ function setMember(member,at){
+  member.speed=0;member.g.position.fromArray(at)
+  member.collider.setTranslation({x:at[0],y:at[1]+.85,z:at[2]})
+ }
+ function settleDelegation(){delegation.forEach((m,i)=>setMember(m,assemblyPositions[i]))}
  own({dispose(){
   for(const {a,g,collider} of cast){phys.removeNPC(collider);g.removeFromParent();a.root.traverse(o=>o.skeleton?.dispose())}
-  actor.root.traverse(o=>o.skeleton?.dispose());template.root.traverse(o=>o.skeleton?.dispose())
+  for(const a of [actor,tamsinActor])a.root.traverse(o=>o.skeleton?.dispose());template.root.traverse(o=>o.skeleton?.dispose())
   v.renderer.domElement.remove()
  }})
  const store=await openStorySaves(floodGraph);own({dispose:()=>store.close()})
- const loaded=store.available?await store.load('story'):null
+ let loaded=store.available?await store.load('story'):null
  let revision=loaded?.ok?loaded.revision:null
  let state=loaded?.ok&&loaded.state?loaded.state:createStorySession(floodGraph,{runId:id()})
- let persist=store.available&&loaded?.ok&&loaded.kind!=='previous'
+ let persist=store.available&&loaded?.ok&&loaded.kind!=='previous',migrated=false
+ // Only when the new namespace is empty. Never write or replace the old
+ // preview slot, including a prior-generation recovery.
+ if(loaded?.ok&&loaded.kind==='empty'){
+  const old=await openStorySaves(floodPreviewGraph)
+  try{
+   const prior=old.available?await old.load('story'):null
+   const next=prior?.ok&&prior.state?migrateFloodPreview(prior.state):null
+   if(next){state=next;migrated=true;if(prior.kind==='previous')persist=false}
+  }finally{old.close()}
+ }
  let saveNotice=persist?'':'Save unavailable or protected • session only'
- let busy=false,modal=false,paused=false,started=false,t=0,last=performance.now(),drillTime=0,dialogKind='',dialogSpeaker='',wasLocked=false,graphicsLost=false
+ let busy=false,modal=false,paused=false,started=false,t=0,last=performance.now(),drillTime=0,dialogKind='',dialogSpeaker='',wasLocked=false,graphicsLost=false,braceTime=0,braceHeld=false,braceToggle=false
  // Explicit recovery does not overwrite unknown generations. A fresh preview never mutates legacy saves.
  async function save(){
   if(!persist)return
@@ -69,14 +99,28 @@ export async function bootFlood({own,signal,viewport,progress}){
   if(r.applied){state=r.state;await save()}
  }
  hero.place(floodSpawn(state));camera.reset()
+ let playingActor='nell'
+ nellWaiting.collider.setEnabled(false)
+ function syncActor(){
+  const next=activeFloodActor(state)
+  if(next===playingActor)return
+  hero.transfer(next==='tamsin'?tamsinActor:actor,hero.p.clone(),hero.rig.rotation.y)
+  playingActor=next;clubTamsin.collider.setEnabled(next!=='tamsin');nellWaiting.collider.setEnabled(next!=='nell')
+  if(next==='nell'&&hasEffect(state,'nell-returned'))setMember(clubTamsin,[3.85,.03,-57.15])
+ }
+ syncActor()
+ if(hasEffect(state,'nell-returned'))setMember(clubTamsin,[3.85,.03,-57.15])
+ if(hasEffect(state,'delegation-in-hall'))settleDelegation()
  venue.restoreSupply(hasEffect(state,'helped-volunteer'))
  const root=gameRoot(),ui=el('div','flood-ui'),head=el('header','flood-head'),kicker=el('span','flood-kicker'),heading=el('h2','', 'THE FLOOD DIVIDEND'),goal=el('p','flood-goal'),status=el('small','flood-save')
  goal.setAttribute('aria-live','polite');status.setAttribute('role','status');head.append(kicker,heading,goal,status)
+ const actorLabel=el('span','flood-actor'),roster=el('span','flood-roster');head.append(actorLabel,roster)
  const footer=el('div','flood-interact'),prompt=el('p','', ''),use=button('E  Interact',()=>interact());footer.append(prompt,use)
  const control=el('div','flood-controls','WASD Move  ·  Click world to look  ·  Shift Run  ·  C Crouch  ·  E Interact  ·  Esc Pause')
  const dialog=el('section','flood-dialog');dialog.hidden=true;dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true')
  const bar=el('div','flood-stamina'),fill=el('div','');bar.append(fill)
- ui.append(head,footer,control,bar,dialog);root.append(ui);own({dispose:()=>ui.remove()})
+ const braceBar=el('div','flood-brace'),braceFill=el('div','');braceBar.append(braceFill);braceBar.hidden=true
+ ui.append(head,footer,control,bar,braceBar,dialog);root.append(ui);own({dispose:()=>ui.remove()})
  const gameMain=document.querySelector('main'),oldHud=document.querySelector('#hud')
  gameMain.hidden=true;oldHud.hidden=true;document.body.className='play flood'
  const screen=document.querySelector('#screenActions');screen.dataset.visible='false'
@@ -84,7 +128,7 @@ export async function bootFlood({own,signal,viewport,progress}){
  const keys=new Set()
  function unlock(){if(document.pointerLockElement===v.renderer.domElement)document.exitPointerLock?.()}
  function lock(){if(!started||modal||paused)return;try{v.renderer.domElement.requestPointerLock()?.catch(()=>{})}catch{}}
- function halt(){keys.clear();hero.interrupt()}
+ function halt(){keys.clear();hero.interrupt();braceHeld=braceToggle=false;braceTime=0}
  function closeDialog(){dialog.hidden=true;modal=false;dialogKind='';dialogSpeaker='';halt();v.renderer.domElement.focus({preventScroll:true})}
  function showDialog(speaker,line,options,kind='system'){
   modal=true;dialogKind=kind;dialogSpeaker=speaker;halt();unlock();dialog.hidden=false;dialog.setAttribute('aria-label',speaker);dialog.replaceChildren(el('small','flood-kicker',speaker),el('h3','',line))
@@ -94,48 +138,74 @@ export async function bootFlood({own,signal,viewport,progress}){
  }
  function setText(node,value){if(node.textContent!==value)node.textContent=value}
  function nearTarget(point){return Boolean(point&&Math.abs(hero.p.y-point.y)<1.2&&distance(hero.p,point)<1.85)}
+ function escortReady(){return delegation.every(m=>distance(m.g.position,hero.p)<3.1)}
  function updateUI(){
   setText(kicker,state.chapterId==='c01'?'01 / A ROOM ABOVE THE TIDE':'02 / CLOSING BELL')
-  setText(goal,state.status==='playing'?beatPresentation[state.beatId].goal:'Preview reached its authored stopping point.')
+  setText(goal,state.status==='playing'?beatPresentation[state.beatId].goal:'Closing Bell complete. The clinic chapter is not yet available.')
+  setText(actorLabel,'PLAYING AS '+(playingActor==='nell'?'NELL ORIS':'TAMSIN BRECK'));setText(roster,state.chapterId==='c01'?'':occupancyCount(state)?'18 / 18 PEOPLE ACCOUNTED FOR':'DELEGATION '+(hasEffect(state,'delegation-in-hall')?'TOGETHER':'CHECK IN'))
   setText(status,saveNotice)
   fill.style.width=Math.round(hero.stamina*100)+'%'
   ui.dataset.beat=state.beatId??'ended'
   ui.dataset.chapter=state.chapterId;ui.dataset.busy=String(busy)
-  if(import.meta.env.DEV){ui.dataset.x=hero.p.x.toFixed(3);ui.dataset.z=hero.p.z.toFixed(3);ui.dataset.supply=venue.box.position.toArray().map(x=>x.toFixed(2)).join(',')}
+  if(import.meta.env.DEV){ui.dataset.x=hero.p.x.toFixed(3);ui.dataset.z=hero.p.z.toFixed(3);ui.dataset.supply=venue.box.position.toArray().map(x=>x.toFixed(2)).join(',');ui.dataset.actor=playingActor;ui.dataset.occupants=String(occupancyCount(state));ui.dataset.brace=braceTime.toFixed(2);ui.dataset.tamsin=clubTamsin.g.position.toArray().map(x=>x.toFixed(2)).join(',')}
   const target=storyTarget(state),point=venue.point(target),near=nearTarget(point)
   const wait=state.beatId==='drill-stop'&&drillTime<2.1
-  const enabled=started&&state.status==='playing'&&!modal&&!paused&&!busy&&near&&!wait
-  use.disabled=!enabled;footer.hidden=!started||modal||paused||state.status!=='playing'
+  const escortWait=state.beatId==='escort'&&!escortReady()
+  const bracing=state.beatId==='brace'
+  const enabled=started&&state.status==='playing'&&!modal&&!paused&&!busy&&near&&!wait&&!escortWait
+  use.disabled=!enabled;setText(use,bracing?(braceToggle?'Stop brace':'Hold E / click to brace'):'E  Interact')
+  braceBar.hidden=!bracing||modal||paused||!started
+  braceFill.style.width=Math.min(100,braceTime/2.4*100)+'%'
+  footer.hidden=!started||modal||paused||state.status!=='playing'
   setText(prompt,wait?'Tamsin: wait for my call…':near?'Ready: '+target.replaceAll('-',' '):point?Math.max(1,Math.round(distance(hero.p,point)))+' m to objective':'')
+  if(escortWait&&near)setText(prompt,'Wait for Omi and Sena to catch up.')
+  if(bracing&&near)setText(prompt,braceTime>0?'Hold steady...':'Stay beside the panel and brace.')
   if(state.beatId==='drill-stop'&&!wait)setText(prompt,'TAMSIN: STOP! • E')
+ }
+ function completedLine(){
+  return (state.ending==='cal-safe'?'Cal promised to help the night shift.':'Ada can now give the families Nell’s honest account.')+' '+(hasEffect(state,'public-first')?'Your public-first pledge remains on record.':'Your crew-first pledge remains on record.')+' All eighteen people are accounted for.'
  }
  async function advance(outcome){
   if(busy||state.status!=='playing')return
   busy=true
-  const beat=state.beatId,r=completeStoryBeat(floodGraph,state,completionEvent(state,'nell',outcome))
+  const beat=state.beatId,r=completeStoryBeat(floodGraph,state,completionEvent(state,playingActor,outcome))
   if(!r.applied){busy=false;return}
   closeDialog();state=r.state
+  if(beat==='escort')settleDelegation()
+  if(state.status==='playing')syncActor()
   if(beat==='rescue-delivery')venue.restoreSupply(true)
   if(beat==='drill-start')drillTime=0
   await save()
   if(state.status==='result'){
    const transition=consumeStoryResult(floodGraph,state,state.pending.key)
-   if(transition.applied){state=transition.state;await save()}
+   if(transition.applied){state=transition.state;syncActor();await save()}
   }
   busy=false
   if(state.status==='ended'){
    started=false
-   showDialog('END OF FIRST PLAYABLE SLICE',state.ending==='public-promise'?'The crew knows your public-first promise. The Reserve awaits.':'The crew knows your crew-first promise. The Reserve awaits.',[['Return to legacy Meridian',leave]])
-  }else if(state.beatId==='public-reply'||state.beatId==='crew-reply')interact()
+   showDialog('CLOSING BELL COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
+  }else if(['public-reply','crew-reply','cal-reply','nell-reply'].includes(state.beatId))interact()
   updateUI()
  }
  function interact(){
   if(busy||paused||modal||!started||state.status!=='playing')return
   const x=beatPresentation[state.beatId],p=venue.point(x.target)
   if(!nearTarget(p)||(state.beatId==='drill-stop'&&drillTime<2.1))return
+  if(state.beatId==='escort'&&!escortReady())return
+  if(state.beatId==='brace'){braceToggle=!braceToggle;if(!braceToggle)braceTime=0;return}
   if(x.direct){void advance(x.direct);return}
-  const choices=state.beatId==='ferry-arrival'?[['End preview',endingForPledge(state)]]:x.choices
-  showDialog(x.speaker,x.line,choices.map(([label,outcome])=>[label,()=>void advance(outcome)]),'story')
+  if(state.beatId==='headcount'){
+   showDialog(x.speaker,x.line,[
+    ['12 people',()=>showDialog(x.speaker,'Check all three groups: six claimants, six workers, six visitors and staff.',[['Confirm the full count',()=>{closeDialog();interact()}]],'story')],
+    ['18 people accounted for',()=>void advance('eighteen')],
+    ['24 people',()=>showDialog(x.speaker,'The board lists three groups, not four. Check it again.',[['Confirm the full count',()=>{closeDialog();interact()}]],'story')]
+   ],'story')
+   return
+  }
+  const choices=state.beatId==='ferry-arrival'?[['Continue into Orra',endingForPledge(state)]]:
+   state.beatId==='hall-stabilized'?[['Finish Closing Bell',endingForSpeaker(state)]]:x.choices
+  const line=state.beatId==='speaker-choice'?x.line+' '+(hasEffect(state,'public-first')?'The neighborhood comes first, as you promised.':'The crew expects you to keep their promised share.'):x.line
+  showDialog(x.speaker,line,choices.map(([label,outcome])=>[label,()=>void advance(outcome)]),'story')
  }
  function start(){
   started=true;closeDialog();audio.start();platform.playing(true);updateUI()
@@ -150,9 +220,9 @@ export async function bootFlood({own,signal,viewport,progress}){
    ...(globalThis.grandHeistDesktop?[['Quit game',()=>globalThis.grandHeistDesktop.quit()]]:[])
   ],'pause')
  }
- if(state.status==='ended')showDialog('PREVIEW COMPLETE','The first playable story sequence has already been completed. Your pledge is saved.',[['Return to legacy Meridian',leave]])
+ if(state.status==='ended')showDialog('CLOSING BELL COMPLETE',completedLine(),[['Return to legacy Meridian',leave]])
  else if(loaded?.kind==='previous')showDialog('CHECKPOINT RECOVERY','A prior valid generation was found. Continue in this session without changing the protected save, or return to the old campaign.',[['Continue session only',start],['Return to legacy Meridian',leave]])
- else showDialog('THE FLOOD DIVIDEND • FIRST PLAYABLE SLICE',loaded?.state?'Continue your saved story in Orra.':'Orra, the last evening before the Reserve closes. Move through the club, help the crew, make your promise and catch the ferry. This is the opening sequence, not the complete new campaign.',[[loaded?.state?'Continue story':'Begin story',start],['Return to legacy Meridian',leave]])
+ else showDialog('THE FLOOD DIVIDEND • CAMPAIGN PREVIEW',loaded?.state||migrated?'Continue your saved story in Orra.':'Orra, the last evening before the Reserve closes. Help the crew, make your promise, catch the ferry and reach the public hearing. This preview ends after Closing Bell.',[[loaded?.state||migrated?'Continue story':'Begin story',start],['Return to legacy Meridian',leave]])
  const on=(target,event,fn)=>target.addEventListener(event,fn,{signal})
  on(window,'keydown',e=>{
   if(e.code==='Escape'){
@@ -170,10 +240,10 @@ export async function bootFlood({own,signal,viewport,progress}){
    return
   }
   if(modal||paused||!started||busy)return
-  if(e.code==='KeyE'){e.preventDefault();if(!e.repeat)interact();return}
+  if(e.code==='KeyE'){e.preventDefault();if(state.beatId==='brace'){if(!e.repeat)braceHeld=true}else if(!e.repeat)interact();return}
   if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyC','Space','ControlLeft','ControlRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}
  })
- on(window,'keyup',e=>keys.delete(e.code))
+ on(window,'keyup',e=>{keys.delete(e.code);if(e.code==='KeyE'){braceHeld=false;if(!braceToggle)braceTime=0}})
  on(window,'blur',()=>{halt();if(started&&!modal&&!paused)pause()})
  on(document,'pointerlockchange',()=>{
   const locked=document.pointerLockElement===v.renderer.domElement
@@ -199,14 +269,30 @@ export async function bootFlood({own,signal,viewport,progress}){
    hero.update(dt,keys,camera.yaw,audio,null)
    if(hero.p.y<-2){halt();hero.place(floodSpawn(state));camera.reset()}
   }
-  camera.update(dt,hero,null,cfg)
-  for(const {a,seated,name} of cast){
-   const speaking=modal&&dialogSpeaker===name.toUpperCase()
-   a.animate(dt,0,false,true,0,0,false,seated?'sit':speaking?'talk':null);a.face?.update(dt,speaking?'speaking':'idle')
+  if(started&&!modal&&!paused&&!busy&&state.beatId==='escort'){
+   for(let i=0;i<delegation.length;i++){
+    const m=delegation[i],p=m.g.position,dx=hero.p.x-p.x,dz=hero.p.z-p.z,d=Math.hypot(dx,dz)
+    m.speed=0
+    if(d>1.9+i*.65){
+     const step=Math.min(d-1.9-i*.65,dt*3.65),x=p.x+dx/d*step,z=p.z+dz/d*step
+     if(!phys.blocked(x,p.y,z)){p.set(x,p.y,z);m.collider.setTranslation({x,y:p.y+.85,z});m.g.rotation.y=Math.atan2(dx,dz);m.speed=step/Math.max(dt,.001)}
+    }
+   }
   }
-  venue.update(storyTarget(state),t,carry,hero,state.beatId==='drill-stop',drillTime,drillTime>=2.1,hasEffect(state,'safe-stop'))
+  if(state.beatId==='brace'&&started&&!modal&&!paused&&!busy&&(braceHeld||braceToggle)&&nearTarget(venue.point('partition'))){
+   braceTime+=dt;if(braceTime>=2.4)void advance('braced')
+  }else if(state.beatId==='brace'&&(!braceHeld&&!braceToggle||!nearTarget(venue.point('partition'))))braceTime=0
+  camera.update(dt,hero,null,cfg)
+  for(const {a,seated,name,g,speed} of cast){
+   const visible=distance(g.position,hero.p)<25&&!(name==='Nell Oris'&&playingActor==='nell')&&!(name==='Tamsin Breck'&&playingActor==='tamsin')
+   g.visible=visible
+   if(!visible)continue
+   const speaking=modal&&dialogSpeaker===name.toUpperCase()
+   a.animate(dt,speed, false,true,0,0,false,seated?'sit':speaking?'talk':null);a.face?.update(dt,speaking?'speaking':'idle')
+  }
+  venue.update(storyTarget(state),t,carry,hero,state.beatId==='drill-stop',drillTime,drillTime>=2.1,hasEffect(state,'safe-stop'),Math.min(1,braceTime/2.4),hasEffect(state,'partition-safe'),hasEffect(state,'partition-safe'))
   const hidden=!started||modal||paused
-  v.renderStory(dt,hero.p.z<-22,hidden)
+  v.renderStory(dt,hero.p.z<-22&&hero.p.z>-46,hidden)
   if(!hidden)v.frameTime(dt*1000,true)
   updateUI()
  }

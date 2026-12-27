@@ -1,6 +1,6 @@
 # The Flood Dividend | Campaign bible P1
 
-**Original working concept for The Grand Heist.** Nine chapters, 340 minutes of intended first-play experience, approximately 5 h 40 min including conversations and short films. These are authored pacing targets. Measure with players before advertising any duration. The Stage 72 Meridian campaign remains playable legacy material. [FLOOD01](docs/FLOOD01.md) is a playable opening preview only; the complete chapter briefs remain design targets.
+**Original working concept for The Grand Heist.** Nine chapters, 340 minutes of intended first-play experience, approximately 5 h 40 min including conversations and short films. These are authored pacing targets. Measure with players before advertising any duration. The Stage 72 Meridian campaign remains playable legacy material. [FLOOD02](docs/FLOOD02.md) extends the playable opening through a bounded Closing Bell chapter; the complete chapter briefs remain design targets.
 
 ## What the crew came for
 

@@ -25,3 +25,6 @@
 .flood-choices button{font-size:calc(clamp(15px,1.8cqh,21px)*var(--ui-text-scale,1))}
 .flood-goal{font-size:calc(clamp(15px,2cqh,23px)*var(--ui-text-scale,1))}
 .flood-controls{max-width:72cqw;text-align:right}
+.flood-actor,.flood-roster{display:block;margin-top:.5em;font-size:clamp(11px,1.4cqh,17px);font-weight:700;color:#d8c6a0}
+.flood-brace{position:absolute;bottom:14cqh;left:50%;transform:translateX(-50%);width:min(30cqw,320px);height:10px;background:#17222b;border:1px solid #e1b46a}
+.flood-brace div{height:100%;background:linear-gradient(90deg,#e0a449,#a4dcb3)}
