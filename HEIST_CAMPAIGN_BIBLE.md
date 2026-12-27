@@ -107,7 +107,7 @@ At entry create **18 protected occupants** including Sena, Cal and Omi. Crew are
 
 ## C07 · Six seats — 40 min
 
-**FLOOD07:** The bounded original nonviolent C06 is playable with physical ramp/narrative lift, interruptible witness presence, signature and admission/independent closed-review decision, and authenticated record. All thirteen remaining original identities are sheltered, five received. C07 future only. [Evidence](docs/FLOOD07.md).
+**FLOOD08:** Bounded playable original nonviolent C07 preserves the five earlier receipts and partitions the twelve eligible occupants into two distinct six-person groups; Cal stays. The selected group, individual voluntary emblems, sealed/consented/refused testimony, actual connected waiting room and pier, and six independently confirmed receipts are durable. Birn’s witness stays protected regardless of whether he voluntarily leaves with Sena or remains sheltered. Exactly eleven received, seven sheltered after acknowledgment. This bounded slice does not implement the full planned 40-minute cinematic/medical branch. [Evidence](docs/FLOOD08.md).
 
 **Ada and Tamsin · family desk, waiting room, clinic bridge, relief pier.** A rescue launch has seats for six in addition to its staff. Rusk offers medical supplies and a public hearing in exchange for a supervised release. Confirm the priority group is already in care, listen to both volunteer groups, negotiate privacy boundaries and escort the chosen six. If the truce broke, support the medic's assessment first. Family members outside recognize a missing address. Omi insists the names cannot go on air.
 

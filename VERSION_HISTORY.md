@@ -18,6 +18,10 @@ The last verified pre-conversion rollback point is `4cedc5faed0dc0a3c1c85c3ea338
 
 # Version checkpoints and rollback
 
+## FLOOD08 voluntary Six Seats
+
+**FLOOD08 - implementation [6539dc944b1e833dded8ff6a1f956b70c3824740](https://github.com/GlitchedPhoenix38/money-heist/commit/6539dc944b1e833dded8ff6a1f956b70c3824740).** Bounded original nonviolent C07 Six Seats: five prior receipts reconfirmed; two disjoint six-person consenting offers excluding Cal; protected witness and privacy (sealed, limited consent or refusal); six-card emblem matching, connected clinic/waiting/pier and receiving spaces; thirteen remain logically unacknowledged until receipt verification, then exactly eleven received and seven sheltered. All eighteen original IDs, earlier choices and v1–v7 saves preserved. All 84 regression commands, 256 logical paths, exhaustive v1–v7 migration tests, both real Rapier geometry routes, both render-suppressed actual browser runtime/IndexedDB paths, production build and Windows x64 cross-package byte verifier pass. [Evidence](docs/FLOOD08.md). Pre-stage rollback d808ee3d20ce27a0c962d09b61ceb2e7a18d22f4. Native Windows, physical GPU, full rendered C07 and human acceptance are pending; owner/Atlas machine candidate and rollbacks unchanged. C08 future only; preserve v1–v8.
+
 ## FLOOD07 Signature accountability
 
 Verified implementation [07b994f52e59017016d5024a0c31b940bb987053](https://github.com/GlitchedPhoenix38/money-heist/commit/07b994f52e59017016d5024a0c31b940bb987053). FLOOD07 adds bounded playable C06: actual connected records balcony/ramp or narrative lift arrival, interruptible stationary witness listening, saved transcript, original signed record, public admission or closed independent review, Ada authentication with earlier observer/disclosure context. Birn stays inside with exact 13/5 identity conservation. All 83 regressions, 64 logical paths, every v1–v6 migration, both actual C06 routes, both C05 reruns, exact production build, x64 package and isolated native executable smoke pass. [Evidence](docs/FLOOD07.md). Pre-stage rollback c055328143c39ba3fee73b263a32deb24139eaf8.
