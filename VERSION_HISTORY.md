@@ -18,6 +18,10 @@ The last verified pre-conversion rollback point is `4cedc5faed0dc0a3c1c85c3ea338
 
 # Version checkpoints and rollback
 
+## FLOOD06 Second Issue dilemma
+
+Verified implementation [a2f64bb26964beea8dd9e08256f9fdf0446c947d](https://github.com/GlitchedPhoenix38/money-heist/commit/a2f64bb26964beea8dd9e08256f9fdf0446c947d). FLOOD06 completes the bounded playable C05 symbolic issue dilemma: connected physical gallery, animated original three-ring promise mosaic with keyboard and recovery, durable carrying/display of the first abstract seal, one/two-lot choice changes lift availability and Ivo cooperation, prior pledge and 13/5 roster facts retained. All 83 regressions, 32 logical choices, every v1–v5 migration, two actual C05 keyboard routes, both prior release routes, production build, Windows x64 package and isolated native smoke passed. [Evidence](docs/FLOOD06.md). Pre-stage rollback ea946d40aeee7624ef7d7fe903e9546aea45d596.
+
 ## FLOOD05 voluntary release and C05 opening
 
 Verified implementation [dcdf6248abc896f95f4a357596b7be7b2f7d2eed](https://github.com/GlitchedPhoenix38/money-heist/commit/dcdf6248abc896f95f4a357596b7be7b2f7d2eed). FLOOD05 finishes the bounded C04 voluntary medical release and opens C05 The Second Issue: five individual consent statements, private receiving receipts, exact conserved 13/5 physical roster across reload, three perspective transitions, distinct earlier pledge consequence. All 83 regressions, sixteen logical routes, exhaustive v1/v2/v3/v4 migrations, two actual C05-opening routes, both prior C04 keyboard routes, exact production build, Windows x64 package validation and isolated native executable smoke passed. [Evidence](docs/FLOOD05.md). Pre-stage rollback 9a569d4ca710ebb5e1b95dd8f28e2c7a657a7abe.

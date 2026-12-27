@@ -93,6 +93,8 @@ At entry create **18 protected occupants** including Sena, Cal and Omi. Crew are
 
 ## C06 · A signature in the rain — 35 min
 
+**FLOOD06:** The bounded C05 symbolic dilemma is playable, including a connected gallery, three-ring original promise mosaic, actual carrying/display, one/two lot outcomes, lift availability and pledge-dependent Ivo support. No operational production method is represented. C06 remains unimplemented. [Evidence](docs/FLOOD06.md).
+
 **Tamsin, Nell and Ada · flooded arcade, records balcony, police liaison booth.** Arven accuses the crew of forging the exclusion order. A frightened guard raises a weapon. A police team crosses the ruined display and the witness freezes between them. Use cover to reach the witness, direct a companion to clear a safe passage and ask Ada to authenticate the order. An independent observer, if present, must hear both accounts. The second lot means climbing the gallery ramp with the witness instead of calling the lift.
 
 **Decision and set piece.** Nell confesses publicly or surrenders control of the evidence to Sena for a closed review. A public confession gives immediate authority to request a ceasefire. Closed review needs Cal's statement or the independent phone record. During the standoff players may hold cover, lower weapons and negotiate, use the foam projector on an empty lane or return defensive fire against a clear threat. Firing breaks the truce and adds a medical check to C07. Resolve the scene by bringing the witness through, never by a kill quota.

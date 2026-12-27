@@ -1,5 +1,7 @@
 # THE GRAND HEIST
 
+**Flood Dividend FLOOD06:** C05 now features a connected gallery, interactive rotating promise mosaic, visible carried symbolic seal and one/two-lot decision. [Verified scope and limitations](docs/FLOOD06.md).
+
 **Flood Dividend FLOOD05:** C04 now concludes with voluntary care and five individually acknowledged receptions; C05 opens with Ivo recalling the earlier pledge. [Verified scope and limitations](docs/FLOOD05.md).
 
 **Flood Dividend PC campaign preview:** select The Flood Dividend (Preview) in the desktop menu. Current connected slice includes the club, ferry, clinic and Ada’s dispatch investigation. L opens transcript notes in C04. [Current evidence and limitations](docs/FLOOD04.md).
