@@ -2,6 +2,7 @@ import * as T from 'three'
 import {builder} from '../environment/builder.js'
 import {storyAnchors} from './flood-dividend.js'
 import {waterLedger} from './flood-water.js'
+import {guideLane,guidePosition,guideComplete} from './flood-crossing.js'
 
 /** Walkable printworkers' hall and connected waterfront. All authored
  * procedural meshes, using the existing PBR/material and instance pipeline. */
@@ -350,15 +351,44 @@ export function floodVenue(scene,phys){
  b.zone('six-receiving')
  b.solid(m.stone,0,-.2,-145.5,18,.4,11)
  for(const x of [-9,9])b.solid(wall,x,2.8,-145.5,.45,5.6,11)
- b.solid(wall,0,2.8,-151,18,5.6,.45)
+ // Connected dry readiness vestibule: a broad doorway to the empty
+ // receiving places, not an opened waterside crossing.
+ b.solid(wall,-3.9,2.8,-151,10.2,5.6,.45)
+ b.solid(wall,6.8,2.8,-151,4.4,5.6,.45)
+ b.solid(wall,2.9,4.5,-151,3.4,2.2,.45)
  b.box(m.onyx,0,5.8,-145.5,18,.22,11)
  for(const x of [-5.2,5.2])for(const z of [-143.5,-145.9,-148.3]){
   b.box(m.detailBronze,x,.012,z,1.4,.022,1.4)
   b.box(m.sofa,x,.032,z,1.22,.025,1.22)
  }
- b.sign('SIX INDIVIDUAL RECEIPTS',0,3.2,-150.65,7,.42)
+ b.sign('SIX INDIVIDUAL RECEIPTS',-3.6,3.2,-150.65,6,.42)
  b.sign('18 PEOPLE / ONE ACCOUNT',0,4.3,-150.65,8,.52)
  b.box(m.wood,0,.48,-150.2,2.5,.96,.55)
+ // Seven empty, independently marked places. The closed far wall ensures
+ // this preview cannot begin a crossing. No passenger is placed here.
+ b.zone('cross-receiving')
+ b.solid(m.stone,0,-.2,-156,18,.4,10)
+ for(const x of [-9,9])b.solid(wall,x,2.8,-156,.45,5.6,10)
+ b.solid(wall,0,2.8,-161,18,5.6,.45)
+ b.box(m.onyx,0,5.8,-156,18,.22,10)
+ for(const z of [-153,-157,-160]){
+  b.box(m.black,0,5.48,z,11.8,.22,.28)
+  b.box(m.warm,0,5.30,z,11.6,.16,.22)
+ }
+ for(let i=0;i<7;i++){
+  const x=i<4?-5.6:6.5,z=-152.8-(i<4?i:i-4)*2.05
+  b.box(m.detailBronze,x,.012,z,1.6,.022,1.6)
+  b.box(m.sofa,x,.034,z,1.36,.022,1.36)
+  b.box(m.wood,x,.42,z-.75,1.65,.84,.35)
+  b.sign('EMPTY '+String(i+1),x,1.36,z-.75,1.7,.23)
+ }
+ b.box(m.detailBronze,2.9,.012,-155.6,2.2,.022,.12)
+ b.box(m.detailBronze,2.9,.012,-159,2.2,.022,.12)
+ b.solid(m.wood,2.9,.62,-160.45,2.75,1.24,.65)
+ b.sign('RECEIVING / PREPARE ONLY',-3.7,3.7,-160.65,6.8,.48)
+ b.sign('CROSSING CLOSED',2.9,3.75,-160.65,4.7,.46)
+ b.sign('SEVEN EMPTY / ZERO NEW RECEIPTS',2.9,2.75,-160.65,5.4,.31)
+
  // C08: the original dark civic gallery, its abstract flood-stripe art,
  // and a connected accessible raised terrace. No operating machinery.
  b.zone('water-gallery')
@@ -412,6 +442,15 @@ export function floodVenue(scene,phys){
  b.sign('TERRACE / CROSSING NOT YET OPEN',-19,4.1,-119.95,8,.48)
  b.box(m.detailBronze,-19,2.312,-116,4.3,.022,.12)
  b.box(m.detailBronze,-15.8,2.312,-113.45,2.2,.022,.1)
+ // Dry rehearsal floor markings and directional stations (decorative,
+ // no additional obstacles on the prior C08 accessible landing).
+ for(const x of [guideLane.startX,guideLane.startX+guideLane.half,guideLane.endX]){
+  b.box(m.detailBronze,x,2.314,guideLane.z,.09,.028,1.55)
+  b.box(m.detailBronze,x+.95,2.314,guideLane.guideZ,.14,.028,1.15)
+ }
+ for(const z of [guideLane.guideZ-.78,guideLane.guideZ+.78])
+  b.box(m.detailBronze,-18.6,2.314,z,8.25,.028,.08)
+
  // Exterior flood cue (visual only) is tied to the authored conclusion.
  const floodScreen=new T.Mesh(new T.BoxGeometry(5.5,3.6,.15),m.steel)
  floodScreen.position.set(0,5,-39.1);scene.add(floodScreen)
@@ -429,8 +468,8 @@ export function floodVenue(scene,phys){
  light(0xeabf88,38,13,15.7,5.65,-84.5);light(0xc1d8f3,24,9,20.1,4.8,-87)
  light(0xc9d8e7,36,12,28,5.9,-84.5);light(0xeacb9c,42,13,38,6.8,-86)
  light(0xeacb9c,38,12,-16.5,5.7,-84.5);light(0xb1d6ff,26,10,-28.5,4.8,-84.5);light(0xc1d8f3,38,12,0,4.7,-145.5)
- const waterGlow=new T.PointLight(0xc3d9ea,42,15),terraceGlow=new T.PointLight(0xebbb79,28,12)
- waterGlow.position.set(-19,5.5,-97);terraceGlow.position.set(-19,4.8,-116);scene.add(waterGlow,terraceGlow);lights.push(waterGlow,terraceGlow);waterGlow.visible=terraceGlow.visible=false
+ const waterGlow=new T.PointLight(0xc3d9ea,42,15),terraceGlow=new T.PointLight(0xebbb79,28,12),crossGlow=new T.PointLight(0xc1d8f3,31,10)
+ waterGlow.position.set(-19,5.5,-97);terraceGlow.position.set(-19,4.8,-116);scene.add(waterGlow,terraceGlow);crossGlow.position.set(0,4.7,-155.5);scene.add(crossGlow);lights.push(waterGlow,terraceGlow,crossGlow);waterGlow.visible=terraceGlow.visible=crossGlow.visible=false
  const box=new T.Mesh(new T.BoxGeometry(.52,.31,.38),m.wood)
  box.position.set(-6.75,1.08,-4.45);box.castShadow=true;box.receiveShadow=true;scene.add(box)
  const strip=new T.Mesh(new T.BoxGeometry(.56,.035,.4),m.bronze);strip.position.y=.17;box.add(strip)
@@ -497,7 +536,7 @@ export function floodVenue(scene,phys){
   // Reconcile visuals only when the immutable story checkpoint changes;
   // steady gameplay updates only local visibility and beacon rotation.
   if(state!==waterFrameState){
-   waterFrameState=state;waterActive=state.chapterId==='c08-water'
+   waterFrameState=state;waterActive=['c08-water','c09-crossing'].includes(state.chapterId)
    waterLit=waterActive&&state.effects.some(e=>e.id==='water-lamp-lit'&&e.value===true)
    waterRoot.visible=waterActive;glowMat.color.setHex(waterLit?0x8fe4dc:0x4c6269)
    if(waterActive){
@@ -507,6 +546,46 @@ export function floodVenue(scene,phys){
   }
   waterGlow.visible=waterLit&&hero.p.x<-9&&hero.p.z>-110;terraceGlow.visible=waterActive&&hero.p.x<-9&&hero.p.z<-108
   if(waterActive)beacon.rotation.y=t*.7
+ }
+ // Empty, abstract lantern carriage moves along a fixed dry stage path.
+ // The collider follows the visible object; it is disabled on earlier beats.
+ // Keep the historical receiving-room boundary closed until Ada's C09
+ // handoff. Only the dry preparation vestibule opens, never the crossing.
+ const readinessGate=new T.Mesh(new T.BoxGeometry(3.4,3.4,.43),m.stone)
+ readinessGate.position.set(2.9,1.7,-151);scene.add(readinessGate)
+ const readinessGateCollider=phys.box(2.9,1.7,-151,3.4,3.4,.43)
+ let readinessOpen=false
+ const carriage=new T.Group(),carriageGeometries=[],carriageLamp=new T.MeshBasicMaterial({color:0xe8c58c})
+ function cartPart(material,w,h,d,x,y,z){
+  const geo=new T.BoxGeometry(w,h,d);carriageGeometries.push(geo)
+  const mesh=new T.Mesh(geo,material);mesh.position.set(x,y,z);carriage.add(mesh)
+ }
+ cartPart(m.steel,.96,.17,1.02,0,.30,0)
+ cartPart(m.wood,.87,.12,.93,0,.45,0)
+ for(const x of [-.35,.35])for(const z of [-.37,.37]){
+  const geo=new T.CylinderGeometry(.19,.19,.13,12);carriageGeometries.push(geo)
+  const wheel=new T.Mesh(geo,m.black);wheel.rotation.x=Math.PI/2;wheel.position.set(x,.19,z);carriage.add(wheel)
+  cartPart(m.bronze,.09,.56,.09,x,.78,z)
+ }
+ cartPart(m.bronze,.83,.08,.86,0,1.05,0)
+ cartPart(m.black,.36,.44,.36,0,1.28,0)
+ cartPart(carriageLamp,.25,.24,.25,0,1.34,0)
+ carriage.visible=false;scene.add(carriage)
+ const carriageCollider=phys.box(guideLane.startX,guideLane.y+.64,guideLane.z,.98,1.28,1.06)
+ carriageCollider.setEnabled(false)
+ let carriageActive=false,carriageX=null,carriageMode=''
+ function updateCrossing(state,guide,hero){
+  const open=state.chapterId==='c09-crossing'&&state.beatId!=='cross-guide-brief'&&state.beatId!=='cross-guide'
+  if(open!==readinessOpen){readinessOpen=open;readinessGate.visible=!open;readinessGateCollider.setEnabled(!open)}
+  crossGlow.visible=state.chapterId==='c09-crossing'&&hero.p.z<-151&&Math.abs(hero.p.x)<9
+  const active=state.chapterId==='c09-crossing'&&['cross-guide-brief','cross-guide'].includes(state.beatId)
+  if(active!==carriageActive){carriageActive=active;carriage.visible=active;carriageCollider.setEnabled(active)}
+  if(!active)return
+  const [x,y,z]=guidePosition(guide)
+  if(state.beatId==='cross-guide'&&!guideComplete(guide)){marker.position.set(x+1.35,y,guideLane.guideZ)}
+  if(x!==carriageX){carriageX=x;carriage.position.set(x,y,z);carriageCollider.setTranslation({x,y:y+.64,z})}
+  const mode=guideComplete(guide)?'complete':guide.armed?'moving':'stopped'
+  if(mode!==carriageMode){carriageMode=mode;carriageLamp.color.setHex(mode==='complete'?0x91d7ba:mode==='moving'?0xeac17d:0xd18b6b)}
  }
  const pos=new T.Vector3()
  function point(id){const a=storyAnchors[id];return a?pos.fromArray(a):null}
@@ -530,5 +609,5 @@ export function floodVenue(scene,phys){
    box.position.copy(hero.p).add(v);box.rotation.y=hero.rig.rotation.y
   }
  }
- return {groups,point,update,updateIssue,updateWater,restoreSupply,box,marker,seal,secondSeal,dispose(){waterRoot.removeFromParent();stripe.geometry.dispose();beacon.geometry.dispose();tokenGeo.dispose();glowMat.dispose();beaconMat.dispose();tokenMats.forEach(m=>m.dispose());mosaic.removeFromParent();seal.removeFromParent();secondSeal.removeFromParent();ringGeo.dispose();mosaicMat.dispose();litMat.dispose();sealMat.dispose();for(const root of [mosaic,seal,secondSeal])root.traverse(o=>{if(o.isMesh&&o.geometry!==ringGeo)o.geometry.dispose()});for(const l of lights)l.removeFromParent();for(const group of [marker,practice,panel,braceLamp,floodScreen]){group.removeFromParent();group.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material===ring.material||o.material===gem.material||o.material===practiceFace.material||o.material===indicator.material||o.material===braceLamp.material)o.material.dispose()}})}}}
+ return {groups,point,update,updateIssue,updateWater,updateCrossing,carriage,restoreSupply,box,marker,seal,secondSeal,dispose(){readinessGateCollider.setEnabled(false);readinessGate.removeFromParent();readinessGate.geometry.dispose();carriageCollider.setEnabled(false);carriage.removeFromParent();carriageGeometries.forEach(g=>g.dispose());carriageLamp.dispose();waterRoot.removeFromParent();stripe.geometry.dispose();beacon.geometry.dispose();tokenGeo.dispose();glowMat.dispose();beaconMat.dispose();tokenMats.forEach(m=>m.dispose());mosaic.removeFromParent();seal.removeFromParent();secondSeal.removeFromParent();ringGeo.dispose();mosaicMat.dispose();litMat.dispose();sealMat.dispose();for(const root of [mosaic,seal,secondSeal])root.traverse(o=>{if(o.isMesh&&o.geometry!==ringGeo)o.geometry.dispose()});for(const l of lights)l.removeFromParent();for(const group of [marker,practice,panel,braceLamp,floodScreen]){group.removeFromParent();group.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material===ring.material||o.material===gem.material||o.material===practiceFace.material||o.material===indicator.material||o.material===braceLamp.material)o.material.dispose()}})}}}
 }

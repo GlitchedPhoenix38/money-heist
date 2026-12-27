@@ -54,8 +54,8 @@ for(const {s:start,old} of representatives){
   const l=waterLedger(s);assert(l.valid);assert.equal(l.produced,l.publicLot+l.transfer+l.ballast+l.crew)
   assert(l.crew>=0);assert(l.publicLot<=1);assert(l.transfer<=1);assert(l.ballast<=1)
   if(s.status==='result')return walk(consume(floodGraph,s))
-  if(s.status==='ended'){
-   assert.equal(s.ending,'water-ready');assert(l.allocated);assert(['lift','ramp'].includes(l.route))
+  if(s.beatId==='cross-guide-brief'){
+   assert.equal(s.status,'playing');assert(s.completedChapters.includes('c08-water'));assert(l.allocated);assert(['lift','ramp'].includes(l.route))
    assert.deepEqual(validateStoryState(floodGraph,structuredClone(s)),s)
    assert.equal(l.route==='lift',l.ballast===1)
    if(l.route==='ramp')assert(s.effects.some(e=>e.id==='water-buddy-plan'))

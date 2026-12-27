@@ -1,14 +1,15 @@
 import {compileStoryGraph} from './graph.js'
 import {sixGroupIds} from './flood-six.js'
 import {waterOutcomeAllowed} from './flood-water.js'
+import {crossingOutcomeAllowed} from './flood-crossing.js'
 
 /** First playable vertical slice, independent of Meridian's legacy saves.
  * No real-world criminal methods. The fictional venue and rescue rehearsal
  * are about people and consequences, not access or security techniques. */
 export const floodGraph=compileStoryGraph({
- id:'flood-dividend-water',version:9,actors:['nell','tamsin','ivo','ada'],
- chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'},{id:'c06-signature',entry:'signature-call'},{id:'c07-six-seats',entry:'six-call'},{id:'c08-water',entry:'water-call'}],
- endings:['water-ready'],
+ id:'flood-dividend-crossing',version:10,actors:['nell','tamsin','ivo','ada'],
+ chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'},{id:'c06-signature',entry:'signature-call'},{id:'c07-six-seats',entry:'six-call'},{id:'c08-water',entry:'water-call'},{id:'c09-crossing',entry:'cross-guide-brief'}],
+ endings:['crossing-prepared'],
  beats:[
   {id:'claim',chapter:'c01',actors:['nell'],outcomes:[{id:'read',next:'ivo',effects:[{id:'claim-read',value:true}]}]},
   {id:'ivo',chapter:'c01',actors:['nell'],outcomes:[{id:'agree',next:'rescue-kit'}]},
@@ -124,9 +125,13 @@ export const floodGraph=compileStoryGraph({
   {id:'water-lift-check',chapter:'c08-water',actors:['nell'],join:'water-terrace',outcomes:[{id:'ready',next:'water-terrace',effects:[{id:'water-lift-lot',value:true}]},{id:'defer',next:'water-buddies',effects:[{id:'water-lift-deferred',value:true}]}]},
   {id:'water-buddies',chapter:'c08-water',actors:['nell'],outcomes:[{id:'confirmed',next:'water-ramp',effects:[{id:'water-buddy-plan',value:true}]}]},
   {id:'water-ramp',chapter:'c08-water',actors:['nell'],outcomes:[{id:'reached',next:'water-terrace',effects:[{id:'water-ramp-reached',value:true}]}]},
-  {id:'water-terrace',chapter:'c08-water',actors:['nell'],outcomes:[{id:'ready',ending:'water-ready',effects:[{id:'water-plan-ready',value:true}]}]}
+  {id:'water-terrace',chapter:'c08-water',actors:['nell'],outcomes:[{id:'ready',next:'cross-guide-brief',effects:[{id:'water-plan-ready',value:true}]}]},
+  {id:'cross-guide-brief',chapter:'c09-crossing',actors:['nell'],outcomes:[{id:'ramp',next:'cross-guide',effects:[{id:'cross-route-ramp',value:true}]},{id:'lift',next:'cross-guide',effects:[{id:'cross-route-lift',value:true}]}]},
+  {id:'cross-guide',chapter:'c09-crossing',actors:['nell'],outcomes:[{id:'guided-ivo',next:'cross-berth',effects:[{id:'cross-guided-ivo',value:true}]},{id:'guided-tamsin',next:'cross-berth',effects:[{id:'cross-guided-tamsin',value:true}]}]},
+  {id:'cross-berth',chapter:'c09-crossing',actors:['ada'],outcomes:[{id:'reserved',next:'cross-ready',effects:[{id:'cross-berth-reserved',value:true}]}]},
+  {id:'cross-ready',chapter:'c09-crossing',actors:['ada'],outcomes:[{id:'ready',ending:'crossing-prepared',effects:[{id:'cross-prepared',value:true}]}]}
  ]
-},{allowOutcome:waterOutcomeAllowed})
+},{allowOutcome:(state,outcome)=>waterOutcomeAllowed(state,outcome)&&crossingOutcomeAllowed(state,outcome)})
 export const beatPresentation=Object.freeze({
  claim:{target:'letter',goal:'Read the rejected claim on the auction table.',speaker:'NELL ORIS',line:'They rejected a whole neighborhood. My neighbors have nowhere left to go. If I can bring this record into the Mutual Reserve, they cannot pretend it never existed.',choices:[['Read the list','read']]},
  ivo:{target:'ivo',goal:'Speak to Ivo near the demonstration press.',speaker:'IVO PELL',line:'The presses are closing. A public issue could help those families, but the crew needs to know what they are risking. Before anything else, someone hurt their leg by the loading bench.',choices:[['I will help first.','agree']]},
@@ -218,7 +223,11 @@ export const beatPresentation=Object.freeze({
  'water-lift-check':{target:'water-lift-check',goal:'Walk to the abstract civic lift alcove and verify its fictional ready light or choose the safe ramp fallback.',speaker:'NELL ORIS',line:'The lot is still an offer, not spent. We can accept the fictional ready signal and commit it, or decline and use the ramp without losing the lot. We never force a stalled crossing.',choices:[['Accept the ready signal; commit one lot','ready'],['Decline the signal; keep the lot and use ramp','defer']]},
  'water-buddies':{target:'water-buddies',goal:'At the ramp board, confirm the two requested companion pairs.',speaker:'NELL ORIS',line:'Two people have asked for a companion. Confirm only the people they requested. The rest remain with staff until a crossing is arranged.',choices:[['Confirm both consenting pairs','confirmed']]},
  'water-ramp':{target:'water-ramp',goal:'Walk the actual accessible terrace ramp to its upper landing.',direct:'reached'},
- 'water-terrace':{target:'water-terrace',goal:'Walk onto the terrace and confirm the reconciled fictional issue and accessible plan.',speaker:'ADA VENN / RADIO',line:'The plan and the allocation are recorded. Eleven received, seven still sheltered. The route is ready, but the final crossing has not begun.',choices:[['Confirm the reconciled plan','ready']]}
+ 'water-terrace':{target:'water-terrace',goal:'Walk onto the terrace and confirm the reconciled fictional issue and accessible plan.',speaker:'ADA VENN / RADIO',line:'The plan and the allocation are recorded. Eleven received, seven still sheltered. The route is ready, but the final crossing has not begun.',choices:[['Confirm the reconciled plan','ready']]},
+ 'cross-guide-brief':{target:'cross-guide-brief',goal:'Walk to the marked dry terrace lane. Prepare the empty lantern carriage with your chosen support.',speaker:'NELL ORIS',line:'The seven wait with Cal in the sheltered gallery. This empty lantern carriage is only a rehearsal. Walk ahead within the marked lane; stop for the inspection marker, then continue. Nobody crosses today.',choices:[['Rehearse the ramp approach','ramp'],['Rehearse the lift approach','lift']]},
+ 'cross-guide':{target:'cross-guide',goal:'Guide the empty carriage to the dry terrace marker.',speaker:'NELL ORIS',line:'Confirm the empty support carriage reached its dry rehearsal marker.',choices:[['Confirm rehearsal with Ivo','guided-ivo'],['Confirm rehearsal with Tamsin','guided-tamsin']]},
+ 'cross-berth':{target:'cross-berth',goal:'As Ada, walk from the receiving room through the open vestibule. Reserve seven empty places without acknowledging any arrivals.',speaker:'ADA VENN',line:'Eleven have already been received. These seven marked places are empty. Reserve them for the group sheltering with Cal. No name is a receipt until someone is actually safe here.',choices:[['Reserve seven empty places','reserved']]},
+ 'cross-ready':{target:'cross-ready',goal:'Walk to the dry readiness board. Confirm the approach is prepared; keep the crossing closed.',speaker:'ADA VENN',line:'The rehearsal and the receiving readiness agree. Eleven received, seven sheltered; all previous issue and testimony decisions remain intact. The crossing has not begun.',choices:[['Confirm readiness; keep crossing closed','ready']]}
 })
 export const hasEffect=(state,id)=>state.effects.some(x=>x.id===id&&x.value===true)
 export function endingForPledge(state){return hasEffect(state,'public-first')?'public':'crew'}
@@ -238,13 +247,16 @@ export const storyAnchors=Object.freeze({
  'signature-call':[20.1,1.03,-86.1],'lift-crossing':[26.1,1.03,-82.4],'ramp-crossing':[29.5,2.33,-87.35],
  'witness-listen':[36.4,2.33,-85.4],'signed-order':[39.15,2.33,-83.5],'admission-choice':[39.15,2.33,-83.5], 'ada-review':[-4.8,.03,-117],
  'six-sena-offer':[-12,1.03,-84.5],'six-omi-offer':[-15,1.03,-84.5],'six-group-choice':[-17.8,1.03,-84.5],'six-manifest':[-21,1.03,-84.5],'six-pier':[-30,1.03,-84.5],'six-receipt':[0,.03,-146.5],'six-roll-call':[0,.03,-149],
- 'water-lamp':[-22.7,1.03,-92.8],'water-stripe':[-18.5,1.03,-95],'water-seven':[-19,1.03,-99.6],'water-allocation':[-19,1.03,-102.4],'water-restitution':[-17.1,1.03,-102.4],'water-route-choice':[-19,1.03,-104.1],'water-lift-check':[-15.8,1.03,-104.2],'water-buddies':[-22.25,1.03,-104.1],'water-ramp':[-22.25,2.33,-113.3],'water-terrace':[-19,2.33,-116]
+ 'water-lamp':[-22.7,1.03,-92.8],'water-stripe':[-18.5,1.03,-95],'water-seven':[-19,1.03,-99.6],'water-allocation':[-19,1.03,-102.4],'water-restitution':[-17.1,1.03,-102.4],'water-route-choice':[-19,1.03,-104.1],'water-lift-check':[-15.8,1.03,-104.2],'water-buddies':[-22.25,1.03,-104.1],'water-ramp':[-22.25,2.33,-113.3],'water-terrace':[-19,2.33,-116], 'cross-guide-brief':[-21.2,2.33,-115.6],'cross-guide':[-15.4,2.33,-115.6],'cross-berth':[2.9,.03,-155.6],'cross-ready':[2.9,.03,-159]
 })
 
 // Resume near an authored interaction, never at the legacy spawn (outside
 // the club). The controller still validates the physical capsule placement.
 export function floodSpawn(state){
  const target=storyTarget(state)
+ if(target==='cross-guide-brief'||target==='cross-guide')return [-21.2,2.33,-115.6]
+ if(target==='cross-berth')return [0,.03,-148.7]
+ if(!target&&state.chapterId==='c09-crossing')return [2.9,.03,-157.7]
  if(target==='water-lamp')return [-19.8,1.03,-84.5]
  if(target==='water-ramp')return [-22.25,2.33,-113.4]
  if(target==='water-terrace')return state.effects.some(e=>e.id==='water-lift-lot')?[-15.8,2.33,-113.4]:[-19,2.33,-114.7]
@@ -272,7 +284,7 @@ export function floodSpawn(state){
 }
 
 export function activeFloodActor(state){
- return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:['c06-signature','c07-six-seats'].includes(state.chapterId)?'ada':state.chapterId==='c05-issue'?'nell':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
+ return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:['c06-signature','c07-six-seats','c09-crossing'].includes(state.chapterId)?'ada':state.chapterId==='c05-issue'?'nell':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
 }
 export function endingForSpeaker(state){return hasEffect(state,'cal-floor')?'cal':'nell'}
 export function occupancyCount(state){return state.effects.find(x=>x.id==='occupants-accounted')?.value??0}

@@ -65,3 +65,19 @@
 /* C08: a readable ledger, never a color-only allocation choice. */
 .flood-water-ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:12px 0}
 .flood-water-ledger strong{display:block;color:#f6e4bb;font-size:calc(clamp(24px,3.8cqh,42px)*var(--ui-text-scale,1));font-variant-numeric:tabular-nums}
+
+/* C09 dry rehearsal has a legible progress/stop message and real focusable controls. */
+.flood-interact[data-guiding=true]{width:min(74cqw,720px);max-width:88cqw;flex-wrap:wrap;justify-content:center;bottom:15cqh;gap:.6cqh 1cqw}
+.flood-interact[data-guiding=true] p{flex:1 1 100%;text-align:center;font-size:calc(clamp(14px,1.8cqh,20px)*var(--ui-text-scale,1));line-height:1.24}
+.flood-interact[data-guiding=true] button{min-height:48px;white-space:normal;font-size:calc(clamp(14px,1.7cqh,20px)*var(--ui-text-scale,1))}
+.flood-guide-progress{width:min(24cqw,260px);height:14px;appearance:none;accent-color:#d7b46e;border:1px solid #d6af6388;background:#17242b}
+.flood-guide-progress::-webkit-progress-bar{background:#17242b}
+.flood-guide-progress::-webkit-progress-value{background:linear-gradient(90deg,#d4a75b,#96cbaa)}
+.flood-guide-progress::-moz-progress-bar{background:linear-gradient(90deg,#d4a75b,#96cbaa)}
+.flood-guide-progress[hidden]{display:none}
+
+/* C09 terminal recap pins heading/return while its enlarged narrative scrolls. */
+.flood-dialog:has(> .flood-cross-recap-scroll){display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7px;max-height:86cqh;overflow:hidden}
+.flood-cross-recap-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:3px;scroll-padding:3px}
+.flood-cross-recap-scroll:focus-visible{outline:2px solid #e5c78d;outline-offset:-2px}
+.flood-cross-recap-scroll h3{margin:.7cqh 0 1cqh}

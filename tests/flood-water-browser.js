@@ -101,8 +101,8 @@ try{
    await choose('Offer one available lot for the civic lift');await ready('water-lift-check');await walk(-15.8,-104.2);await step('Accept the ready signal; commit one lot','water-terrace');assert((await get()).y>2.2)
   }
   l=await ledger();assert.equal(l.route,scenario);assert.equal(l.crew,0);assert.equal(l.produced,l.publicLot+l.transfer+l.ballast+l.crew)
-  await walk(-19,-116);await step('Confirm the reconciled plan','ended');assert.match(await dialog.innerText(),/Eleven received; seven sheltered/);assert.match(await dialog.innerText(),scenario==='ramp'?/Tamsin will help/:/Ivo has agreed/)
-  await page.reload();await page.getByText('WHAT THE WATER TAKES / COMPLETE',{exact:true}).waitFor();await ready('ended');await verifyRoster(true)
+  await walk(-19,-116);await step('Confirm the reconciled plan','cross-guide-brief');assert.match(await ui.locator('.flood-roster').innerText(),/7 IN SHELTER \/ 11 RECEIVED/);assert.equal((await ledger()).support,scenario==='ramp'?'tamsin':'ivo')
+  await page.reload();await choose('Continue story');await ready('cross-guide-brief');await verifyRoster(true)
   assert.deepEqual(await ledger(),l)
   const previous=await page.evaluate(async()=>{const {floodPreviewGraphV8:g}=await import('/src/story/flood-preview-v8.js'),{openStorySaves}=await import('/src/story/saves.js');const store=await openStorySaves(g),r=await store.load('story');store.close();return r.state})
   assert.deepEqual(old,previous);assert.deepEqual(errors,[])
