@@ -2,6 +2,8 @@
 
 Status: a bounded playable C03 chapter slice on the Windows PC campaign, following Closing Bell without a menu reset. Not a claim that the complete H29 design, planned 35-minute pacing, full nine-chapter campaign or Steam submission is finished.
 
+Verified implementation recovery marker: [b09ff552ec14bdcb4e3211de4c98327cd9c5982f](https://github.com/GlitchedPhoenix38/money-heist/commit/b09ff552ec14bdcb4e3211de4c98327cd9c5982f).
+
 ## What is playable
 
 - The customer hall opens onto a physically walkable inclined civic passage and raised clinic, with original PBR architecture, three waiting bays, a meeting area and symbolic observation gallery. Actual Rapier ramp and rails, no real-world entry/security instructions.

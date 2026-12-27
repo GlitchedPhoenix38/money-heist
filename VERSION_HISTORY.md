@@ -1,3 +1,7 @@
+## FLOOD03 connected clinic preview (27 December 2026)
+
+Verified implementation [b09ff552ec14bdcb4e3211de4c98327cd9c5982f](https://github.com/GlitchedPhoenix38/money-heist/commit/b09ff552ec14bdcb4e3211de4c98327cd9c5982f). Pre-stage rollback 3e01e5d63edf14d8a73d2ed0c89853bb31bc892f. All 83 regressions, eight logical branches, two actual C03 browser branches, all prior-version migrations, High rendered exact cold roster restore, isolated actual Windows packaged smoke and x64 package byte verifier passed. [Scope, evidence, and checksums](docs/FLOOD03.md). No complete H29 or Steam-release acceptance.
+
 ## FLOOD02 connected Closing Bell preview (27 December 2026)
 
 Verified implementation [8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5](https://github.com/GlitchedPhoenix38/money-heist/commit/8f75e4acf2e36fee6d90cbfacf5d4aee8abe3bb5). Pre-stage rollback e3b021ab6d6f075928a208d324691b9596e192cf. All 83 regressions, both rendered C01/C02 keyboard branches, all four logical combinations, exhaustive v1 save migration plus real IndexedDB old-slot preservation, x64 package verification and isolated packaged Windows checkpoint smoke passed. [Scope, evidence, and package checksums](docs/FLOOD02.md). No full H27/H28 acceptance or Steam submission.
