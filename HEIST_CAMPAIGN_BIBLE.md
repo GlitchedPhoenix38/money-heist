@@ -121,6 +121,8 @@ At entry create **18 protected occupants** including Sena, Cal and Omi. Crew are
 
 ## C08 · What the water takes — 40 min
 
+**FLOOD09:** Bounded playable original nonviolent C08 preserves eleven prior receipts and seven sheltered identities; the other lead remains with Cal and protected testimony. Connected dark civic gallery/illuminated clue, guarded abstract lot allocation/restitution/route commitments, an accessible real ramp and authored fictional lift arrival, and the terrace plan are implemented. This is a prepared route, not a completed final crossing or full planned 40-minute cinematics. [Evidence](docs/FLOOD09.md).
+
 **Ivo, Nell and Ada · dark press floor, gallery, emergency dispatch desk, terrace gantry.** Water has cut the normal delivery route. Read the building by lamp reflections and the flood stripe. Bring the lingering group to the gallery with the help of the witness still inside. Decide the marked cargo's destination. Rusk offers a staffed rescue crossing if the crew yields the issue. Ivo asks Nell to make good on the boat promise.
 
 **Decision and set piece.** Allocate one lot to public claims or reserve the entire issue for the crew. If a second lot exists it remains crew cargo. The unpowered lift can be restored by surrendering that second lot as ballast for a fictional counterweight sequence, or keep it and take the long ramp. In the latter case assign a buddy to each injured occupant. Resolve Ivo's loyalty in person. An apology and a transferred share bring him back. Otherwise Tamsin takes the load and Ivo stays with staff.
