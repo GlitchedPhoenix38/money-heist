@@ -1,5 +1,11 @@
 # Session handoff | The Grand Heist
 
+## FLOOD07 - A Signature in the Rain
+
+Verified implementation [07b994f52e59017016d5024a0c31b940bb987053](https://github.com/GlitchedPhoenix38/money-heist/commit/07b994f52e59017016d5024a0c31b940bb987053). FLOOD07 adds bounded playable C06: actual connected records balcony/ramp or narrative lift arrival, interruptible stationary witness listening, saved transcript, original signed record, public admission or closed independent review, Ada authentication with earlier observer/disclosure context. Birn stays inside with exact 13/5 identity conservation. All 83 regressions, 64 logical paths, every v1–v6 migration, both actual C06 routes, both C05 reruns, exact production build, x64 package and isolated native executable smoke pass. [Evidence](docs/FLOOD07.md). Pre-stage rollback c055328143c39ba3fee73b263a32deb24139eaf8.
+
+Next: original C07 Six Seats, preserve v1–v7. Play Game.bat selects active candidate; FLOOD01–06 backups retained.
+
 ## FLOOD06 - The Second Issue symbolic dilemma
 
 Verified implementation [a2f64bb26964beea8dd9e08256f9fdf0446c947d](https://github.com/GlitchedPhoenix38/money-heist/commit/a2f64bb26964beea8dd9e08256f9fdf0446c947d). FLOOD06 completes the bounded playable C05 symbolic issue dilemma: connected physical gallery, animated original three-ring promise mosaic with keyboard and recovery, durable carrying/display of the first abstract seal, one/two-lot choice changes lift availability and Ivo cooperation, prior pledge and 13/5 roster facts retained. All 83 regressions, 32 logical choices, every v1–v5 migration, two actual C05 keyboard routes, both prior release routes, production build, Windows x64 package and isolated native smoke passed. [Evidence](docs/FLOOD06.md). Pre-stage rollback ea946d40aeee7624ef7d7fe903e9546aea45d596.

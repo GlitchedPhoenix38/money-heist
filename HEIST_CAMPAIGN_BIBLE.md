@@ -107,6 +107,8 @@ At entry create **18 protected occupants** including Sena, Cal and Omi. Crew are
 
 ## C07 · Six seats — 40 min
 
+**FLOOD07:** The bounded original nonviolent C06 is playable with physical ramp/narrative lift, interruptible witness presence, signature and admission/independent closed-review decision, and authenticated record. All thirteen remaining original identities are sheltered, five received. C07 future only. [Evidence](docs/FLOOD07.md).
+
 **Ada and Tamsin · family desk, waiting room, clinic bridge, relief pier.** A rescue launch has seats for six in addition to its staff. Rusk offers medical supplies and a public hearing in exchange for a supervised release. Confirm the priority group is already in care, listen to both volunteer groups, negotiate privacy boundaries and escort the chosen six. If the truce broke, support the medic's assessment first. Family members outside recognize a missing address. Omi insists the names cannot go on air.
 
 **Decision and set piece.** Release the group including Sena or the group including Omi, each with six consenting occupants. Respect the privacy request by using sealed testimony, or request consent for a redacted public statement. If consent is refused use sealed testimony. Sena outside can organize the hearing. Omi outside can certify omissions in person. The one remaining inside helps find the last group. Preserve this choice across every later cut.
