@@ -4,9 +4,9 @@ import {compileStoryGraph} from './graph.js'
  * No real-world criminal methods. The fictional venue and rescue rehearsal
  * are about people and consequences, not access or security techniques. */
 export const floodGraph=compileStoryGraph({
- id:'flood-dividend-dispatch',version:4,actors:['nell','tamsin','ivo','ada'],
- chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'}],
- endings:['public-account','independent-observer'],
+ id:'flood-dividend-receipts',version:5,actors:['nell','tamsin','ivo','ada'],
+ chapters:[{id:'c01',entry:'claim'},{id:'c02-opening',entry:'ferry-arrival'},{id:'c03-clinic',entry:'clinic-intake'},{id:'c04-dispatch',entry:'dispatch-call'},{id:'c05-issue',entry:'issue-call'}],
+ endings:['public-pledge','crew-pledge'],
  beats:[
   {id:'claim',chapter:'c01',actors:['nell'],outcomes:[{id:'read',next:'ivo',effects:[{id:'claim-read',value:true}]}]},
   {id:'ivo',chapter:'c01',actors:['nell'],outcomes:[{id:'agree',next:'rescue-kit'}]},
@@ -64,7 +64,14 @@ export const floodGraph=compileStoryGraph({
   ]},
   {id:'disclose-reply',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'acknowledge',next:'medical-agreement'}]},
   {id:'observer-reply',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'acknowledge',next:'medical-agreement'}]},
-  {id:'medical-agreement',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'disclose',ending:'public-account',effects:[{id:'longer-medical-pause',value:true}]},{id:'observer',ending:'independent-observer',effects:[{id:'observed-medical-pause',value:true}]}]}
+  {id:'medical-agreement',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'disclose',next:'release-intake',effects:[{id:'longer-medical-pause',value:true}]},{id:'observer',next:'release-intake',effects:[{id:'observed-medical-pause',value:true}]}]},
+  {id:'release-intake',chapter:'c04-dispatch',actors:['tamsin'],outcomes:[{id:'listen',next:'release-consent'}]},
+  {id:'release-consent',chapter:'c04-dispatch',actors:['tamsin'],outcomes:[{id:'consent',next:'release-board',effects:[{id:'release-consent-ids',value:'mara/eli/claimant-3/worker-2/visitor-2'}]}]},
+  {id:'release-board',chapter:'c04-dispatch',actors:['tamsin'],outcomes:[{id:'handover',next:'receipt-review',effects:[{id:'release-handover',value:true}]}]},
+  {id:'receipt-review',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'acknowledge',next:'family-reunion',effects:[{id:'medical-receipts',value:'mara/eli/claimant-3/worker-2/visitor-2'},{id:'released-count',value:5}]}]},
+  {id:'family-reunion',chapter:'c04-dispatch',actors:['ada'],outcomes:[{id:'listen',next:'issue-call',effects:[{id:'families-informed',value:true}]}]},
+  {id:'issue-call',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'read',next:'issue-register',effects:[{id:'issue-opened',value:true}]}]},
+  {id:'issue-register',chapter:'c05-issue',actors:['ivo'],outcomes:[{id:'public',ending:'public-pledge',effects:[{id:'public-pledge-recalled',value:true}]},{id:'crew',ending:'crew-pledge',effects:[{id:'crew-pledge-recalled',value:true}]}]}
  ]
 })
 export const beatPresentation=Object.freeze({
@@ -112,7 +119,14 @@ export const beatPresentation=Object.freeze({
  rusk:{target:'rusk',goal:'Bring the corrected account to Rusk at the hearing window.',speaker:'RUSK',line:'I will accept a medical pause, but the families must know who is speaking. Identify yourself publicly, or ask an independent witness to confirm each statement.',choices:[['Disclose Ada’s role','disclose'],['Accept an independent observer','observer']]},
  'disclose-reply':{target:'rusk',goal:'Hear the consequence of Ada’s public disclosure.',speaker:'ADA VENN',line:'My name goes on the record. I accept the risk of detention after people reach care. The longer pause belongs to them, not to us.',choices:[['Keep my name on the record','acknowledge']]},
  'observer-reply':{target:'rusk',goal:'Hear the condition attached to independent observation.',speaker:'RUSK',line:'An independent observer will sit in on the next hearing. No private version of these statements. Medical assistance is not conditional on money or promises.',choices:[['Accept the witness','acknowledge']]},
- 'medical-agreement':{target:'medical-window',goal:'Confirm the written medical agreement at the receiving window.',speaker:'RECEIVING TEAM',line:'The agreement is recorded. Anyone who consents will receive care. Nobody has crossed yet; all eighteen still remain sheltered inside.',choices:[['Confirm the medical agreement','disclose'],['Confirm the medical agreement','observer']]}
+ 'medical-agreement':{target:'medical-window',goal:'Confirm the written medical agreement at the receiving window.',speaker:'RECEIVING TEAM',line:'The agreement is recorded. Anyone who consents will receive care. Nobody has crossed yet; all eighteen still remain sheltered inside.',choices:[['Confirm the medical agreement','disclose'],['Confirm the medical agreement','observer']]},
+ 'release-intake':{target:'release-intake',goal:'Switch inside to Tamsin in the raised clinic. Listen to the waiting people.',speaker:'TAMSIN BRECK',line:'Ada has made an agreement. It gives people a choice, not an order. Five have asked for the receiving team, but they each have something they need us to hear.',choices:[['Listen before making any promise','listen']]},
+ 'release-consent':{target:'release-consent',goal:'Open the consent ledger in the clinic. Respond to each person’s request.',speaker:'VOLUNTARY CARE',line:'The five people must be able to decide without pressure. Their privacy, companions and personal wishes matter.',choices:[['Record voluntary consent','consent']]},
+ 'release-board':{target:'release-board',goal:'Walk to the clinic handover desk. Confirm that the receiving team has accepted the five requests.',speaker:'TAMSIN BRECK',line:'They have agreed, and the receiving team has replied. The crossing happens away from our view, under their care. We can only mark an arrival when Ada has actually seen them.',choices:[['Leave the crossing to the receiving team','handover']]},
+ 'receipt-review':{target:'receipt-review',goal:'As Ada, meet the five people in the receiving annex. Review their individual receipt statements.',speaker:'ADA VENN',line:'Here they are. We have five independent statements from the people who arrived, not an estimate from inside.',choices:[['Acknowledge the five receipts','acknowledge']]},
+ 'family-reunion':{target:'family-reunion',goal:'Walk to the family waiting bench. Share the corrected public account without private details.',speaker:'MAELIN RELL',line:'Thank you for telling us precisely what you know. Omi is still inside; at least I know that now. Please don’t forget the thirteen who are still waiting.',choices:[['Keep the line open','listen']]},
+ 'issue-call':{target:'issue-call',goal:'Return as Ivo to the upper observation gallery. Read the reopened public-issue display.',speaker:'IVO PELL',line:'The others reached care. The hall is quieter now. But the missing district was excluded before tonight. The record has to matter more than this empty display.',choices:[['Inspect the earlier record','read']]},
+ 'issue-register':{target:'issue-register',goal:'Compare the original rejected claim with the symbolic register in the gallery.',speaker:'IVO PELL',line:'The exclusion predates the flood. The public issue is not a solution unless somebody accepts responsibility for the people who were left out.',choices:[['Remember the public-first pledge','public'],['Remember the crew-first pledge','crew']]}
 })
 export const hasEffect=(state,id)=>state.effects.some(x=>x.id===id&&x.value===true)
 export function endingForPledge(state){return hasEffect(state,'public-first')?'public':'crew'}
@@ -125,13 +139,19 @@ export const storyAnchors=Object.freeze({
  'clinic-intake':[-3,.03,-63.3],employer:[4.7,.03,-62.6],worker:[-4.4,.03,-60.5],
  'clinic-board':[-5,.03,-57.8],pair:[3.7,.03,-55.8],
  'clinic-check':[0,1.03,-76], 'ivo-clinic':[4.3,1.03,-79.7],overlook:[0,1.03,-85.4],discovery:[0,1.03,-87.2],
- 'dispatch-call':[0,.03,-101], 'empty-chair':[5.4,.03,-104.5], 'dispatch-notice':[-5.6,.03,-110.3], 'dispatch-log':[4.8,.03,-117.4], 'transcript-table':[-4.8,.03,-117],rusk:[4.7,.03,-123], 'medical-window':[0,.03,-125.3]
+ 'dispatch-call':[0,.03,-101], 'empty-chair':[5.4,.03,-104.5], 'dispatch-notice':[-5.6,.03,-110.3], 'dispatch-log':[4.8,.03,-117.4], 'transcript-table':[-4.8,.03,-117],rusk:[4.7,.03,-123], 'medical-window':[0,.03,-125.3],
+ 'release-intake':[0,1.03,-74.7],'release-consent':[0,1.03,-79.2],'release-board':[0,1.03,-83.2],
+ 'receipt-review':[0,.03,-132.6],'family-reunion':[5.1,.03,-136.3], 'issue-call':[0,1.03,-84.2],'issue-register':[4.8,1.03,-86]
 })
 
 // Resume near an authored interaction, never at the legacy spawn (outside
 // the club). The controller still validates the physical capsule placement.
 export function floodSpawn(state){
  const target=storyTarget(state)
+ if(target==='release-intake')return [0,1.03,-73.6]
+ if(target==='receipt-review')return [0,.03,-131.5]
+ if(target==='issue-call')return [0,1.03,-83.7]
+ if(!target&&state.chapterId==='c05-issue')return [4.8,1.03,-84.7]
  if(target==='dispatch-call')return [0,.03,-102.35]
  if(!target&&state.chapterId==='c04-dispatch')return [0,.03,-124]
  if(!target&&state.chapterId==='c03-clinic')return [0,1.03,-86]
@@ -142,7 +162,7 @@ export function floodSpawn(state){
 }
 
 export function activeFloodActor(state){
- return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
+ return state.status==='playing'?floodGraph.beat(state.beatId).actors[0]:state.chapterId==='c05-issue'?'ivo':state.chapterId==='c04-dispatch'?'ada':state.chapterId==='c03-clinic'?'ivo':'nell'
 }
 export function endingForSpeaker(state){return hasEffect(state,'cal-floor')?'cal':'nell'}
 export function occupancyCount(state){return state.effects.find(x=>x.id==='occupants-accounted')?.value??0}

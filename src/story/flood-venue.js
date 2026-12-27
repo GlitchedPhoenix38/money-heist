@@ -183,7 +183,9 @@ export function floodVenue(scene,phys){
  b.zone('dispatch')
  b.solid(m.stone,0,-.2,-113.5,18,.4,29)
  for(const x of [-9,9])b.solid(wall,x,3,-113.5,.45,6,29)
- for(const z of [-99,-128])b.solid(wall,0,3,z,18,6,.45)
+ b.solid(wall,0,3,-99,18,6,.45)
+ for(const x of [-6,6])b.solid(wall,x,3,-128,6,6,.45)
+ b.box(wall,0,5.1,-128,6,1.8,.45)
  b.box(m.onyx,0,6.25,-113.5,18,.3,29)
  for(const z of [-102,-108,-114,-120,-125]){
   b.box(m.black,0,5.8,z,7,.2,.27)
@@ -217,6 +219,32 @@ export function floodVenue(scene,phys){
  b.solid(m.wood,0,.6,-126.7,4,1.2,.85)
  b.sign('MEDICAL RECEIVING',0,2.4,-126.5,4.3,.4)
  for(const z of [-102,-110,-118,-124])b.box(m.detailBronze,0,.01,z,5,.02,.08)
+ // The receiving annex is physically connected through the broad
+ // doorway beside the dispatch desk. Five original roster models occupy
+ // separate marked reception positions; the old clinic slots are vacated.
+ b.zone('receiving')
+ b.solid(m.stone,0,-.2,-134,18,.4,12)
+ for(const x of [-9,9])b.solid(wall,x,2.8,-134,.45,5.6,12)
+ b.solid(wall,0,2.8,-140,18,5.6,.45)
+ b.box(m.onyx,0,5.8,-134,18,.22,12)
+ for(const z of [-131,-137]){
+  b.box(m.black,0,5.48,z,8,.22,.3)
+  b.box(m.warm,0,5.30,z,7.8,.16,.25)
+ }
+ for(let i=0;i<5;i++){
+  const x=-5.7+i*2.35
+  b.solid(m.wood,x,.4,-135.85,1.7,.8,.72)
+  b.box(m.sofa,x,.87,-135.85,1.7,.14,.72)
+  b.box(m.detailBronze,x,.012,-134.65,1.8,.02,.09)
+ }
+ b.sign('RECEIVING / FAMILY WAITING',0,3.7,-139.65,10,.52)
+ b.sign('INDIVIDUAL RECEIPTS',0,2.7,-138.9,6,.37)
+ b.solid(m.wood,7.05,.42,-137,1.9,.84,2.2)
+ b.box(m.sofa,7.05,.9,-137,1.9,.14,2.2)
+ // Quiet read-only record displays in the existing clinic gallery.
+ b.box(m.black,5.3,2.45,-87.5,2.3,1.85,.16)
+ b.box(m.ivory,5.3,2.45,-87.39,2.03,1.6,.06)
+ b.sign('EARLIER REGISTER',5.3,3.55,-87.34,2.5,.29)
  // Exterior flood cue (visual only) is tied to the authored conclusion.
  const floodScreen=new T.Mesh(new T.BoxGeometry(5.5,3.6,.15),m.steel)
  floodScreen.position.set(0,5,-39.1);scene.add(floodScreen)
@@ -230,7 +258,7 @@ export function floodVenue(scene,phys){
  light(0xb1d6ff,30,13,0,3.5,-25)
  for(const z of [-42,-49,-57,-63])light(0xdcc8a4,32,11,0,4.8,z)
  for(const z of [-74,-81,-87])light(0xdbe8dc,36,12,0,5.9,z)
- for(const z of [-102,-110,-118,-124])light(0xc1d8f3,34,12,0,4.7,z)
+ for(const z of [-102,-110,-118,-124,-132,-138])light(0xc1d8f3,34,12,0,4.7,z)
  const box=new T.Mesh(new T.BoxGeometry(.52,.31,.38),m.wood)
  box.position.set(-6.75,1.08,-4.45);box.castShadow=true;box.receiveShadow=true;scene.add(box)
  const strip=new T.Mesh(new T.BoxGeometry(.56,.035,.4),m.bronze);strip.position.y=.17;box.add(strip)

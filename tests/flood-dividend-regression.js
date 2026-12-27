@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import {floodGraph,beatPresentation,hasEffect,endingForPledge,storyTarget,storyAnchors,floodSpawn,activeFloodActor,endingForSpeaker,occupancyCount,endingForBoard,clinicCount} from '../src/story/flood-dividend.js'
 import {floodPreviewGraph} from '../src/story/flood-preview-v1.js'
+import {floodPreviewGraphV4} from '../src/story/flood-preview-v4.js'
+import {releaseList,releaseIds,releasePhase,insideCount,releasedCount,occupantPositions} from '../src/story/flood-release.js'
 import {floodPreviewGraphV3} from '../src/story/flood-preview-v3.js'
 import {floodPreviewGraphV2} from '../src/story/flood-preview-v2.js'
 import {clinicRoster,shelterGroups,assignmentCorrect,makeClinicConvoy,convoySample} from '../src/story/flood-clinic.js'
@@ -14,7 +16,7 @@ for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(co
  let transitions=0
  while(state.status!=='ended'){
   assert.deepEqual(validateStoryState(floodGraph,structuredClone(state)),state)
-  const spawn=floodSpawn(state);assert(spawn.every(Number.isFinite));assert(spawn[0]>-9&&spawn[0]<9&&spawn[2]<=6&&spawn[2]>=-129)
+  const spawn=floodSpawn(state);assert(spawn.every(Number.isFinite));assert(spawn[0]>-9&&spawn[0]<9&&spawn[2]<=6&&spawn[2]>=-140)
   if(state.status==='result'){
    assert.equal(consumeStoryResult(floodGraph,state,'wrong-key').applied,false)
    state=consumeStoryResult(floodGraph,state,state.pending.key).state;continue
@@ -24,16 +26,20 @@ for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(co
   if(entry.direct)assert(beat.outcomes.some(o=>o.id===entry.direct))
   else assert.deepEqual(entry.choices.map(x=>x[1]),beat.outcomes.map(o=>o.id))
   const outcome=state.beatId==='pledge'?pledge+'-first':state.beatId==='ferry-arrival'?endingForPledge(state):
-   state.beatId==='speaker-choice'?speaker:state.beatId==='hall-stabilized'?endingForSpeaker(state):state.beatId==='board-choice'?board:state.beatId==='discovery'?endingForBoard(state):state.beatId==='rusk'||state.beatId==='medical-agreement'?disclosure:beat.outcomes[0].id
+   state.beatId==='speaker-choice'?speaker:state.beatId==='hall-stabilized'?endingForSpeaker(state):state.beatId==='board-choice'?board:state.beatId==='discovery'?endingForBoard(state):state.beatId==='rusk'||state.beatId==='medical-agreement'?disclosure:state.beatId==='issue-register'?pledge:beat.outcomes[0].id
   const event=completionEvent(state,activeFloodActor(state),outcome),result=completeStoryBeat(floodGraph,state,event)
   assert(result.applied);state=result.state
   assert.equal(completeStoryBeat(floodGraph,state,event).reason,'duplicate')
   transitions++
  }
- assert.equal(transitions,41)
- assert.equal(state.ending,disclosure==='disclose'?'public-account':'independent-observer');assert.equal(clinicCount(state),18)
+ assert.equal(transitions,48)
+ assert.equal(state.ending,pledge+'-pledge');assert.equal(clinicCount(state),18)
  assert.equal(occupancyCount(state),18)
- assert.deepEqual(state.completedChapters,['c01','c02-opening','c03-clinic','c04-dispatch'])
+ assert.equal(releasedCount(state),5);assert.equal(insideCount(state),13)
+ const locations=occupantPositions(state);assert.equal(locations.length,18);assert.equal(new Set(locations.map(p=>p.id)).size,18)
+ assert.deepEqual(locations.filter(p=>p.location==='reception').map(p=>p.id).sort(),releaseList.map(p=>p.id).sort())
+ assert.equal(state.effects.find(e=>e.id==='medical-receipts').value,releaseIds)
+ assert.deepEqual(state.completedChapters,['c01','c02-opening','c03-clinic','c04-dispatch','c05-issue'])
  for(const id of ['claim-read','helped-volunteer','safe-stop',pledge+'-first','delegation-reunited','delegation-in-hall','partition-safe','nell-returned',speaker==='cal'?'cal-floor':'nell-account','employer-heard','worker-heard','accounts-reconciled','pair-consented',board+'-board','ivo-lead','directors-mark-seen','account-verified','family-heard','false-report-seen','dispatch-order-seen',disclosure==='disclose'?'ada-disclosed':'observer-required'])assert(hasEffect(state,id))
  assert(!hasEffect(state,(pledge==='public'?'crew':'public')+'-first'))
  assert.deepEqual(validateStoryState(floodGraph,structuredClone(state)),state)
@@ -86,6 +92,19 @@ for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(co
  }
  assert.equal(old.status,'ended')
 }
+for(const pledge of ['public','crew'])for(const speaker of ['cal','nell'])for(const board of ['sena','nell'])for(const disclosure of ['disclose','observer']){
+ let old=createStorySession(floodPreviewGraphV4,{runId:'v4-'+pledge+'-'+speaker+'-'+board+'-'+disclosure})
+ for(let i=0;i<60;i++){
+  const copy=structuredClone(old),next=migrateFloodPreview(copy)
+  assert(next);assert.deepEqual(copy,old);assert.deepEqual(migrateFloodPreview(copy),next)
+  if(old.status==='ended'){assert.equal(next.beatId,'release-intake');assert.equal(activeFloodActor(next),'tamsin');assert.equal(insideCount(next),18);break}
+  if(old.status==='result'){old=consumeStoryResult(floodPreviewGraphV4,old,old.pending.key).state;continue}
+  const beat=floodPreviewGraphV4.beat(old.beatId)
+  const outcome=old.beatId==='pledge'?pledge+'-first':old.beatId==='ferry-arrival'?pledge:old.beatId==='speaker-choice'||old.beatId==='hall-stabilized'?speaker:old.beatId==='board-choice'||old.beatId==='discovery'?board:old.beatId==='rusk'||old.beatId==='medical-agreement'?disclosure:beat.outcomes[0].id
+  old=completeStoryBeat(floodPreviewGraphV4,old,completionEvent(old,beat.actors[0],outcome)).state
+ }
+ assert.equal(old.status,'ended')
+}
 assert.equal(clinicRoster.length,18);assert.equal(new Set(clinicRoster.map(p=>p.id)).size,18)
 for(const group of shelterGroups){assert.equal(clinicRoster.filter(p=>p.group===group.id).length,6);assert(assignmentCorrect(group.id,group.bay))}
 const positions=clinicRoster.map((p,i)=>[(i%2?-1:1)*5,.03,-48-i*.6])
@@ -107,4 +126,4 @@ const game=gameModes(async()=>{legacy++;return ()=>{}},clock,async ({own})=>{
 assert(await game.start('story'));assert.equal(story,1);assert.equal(legacy,0);assert.equal(frames,1)
 await assert.rejects(game.start('legacy'),/already active/)
 game.dispose();assert.equal(disposed,1);assert.equal(queued.size,0)
-console.log('PASS Flood Dividend C01–C04 sixteen pledge/speaker/board/disclosure paths, v1/v2/v3 migrations, convoy identity/capacity, save validation, safe spawns, duplicate recovery and isolated mode')
+console.log('PASS Flood Dividend C01–C05 sixteen paths, v1/v2/v3/v4 migrations and conserved receipts, convoy identity/capacity, save validation, safe spawns, duplicate recovery and isolated mode')

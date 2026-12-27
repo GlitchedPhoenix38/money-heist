@@ -1,5 +1,6 @@
 import {floodGraph} from './flood-dividend.js'
 import {floodPreviewGraph} from './flood-preview-v1.js'
+import {floodPreviewGraphV4} from './flood-preview-v4.js'
 import {floodPreviewGraphV3} from './flood-preview-v3.js'
 import {floodPreviewGraphV2} from './flood-preview-v2.js'
 import {createStorySession,completeStoryBeat,completionEvent,consumeStoryResult} from './session.js'
@@ -9,7 +10,7 @@ import {validateStoryState} from './saves.js'
 // chapter. Replay authentic events into the new namespace, never touching
 // the old slot. Graph keys, revisions and effects are reconstructed.
 export function migrateFloodPreview(candidate){
- const source=candidate?.campaignId===floodPreviewGraphV3.id?floodPreviewGraphV3:candidate?.campaignId===floodPreviewGraphV2.id?floodPreviewGraphV2:floodPreviewGraph
+ const source=candidate?.campaignId===floodPreviewGraphV4.id?floodPreviewGraphV4:candidate?.campaignId===floodPreviewGraphV3.id?floodPreviewGraphV3:candidate?.campaignId===floodPreviewGraphV2.id?floodPreviewGraphV2:floodPreviewGraph
  const old=validateStoryState(source,candidate)
  if(!old||old.intent!=='story')return null
  let state=createStorySession(floodGraph,{runId:old.runId,difficulty:old.difficulty})
