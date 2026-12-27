@@ -607,7 +607,9 @@ export async function bootFlood({own,signal,viewport,progress}){
   }
   if(modal&&e.code==='Tab'){
    const buttons=[...dialog.querySelectorAll('button:not(:disabled), .flood-cross-recap-scroll[tabindex="0"]')],first=buttons[0],last=buttons.at(-1)
-   if(first&&(e.shiftKey&&document.activeElement===first||!e.shiftKey&&document.activeElement===last)){
+   // A click on non-interactive dialog content can leave focus on the page.
+   const active=document.activeElement
+   if(first&&(!buttons.includes(active)||active===(e.shiftKey?first:last))){
     e.preventDefault();(e.shiftKey?last:first).focus()
    }
    return
